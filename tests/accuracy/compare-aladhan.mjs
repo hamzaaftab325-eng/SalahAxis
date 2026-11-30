@@ -7,6 +7,9 @@ const { METHOD_IDS, FIELDS, asrAltitude } = require(process.argv[2]);
 const { approximateEvening } = require(
   process.argv[2].replace(/index\.js$/, "approximation.js"),
 );
+const { projectReferenceWire } = require(
+  process.argv[2].replace(/index\.js$/, "reference-wire.js"),
+);
 const { projectPolarReference } = require(
   process.argv[2].replace(/index\.js$/, "polar-reference.js"),
 );
@@ -242,6 +245,21 @@ for (const job of jobs) {
         actual.status === "unavailable" && marker === "explicit-unavailable";
       const substitute = polar?.estimate?.schedule.timings[field];
       const projected = projection?.[field];
+      const wireSource =
+        actual.status === "calculated" ? actual.epochMs : projected?.epochMs;
+      const wire =
+        wireSource === undefined
+          ? null
+          : projectReferenceWire(
+              date,
+              field,
+              wireSource,
+              city.timezone,
+              projection?.Sunset?.epochMs,
+              actual.status === "calculated"
+                ? "calculation"
+                : "polar-projection",
+            );
       return {
         field,
         referenceKind: marker,
@@ -260,6 +278,11 @@ for (const job of jobs) {
               ? "match"
               : "difference",
         deltaSeconds,
+        wireDeltaSeconds:
+          wire && Number.isFinite(expected)
+            ? (wire.epochMs - expected) / 1000
+            : null,
+        wireSource: wire?.source ?? null,
         referenceProjectionClockMatch:
           projected && Number.isFinite(expected)
             ? clock(projected.epochMs) === clock(expected)
@@ -328,6 +351,11 @@ const summary = {
     (f) => f.status === "requires-review" && f.referenceProjectionClockMatch,
   ).length,
   requiresReview: fields.filter((f) => f.status === "requires-review").length,
+  wireExact: fields.filter((f) => f.wireDeltaSeconds === 0).length,
+  wireDifferences: fields.filter(
+    (f) => f.wireDeltaSeconds !== null && f.wireDeltaSeconds !== 0,
+  ).length,
+  wireUnresolved: fields.filter((f) => f.wireDeltaSeconds === null).length,
 };
 writeFileSync(
   process.argv[3],

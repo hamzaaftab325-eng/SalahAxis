@@ -145,7 +145,7 @@ jobs:
       - run: npm install --global pnpm@10.34.6
       - run: pnpm install --frozen-lockfile
       - name: Compile independent engine
-        run: pnpm exec tsc --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --skipLibCheck --target es2022 --module commonjs --rootDir src --outDir /tmp/salahaxis-p3 src/engines/prayer/index.ts src/engines/prayer/reference.ts src/engines/prayer/polar.ts src/engines/prayer/polar-reference.ts
+        run: pnpm exec tsc --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --skipLibCheck --target es2022 --module commonjs --rootDir src --outDir /tmp/salahaxis-p3 src/engines/prayer/index.ts src/engines/prayer/reference.ts src/engines/prayer/polar.ts src/engines/prayer/polar-reference.ts src/engines/prayer/reference-wire.ts
       - name: Compare live reference results
         run: node tests/accuracy/compare-aladhan.mjs /tmp/salahaxis-p3/engines/prayer/index.js /tmp/aladhan-comparison.json --live
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
