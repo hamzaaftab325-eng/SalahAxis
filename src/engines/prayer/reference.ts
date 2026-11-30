@@ -22,7 +22,9 @@ const time = (event: Event): number | null =>
 // Candidate method-level adjustments inferred from the first multi-method
 // reference run and cross-checked against published method descriptions.
 // These are not assertions about official local authority timetables.
-const provisionalOffsets: Partial<Record<number, Partial<Record<Field, number>>>> = {
+const provisionalOffsets: Partial<
+  Record<number, Partial<Record<Field, number>>>
+> = {
   13: { Sunrise: -7, Dhuhr: 5, Asr: 4, Sunset: 7, Maghrib: 7 },
   15: { Dhuhr: -5, Maghrib: -3 },
   16: { Dhuhr: 3, Sunset: 3, Maghrib: 3 },
@@ -57,8 +59,9 @@ export function calculateReferencePrayerDay(
     };
   };
   raw.Midnight = boundary(midnightMode === 1 ? fajr : sunrise, 0.5);
-  raw.Firstthird = boundary(sunrise, 1 / 3);
-  raw.Lastthird = boundary(sunrise, 2 / 3);
+  const nightEnd = midnightMode === 1 ? fajr : sunrise;
+  raw.Firstthird = boundary(nightEnd, 1 / 3);
+  raw.Lastthird = boundary(nightEnd, 2 / 3);
   const offsets = provisionalOffsets[options.method] ?? {};
   for (const field of FIELDS) {
     const event = raw[field];
@@ -75,7 +78,8 @@ export function calculateReferencePrayerDay(
     FIELDS.map((field) => {
       const event = raw[field];
       if (event.status !== "calculated") return [field, event];
-      const ms = event.epochMs + (options.tune?.[field as TuneField] ?? 0) * MIN;
+      const ms =
+        event.epochMs + (options.tune?.[field as TuneField] ?? 0) * MIN;
       return [
         field,
         {

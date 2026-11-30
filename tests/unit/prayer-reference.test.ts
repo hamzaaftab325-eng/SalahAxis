@@ -31,6 +31,12 @@ describe("provisional reference policy", () => {
     expect(native.midnightMode).toBe(1);
     expect(ref.midnightMode).toBe(0);
     expect(custom.midnightMode).toBe(1);
+    const sunset = ms(custom.raw.Sunset);
+    const length = ms(custom.raw.Fajr) + 86_400_000 - sunset;
+    expect(ms(custom.raw.Firstthird)).toBe(Math.round(sunset + length / 3));
+    expect(ms(custom.raw.Lastthird)).toBe(
+      Math.round(sunset + (2 * length) / 3),
+    );
   });
   it("applies a tuning offset only to its named field", () => {
     const base = calculateReferencePrayerDay(date, point, { method: 22 });

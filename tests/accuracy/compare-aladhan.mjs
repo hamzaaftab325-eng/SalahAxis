@@ -4,7 +4,9 @@ import { writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 const require = createRequire(import.meta.url);
 const { METHOD_IDS, FIELDS } = require(process.argv[2]);
-const { calculateReferencePrayerDay } = require(process.argv[2].replace(/index\.js$/, "reference.js"));
+const { calculateReferencePrayerDay } = require(
+  process.argv[2].replace(/index\.js$/, "reference.js"),
+);
 if (!process.argv.includes("--live"))
   throw new Error("Explicit --live required");
 const cities = [
@@ -58,9 +60,15 @@ const authorityCities = [
   ["London", 51.5074, -0.1278, "Europe/London", 15],
 ];
 for (const [name, latitude, longitude, timezone, method] of authorityCities) {
-  jobs.push({city:{name,latitude,longitude,timezone},method,school:0,date:{year:2026,month:9,day:22}});
+  jobs.push({
+    city: { name, latitude, longitude, timezone },
+    method,
+    school: 0,
+    date: { year: 2026, month: 9, day: 22 },
+  });
 }
-for (const method of [0,7]) jobs.push({city:cities[0],method,school:0,date:base,midnight:1});
+for (const method of [0, 7])
+  jobs.push({ city: cities[0], method, school: 0, date: base, midnight: 1 });
 const reports = [];
 for (const job of jobs) {
   const { city, method, school, date } = job;
@@ -96,17 +104,35 @@ for (const job of jobs) {
     if (!response.ok) throw new Error("HTTP " + response.status);
     const json = JSON.parse(body);
     const meta = json.data?.meta;
+    // The custom endpoint returns exact parameters but omits the method ID.
+    const methodMatches =
+      method === 99
+        ? (meta?.method?.id === undefined || Number(meta.method.id) === 99) &&
+          Number(meta?.method?.params?.Fajr) === custom.fajr &&
+          Number(meta?.method?.params?.Isha) === custom.isha.angle &&
+          (meta?.method?.params?.Maghrib === null ||
+            meta?.method?.params?.Maghrib === "null")
+        : Number(meta?.method?.id) === method;
     if (
       json.code !== 200 ||
       !json.data?.timings ||
-      Number(meta?.method?.id) !== method ||
+      !methodMatches ||
       meta?.timezone !== city.timezone ||
       Math.abs(Number(meta?.latitude) - city.latitude) > 0.00001 ||
       Math.abs(Number(meta?.longitude) - city.longitude) > 0.00001 ||
       !Number.isFinite(Number(meta?.latitude)) ||
       !Number.isFinite(Number(meta?.longitude))
     )
-      throw new Error("Reference metadata mismatch: " + JSON.stringify({ methodId: meta?.method?.id, methodParams: meta?.method?.params, timezone: meta?.timezone, latitude: meta?.latitude, longitude: meta?.longitude }));
+      throw new Error(
+        "Reference metadata mismatch: " +
+          JSON.stringify({
+            methodId: meta?.method?.id,
+            methodParams: meta?.method?.params,
+            timezone: meta?.timezone,
+            latitude: meta?.latitude,
+            longitude: meta?.longitude,
+          }),
+      );
     const hijriMonth = Number(json.data?.date?.hijri?.month?.number);
     if (
       method === 4 &&
