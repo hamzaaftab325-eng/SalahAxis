@@ -1,0 +1,100 @@
+/**
+ * Provisional AlAdhan compatibility profile.
+ * Keep native astronomical and religious conventions independent.
+ * Numerical hypotheses below must pass held-out reference comparisons
+ * before a public compatibility endpoint may be enabled.
+ */
+import {
+  calculatePrayerDay,
+  FIELDS,
+  type Event,
+  type Field,
+  type Options,
+  type TuneField,
+} from "./index";
+import type { CivilDate, GeoPoint } from "../astronomy";
+
+const DAY = 86_400_000;
+const MIN = 60_000;
+const time = (event: Event): number | null =>
+  event.status === "calculated" ? event.epochMs : null;
+
+// Candidate method-level adjustments inferred from the first multi-method
+// reference run and cross-checked against published method descriptions.
+// These are not assertions about official local authority timetables.
+const provisionalOffsets: Partial<Record<number, Partial<Record<Field, number>>>> = {
+  13: { Sunrise: -7, Dhuhr: 5, Asr: 4, Sunset: 7, Maghrib: 7 },
+  15: { Dhuhr: -5, Maghrib: -3 },
+  16: { Dhuhr: 3, Sunset: 3, Maghrib: 3 },
+  21: { Dhuhr: 5, Maghrib: 5 },
+  22: { Dhuhr: 5 },
+};
+
+export function calculateReferencePrayerDay(
+  date: CivilDate,
+  point: GeoPoint,
+  options: Options,
+) {
+  const midnightMode = options.midnight ?? 0;
+  const native = calculatePrayerDay(date, point, {
+    ...options,
+    midnight: midnightMode,
+  });
+  const raw = { ...native.raw };
+  const sunset = time(raw.Sunset);
+  const sunrise = time(raw.Sunrise);
+  const fajr = time(raw.Fajr);
+  // Reference hypothesis: the same civil day's morning is reused
+  // as the following morning for night subdivisions. Native mode
+  // deliberately continues to use actual adjacent solar days.
+  const boundary = (morning: number | null, fraction: number): Event => {
+    if (sunset === null || morning === null || morning + DAY <= sunset)
+      return { status: "unavailable", reason: "night-boundary-unavailable" };
+    return {
+      status: "calculated",
+      epochMs: Math.round(sunset + (morning + DAY - sunset) * fraction),
+      basis: "reference-night-convention-provisional",
+    };
+  };
+  raw.Midnight = boundary(midnightMode === 1 ? fajr : sunrise, 0.5);
+  raw.Firstthird = boundary(sunrise, 1 / 3);
+  raw.Lastthird = boundary(sunrise, 2 / 3);
+  const offsets = provisionalOffsets[options.method] ?? {};
+  for (const field of FIELDS) {
+    const event = raw[field];
+    const offset = offsets[field] ?? 0;
+    if (event.status === "calculated" && offset !== 0) {
+      raw[field] = {
+        ...event,
+        epochMs: event.epochMs + offset * MIN,
+        basis: "reference-method-adjustment-provisional",
+      };
+    }
+  }
+  const timings = Object.fromEntries(
+    FIELDS.map((field) => {
+      const event = raw[field];
+      if (event.status !== "calculated") return [field, event];
+      const ms = event.epochMs + (options.tune?.[field as TuneField] ?? 0) * MIN;
+      return [
+        field,
+        {
+          ...event,
+          epochMs:
+            options.rounding === "none"
+              ? ms
+              : (options.rounding === "up"
+                  ? Math.ceil(ms / MIN)
+                  : Math.round(ms / MIN)) * MIN,
+        },
+      ];
+    }),
+  ) as Record<Field, Event>;
+  return {
+    ...native,
+    midnightMode,
+    raw,
+    timings,
+    warnings: [...native.warnings, "provisional-reference-conventions"],
+  };
+}

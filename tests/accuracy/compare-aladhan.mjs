@@ -3,7 +3,8 @@ import { createRequire } from "node:module";
 import { writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 const require = createRequire(import.meta.url);
-const { calculatePrayerDay, METHOD_IDS, FIELDS } = require(process.argv[2]);
+const { METHOD_IDS, FIELDS } = require(process.argv[2]);
+const { calculateReferencePrayerDay } = require(process.argv[2].replace(/index\.js$/, "reference.js"));
 if (!process.argv.includes("--live"))
   throw new Error("Explicit --live required");
 const cities = [
@@ -48,6 +49,18 @@ jobs.push({
   school: 0,
   date: { year: 2026, month: 3, day: 5 },
 });
+// Held-out cases prevent a single-date adjustment from being accepted as parity.
+const authorityCities = [
+  ["Ankara", 39.9334, 32.8597, "Europe/Istanbul", 13],
+  ["Dubai", 25.2048, 55.2708, "Asia/Dubai", 16],
+  ["Rabat", 34.0209, -6.8416, "Africa/Casablanca", 21],
+  ["Lisbon", 38.7223, -9.1393, "Europe/Lisbon", 22],
+  ["London", 51.5074, -0.1278, "Europe/London", 15],
+];
+for (const [name, latitude, longitude, timezone, method] of authorityCities) {
+  jobs.push({city:{name,latitude,longitude,timezone},method,school:0,date:{year:2026,month:9,day:22}});
+}
+for (const method of [0,7]) jobs.push({city:cities[0],method,school:0,date:base,midnight:1});
 const reports = [];
 for (const job of jobs) {
   const { city, method, school, date } = job;
@@ -61,6 +74,7 @@ for (const job of jobs) {
     latitudeAdjustmentMethod: String(highLatitude),
     timezonestring: city.timezone,
     shafaq,
+    midnightMode: String(job.midnight ?? 0),
     tune: "0,0,0,0,0,0,0,0,0",
     calendarMethod: "HJCoSA",
     iso8601: "true",
@@ -85,25 +99,26 @@ for (const job of jobs) {
     if (
       json.code !== 200 ||
       !json.data?.timings ||
-      meta?.method?.id !== method ||
+      Number(meta?.method?.id) !== method ||
       meta?.timezone !== city.timezone ||
       Math.abs(Number(meta?.latitude) - city.latitude) > 0.00001 ||
       Math.abs(Number(meta?.longitude) - city.longitude) > 0.00001 ||
       !Number.isFinite(Number(meta?.latitude)) ||
       !Number.isFinite(Number(meta?.longitude))
     )
-      throw new Error("Reference metadata mismatch");
+      throw new Error("Reference metadata mismatch: " + JSON.stringify({ methodId: meta?.method?.id, methodParams: meta?.method?.params, timezone: meta?.timezone, latitude: meta?.latitude, longitude: meta?.longitude }));
     const hijriMonth = Number(json.data?.date?.hijri?.month?.number);
     if (
       method === 4 &&
       (!Number.isInteger(hijriMonth) || hijriMonth < 1 || hijriMonth > 12)
     )
       throw new Error("Missing Ramadan metadata");
-    const local = calculatePrayerDay(date, city, {
+    const local = calculateReferencePrayerDay(date, city, {
       method,
       school,
       highLatitude,
       shafaq,
+      midnight: job.midnight ?? 0,
       ...(method === 99 ? { custom } : {}),
       ...(method === 4 ? { ramadan: hijriMonth === 9 } : {}),
     });

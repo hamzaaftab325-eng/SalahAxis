@@ -31,6 +31,16 @@ jobs:
       - name: Normalize initial source formatting
         if: steps.install.outputs.bootstrap == 'true'
         run: pnpm format
+      - name: Format reference policy candidate
+        if: contains(github.event.head_commit.message, 'Phase 03 reference iteration')
+        run: |
+          pnpm exec prettier --write src/engines/prayer/reference.ts tests/unit/prayer-reference.test.ts tests/accuracy/compare-aladhan.mjs
+          for file in src/engines/prayer/reference.ts tests/unit/prayer-reference.test.ts tests/accuracy/compare-aladhan.mjs; do
+            echo "FORMAT_BEGIN $file"
+            base64 -w0 "$file"
+            echo
+            echo "FORMAT_END $file"
+          done
       - name: Run quality gate
         run: pnpm check
       - name: Audit dependencies
@@ -132,7 +142,7 @@ jobs:
           git commit -m 'Record validated Phase 01 lockfile and formatting'
           git push origin HEAD:main
   prayer-reference:
-    if: contains(github.event.head_commit.message, 'Phase 03 candidate bootstrap') || github.event_name == 'workflow_dispatch'
+    if: (contains(github.event.head_commit.message, 'Phase 03 candidate bootstrap') || contains(github.event.head_commit.message, 'Phase 03 reference iteration')) || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -145,7 +155,7 @@ jobs:
       - run: npm install --global pnpm@10.34.6
       - run: pnpm install --frozen-lockfile
       - name: Compile independent engine
-        run: pnpm exec tsc --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --skipLibCheck --target es2022 --module commonjs --rootDir src --outDir /tmp/salahaxis-p3 src/engines/prayer/index.ts
+        run: pnpm exec tsc --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --skipLibCheck --target es2022 --module commonjs --rootDir src --outDir /tmp/salahaxis-p3 src/engines/prayer/index.ts src/engines/prayer/reference.ts
       - name: Compare live reference results
         run: node tests/accuracy/compare-aladhan.mjs /tmp/salahaxis-p3/engines/prayer/index.js /tmp/aladhan-comparison.json --live
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

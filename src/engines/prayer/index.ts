@@ -11,7 +11,7 @@ import {
 import { resolveMethod, type CustomMethod, type Twilight } from "./methods";
 import { seasonalMinutes, type Shafaq } from "./seasonal";
 export { METHOD_IDS, resolveMethod } from "./methods";
-export const PRAYER_VERSION = "0.3.0-candidate.1";
+export const PRAYER_VERSION = "0.3.0-candidate.2";
 import {
   timingFields as FIELDS,
   tuneOrder as TUNE_ORDER,
