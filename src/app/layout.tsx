@@ -4,7 +4,8 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "SalahAxis | Engineering foundation",
-  description: "Independent Islamic calculation infrastructure, currently under development.",
+  description:
+    "Independent Islamic calculation infrastructure, currently under development.",
   robots: { index: false, follow: false },
 };
 

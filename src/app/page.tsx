@@ -5,7 +5,10 @@ export default function Home() {
   return (
     <main className="foundation">
       <header className="brand">
-        <span className="brand-mark" aria-hidden="true">✦</span> SalahAxis
+        <span className="brand-mark" aria-hidden="true">
+          ✦
+        </span>{" "}
+        SalahAxis
       </header>
       <section className="intro" aria-labelledby="main-title">
         <p className="eyebrow">Engineering foundation · Phase 01</p>
@@ -21,7 +24,8 @@ export default function Home() {
       </section>
       <CalendarNotice />
       <footer>
-        Foundation preview · Not a prayer schedule or confirmed religious calendar.
+        Foundation preview · Not a prayer schedule or confirmed religious
+        calendar.
       </footer>
     </main>
   );
