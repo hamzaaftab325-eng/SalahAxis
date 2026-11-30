@@ -91,7 +91,8 @@ export function projectPolarReference(
       return baseline + (value - baseline) * scale;
     };
     fajr = (Math.round(rise / MIN) - interval("dawn")) * MIN;
-    isha = (Math.round(set / MIN) + interval(options.shafaq ?? "general")) * MIN;
+    isha =
+      (Math.round(set / MIN) + interval(options.shafaq ?? "general")) * MIN;
   } else if (!degenerateNight) {
     fajr = Math.max(fajr, rise - duration * cap(method.fajr));
     if ("angle" in method.isha)
