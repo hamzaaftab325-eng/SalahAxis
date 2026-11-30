@@ -73,10 +73,11 @@ export function projectPolarReference(
         ? 1 / 7
         : angle / 60;
   let fajr = sample(5, -1, () => -method.fajr);
+  const ishaRule = method.isha;
   let isha =
-    "angle" in method.isha
-      ? sample(18, 1, () => -method.isha.angle)
-      : set + method.isha.minutes * MIN;
+    "angle" in ishaRule
+      ? sample(18, 1, () => -ishaRule.angle)
+      : set + ishaRule.minutes * MIN;
   if (method.seasonal) {
     // Use the published seasonal interpolation for this hypothesis only.
     fajr = rise - seasonalMinutes(date, point.latitude, "dawn") * MIN;
