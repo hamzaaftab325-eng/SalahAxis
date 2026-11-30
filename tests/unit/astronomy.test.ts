@@ -72,12 +72,8 @@ describe("independent solar astronomy", () => {
     // FAA AIP ENR 6.2-2, New Orleans, May 29 2007, CDT (UTC-5).
     const p = { latitude: 30, longitude: -90.1 };
     const d = calculateSolarDay({ year: 2007, month: 5, day: 29 }, p);
-    const dawn = instant(
-      altitudeCrossing(p, -6, d.start, d.transit, "rising"),
-    );
-    const dusk = instant(
-      altitudeCrossing(p, -6, d.transit, d.end, "setting"),
-    );
+    const dawn = instant(altitudeCrossing(p, -6, d.start, d.transit, "rising"));
+    const dusk = instant(altitudeCrossing(p, -6, d.transit, d.end, "setting"));
     const actual = [
       dawn,
       instant(d.sunrise),

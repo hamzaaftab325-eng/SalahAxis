@@ -18,7 +18,10 @@ export type SolarCoordinates = Readonly<{
 }>;
 export type SolarEvent =
   | { status: "calculated"; epochMs: number }
-  | { status: "unavailable"; reason: "no-crossing-in-window" | "grazing-event" };
+  | {
+      status: "unavailable";
+      reason: "no-crossing-in-window" | "grazing-event";
+    };
 export type SolarDay = Readonly<{
   transit: number;
   start: number;
@@ -119,7 +122,8 @@ function utcMinutes(epochMs: number): number {
 export function solarHourAngle(epochMs: number, point: GeoPoint): number {
   validatePoint(point);
   return signedDegrees(
-    (utcMinutes(epochMs) + solarCoordinates(epochMs).equationOfTimeMinutes) / 4 +
+    (utcMinutes(epochMs) + solarCoordinates(epochMs).equationOfTimeMinutes) /
+      4 +
       point.longitude -
       180,
   );
@@ -154,7 +158,9 @@ function transitForMidnight(midnight: number, longitude: number): number {
 
 export function solarTransit(date: CivilDate, point: GeoPoint): number {
   validatePoint(point);
-  return Math.round(transitForMidnight(dateToUtcMidnight(date), point.longitude));
+  return Math.round(
+    transitForMidnight(dateToUtcMidnight(date), point.longitude),
+  );
 }
 
 function extremum(
@@ -166,7 +172,7 @@ function extremum(
   for (let i = 0; i < 35; i++) {
     const first = left + (right - left) / 3;
     const second = right - (right - left) / 3;
-    if ((value(first) < value(second)) === maximum) left = first;
+    if (value(first) < value(second) === maximum) left = first;
     else right = second;
   }
   return (left + right) / 2;
@@ -258,7 +264,13 @@ export function calculateSolarDay(date: CivilDate, point: GeoPoint): SolarDay {
     transit: Math.round(transit),
     start: Math.round(start),
     end: Math.round(end),
-    sunrise: altitudeCrossing(point, SUNRISE_ALTITUDE, start, transit, "rising"),
+    sunrise: altitudeCrossing(
+      point,
+      SUNRISE_ALTITUDE,
+      start,
+      transit,
+      "rising",
+    ),
     sunset: altitudeCrossing(point, SUNRISE_ALTITUDE, transit, end, "setting"),
   };
 }

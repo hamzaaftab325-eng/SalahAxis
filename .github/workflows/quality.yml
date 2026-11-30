@@ -31,16 +31,6 @@ jobs:
       - name: Normalize initial source formatting
         if: steps.install.outputs.bootstrap == 'true'
         run: pnpm format
-      - name: Produce exact Phase 02 formatting correction
-        if: contains(github.event.head_commit.message, 'formatter correction')
-        run: |
-          pnpm exec prettier --write src/engines/astronomy/index.ts tests/unit/astronomy.test.ts
-          for file in src/engines/astronomy/index.ts tests/unit/astronomy.test.ts; do
-            echo "FORMAT_BEGIN $file"
-            base64 -w0 "$file"
-            echo
-            echo "FORMAT_END $file"
-          done
       - name: Run quality gate
         run: pnpm check
       - name: Audit dependencies
