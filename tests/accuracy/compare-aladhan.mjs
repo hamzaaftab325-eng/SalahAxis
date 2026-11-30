@@ -3,7 +3,13 @@ import { createRequire } from "node:module";
 import { writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 const require = createRequire(import.meta.url);
-const { METHOD_IDS, FIELDS } = require(process.argv[2]);
+const { METHOD_IDS, FIELDS, asrAltitude } = require(process.argv[2]);
+const { approximateEvening } = require(
+  process.argv[2].replace(/index\.js$/, "approximation.js"),
+);
+const { seasonalPolarEstimate } = require(
+  process.argv[2].replace(/index\.js$/, "polar.js"),
+);
 const { calculateReferencePrayerDay } = require(
   process.argv[2].replace(/index\.js$/, "reference.js"),
 );
@@ -165,6 +171,39 @@ for (const job of jobs) {
       ...(method === 99 ? { custom } : {}),
       ...(method === 4 ? { ramadan: hijriMonth === 9 } : {}),
     });
+    const clock = (epochMs) =>
+      new Intl.DateTimeFormat("en-GB", {
+        timeZone: city.timezone,
+        hour: "2-digit",
+        minute: "2-digit",
+        hourCycle: "h23",
+      }).format(epochMs);
+    // Research-only global hypotheses; never select a fit per city.
+    const expectedAsr = Date.parse(json.data.timings.Asr);
+    const samples = [0, 5, 6, 12, 13, 18].map((hour) => {
+      const event = approximateEvening(date, city, hour, (declination) =>
+        asrAltitude(city.latitude, declination, school),
+      );
+      const offset = method === 13 ? 4 * 60_000 : 0;
+      return {
+        hour,
+        delta:
+          event.status === "calculated" && Number.isFinite(expectedAsr)
+            ? (Math.round((event.epochMs + offset) / 60_000) * 60_000 -
+                expectedAsr) /
+              1000
+            : null,
+      };
+    });
+    const polar =
+      method === 15 && Math.abs(city.latitude) > 60
+        ? seasonalPolarEstimate(date, city, {
+            method,
+            school,
+            shafaq,
+            highLatitude,
+          })
+        : null;
     const fields = FIELDS.map((field) => {
       const reference = json.data.timings[field];
       const expected =
@@ -190,6 +229,7 @@ for (const job of jobs) {
             : "unknown-format";
       const bothUnavailable =
         actual.status === "unavailable" && marker === "explicit-unavailable";
+      const substitute = polar?.estimate?.schedule.timings[field];
       return {
         field,
         referenceKind: marker,
@@ -200,15 +240,26 @@ for (const job of jobs) {
           marker !== "valid-instant" && typeof reference === "string"
             ? reference.slice(0, 40)
             : null,
-        status:
-          bothUnavailable
-            ? "unavailable-match"
-            : deltaSeconds === null
-              ? "requires-review"
+        status: bothUnavailable
+          ? "unavailable-match"
+          : deltaSeconds === null
+            ? "requires-review"
             : deltaSeconds === 0
               ? "match"
               : "difference",
         deltaSeconds,
+        sameClock:
+          Number.isFinite(expected) && actual.status === "calculated"
+            ? clock(expected) === clock(actual.epochMs)
+            : null,
+        polarReferenceClock:
+          actual.status === "unavailable" && Number.isFinite(expected)
+            ? clock(expected)
+            : null,
+        polarEstimateDelta:
+          substitute?.status === "calculated" && Number.isFinite(expected)
+            ? (substitute.epochMs - expected) / 1000
+            : null,
       };
     });
     reports.push({
@@ -216,6 +267,7 @@ for (const job of jobs) {
       capturedAt: new Date().toISOString(),
       sha256: createHash("sha256").update(body).digest("hex"),
       job,
+      samples,
       fields,
     });
     console.log(
@@ -227,6 +279,7 @@ for (const job of jobs) {
         school,
         highLatitude,
         shafaq,
+        samples,
         fields,
       }),
     );
@@ -245,7 +298,8 @@ const summary = {
   captured: reports.filter((r) => r.fields).length,
   errors: reports.filter((r) => r.error).length,
   exact: fields.filter((f) => f.status === "match").length,
-  unavailableMatches: fields.filter((f) => f.status === "unavailable-match").length,
+  unavailableMatches: fields.filter((f) => f.status === "unavailable-match")
+    .length,
   differences: fields.filter((f) => f.status === "difference").length,
   requiresReview: fields.filter((f) => f.status === "requires-review").length,
 };

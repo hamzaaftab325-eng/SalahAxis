@@ -9,7 +9,11 @@ describe("seasonal and polar calculation policies", () => {
   it("keeps seasonal intervals finite and positive through leap and normal years", () => {
     let cases = 0;
     for (const year of [2024, 2026]) {
-      for (let day = Date.UTC(year, 0, 1); day < Date.UTC(year + 1, 0, 1); day += 86_400_000) {
+      for (
+        let day = Date.UTC(year, 0, 1);
+        day < Date.UTC(year + 1, 0, 1);
+        day += 86_400_000
+      ) {
         const d = new Date(day);
         const date = { year, month: d.getUTCMonth() + 1, day: d.getUTCDate() };
         for (const latitude of [-60, -55, -33, 0, 33, 55, 60]) {
@@ -34,7 +38,9 @@ describe("seasonal and polar calculation policies", () => {
         expect(r.local.raw.Sunrise.status).toBe("unavailable");
         expect(r.local.raw.Sunset.status).toBe("unavailable");
         expect(r.estimate?.status).toBe("estimated");
-        expect(r.estimate?.referencePoint.latitude).toBe(Math.sign(latitude) * 60);
+        expect(r.estimate?.referencePoint.latitude).toBe(
+          Math.sign(latitude) * 60,
+        );
         expect(r.estimate?.schedule.raw.Fajr.status).toBe("calculated");
         expect(r.estimate?.schedule.raw.Isha.status).toBe("calculated");
         expect(r.estimate?.notice).toContain("local masjid");
@@ -46,7 +52,9 @@ describe("seasonal and polar calculation policies", () => {
     const p = { latitude: 33.6844, longitude: 73.0479 };
     expect(seasonalPolarEstimate(date, p, { method: 15 }).estimate).toBeNull();
     expect(() => seasonalPolarEstimate(date, p, { method: 1 })).toThrow();
-    expect(calculateReferencePrayerDay(date, p, { method: 15 }).warnings).toContain("provisional-reference-conventions");
+    expect(
+      calculateReferencePrayerDay(date, p, { method: 15 }).warnings,
+    ).toContain("provisional-reference-conventions");
   });
   it("preserves the native solver while testing an independent Asr approximation", () => {
     const date = { year: 2026, month: 3, day: 20 };
@@ -57,8 +65,13 @@ describe("seasonal and polar calculation policies", () => {
       const ref = calculateReferencePrayerDay(date, p, { method: 1, school });
       expect(ref.raw.Asr).toEqual(approx);
       expect(native.raw.Asr.status).toBe("calculated");
-      if (native.raw.Asr.status === "calculated" && approx.status === "calculated")
-        expect(Math.abs(native.raw.Asr.epochMs - approx.epochMs)).toBeLessThan(120_000);
+      if (
+        native.raw.Asr.status === "calculated" &&
+        approx.status === "calculated"
+      )
+        expect(Math.abs(native.raw.Asr.epochMs - approx.epochMs)).toBeLessThan(
+          120_000,
+        );
     }
   });
 });

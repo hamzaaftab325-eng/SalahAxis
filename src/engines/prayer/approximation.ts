@@ -34,7 +34,10 @@ export function approximateEvening(
     Math.abs(denominator) < 1e-12 ||
     Math.abs(cosine) >= 1
   ) {
-    return { status: "unavailable", reason: "approximate-crossing-unavailable" };
+    return {
+      status: "unavailable",
+      reason: "approximate-crossing-unavailable",
+    };
   }
   const hourAngle = Math.acos(cosine) / RAD;
   return {
