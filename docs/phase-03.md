@@ -23,5 +23,5 @@ Strict standalone TypeScript compilation passed. `phase-03-local-results.json`: 
 ## Remaining mandatory gates
 
 Live AlAdhan timing retrieval failed in web and local DNS. The opt-in rate-limited comparison script has been syntax-checked only, not live-executed. It will report differences, not silently accept them. Initial matrix is 33 requests and excludes custom, extra settings, full years and polar references; expand after base results. Live reference capture/provenance, method-specific offsets, seasonal and polar parity, fixed interval origin, midnight/third semantics, custom validation and rounding must be resolved before Phase 03 closure. Compare exact minutes under identical inputs and document differences rather than hardcode one-off corrections. Independent religious methodology review remains required before release. Full repository lint, formatting, unit/CI, Vercel and user verification are pending. Owner authorized this engineering candidate push. The public calculation services remain disabled until the numerical gate passes.
- 
+
 The initial CI matrix includes 43 cases, covering all named methods plus custom, multiple locations, high-latitude rules, seasonal Shafaq choices and explicit Ramadan comparison. Raw response bodies are not retained in the public artifact; request metadata, checksums and differences are retained.

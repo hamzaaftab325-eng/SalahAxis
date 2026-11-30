@@ -7,19 +7,33 @@ const coefficients = {
   ahmer: [62, 17.4, -7.16, 5.12, 19.44],
   abyad: [75, 25.6, 7.16, 36.84, 81.84],
 } as const;
-export function seasonalMinutes(date: CivilDate, latitude: number, mode: Shafaq | "dawn"): number {
-  if (!Number.isFinite(latitude) || Math.abs(latitude) > 90 || !Object.hasOwn(coefficients, mode)) throw new RangeError("Invalid seasonal input");
+export function seasonalMinutes(
+  date: CivilDate,
+  latitude: number,
+  mode: Shafaq | "dawn",
+): number {
+  if (
+    !Number.isFinite(latitude) ||
+    Math.abs(latitude) > 90 ||
+    !Object.hasOwn(coefficients, mode)
+  )
+    throw new RangeError("Invalid seasonal input");
   const midnight = dateToUtcMidnight(date);
   const month = latitude >= 0 ? 11 : 5;
-  const anchorYear = midnight < Date.UTC(date.year, month, 21) ? date.year - 1 : date.year;
+  const anchorYear =
+    midnight < Date.UTC(date.year, month, 21) ? date.year - 1 : date.year;
   const solstice = Date.UTC(anchorYear, month, 21);
   const length = (Date.UTC(anchorYear + 1, month, 21) - solstice) / 86400000;
   const day = (midnight - solstice) / 86400000;
   const [base, a, b, c, d] = coefficients[mode];
   const nodes = [0, 91, 137, 183, 229, 275, length];
   const values = [a, b, c, d, c, b, a];
-  const i = nodes.findIndex(n => day < n) - 1;
-  const span = nodes[i+1]! - nodes[i]!;
+  const i = nodes.findIndex((n) => day < n) - 1;
+  const span = nodes[i + 1]! - nodes[i]!;
   const weight = (day - nodes[i]!) / span;
-  return base + (Math.min(Math.abs(latitude), 60) / 55) * (values[i]! * (1-weight) + values[i+1]! * weight);
+  return (
+    base +
+    (Math.min(Math.abs(latitude), 60) / 55) *
+      (values[i]! * (1 - weight) + values[i + 1]! * weight)
+  );
 }

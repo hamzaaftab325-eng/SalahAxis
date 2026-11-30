@@ -4,57 +4,178 @@ import { writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 const require = createRequire(import.meta.url);
 const { calculatePrayerDay, METHOD_IDS, FIELDS } = require(process.argv[2]);
-if (!process.argv.includes("--live")) throw new Error("Explicit --live required");
+if (!process.argv.includes("--live"))
+  throw new Error("Explicit --live required");
 const cities = [
-  ["Islamabad",33.6844,73.0479,"Asia/Karachi"],
-  ["London",51.5074,-0.1278,"Europe/London"],
-  ["Toronto",43.6532,-79.3832,"America/Toronto"],
-  ["Makkah",21.4225,39.8262,"Asia/Riyadh"],
-  ["Sydney",-33.8688,151.2093,"Australia/Sydney"],
-  ["Tromso",69.6492,18.9553,"Europe/Oslo"],
-].map(([name,latitude,longitude,timezone])=>({name,latitude,longitude,timezone}));
-const base={year:2026,month:3,day:20};
-const jobs=METHOD_IDS.map(method=>({city:cities[0],method,school:0,date:base}));
-for(const city of cities.slice(0,5)) jobs.push({city,method:1,school:1,date:base},{city,method:15,school:0,date:base});
-for(const city of [cities[1],cities[5]]) for(const highLatitude of [1,2,3]) jobs.push({city,method:3,school:0,date:{year:2026,month:6,day:21},highLatitude});
-for(const shafaq of ["ahmer","abyad"]) jobs.push({city:cities[1],method:15,school:0,date:base,shafaq});
-jobs.push({city:cities[3],method:4,school:0,date:{year:2026,month:3,day:5}});
-const reports=[];
-for(const job of jobs){
-  const {city,method,school,date}=job;
-  const highLatitude=job.highLatitude??3, shafaq=job.shafaq??"general";
-  const params=new URLSearchParams({latitude:String(city.latitude),longitude:String(city.longitude),method:String(method),school:String(school),latitudeAdjustmentMethod:String(highLatitude),timezonestring:city.timezone,shafaq,tune:"0,0,0,0,0,0,0,0,0",calendarMethod:"HJCoSA",iso8601:"true"});
-  const custom={fajr:18.5,isha:{angle:17.5}};
-  if(method===99)params.set("methodSettings","18.5,null,17.5");
-  const d=[String(date.day).padStart(2,"0"),String(date.month).padStart(2,"0"),date.year].join("-");
-  const url="https://api.aladhan.com/v1/timings/"+d+"?"+params;
-  try {
-    const response=await fetch(url,{signal:AbortSignal.timeout(10000),redirect:"error"});
-    const body=await response.text();
-    if(!response.ok)throw new Error("HTTP "+response.status);
-    const json=JSON.parse(body);
-    const meta=json.data?.meta;
-    if(json.code!==200||!json.data?.timings||meta?.method?.id!==method||meta?.timezone!==city.timezone||Math.abs(Number(meta?.latitude)-city.latitude)>0.00001||Math.abs(Number(meta?.longitude)-city.longitude)>0.00001||!Number.isFinite(Number(meta?.latitude))||!Number.isFinite(Number(meta?.longitude)))throw new Error("Reference metadata mismatch");
-    const hijriMonth=Number(json.data?.date?.hijri?.month?.number);
-    if(method===4&&(!Number.isInteger(hijriMonth)||hijriMonth<1||hijriMonth>12))throw new Error("Missing Ramadan metadata");
-    const local=calculatePrayerDay(date,city,{method,school,highLatitude,shafaq,...(method===99?{custom}:{}),...(method===4?{ramadan:hijriMonth===9}:{})});
-    const fields=FIELDS.map(field=>{
-      const reference=json.data.timings[field];
-      const expected=typeof reference==="string"&&/T.*(?:Z|[+-]\d\d:\d\d)$/.test(reference)?Date.parse(reference):NaN;
-      const actual=local.timings[field];
-      const deltaSeconds=Number.isFinite(expected)&&actual.status==="calculated"?(actual.epochMs-expected)/1000:null;
-      return {field,status:deltaSeconds===null?"requires-review":deltaSeconds===0?"match":"difference",deltaSeconds};
+  ["Islamabad", 33.6844, 73.0479, "Asia/Karachi"],
+  ["London", 51.5074, -0.1278, "Europe/London"],
+  ["Toronto", 43.6532, -79.3832, "America/Toronto"],
+  ["Makkah", 21.4225, 39.8262, "Asia/Riyadh"],
+  ["Sydney", -33.8688, 151.2093, "Australia/Sydney"],
+  ["Tromso", 69.6492, 18.9553, "Europe/Oslo"],
+].map(([name, latitude, longitude, timezone]) => ({
+  name,
+  latitude,
+  longitude,
+  timezone,
+}));
+const base = { year: 2026, month: 3, day: 20 };
+const jobs = METHOD_IDS.map((method) => ({
+  city: cities[0],
+  method,
+  school: 0,
+  date: base,
+}));
+for (const city of cities.slice(0, 5))
+  jobs.push(
+    { city, method: 1, school: 1, date: base },
+    { city, method: 15, school: 0, date: base },
+  );
+for (const city of [cities[1], cities[5]])
+  for (const highLatitude of [1, 2, 3])
+    jobs.push({
+      city,
+      method: 3,
+      school: 0,
+      date: { year: 2026, month: 6, day: 21 },
+      highLatitude,
     });
-    reports.push({url,capturedAt:new Date().toISOString(),sha256:createHash("sha256").update(body).digest("hex"),job,fields});
-    console.log("REFERENCE_CASE",JSON.stringify({city:city.name,method,date,school,highLatitude,shafaq,fields}));
-  } catch(error) {
-    reports.push({url,job,error:String(error)});
-    console.log("REFERENCE_ERROR",JSON.stringify({city:city.name,method,error:String(error)}));
+for (const shafaq of ["ahmer", "abyad"])
+  jobs.push({ city: cities[1], method: 15, school: 0, date: base, shafaq });
+jobs.push({
+  city: cities[3],
+  method: 4,
+  school: 0,
+  date: { year: 2026, month: 3, day: 5 },
+});
+const reports = [];
+for (const job of jobs) {
+  const { city, method, school, date } = job;
+  const highLatitude = job.highLatitude ?? 3,
+    shafaq = job.shafaq ?? "general";
+  const params = new URLSearchParams({
+    latitude: String(city.latitude),
+    longitude: String(city.longitude),
+    method: String(method),
+    school: String(school),
+    latitudeAdjustmentMethod: String(highLatitude),
+    timezonestring: city.timezone,
+    shafaq,
+    tune: "0,0,0,0,0,0,0,0,0",
+    calendarMethod: "HJCoSA",
+    iso8601: "true",
+  });
+  const custom = { fajr: 18.5, isha: { angle: 17.5 } };
+  if (method === 99) params.set("methodSettings", "18.5,null,17.5");
+  const d = [
+    String(date.day).padStart(2, "0"),
+    String(date.month).padStart(2, "0"),
+    date.year,
+  ].join("-");
+  const url = "https://api.aladhan.com/v1/timings/" + d + "?" + params;
+  try {
+    const response = await fetch(url, {
+      signal: AbortSignal.timeout(10000),
+      redirect: "error",
+    });
+    const body = await response.text();
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    const json = JSON.parse(body);
+    const meta = json.data?.meta;
+    if (
+      json.code !== 200 ||
+      !json.data?.timings ||
+      meta?.method?.id !== method ||
+      meta?.timezone !== city.timezone ||
+      Math.abs(Number(meta?.latitude) - city.latitude) > 0.00001 ||
+      Math.abs(Number(meta?.longitude) - city.longitude) > 0.00001 ||
+      !Number.isFinite(Number(meta?.latitude)) ||
+      !Number.isFinite(Number(meta?.longitude))
+    )
+      throw new Error("Reference metadata mismatch");
+    const hijriMonth = Number(json.data?.date?.hijri?.month?.number);
+    if (
+      method === 4 &&
+      (!Number.isInteger(hijriMonth) || hijriMonth < 1 || hijriMonth > 12)
+    )
+      throw new Error("Missing Ramadan metadata");
+    const local = calculatePrayerDay(date, city, {
+      method,
+      school,
+      highLatitude,
+      shafaq,
+      ...(method === 99 ? { custom } : {}),
+      ...(method === 4 ? { ramadan: hijriMonth === 9 } : {}),
+    });
+    const fields = FIELDS.map((field) => {
+      const reference = json.data.timings[field];
+      const expected =
+        typeof reference === "string" &&
+        /T.*(?:Z|[+-]\d\d:\d\d)$/.test(reference)
+          ? Date.parse(reference)
+          : NaN;
+      const actual = local.timings[field];
+      const deltaSeconds =
+        Number.isFinite(expected) && actual.status === "calculated"
+          ? (actual.epochMs - expected) / 1000
+          : null;
+      return {
+        field,
+        status:
+          deltaSeconds === null
+            ? "requires-review"
+            : deltaSeconds === 0
+              ? "match"
+              : "difference",
+        deltaSeconds,
+      };
+    });
+    reports.push({
+      url,
+      capturedAt: new Date().toISOString(),
+      sha256: createHash("sha256").update(body).digest("hex"),
+      job,
+      fields,
+    });
+    console.log(
+      "REFERENCE_CASE",
+      JSON.stringify({
+        city: city.name,
+        method,
+        date,
+        school,
+        highLatitude,
+        shafaq,
+        fields,
+      }),
+    );
+  } catch (error) {
+    reports.push({ url, job, error: String(error) });
+    console.log(
+      "REFERENCE_ERROR",
+      JSON.stringify({ city: city.name, method, error: String(error) }),
+    );
   }
-  await new Promise(resolve=>setTimeout(resolve,1250));
+  await new Promise((resolve) => setTimeout(resolve, 1250));
 }
-const fields=reports.flatMap(r=>r.fields||[]);
-const summary={requests:jobs.length,captured:reports.filter(r=>r.fields).length,errors:reports.filter(r=>r.error).length,exact:fields.filter(f=>f.status==="match").length,differences:fields.filter(f=>f.status==="difference").length,requiresReview:fields.filter(f=>f.status==="requires-review").length};
-writeFileSync(process.argv[3],JSON.stringify({summary,reports},null,2)+"\n");
-console.log("REFERENCE_SUMMARY",JSON.stringify(summary));
-if(summary.errors||summary.differences||summary.requiresReview||summary.captured!==jobs.length)process.exitCode=1;
+const fields = reports.flatMap((r) => r.fields || []);
+const summary = {
+  requests: jobs.length,
+  captured: reports.filter((r) => r.fields).length,
+  errors: reports.filter((r) => r.error).length,
+  exact: fields.filter((f) => f.status === "match").length,
+  differences: fields.filter((f) => f.status === "difference").length,
+  requiresReview: fields.filter((f) => f.status === "requires-review").length,
+};
+writeFileSync(
+  process.argv[3],
+  JSON.stringify({ summary, reports }, null, 2) + "\n",
+);
+console.log("REFERENCE_SUMMARY", JSON.stringify(summary));
+if (
+  summary.errors ||
+  summary.differences ||
+  summary.requiresReview ||
+  summary.captured !== jobs.length
+)
+  process.exitCode = 1;
