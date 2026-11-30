@@ -13,6 +13,9 @@ import {
   type TuneField,
 } from "./index";
 import type { CivilDate, GeoPoint } from "../astronomy";
+import { approximateAsr, approximateEvening } from "./approximation";
+import { resolveMethod } from "./methods";
+import { seasonalMinutes } from "./seasonal";
 
 const DAY = 86_400_000;
 const MIN = 60_000;
@@ -45,6 +48,53 @@ export function calculateReferencePrayerDay(
   const raw = { ...native.raw };
   const sunset = time(raw.Sunset);
   const sunrise = time(raw.Sunrise);
+  const method = resolveMethod(options.method, options.custom);
+  // Reference experiment: sample the solar position at 13 mean-solar hours.
+  // Native continuous shadow calculations remain unchanged.
+  const sampledAsr = approximateAsr(date, point, options.school ?? 0);
+  if (raw.Asr.status === "calculated" && sampledAsr.status === "calculated")
+    raw.Asr = sampledAsr;
+  if (
+    !method.seasonal &&
+    "angle" in method.isha &&
+    raw.Isha.status === "calculated" &&
+    raw.Isha.basis === "solar-angle"
+  ) {
+    const angle = method.isha.angle;
+    const sampledIsha = approximateEvening(date, point, 18, () => -angle);
+    if (sampledIsha.status === "calculated") raw.Isha = sampledIsha;
+  }
+  // Hypothesis from live reference observations: the seasonal profile
+  // uses the empirical interval directly below 55 degrees. This differs
+  // from the published native angle/interval comparison.
+  if (method.seasonal && Math.abs(point.latitude) < 55) {
+    if (sunrise !== null) {
+      const epochMs = Math.round(
+        sunrise - seasonalMinutes(date, point.latitude, "dawn") * MIN,
+      );
+      raw.Fajr = {
+        status: "calculated",
+        epochMs,
+        basis: "reference-seasonal-interval-provisional",
+      };
+      raw.Imsak = {
+        status: "calculated",
+        epochMs: epochMs - (options.imsakMinutes ?? 10) * MIN,
+        basis: "before-fajr",
+      };
+    }
+    if (sunset !== null) {
+      raw.Isha = {
+        status: "calculated",
+        epochMs: Math.round(
+          sunset +
+            seasonalMinutes(date, point.latitude, options.shafaq ?? "general") *
+              MIN,
+        ),
+        basis: "reference-seasonal-interval-provisional",
+      };
+    }
+  }
   const fajr = time(raw.Fajr);
   // Reference hypothesis: the same civil day's morning is reused
   // as the following morning for night subdivisions. Native mode

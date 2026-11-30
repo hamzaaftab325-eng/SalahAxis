@@ -69,6 +69,23 @@ for (const [name, latitude, longitude, timezone, method] of authorityCities) {
 }
 for (const method of [0, 7])
   jobs.push({ city: cities[0], method, school: 0, date: base, midnight: 1 });
+// Independent seasonal and polar holdouts, including both hemispheres.
+for (const city of [cities[0], cities[1], cities[3], cities[4], cities[5]]) {
+  for (const month of [6, 12]) {
+    jobs.push({
+      city,
+      method: 15,
+      school: 0,
+      date: { year: 2026, month, day: 21 },
+    });
+  }
+}
+jobs.push({
+  city: cities[5],
+  method: 3,
+  school: 0,
+  date: { year: 2026, month: 12, day: 21 },
+});
 const reports = [];
 for (const job of jobs) {
   const { city, method, school, date } = job;
@@ -160,11 +177,34 @@ for (const job of jobs) {
         Number.isFinite(expected) && actual.status === "calculated"
           ? (actual.epochMs - expected) / 1000
           : null;
+      // Distinguish genuine unavailable markers from fabricated clock values.
+      // Do not treat a date rollover as an exact instant match.
+      const marker =
+        reference === null ||
+        reference === "--:--" ||
+        reference === "-----" ||
+        reference === "N/A"
+          ? "explicit-unavailable"
+          : Number.isFinite(expected)
+            ? "valid-instant"
+            : "unknown-format";
+      const bothUnavailable =
+        actual.status === "unavailable" && marker === "explicit-unavailable";
       return {
         field,
+        referenceKind: marker,
+        localStatus: actual.status,
+        localReason: actual.status === "unavailable" ? actual.reason : null,
+        // Only expose the small exceptional marker, not full response bodies.
+        exceptionalMarker:
+          marker !== "valid-instant" && typeof reference === "string"
+            ? reference.slice(0, 40)
+            : null,
         status:
-          deltaSeconds === null
-            ? "requires-review"
+          bothUnavailable
+            ? "unavailable-match"
+            : deltaSeconds === null
+              ? "requires-review"
             : deltaSeconds === 0
               ? "match"
               : "difference",
@@ -205,6 +245,7 @@ const summary = {
   captured: reports.filter((r) => r.fields).length,
   errors: reports.filter((r) => r.error).length,
   exact: fields.filter((f) => f.status === "match").length,
+  unavailableMatches: fields.filter((f) => f.status === "unavailable-match").length,
   differences: fields.filter((f) => f.status === "difference").length,
   requiresReview: fields.filter((f) => f.status === "requires-review").length,
 };
