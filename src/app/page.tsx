@@ -11,7 +11,7 @@ export default function Home() {
         SalahAxis
       </header>
       <section className="intro" aria-labelledby="main-title">
-        <p className="eyebrow">Engineering foundation · Phase 01</p>
+        <p className="eyebrow">Solar astronomy engine · Phase 02</p>
         <h1 id="main-title">Faith. Time. Precision.</h1>
         <p>
           Independent Islamic calculation infrastructure, under development.
