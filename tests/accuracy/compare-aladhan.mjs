@@ -7,6 +7,9 @@ const { METHOD_IDS, FIELDS, asrAltitude } = require(process.argv[2]);
 const { approximateEvening } = require(
   process.argv[2].replace(/index\.js$/, "approximation.js"),
 );
+const { projectPolarReference } = require(
+  process.argv[2].replace(/index\.js$/, "polar-reference.js"),
+);
 const { seasonalPolarEstimate } = require(
   process.argv[2].replace(/index\.js$/, "polar.js"),
 );
@@ -204,6 +207,14 @@ for (const job of jobs) {
             highLatitude,
           })
         : null;
+    const projection = projectPolarReference(date, city, {
+      method,
+      school,
+      highLatitude,
+      shafaq,
+      midnight: job.midnight ?? 0,
+      ...(method === 99 ? { custom } : {}),
+    });
     const fields = FIELDS.map((field) => {
       const reference = json.data.timings[field];
       const expected =
@@ -230,6 +241,7 @@ for (const job of jobs) {
       const bothUnavailable =
         actual.status === "unavailable" && marker === "explicit-unavailable";
       const substitute = polar?.estimate?.schedule.timings[field];
+      const projected = projection?.[field];
       return {
         field,
         referenceKind: marker,
@@ -248,6 +260,14 @@ for (const job of jobs) {
               ? "match"
               : "difference",
         deltaSeconds,
+        referenceProjectionClockMatch:
+          projected && Number.isFinite(expected)
+            ? clock(projected.epochMs) === clock(expected)
+            : null,
+        referenceProjectionInstantDelta:
+          projected && Number.isFinite(expected)
+            ? (projected.epochMs - expected) / 1000
+            : null,
         sameClock:
           Number.isFinite(expected) && actual.status === "calculated"
             ? clock(expected) === clock(actual.epochMs)
@@ -301,6 +321,13 @@ const summary = {
   unavailableMatches: fields.filter((f) => f.status === "unavailable-match")
     .length,
   differences: fields.filter((f) => f.status === "difference").length,
+  dateOnlyDifferences: fields.filter(
+    (f) => f.status === "difference" && f.sameClock,
+  ).length,
+  projectedClockMatches: fields.filter(
+    (f) =>
+      f.status === "requires-review" && f.referenceProjectionClockMatch,
+  ).length,
   requiresReview: fields.filter((f) => f.status === "requires-review").length,
 };
 writeFileSync(

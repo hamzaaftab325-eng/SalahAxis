@@ -11,7 +11,7 @@ import {
 import { resolveMethod, type CustomMethod, type Twilight } from "./methods";
 import { seasonalMinutes, type Shafaq } from "./seasonal";
 export { METHOD_IDS, resolveMethod } from "./methods";
-export const PRAYER_VERSION = "0.3.0-candidate.3";
+export const PRAYER_VERSION = "0.3.0-candidate.4";
 import {
   timingFields as FIELDS,
   tuneOrder as TUNE_ORDER,
@@ -162,12 +162,13 @@ export function calculatePrayerDay(
     set !== null && nextRise !== null && nextRise > set ? nextRise - set : null;
   const dawn = (d: SolarDay, dt: CivilDate, night: number | null): Event => {
     const r = time(d.sunrise);
-    if (r === null) return unavailable("sunrise-unavailable");
+    if (r === null && seasonal)
+      return unavailable("seasonal-sunrise-anchor-unavailable");
     let e = fromSolar(
       altitudeCrossing(point, -method.fajr, d.start, d.transit, "rising"),
       "solar-angle",
     );
-    if (seasonal)
+    if (seasonal && r !== null)
       e = bounded(
         e,
         r - seasonalMinutes(dt, point.latitude, "dawn") * MIN,
@@ -178,7 +179,7 @@ export function calculatePrayerDay(
       seasonal && Math.abs(point.latitude) >= 55
         ? 1 / 7
         : fraction(high, method.fajr);
-    if (night !== null)
+    if (night !== null && r !== null)
       e = bounded(e, r - night * cap, true, "high-latitude-adjustment");
     return e;
   };
@@ -198,18 +199,18 @@ export function calculatePrayerDay(
       method.id === 4 && options.ramadan === true ? 120 : method.isha.minutes,
       "fixed-interval",
     );
-  } else if (set === null) {
-    isha = unavailable("sunset-unavailable");
+  } else if (set === null && seasonal) {
+    isha = unavailable("seasonal-sunset-anchor-unavailable");
   } else {
     isha = twilight(point, day, method.isha, sunset);
-    if (seasonal)
+    if (seasonal && set !== null)
       isha = bounded(
         isha,
         set + seasonalMinutes(date, point.latitude, shafaq) * MIN,
         false,
         "seasonal-twilight",
       );
-    if (followingNight !== null)
+    if (followingNight !== null && set !== null)
       isha = bounded(
         isha,
         set +
