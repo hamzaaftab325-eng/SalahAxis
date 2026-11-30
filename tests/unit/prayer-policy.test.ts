@@ -19,8 +19,12 @@ describe("seasonal and polar calculation policies", () => {
   });
   it("uses signed whole civil days for reference-only seasonal boundaries", () => {
     const date = { year: 2026, month: 12, day: 21 };
-    expect(referenceSeasonalMinutes(date, 33.6844, "dawn", "Asia/Karachi")).toBe(92);
-    expect(referenceSeasonalMinutes(date, -33.8688, "dawn", "Australia/Sydney")).toBe(104);
+    expect(
+      referenceSeasonalMinutes(date, 33.6844, "dawn", "Asia/Karachi"),
+    ).toBe(92);
+    expect(
+      referenceSeasonalMinutes(date, -33.8688, "dawn", "Australia/Sydney"),
+    ).toBe(104);
     expect(seasonalMinutes(date, -33.8688, "dawn")).toBeGreaterThan(104);
   });
   it("keeps seasonal intervals finite and positive through leap and normal years", () => {

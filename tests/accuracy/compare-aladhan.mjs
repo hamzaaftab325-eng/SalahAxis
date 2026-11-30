@@ -180,15 +180,20 @@ for (const job of jobs) {
       (!Number.isInteger(hijriMonth) || hijriMonth < 1 || hijriMonth > 12)
     )
       throw new Error("Missing Ramadan metadata");
-    const local = calculateReferencePrayerDay(date, city, {
-      method,
-      school,
-      highLatitude,
-      shafaq,
-      midnight: job.midnight ?? 0,
-      ...(method === 99 ? { custom } : {}),
-      ...(method === 4 ? { ramadan: hijriMonth === 9 } : {}),
-    }, city.timezone);
+    const local = calculateReferencePrayerDay(
+      date,
+      city,
+      {
+        method,
+        school,
+        highLatitude,
+        shafaq,
+        midnight: job.midnight ?? 0,
+        ...(method === 99 ? { custom } : {}),
+        ...(method === 4 ? { ramadan: hijriMonth === 9 } : {}),
+      },
+      city.timezone,
+    );
     const clock = (epochMs) =>
       new Intl.DateTimeFormat("en-GB", {
         timeZone: city.timezone,

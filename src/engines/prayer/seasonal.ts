@@ -42,9 +42,13 @@ export function seasonalMinutes(
       throw new RangeError("Unsupported reference timezone offset");
     const offset = match
       ? (match[1] === "-" ? -1 : 1) *
-        (Number(match[2]) + Number(match[3]) / 60 + Number(match[4] ?? 0) / 3600)
+        (Number(match[2]) +
+          Number(match[3]) / 60 +
+          Number(match[4] ?? 0) / 3600)
       : 0;
-    const diff = Math.trunc((midnight - currentAnchor) / 86400000 - offset / 24);
+    const diff = Math.trunc(
+      (midnight - currentAnchor) / 86400000 - offset / 24,
+    );
     day = diff > 0 ? diff : 365 + diff;
   }
   const [base, a, b, c, d] = coefficients[mode];
@@ -78,5 +82,7 @@ export function referenceSeasonalMinutes(
   mode: Shafaq | "dawn",
   timezone = "UTC",
 ): number {
-  return Math.round(seasonalMinutes(date, latitude, mode, "reference", timezone));
+  return Math.round(
+    seasonalMinutes(date, latitude, mode, "reference", timezone),
+  );
 }

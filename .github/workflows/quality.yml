@@ -31,16 +31,6 @@ jobs:
       - name: Normalize initial source formatting
         if: steps.install.outputs.bootstrap == 'true'
         run: pnpm format
-      - name: Format candidate and emit patch
-        if: contains(github.event.head_commit.message, 'Phase 03 sampling experiment')
-        run: |
-          pnpm exec prettier --write src/engines/prayer/approximation.ts src/engines/prayer/reference.ts src/engines/prayer/seasonal.ts tests/unit/prayer-policy.test.ts tests/unit/prayer-reference.test.ts tests/accuracy/compare-aladhan.mjs
-          for file in src/engines/prayer/approximation.ts src/engines/prayer/reference.ts src/engines/prayer/seasonal.ts tests/unit/prayer-policy.test.ts tests/unit/prayer-reference.test.ts tests/accuracy/compare-aladhan.mjs; do
-            echo "FORMAT_BEGIN $file"
-            base64 -w0 "$file"
-            echo
-            echo "FORMAT_END $file"
-          done
       - name: Run quality gate
         run: pnpm check
       - name: Audit dependencies
