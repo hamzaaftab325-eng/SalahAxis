@@ -59,11 +59,26 @@ describe("polar physical events and reference diagnostics", () => {
     expect(r?.Asr?.status).toBe("reference-projection");
   });
 
+  it("checks the seasonal reference projection without enabling prayer events", () => {
+    const s = projectPolarReference(summer, point, { method: 15 });
+    const w = projectPolarReference(winter, point, { method: 15 });
+    expect(clock(s!.Fajr!.epochMs)).toBe("22:31");
+    expect(clock(s!.Isha!.epochMs)).toBe("02:08");
+    expect(clock(w!.Fajr!.epochMs)).toBe("09:51");
+    expect(clock(w!.Isha!.epochMs)).toBe("13:29");
+    expect(s?.Fajr?.status).toBe("reference-projection");
+    expect(w?.Isha?.status).toBe("reference-projection");
+  });
+
   it("does not project on ordinary days", () => {
     expect(
-      projectPolarReference(summer, { latitude: 33, longitude: 73 }, {
-        method: 3,
-      }),
+      projectPolarReference(
+        summer,
+        { latitude: 33, longitude: 73 },
+        {
+          method: 3,
+        },
+      ),
     ).toBeNull();
   });
 });

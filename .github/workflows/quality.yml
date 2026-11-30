@@ -31,16 +31,6 @@ jobs:
       - name: Normalize initial source formatting
         if: steps.install.outputs.bootstrap == 'true'
         run: pnpm format
-      - name: Format polar research candidate
-        if: contains(github.event.head_commit.message, 'Phase 03 polar research bootstrap')
-        run: |
-          pnpm exec prettier --write src/engines/prayer/index.ts src/engines/prayer/polar-reference.ts tests/unit/prayer-polar-reference.test.ts tests/accuracy/compare-aladhan.mjs
-          for file in src/engines/prayer/index.ts src/engines/prayer/polar-reference.ts tests/unit/prayer-polar-reference.test.ts tests/accuracy/compare-aladhan.mjs; do
-            echo "FORMAT_BEGIN $file"
-            base64 -w0 "$file"
-            echo
-            echo "FORMAT_END $file"
-          done
       - name: Run quality gate
         run: pnpm check
       - name: Audit dependencies

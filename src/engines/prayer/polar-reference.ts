@@ -51,7 +51,9 @@ export function projectPolarReference(
         Math.sin(latitude) * Math.sin(dec)) /
       (Math.cos(latitude) * Math.cos(dec));
     const angle = Math.acos(Math.max(-1, Math.min(1, cosine))) / RAD;
-    return base + (720 - sun.equationOfTimeMinutes + direction * 4 * angle) * MIN;
+    return (
+      base + (720 - sun.equationOfTimeMinutes + direction * 4 * angle) * MIN
+    );
   };
   const rise = sample(6, -1, () => -0.833);
   const set = sample(18, 1, () => -0.833);
@@ -79,11 +81,17 @@ export function projectPolarReference(
       ? sample(18, 1, () => -ishaRule.angle)
       : set + ishaRule.minutes * MIN;
   if (method.seasonal) {
-    // Use the published seasonal interpolation for this hypothesis only.
-    fajr = rise - seasonalMinutes(date, point.latitude, "dawn") * MIN;
-    isha =
-      set +
-      seasonalMinutes(date, point.latitude, options.shafaq ?? "general") * MIN;
+    // Research hypothesis: reference clocks use rounded horizon anchors
+    // and extrapolate the linear seasonal coefficients beyond 60 degrees.
+    // This is not the committee's endorsed extreme-latitude policy.
+    const interval = (mode: Parameters<typeof seasonalMinutes>[2]) => {
+      const value = seasonalMinutes(date, point.latitude, mode);
+      const baseline = seasonalMinutes(date, 0, mode);
+      const scale = Math.max(1, Math.abs(point.latitude) / 60);
+      return baseline + (value - baseline) * scale;
+    };
+    fajr = (Math.round(rise / MIN) - interval("dawn")) * MIN;
+    isha = (Math.round(set / MIN) + interval(options.shafaq ?? "general")) * MIN;
   } else if (!degenerateNight) {
     fajr = Math.max(fajr, rise - duration * cap(method.fajr));
     if ("angle" in method.isha)

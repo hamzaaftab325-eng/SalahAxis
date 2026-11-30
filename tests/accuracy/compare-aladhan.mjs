@@ -325,8 +325,7 @@ const summary = {
     (f) => f.status === "difference" && f.sameClock,
   ).length,
   projectedClockMatches: fields.filter(
-    (f) =>
-      f.status === "requires-review" && f.referenceProjectionClockMatch,
+    (f) => f.status === "requires-review" && f.referenceProjectionClockMatch,
   ).length,
   requiresReview: fields.filter((f) => f.status === "requires-review").length,
 };
