@@ -35,6 +35,60 @@ jobs:
         run: pnpm check
       - name: Audit dependencies
         run: pnpm audit --audit-level high
+      - name: Inventory installed and locked dependency licenses
+        run: |
+          pnpm licenses list --json > installed-licenses.json
+          node --input-type=module <<'NODE'
+          import { readFile, writeFile } from "node:fs/promises";
+          const lock = await readFile("pnpm-lock.yaml", "utf8");
+          const section = lock.split("\npackages:\n")[1]?.split("\nsnapshots:\n")[0];
+          if (!section) throw new Error("Cannot locate pnpm package records");
+          const packages = section.split("\n").filter(line => /^  \S.*:$/.test(line)).map(line => {
+            const key = line.trim().slice(0, -1).replace(/^['"]|['"]$/g, "");
+            const split = key.lastIndexOf("@");
+            if (split < 1) throw new Error("Unrecognized package entry: " + key);
+            return { name: key.slice(0, split), version: key.slice(split + 1) };
+          });
+          if (!packages.length) throw new Error("Empty inventory");
+          const routine = new Set(["MIT","ISC","Apache-2.0","BSD-2-Clause","BSD-3-Clause","0BSD","CC0-1.0","Unlicense","BlueOak-1.0.0","Python-2.0","PSF-2.0","CC-BY-3.0","CC-BY-4.0"]);
+          const results = [];
+          let cursor = 0;
+          async function worker() {
+            while (cursor < packages.length) {
+              const item = packages[cursor++];
+              const source = "https://registry.npmjs.org/" + encodeURIComponent(item.name) + "/" + encodeURIComponent(item.version);
+              let failure = "unknown";
+              for (let attempt = 0; attempt < 3; attempt++) {
+                try {
+                  const response = await fetch(source, { signal: AbortSignal.timeout(15000) });
+                  if (!response.ok) throw new Error("Registry HTTP " + response.status);
+                  const metadata = await response.json();
+                  if (metadata.name !== item.name || metadata.version !== item.version) throw new Error("Registry identity mismatch");
+                  const license = typeof metadata.license === "string" ? metadata.license : null;
+                  results.push({ ...item, license, review: license && routine.has(license) ? "routine-notice" : "manual-review", source });
+                  failure = "";
+                  break;
+                } catch (error) {
+                  failure = String(error);
+                  await new Promise(resolve => setTimeout(resolve, 300 * (attempt + 1)));
+                }
+              }
+              if (failure) results.push({ ...item, license: null, review: "lookup-failed", source, error: failure });
+            }
+          }
+          await Promise.all(Array.from({ length: 8 }, worker));
+          results.sort((a,b) => (a.name+"@"+a.version).localeCompare(b.name+"@"+b.version));
+          const counts = Object.create(null);
+          for (const entry of results) {
+            const key = entry.license ?? "(missing)";
+            counts[key] = (counts[key] ?? 0) + 1;
+          }
+          const exceptions = results.filter(entry => entry.review !== "routine-notice");
+          const report = { source: "npm exact-version declarations; not a legal review of every license text", packageCount: packages.length, counts, exceptions, packages: results };
+          await writeFile("dependency-licenses.json", JSON.stringify(report,null,2)+"\n");
+          console.log("LOCKED LICENSE SUMMARY", JSON.stringify({packageCount: packages.length, counts, exceptions},null,2));
+          if (exceptions.some(entry => entry.review === "lookup-failed" || !entry.license)) process.exitCode = 1;
+          NODE
       - name: Save bootstrap changes
         if: always()
         run: |
@@ -45,6 +99,8 @@ jobs:
           name: phase-01-evidence
           path: |
             pnpm-lock.yaml
+            dependency-licenses.json
+            installed-licenses.json
             phase-01-format.patch
             playwright-report/
             test-results/
