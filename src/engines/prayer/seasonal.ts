@@ -11,6 +11,7 @@ export function seasonalMinutes(
   date: CivilDate,
   latitude: number,
   mode: Shafaq | "dawn",
+  profile: "native" | "reference" = "native",
 ): number {
   if (
     !Number.isFinite(latitude) ||
@@ -24,16 +25,29 @@ export function seasonalMinutes(
     midnight < Date.UTC(date.year, month, 21) ? date.year - 1 : date.year;
   const solstice = Date.UTC(anchorYear, month, 21);
   const length = (Date.UTC(anchorYear + 1, month, 21) - solstice) / 86400000;
-  const day = (midnight - solstice) / 86400000;
+  const currentAnchor = Date.UTC(date.year, month, 21);
+  const day =
+    profile === "reference"
+      ? ((midnight - currentAnchor) / 86400000 + 365) % 365
+      : (midnight - solstice) / 86400000;
   const [base, a, b, c, d] = coefficients[mode];
-  const nodes = [0, 91, 137, 183, 229, 275, length];
+  const nodes = [0, 91, 137, 183, 229, 275, profile === "reference" ? 366 : length];
   const values = [a, b, c, d, c, b, a];
   const i = nodes.findIndex((n) => day < n) - 1;
   const span = nodes[i + 1]! - nodes[i]!;
   const weight = (day - nodes[i]!) / span;
   return (
     base +
-    (Math.min(Math.abs(latitude), 60) / 55) *
+    ((profile === "reference" ? Math.abs(latitude) : Math.min(Math.abs(latitude), 60)) / 55) *
       (values[i]! * (1 - weight) + values[i + 1]! * weight)
   );
+}
+
+/** Whole-minute empirical interval used by the reference convention. */
+export function referenceSeasonalMinutes(
+  date: CivilDate,
+  latitude: number,
+  mode: Shafaq | "dawn",
+): number {
+  return Math.round(seasonalMinutes(date, latitude, mode, "reference"));
 }

@@ -4,7 +4,7 @@ import { writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 const require = createRequire(import.meta.url);
 const { METHOD_IDS, FIELDS, asrAltitude } = require(process.argv[2]);
-const { approximateEvening } = require(
+const { approximateEvening, approximateReferenceAsr } = require(
   process.argv[2].replace(/index\.js$/, "approximation.js"),
 );
 const { projectReferenceWire } = require(
@@ -98,6 +98,18 @@ jobs.push({
   school: 0,
   date: { year: 2026, month: 12, day: 21 },
 });
+// New dates were not used in selecting the candidate sampling convention.
+for (const city of [cities[1], cities[2], cities[3], cities[4]]) {
+  for (const month of [2, 8]) {
+    jobs.push({
+      city,
+      method: 15,
+      school: 0,
+      date: { year: 2027, month, day: 10 },
+      holdout: true,
+    });
+  }
+}
 const reports = [];
 for (const job of jobs) {
   const { city, method, school, date } = job;
@@ -201,6 +213,24 @@ for (const job of jobs) {
             : null,
       };
     });
+    // Test the documented historical time-dependent shadow behavior
+    // against the response timestamp, without changing deterministic output.
+    const serverDate = Date.parse(response.headers.get("date") ?? "");
+    const serverHour = Number.isFinite(serverDate)
+      ? ((serverDate % 86_400_000) + 86_400_000) % 86_400_000 / 3_600_000
+      : null;
+    const historicalSample =
+      serverHour === null
+        ? null
+        : serverHour + 13 + (serverHour < 12 ? 24 : 0);
+    const historicalAsr =
+      historicalSample === null
+        ? null
+        : approximateReferenceAsr(date, city, school, historicalSample);
+    const historicalAsrDelta =
+      historicalAsr?.status === "calculated" && Number.isFinite(expectedAsr)
+        ? (Math.round((historicalAsr.epochMs + (method === 13 ? 240_000 : 0)) / 60_000) * 60_000 - expectedAsr) / 1000
+        : null;
     const polar =
       method === 15 && Math.abs(city.latitude) > 60
         ? seasonalPolarEstimate(date, city, {
@@ -311,6 +341,8 @@ for (const job of jobs) {
       sha256: createHash("sha256").update(body).digest("hex"),
       job,
       samples,
+      serverHour,
+      historicalAsrDelta,
       fields,
     });
     console.log(
@@ -323,6 +355,9 @@ for (const job of jobs) {
         highLatitude,
         shafaq,
         samples,
+        serverHour,
+        historicalAsrDelta,
+        holdout: job.holdout ?? false,
         fields,
       }),
     );

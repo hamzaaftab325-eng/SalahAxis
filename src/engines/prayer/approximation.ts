@@ -20,6 +20,7 @@ export function approximateEvening(
   point: GeoPoint,
   nominalHour: number,
   altitudeForDeclination: (declination: number) => number,
+  direction: -1 | 1 = 1,
 ): Event {
   const meanMidnight = dateToUtcMidnight(date) - point.longitude * 4 * MIN;
   const sun = solarCoordinates(meanMidnight + nominalHour * 60 * MIN);
@@ -43,7 +44,7 @@ export function approximateEvening(
   return {
     status: "calculated",
     epochMs: Math.round(
-      meanMidnight + (720 - sun.equationOfTimeMinutes + 4 * hourAngle) * MIN,
+      meanMidnight + (720 - sun.equationOfTimeMinutes + direction * 4 * hourAngle) * MIN,
     ),
     basis: "reference-fixed-solar-sample-provisional",
   };
@@ -56,5 +57,28 @@ export function approximateAsr(
 ): Event {
   return approximateEvening(date, point, 13, (declination) =>
     asrAltitude(point.latitude, declination, school),
+  );
+}
+
+/**
+ * Provisional reference snapshot, NOT the physical Asr solver.
+ * Historical upstream implementations sample shadow declination separately
+ * from the event hour. A fixed next-day 06:00 UTC snapshot is the candidate
+ * calibrated on the initial reference matrix; it must pass unseen dates.
+ * Never depend on the wall clock of the running server.
+ */
+export function approximateReferenceAsr(
+  date: CivilDate,
+  point: GeoPoint,
+  school: 0 | 1,
+  shadowSampleHour = 30,
+): Event {
+  if (!Number.isFinite(shadowSampleHour))
+    throw new RangeError("Invalid shadow sample");
+  const shadow = solarCoordinates(
+    dateToUtcMidnight(date) + shadowSampleHour * 60 * MIN,
+  );
+  return approximateEvening(date, point, 13, () =>
+    asrAltitude(point.latitude, shadow.declination, school),
   );
 }

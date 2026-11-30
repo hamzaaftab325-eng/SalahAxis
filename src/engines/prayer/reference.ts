@@ -13,9 +13,9 @@ import {
   type TuneField,
 } from "./index";
 import type { CivilDate, GeoPoint } from "../astronomy";
-import { approximateAsr, approximateEvening } from "./approximation";
+import { approximateReferenceAsr, approximateEvening } from "./approximation";
 import { resolveMethod } from "./methods";
-import { seasonalMinutes } from "./seasonal";
+import { referenceSeasonalMinutes } from "./seasonal";
 
 const DAY = 86_400_000;
 const MIN = 60_000;
@@ -49,9 +49,9 @@ export function calculateReferencePrayerDay(
   const sunset = time(raw.Sunset);
   const sunrise = time(raw.Sunrise);
   const method = resolveMethod(options.method, options.custom);
-  // Reference experiment: sample the solar position at 13 mean-solar hours.
+  // Reference experiment: separate the shadow and event solar samples.
   // Native continuous shadow calculations remain unchanged.
-  const sampledAsr = approximateAsr(date, point, options.school ?? 0);
+  const sampledAsr = approximateReferenceAsr(date, point, options.school ?? 0);
   if (raw.Asr.status === "calculated" && sampledAsr.status === "calculated")
     raw.Asr = sampledAsr;
   if (
@@ -69,8 +69,10 @@ export function calculateReferencePrayerDay(
   // from the published native angle/interval comparison.
   if (method.seasonal && Math.abs(point.latitude) < 55) {
     if (sunrise !== null) {
+      const sampledRise = approximateEvening(date, point, 6, () => -0.833, -1);
+      const anchor = time(sampledRise) ?? sunrise;
       const epochMs = Math.round(
-        sunrise - seasonalMinutes(date, point.latitude, "dawn") * MIN,
+        anchor - referenceSeasonalMinutes(date, point.latitude, "dawn") * MIN,
       );
       raw.Fajr = {
         status: "calculated",
@@ -84,11 +86,13 @@ export function calculateReferencePrayerDay(
       };
     }
     if (sunset !== null) {
+      const sampledSet = approximateEvening(date, point, 18, () => -0.833);
+      const anchor = time(sampledSet) ?? sunset;
       raw.Isha = {
         status: "calculated",
         epochMs: Math.round(
-          sunset +
-            seasonalMinutes(date, point.latitude, options.shafaq ?? "general") *
+          anchor +
+            referenceSeasonalMinutes(date, point.latitude, options.shafaq ?? "general") *
               MIN,
         ),
         basis: "reference-seasonal-interval-provisional",

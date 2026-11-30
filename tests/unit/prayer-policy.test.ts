@@ -1,11 +1,19 @@
 import { describe, expect, it } from "vitest";
 import { calculatePrayerDay } from "../../src/engines/prayer";
-import { approximateAsr } from "../../src/engines/prayer/approximation";
+import { approximateReferenceAsr } from "../../src/engines/prayer/approximation";
 import { calculateReferencePrayerDay } from "../../src/engines/prayer/reference";
 import { seasonalPolarEstimate } from "../../src/engines/prayer/polar";
-import { seasonalMinutes } from "../../src/engines/prayer/seasonal";
+import { seasonalMinutes, referenceSeasonalMinutes } from "../../src/engines/prayer/seasonal";
 
 describe("seasonal and polar calculation policies", () => {
+  it("uses integer reference intervals without altering native precision", () => {
+    const date = { year: 2020, month: 12, day: 24 };
+    expect(referenceSeasonalMinutes(date, 25.2119894, "dawn")).toBe(88);
+    expect(referenceSeasonalMinutes(date, 25.2119894, "general")).toBe(86);
+    expect(referenceSeasonalMinutes(date, -25.2119894, "dawn")).toBe(
+      Math.round(seasonalMinutes(date, -25.2119894, "dawn", "reference")),
+    );
+  });
   it("keeps seasonal intervals finite and positive through leap and normal years", () => {
     let cases = 0;
     for (const year of [2024, 2026]) {
@@ -61,7 +69,7 @@ describe("seasonal and polar calculation policies", () => {
     const p = { latitude: 33.6844, longitude: 73.0479 };
     for (const school of [0, 1] as const) {
       const native = calculatePrayerDay(date, p, { method: 1, school });
-      const approx = approximateAsr(date, p, school);
+      const approx = approximateReferenceAsr(date, p, school);
       const ref = calculateReferencePrayerDay(date, p, { method: 1, school });
       expect(ref.raw.Asr).toEqual(approx);
       expect(native.raw.Asr.status).toBe("calculated");
