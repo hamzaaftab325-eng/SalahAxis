@@ -1,12 +1,17 @@
 # SalahAxis
 
-Independent Islamic calculation infrastructure — Faith. Time. Precision.
+Faith. Time. Precision.
 
-Phase 1 establishes the Next.js and TypeScript engineering foundation. Prayer times and calendar services are not yet available. No PHP, database, or production AlAdhan API dependency.
+Independent Islamic calculation infrastructure, under development. Original TypeScript logic; no PHP, database or production AlAdhan dependency.
 
-## Project targets
+## Development
 
-- One repository, `main` branch and existing Vercel project.
-- AlAdhan is a reference for tests and compatibility only.
-- Local moon sighting and calculated dates are distinct; follow your local masjid if unsure.
-- Phase 1 is not complete until clean install, tests, build, browser and security gates pass.
+Use Node.js 24.x and pnpm 10.34.6. On the initial bootstrap only, run pnpm install --lockfile-only, then pnpm install --frozen-lockfile. Install the browser with pnpm exec playwright install chromium. Run pnpm dev for local development, and pnpm check for all quality gates after pnpm format. Run pnpm audit --audit-level high for security review.
+
+The initial CI run captures the actual lockfile and formatting changes for review. Phase 1 remains open until all checks, committed lockfile and deployment verification pass.
+
+## Status
+
+- Homepage: foundation status, not prayer timings.
+- GET /api/health: reports engineering service status, calculations unavailable.
+- Read AGENTS.md and docs/phase-01.md before development.

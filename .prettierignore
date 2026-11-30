@@ -1,0 +1,8 @@
+pnpm-lock.yaml
+.next/
+node_modules/
+research/captures/
+playwright-report/
+test-results/
+coverage/
+next-env.d.ts

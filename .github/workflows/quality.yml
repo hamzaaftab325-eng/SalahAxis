@@ -1,0 +1,45 @@
+name: Quality checks
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version-file: .node-version
+      - run: npm install --global pnpm@10.34.6
+      - name: Install and bootstrap lockfile
+        run: |
+          if [ ! -f pnpm-lock.yaml ]; then
+            pnpm install --lockfile-only
+          fi
+          pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Normalize initial source formatting
+        run: pnpm format
+      - name: Run quality gate
+        run: pnpm check
+      - name: Audit dependencies
+        run: pnpm audit --audit-level high
+      - name: Save bootstrap changes
+        if: always()
+        run: |
+          git diff > phase-01-format.patch
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: phase-01-evidence
+          path: |
+            pnpm-lock.yaml
+            phase-01-format.patch
+            playwright-report/
+            test-results/

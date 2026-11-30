@@ -1,0 +1,5 @@
+{
+  "framework": "nextjs",
+  "installCommand": "if [ -f pnpm-lock.yaml ]; then pnpm install --frozen-lockfile; else pnpm install --no-frozen-lockfile; fi",
+  "buildCommand": "pnpm lint && pnpm typecheck && pnpm test && pnpm build"
+}
