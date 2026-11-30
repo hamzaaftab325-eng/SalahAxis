@@ -9,6 +9,8 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    outputs:
+      bootstrap: ${{ steps.install.outputs.bootstrap }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -18,13 +20,16 @@ jobs:
           node-version-file: .node-version
       - run: npm install --global pnpm@10.34.6
       - name: Install and bootstrap lockfile
+        id: install
         run: |
           if [ ! -f pnpm-lock.yaml ]; then
+            echo "bootstrap=true" >> "$GITHUB_OUTPUT"
             pnpm install --lockfile-only
           fi
           pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
       - name: Normalize initial source formatting
+        if: steps.install.outputs.bootstrap == 'true'
         run: pnpm format
       - name: Run quality gate
         run: pnpm check
@@ -33,7 +38,7 @@ jobs:
       - name: Save bootstrap changes
         if: always()
         run: |
-          git diff > phase-01-format.patch
+          git diff -- src tests tsconfig.json > phase-01-format.patch
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -43,3 +48,30 @@ jobs:
             phase-01-format.patch
             playwright-report/
             test-results/
+  record-lockfile:
+    needs: validate
+    if: needs.validate.outputs.bootstrap == 'true' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: phase-01-evidence
+          path: .bootstrap-evidence
+      - name: Record validated lockfile and formatting
+        run: |
+          set -eu
+          test ! -e pnpm-lock.yaml
+          test -s .bootstrap-evidence/pnpm-lock.yaml
+          cp .bootstrap-evidence/pnpm-lock.yaml pnpm-lock.yaml
+          if [ -s .bootstrap-evidence/phase-01-format.patch ]; then
+            git apply --check --include='src/**' --include='tests/**' --include='tsconfig.json' .bootstrap-evidence/phase-01-format.patch
+            git apply --include='src/**' --include='tests/**' --include='tsconfig.json' .bootstrap-evidence/phase-01-format.patch
+          fi
+          git add pnpm-lock.yaml src tests tsconfig.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Record validated Phase 01 lockfile and formatting'
+          git push origin HEAD:main
