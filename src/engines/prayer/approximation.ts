@@ -44,7 +44,8 @@ export function approximateEvening(
   return {
     status: "calculated",
     epochMs: Math.round(
-      meanMidnight + (720 - sun.equationOfTimeMinutes + direction * 4 * hourAngle) * MIN,
+      meanMidnight +
+        (720 - sun.equationOfTimeMinutes + direction * 4 * hourAngle) * MIN,
     ),
     basis: "reference-fixed-solar-sample-provisional",
   };

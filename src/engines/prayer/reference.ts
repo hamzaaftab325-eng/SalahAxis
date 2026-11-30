@@ -39,6 +39,7 @@ export function calculateReferencePrayerDay(
   date: CivilDate,
   point: GeoPoint,
   options: Options,
+  referenceTimezone = "UTC",
 ) {
   const midnightMode = options.midnight ?? 0;
   const native = calculatePrayerDay(date, point, {
@@ -49,6 +50,8 @@ export function calculateReferencePrayerDay(
   const sunset = time(raw.Sunset);
   const sunrise = time(raw.Sunrise);
   const method = resolveMethod(options.method, options.custom);
+  const sampledRise = sunrise === null ? null : time(approximateEvening(date, point, 6, () => -0.833, -1));
+  const sampledSet = sunset === null ? null : time(approximateEvening(date, point, 18, () => -0.833));
   // Reference experiment: separate the shadow and event solar samples.
   // Native continuous shadow calculations remain unchanged.
   const sampledAsr = approximateReferenceAsr(date, point, options.school ?? 0);
@@ -69,10 +72,9 @@ export function calculateReferencePrayerDay(
   // from the published native angle/interval comparison.
   if (method.seasonal && Math.abs(point.latitude) < 55) {
     if (sunrise !== null) {
-      const sampledRise = approximateEvening(date, point, 6, () => -0.833, -1);
-      const anchor = time(sampledRise) ?? sunrise;
+      const anchor = sampledRise ?? sunrise;
       const epochMs = Math.round(
-        anchor - referenceSeasonalMinutes(date, point.latitude, "dawn") * MIN,
+        anchor - referenceSeasonalMinutes(date, point.latitude, "dawn", referenceTimezone) * MIN,
       );
       raw.Fajr = {
         status: "calculated",
@@ -86,13 +88,17 @@ export function calculateReferencePrayerDay(
       };
     }
     if (sunset !== null) {
-      const sampledSet = approximateEvening(date, point, 18, () => -0.833);
-      const anchor = time(sampledSet) ?? sunset;
+      const anchor = sampledSet ?? sunset;
       raw.Isha = {
         status: "calculated",
         epochMs: Math.round(
           anchor +
-            referenceSeasonalMinutes(date, point.latitude, options.shafaq ?? "general") *
+            referenceSeasonalMinutes(
+              date,
+              point.latitude,
+              options.shafaq ?? "general",
+              referenceTimezone,
+            ) *
               MIN,
         ),
         basis: "reference-seasonal-interval-provisional",
@@ -103,17 +109,19 @@ export function calculateReferencePrayerDay(
   // Reference hypothesis: the same civil day's morning is reused
   // as the following morning for night subdivisions. Native mode
   // deliberately continues to use actual adjacent solar days.
+  const nightSunset = midnightMode === 0 ? sampledSet ?? sunset : sunset;
+  const nightSunrise = sampledRise ?? sunrise;
   const boundary = (morning: number | null, fraction: number): Event => {
-    if (sunset === null || morning === null || morning + DAY <= sunset)
+    if (nightSunset === null || morning === null || morning + DAY <= nightSunset)
       return { status: "unavailable", reason: "night-boundary-unavailable" };
     return {
       status: "calculated",
-      epochMs: Math.round(sunset + (morning + DAY - sunset) * fraction),
+      epochMs: Math.round(nightSunset + (morning + DAY - nightSunset) * fraction),
       basis: "reference-night-convention-provisional",
     };
   };
-  raw.Midnight = boundary(midnightMode === 1 ? fajr : sunrise, 0.5);
-  const nightEnd = midnightMode === 1 ? fajr : sunrise;
+  raw.Midnight = boundary(midnightMode === 1 ? fajr : nightSunrise, 0.5);
+  const nightEnd = midnightMode === 1 ? fajr : nightSunrise;
   raw.Firstthird = boundary(nightEnd, 1 / 3);
   raw.Lastthird = boundary(nightEnd, 2 / 3);
   const offsets = provisionalOffsets[options.method] ?? {};

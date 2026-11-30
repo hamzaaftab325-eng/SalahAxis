@@ -3,7 +3,10 @@ import { calculatePrayerDay } from "../../src/engines/prayer";
 import { approximateReferenceAsr } from "../../src/engines/prayer/approximation";
 import { calculateReferencePrayerDay } from "../../src/engines/prayer/reference";
 import { seasonalPolarEstimate } from "../../src/engines/prayer/polar";
-import { seasonalMinutes, referenceSeasonalMinutes } from "../../src/engines/prayer/seasonal";
+import {
+  seasonalMinutes,
+  referenceSeasonalMinutes,
+} from "../../src/engines/prayer/seasonal";
 
 describe("seasonal and polar calculation policies", () => {
   it("uses integer reference intervals without altering native precision", () => {
@@ -13,6 +16,12 @@ describe("seasonal and polar calculation policies", () => {
     expect(referenceSeasonalMinutes(date, -25.2119894, "dawn")).toBe(
       Math.round(seasonalMinutes(date, -25.2119894, "dawn", "reference")),
     );
+  });
+  it("uses signed whole civil days for reference-only seasonal boundaries", () => {
+    const date = { year: 2026, month: 12, day: 21 };
+    expect(referenceSeasonalMinutes(date, 33.6844, "dawn", "Asia/Karachi")).toBe(92);
+    expect(referenceSeasonalMinutes(date, -33.8688, "dawn", "Australia/Sydney")).toBe(104);
+    expect(seasonalMinutes(date, -33.8688, "dawn")).toBeGreaterThan(104);
   });
   it("keeps seasonal intervals finite and positive through leap and normal years", () => {
     let cases = 0;

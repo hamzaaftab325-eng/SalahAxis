@@ -188,7 +188,7 @@ for (const job of jobs) {
       midnight: job.midnight ?? 0,
       ...(method === 99 ? { custom } : {}),
       ...(method === 4 ? { ramadan: hijriMonth === 9 } : {}),
-    });
+    }, city.timezone);
     const clock = (epochMs) =>
       new Intl.DateTimeFormat("en-GB", {
         timeZone: city.timezone,
@@ -217,19 +217,22 @@ for (const job of jobs) {
     // against the response timestamp, without changing deterministic output.
     const serverDate = Date.parse(response.headers.get("date") ?? "");
     const serverHour = Number.isFinite(serverDate)
-      ? ((serverDate % 86_400_000) + 86_400_000) % 86_400_000 / 3_600_000
+      ? (((serverDate % 86_400_000) + 86_400_000) % 86_400_000) / 3_600_000
       : null;
     const historicalSample =
-      serverHour === null
-        ? null
-        : serverHour + 13 + (serverHour < 12 ? 24 : 0);
+      serverHour === null ? null : serverHour + 13 + (serverHour < 12 ? 24 : 0);
     const historicalAsr =
       historicalSample === null
         ? null
         : approximateReferenceAsr(date, city, school, historicalSample);
     const historicalAsrDelta =
       historicalAsr?.status === "calculated" && Number.isFinite(expectedAsr)
-        ? (Math.round((historicalAsr.epochMs + (method === 13 ? 240_000 : 0)) / 60_000) * 60_000 - expectedAsr) / 1000
+        ? (Math.round(
+            (historicalAsr.epochMs + (method === 13 ? 240_000 : 0)) / 60_000,
+          ) *
+            60_000 -
+            expectedAsr) /
+          1000
         : null;
     const polar =
       method === 15 && Math.abs(city.latitude) > 60
