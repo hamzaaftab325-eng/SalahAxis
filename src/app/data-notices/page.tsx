@@ -20,20 +20,16 @@ export default function DataNotices() {
             © OpenStreetMap contributors
           </a>
           . The adapted boundary database is licensed under{" "}
-          <a href="https://opendatacommons.org/licenses/odbl/1-0/">
-            ODbL 1.0
-          </a>
-          . SalahAxis partitions and compresses the data without simplifying
-          the coordinates.
+          <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>.
+          SalahAxis partitions and compresses the data without simplifying the
+          coordinates.
         </p>
         <h2>City data</h2>
         <p>
           <a href="https://www.geonames.org/export/">GeoNames</a>, cities500
           snapshot dated December 1, 2026, under{" "}
-          <a href="https://creativecommons.org/licenses/by/4.0/">
-            CC BY 4.0
-          </a>
-          . SalahAxis selects fields and normalizes names for an offline index.
+          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+          SalahAxis selects fields and normalizes names for an offline index.
         </p>
         <h2>Civil time</h2>
         <p>
