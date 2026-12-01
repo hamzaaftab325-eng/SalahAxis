@@ -16,6 +16,8 @@
 
 ## Quality and release
 
+- Owner-approved Phase 04 hosting scope (2026-12-01): GitHub main is the sole production branch and the existing Vercel project is the sole production host. Cloudflare Workers is not a dependency or an acceptance requirement. The existing temporary GitHub validation branch may be used to verify exact revisions before main; it is never a hosting target. No public calculation endpoints are enabled by Phase 04 alone.
+
 - Owner-approved Phase 03 scope revision (2026-12-01): deterministic native calculations, independent numerical benchmarks, explicit method settings, structural and edge-case checks. Exact live AlAdhan equality is no longer a requirement. Retain independent astronomical tolerances and fail on unexplained errors beyond them. Public religious timetable claims require authoritative review. Fixtures need provenance, checksum, inputs and manual acceptance.
 - Only approved licensed datasets, translations and audio. No secrets or raw captures committed without review. No mock prayer times in production.
 - Keep server/client imports separate; accessible responsive interface and reduced motion. No inline styling. Install Tailwind, GSAP and Lenis when their actual features are introduced.

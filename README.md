@@ -10,8 +10,12 @@ Use Node.js 24.x and pnpm 10.34.6. On the initial bootstrap only, run pnpm insta
 
 The lockfile is committed. Quality checks include independent offline numerical validation of the native prayer engine; no live AlAdhan requests are required.
 
+## Hosting
+
+Production is deployed exclusively from GitHub main to the existing Vercel project. Cloudflare Workers is not required or configured.
+
 ## Status
 
 - Homepage: foundation status, not prayer timings.
 - GET /api/health: reports engineering service status, calculations unavailable.
-- Read AGENTS.md and docs/phase-03.md before development.
+- Read AGENTS.md, docs/phase-03.md and docs/phase-04.md before development.

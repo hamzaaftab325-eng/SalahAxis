@@ -102,3 +102,19 @@ public health phase or enable calculations until all mandatory gates pass.
 
 See [Phase 04 data pipeline](phase-04-data.md) for the selected open-data
 processing candidate, pinned upstream release, and remaining release gates.
+
+## Owner-approved hosting scope and acceptance follow-up
+
+The owner selected GitHub main and the existing Vercel project as the only
+production deployment path. Cloudflare Workers is neither configured nor
+required. The previous successful main quality workflow was 46573896521;
+Vercel reported success for d63cddd. The data-only prerelease is published and
+checksum-verified. Phase 04 remains an internal engineering foundation, not
+public automatic geocoding or a religious timetable service.
+
+Expanded geographic acceptance compares every packed polygon against its
+source geometry, then checks deterministic worldwide grid, city and boundary
+samples using an independently implemented winding-number reference. Source
+city/zone disagreements are reported rather than silently resolved. An upstream
+source is not independent evidence of legal geographic boundary accuracy.
+The runtime tzdb version and its known version differences must remain explicit.
