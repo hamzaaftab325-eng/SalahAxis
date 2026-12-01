@@ -71,7 +71,12 @@ export function Studio({ showcase = false }: { showcase?: boolean }) {
     school,
   });
   return (
-    <main ref={root} className="sa-shell" data-theme={dark ? "dark" : "light"} data-motion={motion ? "on" : "off"}>
+    <main
+      ref={root}
+      className="sa-shell"
+      data-theme={dark ? "dark" : "light"}
+      data-motion={motion ? "on" : "off"}
+    >
       <a className="sa-skip" href="#main-title">
         Skip to content
       </a>

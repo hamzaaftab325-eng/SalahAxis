@@ -80,8 +80,14 @@ export function ContentPreviews() {
                 strokeLinejoin="round"
               />
             </svg>
-            <p className="sa-small">Decorative waveform · No recording loaded</p>
-            <button type="button" className="sa-button sa-button-subtle" disabled>
+            <p className="sa-small">
+              Decorative waveform · No recording loaded
+            </p>
+            <button
+              type="button"
+              className="sa-button sa-button-subtle"
+              disabled
+            >
               Play Adhan
             </button>
           </div>

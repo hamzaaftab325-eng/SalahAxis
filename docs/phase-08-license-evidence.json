@@ -1,0 +1,96 @@
+[
+  {
+    "name": "@fontsource-variable/manrope",
+    "version": "5.3.0",
+    "license": "OFL-1.1",
+    "notices": [
+      {
+        "path": "public/licenses/fontsource-variable-manrope-LICENSE.txt",
+        "sha256": "d826ab6583b12c26807d8716a545bdbbb672df04f48608a364ba9efdbe501c30"
+      }
+    ]
+  },
+  {
+    "name": "@fontsource-variable/noto-sans-arabic",
+    "version": "5.3.0",
+    "license": "OFL-1.1",
+    "notices": [
+      {
+        "path": "public/licenses/fontsource-variable-noto-sans-arabic-LICENSE.txt",
+        "sha256": "91053c23e8a0fe5fc9b5fdbe5ff74ceffd66f6f996c123f1a6ca4c23487c1fff"
+      }
+    ]
+  },
+  {
+    "name": "gsap",
+    "version": "3.13.0",
+    "license": "Standard 'no charge' license: https://gsap.com/standard-license.",
+    "notices": []
+  },
+  {
+    "name": "lenis",
+    "version": "1.3.29",
+    "license": "MIT",
+    "notices": [
+      {
+        "path": "public/licenses/lenis-LICENSE.txt",
+        "sha256": "bba15b1137346a73ed8c35e7f20961a69e0ed842d956a50339240c3e7b08c089"
+      }
+    ]
+  },
+  {
+    "name": "lottie-web",
+    "version": "5.13.0",
+    "license": "MIT",
+    "notices": [
+      {
+        "path": "public/licenses/lottie-web-LICENSE.md.txt",
+        "sha256": "9d8d4d8b4bb99572ee8b51025a30b8493d949798cac465c6c15b1b29420bcb06"
+      }
+    ]
+  },
+  {
+    "name": "tailwindcss",
+    "version": "4.1.18",
+    "license": "MIT",
+    "notices": [
+      {
+        "path": "public/licenses/tailwindcss-LICENSE.txt",
+        "sha256": "60e0b68c0f35c078eef3a5d29419d0b03ff84ec1df9c3f9d6e39a519a5ae7985"
+      }
+    ]
+  },
+  {
+    "name": "@tailwindcss/postcss",
+    "version": "4.1.18",
+    "license": "MIT",
+    "notices": [
+      {
+        "path": "public/licenses/tailwindcss-postcss-LICENSE.txt",
+        "sha256": "60e0b68c0f35c078eef3a5d29419d0b03ff84ec1df9c3f9d6e39a519a5ae7985"
+      }
+    ]
+  },
+  {
+    "name": "postcss",
+    "version": "8.5.34",
+    "license": "MIT",
+    "notices": [
+      {
+        "path": "public/licenses/postcss-LICENSE.txt",
+        "sha256": "5be1f3465bba68a626777f984878814aaf35e7ef8e9fd314d469bcf887050fb8"
+      }
+    ]
+  },
+  {
+    "name": "axe-core",
+    "version": "4.14.1",
+    "license": "MPL-2.0",
+    "notices": [
+      {
+        "path": "public/licenses/axe-core-LICENSE.txt",
+        "sha256": "af175b9d96ee93c21a036152e1b905b0b95304d4ae8c2c921c7609100ba8df7e"
+      }
+    ]
+  }
+]

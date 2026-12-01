@@ -99,17 +99,23 @@ test("Islamic content cards open honest interactive design previews", async ({
   await page.getByRole("link", { name: "Open Adhan" }).click();
   await expect(page).toHaveURL(/#adhan-preview$/);
   const audio = page.locator("#adhan-preview");
-  await expect(audio.getByRole("button", { name: "Play Adhan" })).toBeDisabled();
+  await expect(
+    audio.getByRole("button", { name: "Play Adhan" }),
+  ).toBeDisabled();
   await audio.getByRole("button", { name: "Mute preview" }).click();
   await expect(audio.getByRole("slider")).toBeDisabled();
   await expect(audio.getByText("Preview volume: 0%")).toBeVisible();
 });
 
-test("screen gallery controls and keyboard dialog are usable", async ({ page }) => {
+test("screen gallery controls and keyboard dialog are usable", async ({
+  page,
+}) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/design-system");
   await page.keyboard.press("Tab");
-  await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
+  await expect(
+    page.getByRole("link", { name: "Skip to content" }),
+  ).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.locator("#main-title")).toBeFocused();
   const choose = page.getByRole("button", { name: "Choose location" });
@@ -118,22 +124,35 @@ test("screen gallery controls and keyboard dialog are usable", async ({ page }) 
   await page.getByLabel("Search cities").fill("Kar");
   await page.getByRole("button", { name: "Karachi, Pakistan" }).click();
   await expect(choose).toBeFocused();
-  await expect(page.getByText("Selected location: Karachi, Pakistan")).toBeVisible();
+  await expect(
+    page.getByText("Selected location: Karachi, Pakistan"),
+  ).toBeVisible();
   await choose.click();
   await page.keyboard.press("Escape");
   await expect(choose).toBeFocused();
   await page.getByRole("switch", { name: "Hijri to Gregorian" }).click();
-  await expect(page.getByRole("link", { name: "Open conversion JSON" })).toHaveAttribute("href", /hToG/);
+  await expect(
+    page.getByRole("link", { name: "Open conversion JSON" }),
+  ).toHaveAttribute("href", /hToG/);
   await page.getByRole("switch", { name: "Formatted JSON" }).click();
-  await expect(page.getByLabel("Example request JSON")).toContainText("Request specimen");
-  await page.getByRole("switch", { name: "Show seconds in time display" }).click();
+  await expect(page.getByLabel("Example request JSON")).toContainText(
+    "Request specimen",
+  );
+  await page
+    .getByRole("switch", { name: "Show seconds in time display" })
+    .click();
   await expect(page.getByText("Time format specimen: HH:MM:SS")).toBeVisible();
 });
 
-test("actual motion playback and cleanup respect preferences", async ({ page }) => {
+test("actual motion playback and cleanup respect preferences", async ({
+  page,
+}) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/design-system");
-  await expect(page.locator(".sa-shell")).toHaveAttribute("data-motion-ready", "true");
+  await expect(page.locator(".sa-shell")).toHaveAttribute(
+    "data-motion-ready",
+    "true",
+  );
   await page.getByRole("button", { name: "Play orbit" }).click();
   await expect(page.locator(".sa-lottie svg")).toHaveCount(1);
   await page.getByRole("button", { name: "Pause orbit" }).click();
@@ -142,7 +161,10 @@ test("actual motion playback and cleanup respect preferences", async ({ page }) 
   await expect(page.locator(".sa-lottie svg")).toHaveCount(1);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(page.locator(".sa-lottie svg")).toHaveCount(0);
-  await expect(page.locator(".sa-shell")).not.toHaveAttribute("data-motion-ready", "true");
+  await expect(page.locator(".sa-shell")).not.toHaveAttribute(
+    "data-motion-ready",
+    "true",
+  );
 });
 
 test("automated accessibility scan in both themes", async ({ page }) => {
@@ -150,10 +172,32 @@ test("automated accessibility scan in both themes", async ({ page }) => {
   await page.goto("/design-system");
   await page.addScriptTag({ path: "node_modules/axe-core/axe.min.js" });
   for (const theme of ["light", "dark"]) {
-    if (theme === "dark") await page.getByRole("button", { name: "Dark mode" }).click();
+    if (theme === "dark")
+      await page.getByRole("button", { name: "Dark mode" }).click();
     const violations = await page.evaluate(async () => {
-      const axe = (window as unknown as { axe: { run: (root: Document, options: unknown) => Promise<{ violations: { id: string; nodes: { target: unknown }[] }[] }> } }).axe;
-      return (await axe.run(document, { runOnly: { type: "tag", values: ["wcag2a","wcag2aa","wcag21a","wcag21aa"] } })).violations.map((v) => ({ id: v.id, nodes: v.nodes.map((n) => n.target) }));
+      const axe = (
+        window as unknown as {
+          axe: {
+            run: (
+              root: Document,
+              options: unknown,
+            ) => Promise<{
+              violations: { id: string; nodes: { target: unknown }[] }[];
+            }>;
+          };
+        }
+      ).axe;
+      return (
+        await axe.run(document, {
+          runOnly: {
+            type: "tag",
+            values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"],
+          },
+        })
+      ).violations.map((v) => ({
+        id: v.id,
+        nodes: v.nodes.map((n) => n.target),
+      }));
     });
     expect(violations, theme).toEqual([]);
   }
