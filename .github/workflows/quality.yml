@@ -48,6 +48,10 @@ jobs:
           node tests/accuracy/phase06-qibla.mjs /tmp/qibla-js /tmp/qibla-evidence.json
       - name: Run quality gate
         run: pnpm check
+      - name: Test with Vercel production environment
+        env:
+          VERCEL_ENV: production
+        run: pnpm test
       - name: Inspect production build traces
         run: |
           set -o pipefail

@@ -92,6 +92,7 @@ describe("Optional HERE and Google provider adapters", () => {
     ).toEqual([]);
   });
   it("fails closed before an outbound request when provider activation is not approved", async () => {
+    vi.stubEnv("VERCEL_ENV", "preview");
     vi.stubEnv("SALAHAXIS_APPROVED_GEOCODERS", "");
     try {
       const fetcher = fake({});
@@ -113,6 +114,7 @@ describe("Optional HERE and Google provider adapters", () => {
     }
   });
   it("allows only explicitly approved optional providers", async () => {
+    vi.stubEnv("VERCEL_ENV", "preview");
     vi.stubEnv("SALAHAXIS_APPROVED_GEOCODERS", "here");
     try {
       const fetcher = fake({ items: [hereItem] });

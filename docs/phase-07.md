@@ -275,3 +275,15 @@ synthetic and authorized smoke testing remain possible. No shared key.
 Distributed protection and live runtime verification remain outstanding;
 do not advertise production SLA or high-traffic readiness. Validate the
 exact prepared revision before promotion. No deployment claimed here.
+
+## Production build environment regression
+
+Vercel build of 472130f failed after data staging, lint and typecheck:
+92 unit tests passed and 10 geocoding tests failed because the synthetic
+non-production provider tests inherited VERCEL_ENV=production. The
+production restriction itself worked. Correct test setup to stub preview
+only within synthetic tests and restore the original environment, preserve
+the explicit production-gate test for all three providers, and run the
+full unit suite again under VERCEL_ENV=production in both GitHub workflows.
+No runtime code or production geocoding restrictions are changed. This
+fix requires exact candidate validation before production promotion.

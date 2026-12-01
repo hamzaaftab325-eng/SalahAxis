@@ -1,5 +1,5 @@
 import { existsSync } from "node:fs";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   resolveCandidates,
   selectAddress,
@@ -30,6 +30,15 @@ const fake = (results = [fixture]) =>
   vi.fn<typeof fetch>(async () => Response.json({ results }));
 
 describe("Hybrid geocoding (synthetic provider responses only)", () => {
+  beforeEach(() => {
+    // A deployment build inherits VERCEL_ENV=production. These fixtures
+    // exercise the non-production path with injected fetchers only.
+    vi.stubEnv("VERCEL_ENV", "preview");
+  });
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
   it("calls a fixed origin exactly once and preserves provenance", async () => {
     const fetcher = fake();
     const results = await resolveCandidates(

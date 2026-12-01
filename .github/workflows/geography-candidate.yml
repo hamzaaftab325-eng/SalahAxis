@@ -121,6 +121,10 @@ jobs:
           pnpm exec tsc --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --skipLibCheck --target es2022 --module commonjs --rootDir src --outDir /tmp/qibla-js src/engines/qibla/index.ts
           node tests/accuracy/phase06-qibla.mjs /tmp/qibla-js /tmp/qibla-evidence.json
       - run: pnpm check
+      - name: Test with Vercel production environment
+        env:
+          VERCEL_ENV: production
+        run: pnpm test
       - name: Audit API contract and measure local production requests
         run: |
           set -o pipefail
