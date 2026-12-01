@@ -1,0 +1,104 @@
+# Phase 04 — Geography, timezone and civil-date engine (candidate)
+
+Base commit: `c591441589e330b332b80c8033f3507218325621`.
+Candidate version: `0.4.0-candidate.1`. The public phase and availability endpoint
+are deliberately unchanged. The original owner-approved Phase 04 roadmap was not
+available, so this is a proposed implementation of the Phase 03 civil-date handover.
+
+## Contract
+
+- `CivilTimeZone` validates a named IANA zone using the runtime ICU/tzdb, with
+  explicit Gregorian calendar, Latin digits and 00–23 hour cycle. UTC instants
+  remain integer milliseconds. Wall times retain the civil date, time,
+  millisecond and offset in seconds (historical offsets may include seconds).
+- `civilDay` returns half-open UTC intervals and their actual elapsed duration.
+  Skipped dates have an explicit unavailable result. `resolveWallTime` returns
+  unique, ambiguous or nonexistent local times; it never silently chooses a fold.
+  Requested civil days are limited to 1801–2099, leaving margins for adjacent
+  calculations. UTC/local conversion validates the 1800–2100 Gregorian range.
+- Offset segments are located with hourly probes and millisecond bisection.
+  This assumes no two changes inside one probe hour; verify that assumption
+  against the target release tzdb before global acceptance. Different ICU/tzdb
+  releases can yield different historical or future civil-time results. Record
+  Node, ICU and tzdb versions in evidence; future offsets can change by law.
+- `resolveLocation` validates coordinates. An explicit timezone is labeled
+  caller-supplied, not independently geographically verified. An optional
+  offline boundary index resolves coordinates; absent, unmatched or ambiguous
+  data does not trigger a guessed timezone or remote request.
+- `buildBoundaryIndex` checks a pinned SHA-256 digest before parsing 2D RFC 7946
+  GeoJSON Polygon/MultiPolygon features with `properties.tzid`. It uses a grid
+  index, exterior/interior rings, deterministic candidate ordering, and handles
+  both representations of a pre-cut antimeridian. Shared boundaries and overlaps
+  return every matching candidate. Exact poles require explicit selection.
+  Structural checks do not replace topology review; input must be valid and
+  antimeridian-cut. The loader is for trusted build-time data, not public input.
+  Real dataset package size, memory, topology, border accuracy and licensing
+  have not been validated. A present-day boundary file cannot establish
+  historical geographic jurisdiction. Use explicit zones for historical cases.
+- `calculateCivilPrayerDay` selects the native longitude-based solar date by the
+  unique upper transit falling inside the requested IANA civil date. A civil
+  date with zero or multiple transits returns unavailable, not a guessed
+  schedule. It preserves all eleven raw and rounded UTC event values, bases,
+  prayer options and unavailable reasons; each calculated event gains a
+  timezone-local wall representation. Night thirds and midnight may appear on
+  adjacent local dates. UTC rounding is not silently changed to wall rounding.
+  Native solar-day anchoring is an explicit engineering policy, not a claim
+  that every regional authority assigns events to dates in the same way.
+- No automatic calculation method, Ramadan status, city, address or country
+  is guessed. No new dependencies, public endpoint, database or live API call.
+
+## Geographic dataset approval (required before automatic lookup release)
+
+The IANA tzdb defines timekeeping rules; it does not provide global geographic
+polygons. Proposed source: Timezone Boundary Builder / OpenStreetMap, whose
+output data is ODbL-licensed. Review attribution and share-alike obligations,
+select and approve a version and variant, record its source URL and SHA-256,
+and test complete geographic coverage, ocean policy, border cases, antimeridian,
+topology and deployment resource limits. The candidate includes the original
+lookup code, not that dataset. City/address geocoding requires a separately
+approved dataset and a defined ambiguity policy. Do not claim release readiness
+until both the owner-approved scope and applicable Phase 0 blockers are resolved.
+
+Sources:
+
+- https://data.iana.org/time-zones/tzdb-2026e/tz-link.html
+- https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/formatToParts
+- https://www.rfc-editor.org/rfc/rfc7946.html
+- https://github.com/evansiroky/timezone-boundary-builder
+
+## Reproduce local engineering checks
+
+The standalone test script imports the compiled actual engine, not mock prayer
+results. Python zoneinfo is an independent runtime implementation of the same
+IANA database, not a separate geographic or religious authority. The synthetic
+polygons exercise the spatial algorithm, not real-world timezone accuracy.
+
+```sh
+pnpm exec tsc --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --skipLibCheck --target es2022 --module commonjs --rootDir src --outDir /tmp/salahaxis-phase4 src/engines/geography/index.ts
+python3 tests/accuracy/phase04-reference.py /tmp/phase04-reference.json
+node tests/accuracy/phase04-geography.mjs /tmp/salahaxis-phase4 /tmp/phase04-reference.json /tmp/phase04-evidence.json
+node tests/accuracy/phase04-boundary.mjs /tmp/salahaxis-phase4 /tmp/phase04-boundary-evidence.json
+```
+
+Observed local candidate evidence (Node 22.16.0, TypeScript 5.8.3, ICU 77.1,
+Node and system tzdb 2025b): strict engine-subtree compilation passed; 16 civil
+day cases, 120 integrated schedules, 2,640 raw/rounded event checks (136 unavailable
+entries preserved), 640 independent runtime timezone comparisons, 14,379
+assertions; 5,451 additional boundary assertions including 5,429 synthetic grid
+points. No real-world boundary dataset has been tested. Existing native source
+files used for the tests were verified against their Git blob SHA identifiers.
+
+## Release gate
+
+Before main/production: apply candidate to the verified base; run Prettier on
+added files and the complete existing `pnpm check`, native accuracy workflow,
+security audit and dependency/license checks using Node 24 and pinned pnpm;
+review the target tzdb and approved dataset; confirm the owner-approved scope.
+The full Next.js build, Vitest suite, browser suite, formatter, audit and Vercel
+verification for this candidate were not executed locally. Do not change the
+public health phase or enable calculations until all mandatory gates pass.
+
+## Option 2 follow-up
+
+See [Phase 04 data pipeline](phase-04-data.md) for the selected open-data
+processing candidate, pinned upstream release, and remaining release gates.

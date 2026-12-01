@@ -1,0 +1,15 @@
+{
+  "boundaries": {
+    "version": "2026f",
+    "source": "https://github.com/evansiroky/timezone-boundary-builder/releases/download/2026f/timezones.geojson.zip",
+    "license": "ODbL-1.0",
+    "sourceSha256": "2d160501c844d382233f30b0cd0db2533fe17f93a118a3d38959fe73e3ac20c3",
+    "archiveBytes": 52008272
+  },
+  "cities": {
+    "source": "https://download.geonames.org/export/dump/cities500.zip",
+    "license": "CC-BY-4.0",
+    "version": null,
+    "sourceSha256": null
+  }
+}

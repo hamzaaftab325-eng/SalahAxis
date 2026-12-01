@@ -1,0 +1,100 @@
+# Phase 04 data pipeline — option 2, unapproved development candidate
+
+SalahAxis owns its TypeScript lookup, processing format and calculations. The
+underlying geographic data is not exclusively owned by SalahAxis. The two
+source databases remain separate. No third-party calls occur in lookup; the
+build-time acquisition and release check require network access.
+
+## Inputs and licenses
+
+- Timezone Boundary Builder 2026f, full timezone identities, land-oriented
+  `timezones.geojson.zip` variant (no synthetic ocean zones). Upstream published
+  archive length 52,008,272 bytes and SHA-256 are pinned in `sources.json`.
+  Attribution: Timezone Boundary Builder, derived from © OpenStreetMap
+  contributors, ODbL 1.0. Preserve the upstream notices and license text, add
+  public attribution to the application and geographic outputs, and offer a
+  machine-readable copy of the adapted boundary database under ODbL before
+  public use. https://github.com/evansiroky/timezone-boundary-builder/releases/tag/2026f
+  https://www.openstreetmap.org/copyright
+  https://opendatacommons.org/licenses/odbl/1-0/
+- GeoNames cities500, CC BY 4.0, https://www.geonames.org/export/ and
+  https://creativecommons.org/licenses/by/4.0/. The daily URL is mutable, so
+  capture date and actual archive checksum must be reviewed and pinned. Preserve
+  attribution, identify transformations (selected fields and normalized name
+  index), and retain the snapshot for repeatability. No archive has been fetched
+  in the current environment. `sourceSha256: null` is deliberately fail-closed.
+- IANA civil-time rules are obtained from the Node/ICU runtime. Record and
+  validate runtime tzdb compatibility against the selected boundary release.
+- No Natural Earth dataset is needed for the initial coordinate/city scope.
+  It is not a street-address database. Country codes come from GeoNames records.
+
+These are implementation-level compliance measures, not a legal opinion. Do
+not expose data or claim compliance until notices, license texts, public
+machine-readable redistribution and hosting arrangements are reviewed.
+
+## Candidate format
+
+The build validates archive digest, extracted input digest and geometry, then
+creates a 5-degree bounding-cell index with lossless gzip polygon shards.
+Every polygon is retained without coordinate rounding or simplification. Each
+query loads only candidate shards sequentially and verifies uncompressed byte
+length and SHA-256. No nearest-zone guess is made for oceans or uncovered
+points. Exact poles and shared/overlapping boundaries remain explicit.
+
+The city index uses deterministic buckets keyed by normalized primary and ASCII
+names. Results are sorted by population, with stable ID tie-breaking. Country
+filtering is exact; duplicate names are not silently resolved. No fuzzy search,
+full alternate-name corpus, arbitrary street addresses, historical geographic
+jurisdiction or complete small-village coverage is claimed. City timezone
+fields are source-reported; cross-check with boundary results before using a
+city as a geographically verified calculation location.
+
+Each license has its own manifest and shards. Root hashes must be reviewed and
+pinned outside the generated data directory. The candidate report is not a
+trust anchor. Build outputs are staged, never automatically copied to production.
+The proposed disk cap is 150 MiB and single-shard uncompressed cap 64 MiB; these
+are conservative local design gates, not proof of Vercel compatibility. Actual
+file counts, cold-start latency, memory and deployment bundle size require tests.
+
+## Reproduce
+
+Run the existing full quality gate separately. Compile the engine using the
+existing locked TypeScript version. The proposed manual Actions workflow runs
+source capture, build and smoke tests and uploads only evidence, not public data.
+The scheduled job checks upstream metadata weekly without changing main.
+
+```sh
+pnpm exec tsc --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --skipLibCheck --target es2022 --module commonjs --rootDir src --outDir /tmp/geography-js src/engines/geography/index.ts
+node tests/accuracy/phase04-datasets.mjs /tmp/geography-js /tmp/fixture-evidence.json
+python3 scripts/geography/acquire.py /tmp/geography-input --capture-unpinned
+node --max-old-space-size=4096 scripts/geography/pack.mjs /tmp/geography-js /tmp/geography-input /tmp/geography-output
+node scripts/geography/verify-real.mjs /tmp/geography-js /tmp/geography-output
+```
+
+After first capture, review source hashes and license notices, store immutable
+source snapshots, and update the lock. Re-run without `--capture-unpinned` to
+require pinned archive checksums. A mutable city URL can change; reproduce
+from the reviewed archived bytes rather than substituting another snapshot.
+Never treat a failed acquisition or incomplete build as a valid dataset.
+
+## Release boundary
+
+Real-world dataset acquisition and tests have not run here. The workflow is a
+local proposed file; it has not been pushed or activated. The exact original
+Phase 04 roadmap is unavailable. The owner approved option 2, not a public
+release of unverified datasets. Keep existing public Phase 03 health response
+until full quality, geographic validation, licensing, Vercel eligibility and
+resource gates are passed. No new production endpoints or database.
+
+## Immutable replay and validation isolation
+
+The acquisition script accepts `--archives DIRECTORY --lock REVIEWED.json`
+for network-free replay of `boundaries.zip` and `cities.zip`. The reviewed lock
+must include both checksums and the snapshot version. Acquisition and extracted
+bytes are bounded, and an unsuccessful capture is removed rather than retained
+as a valid input. The owner authorized the temporary `phase-4-testing` branch
+for isolated validation. The workflow runs on this branch without a production
+deployment step. Automated scheduled updates remain deferred until release.
+The archive evidence remains local/CI-only until redistribution arrangements
+are reviewed. Do not merge or change the production health response on the
+basis of fixture tests or an initial smoke test.
