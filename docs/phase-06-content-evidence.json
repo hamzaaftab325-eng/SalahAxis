@@ -1,0 +1,28 @@
+{
+  "audio": {
+    "run": 46629374129,
+    "revision": "1d96437890af3341ef580680ed72606b21f285ca",
+    "originalSha256": "35fe06b08fe80505c550c33fed8a783fa9901ddc81ac884958b4be048f5b2a79",
+    "oggStreams": 1,
+    "oggPages": 153,
+    "decodedSeconds": 154.01795918367347,
+    "normalizedSeconds": 154.01795918367347,
+    "normalizedBytes": 2465166,
+    "normalizedSha256": "5fe730297099bc6d27b2a2ebee6ba4e02ef63e328e133533add2815d26ca75cc",
+    "browserTests": "two Chromium viewports completed accelerated playback",
+    "license": "CC0-1.0",
+    "releaseApproval": "pending"
+  },
+  "names": {
+    "review": "pending",
+    "rejectedSourceIssues": 106,
+    "completeCandidate": {
+      "repo": "anno143/99-Names-of-Allah-Asma-ul-Husna-JSON-Dataset",
+      "commit": "565c131f8d5f578185e86afa6bed58e642c8c221",
+      "blob": "3253110b619fb2deb0e0808fbbd2c41a5fa35ccf",
+      "records": 99,
+      "structuralIssues": 0,
+      "license": "upstream rights unresolved"
+    }
+  }
+}

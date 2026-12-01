@@ -172,3 +172,34 @@ Next external evidence: a source-specific redistribution grant for the
 99 names' selected fields (or a newly authored/licensed edition with
 qualified review), and a qualified reviewer for both names and audio.
 No approval or public production release is implied by a green research job.
+
+## Verified audio resolution
+
+Research run 46629374129, exact commit 1d96437890af3341ef580680ed72606b21f285ca,
+passed all research steps. The original contains one Ogg logical stream,
+153 pages, final granule 6792192. Full original and MP3 decoded PCM durations
+are both 154.01795918367347 seconds. The original HTTP byte-range response
+also reports 154.017959 seconds in Chromium, unlike the earlier mocked
+response. Both viewport tests play the MP3 from zero to ended at 4x with
+no reported audio errors. Normalized MP3: 2,465,166 bytes, SHA-256
+5fe730297099bc6d27b2a2ebee6ba4e02ef63e328e133533add2815d26ca75cc.
+This is a technical resolution, not a listening review or a real-device
+certification. No binary is distributed.
+
+## Open-content alternatives
+
+NumroQ's table explicitly advertises CC BY 4.0 reuse with credit and link.
+The pinned Wikipedia article revision 1364101871 explicitly displays
+CC BY-SA 4.0 in the article footer. Review only the numbered Arabic,
+romanization and English meaning columns of the traditional list;
+exclude external media, other fields and any numerological claims.
+Wikipedia is a secondary compilation, not a religious authority.
+Retain its permanent revision, contributors/history link, applicable
+license, and modification notices if later approved. Any derived
+share-alike dataset must remain separately licensed. This does not
+license SalahAxis's independent engine under the content license.
+The research workflow records fetch failures explicitly, source hashes,
+structural issues and candidate hashes only; it does not approve or
+publish either dataset. Qualified review and source selection remain
+required. A green workflow means evidence was produced, not that a
+source was necessarily reachable or valid.
