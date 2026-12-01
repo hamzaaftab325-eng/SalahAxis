@@ -211,7 +211,11 @@ export function localConfirmationEvidence(
       !url.username &&
       !url.password &&
       /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/.test(announcedAt) &&
-      Number.isFinite(Date.parse(announcedAt))
+      Number.isFinite(Date.parse(announcedAt)) &&
+      new Date(announcedAt).toISOString() ===
+        (announcedAt.includes(".")
+          ? announcedAt
+          : announcedAt.replace(/Z$/, ".000Z"))
     );
   } catch {
     return false;
