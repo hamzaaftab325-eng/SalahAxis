@@ -2,6 +2,7 @@
 import { createRequire } from "node:module";
 import { writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
+import { referenceFailures } from "./reference-gate.mjs";
 const require = createRequire(import.meta.url);
 const { METHOD_IDS, FIELDS, asrAltitude } = require(process.argv[2]);
 const { approximateEvening, approximateReferenceAsr } = require(
@@ -220,7 +221,14 @@ for (const job of jobs) {
     });
     // Test the documented historical time-dependent shadow behavior
     // against the response timestamp, without changing deterministic output.
-    const serverDate = Date.parse(response.headers.get("date") ?? "");
+    const referenceObservation = {
+      date: response.headers.get("date"),
+      age: response.headers.get("age"),
+      cacheControl: response.headers.get("cache-control"),
+      etag: response.headers.get("etag"),
+      cacheStatus: response.headers.get("cf-cache-status"),
+    };
+    const serverDate = Date.parse(referenceObservation.date ?? "");
     const serverHour = Number.isFinite(serverDate)
       ? (((serverDate % 86_400_000) + 86_400_000) % 86_400_000) / 3_600_000
       : null;
@@ -349,6 +357,7 @@ for (const job of jobs) {
       sha256: createHash("sha256").update(body).digest("hex"),
       job,
       samples,
+      referenceObservation,
       serverHour,
       historicalAsrDelta,
       fields,
@@ -363,6 +372,7 @@ for (const job of jobs) {
         highLatitude,
         shafaq,
         samples,
+        referenceObservation,
         serverHour,
         historicalAsrDelta,
         holdout: job.holdout ?? false,
@@ -394,21 +404,21 @@ const summary = {
     (f) => f.status === "requires-review" && f.referenceProjectionClockMatch,
   ).length,
   requiresReview: fields.filter((f) => f.status === "requires-review").length,
+  historicalAsrExact: reports.filter((r) => r.historicalAsrDelta === 0).length,
+  historicalAsrCompared: reports.filter(
+    (r) => typeof r.historicalAsrDelta === "number",
+  ).length,
   wireExact: fields.filter((f) => f.wireDeltaSeconds === 0).length,
   wireDifferences: fields.filter(
     (f) => f.wireDeltaSeconds !== null && f.wireDeltaSeconds !== 0,
   ).length,
   wireUnresolved: fields.filter((f) => f.wireDeltaSeconds === null).length,
 };
+const failures = referenceFailures(summary, fields.length, FIELDS.length);
 writeFileSync(
   process.argv[3],
-  JSON.stringify({ summary, reports }, null, 2) + "\n",
+  JSON.stringify({ summary, failures, reports }, null, 2) + "\n",
 );
 console.log("REFERENCE_SUMMARY", JSON.stringify(summary));
-if (
-  summary.errors ||
-  summary.differences ||
-  summary.requiresReview ||
-  summary.captured !== jobs.length
-)
-  process.exitCode = 1;
+for (const failure of failures) console.error("REFERENCE_GATE:", failure);
+if (failures.length) process.exitCode = 1;

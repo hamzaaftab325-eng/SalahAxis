@@ -31,6 +31,8 @@ jobs:
       - name: Normalize initial source formatting
         if: steps.install.outputs.bootstrap == 'true'
         run: pnpm format
+      - name: Test strict reference gate logic
+        run: node --test tests/accuracy/reference-gate.check.mjs
       - name: Run quality gate
         run: pnpm check
       - name: Audit dependencies
@@ -132,7 +134,6 @@ jobs:
           git commit -m 'Record validated Phase 01 lockfile and formatting'
           git push origin HEAD:main
   prayer-reference:
-    if: (contains(github.event.head_commit.message, 'Phase 03 candidate bootstrap') || contains(github.event.head_commit.message, 'Phase 03 reference iteration')) || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -146,6 +147,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Compile independent engine
         run: pnpm exec tsc --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --skipLibCheck --target es2022 --module commonjs --rootDir src --outDir /tmp/salahaxis-p3 src/engines/prayer/index.ts src/engines/prayer/reference.ts src/engines/prayer/polar.ts src/engines/prayer/polar-reference.ts src/engines/prayer/reference-wire.ts
+      - name: Test strict reference gate logic
+        run: node --test tests/accuracy/reference-gate.check.mjs
       - name: Compare live reference results
         run: node tests/accuracy/compare-aladhan.mjs /tmp/salahaxis-p3/engines/prayer/index.js /tmp/aladhan-comparison.json --live
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
