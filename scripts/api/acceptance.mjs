@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
+import { validateResponse } from "./schema-check.mjs";
 import { readFile } from "node:fs/promises";
 import { spawn } from "node:child_process";
 import { setTimeout as sleep } from "node:timers/promises";
 
 const live = process.argv.includes("--live");
+const spec = JSON.parse(await readFile("docs/openapi.json", "utf8"));
 const base = live ? "https://salahaxis.vercel.app" : "http://127.0.0.1:3102";
 const cases = JSON.parse(await readFile("docs/backend-api-cases.json", "utf8"));
 const manifest = JSON.parse(
@@ -25,7 +27,7 @@ const server = live
         "--port",
         "3102",
       ],
-      { stdio: "ignore" },
+      { stdio: "ignore", env: { ...process.env, VERCEL_ENV: "production" } },
     );
 const results = [];
 const timings = [
@@ -95,6 +97,7 @@ try {
     try {
       const { response, body, bytes } = await call(item.path, options);
       assert.equal(response.status, item.expected, item.operation);
+      validateResponse(spec, item.operation, item.method, response.status, response.headers.get("content-type") ?? "", body);
       assert.equal(
         response.headers.get("x-salahaxis-contract"),
         "1.0.0-candidate.1",
@@ -146,6 +149,12 @@ try {
             options,
           );
       assert.equal(invalid.response.status, privateRoute ? 403 : 400);
+      validateResponse(spec, item.operation, item.method, invalid.response.status, invalid.response.headers.get("content-type") ?? "", invalid.body);
+      if (!privateRoute && item.expected === 200 && /^\/(timings|calendar|hijriCalendar)/.test(item.operation)) {
+        const projected = await call(item.path + "&format=compat&iso8601=true", options);
+        assert.equal(projected.response.status, 200);
+        validateResponse(spec, item.operation, item.method, 200, projected.response.headers.get("content-type") ?? "", projected.body);
+      }
       results.push({
         operation: item.operation,
         expected: item.expected,
@@ -168,6 +177,7 @@ try {
       const { response, body } = await call(path);
       assert.equal(response.status, 200, path);
       assert.equal(JSON.parse(body).status, "calculated");
+      validateResponse(spec, "/gToH/{date}", "GET", 200, response.headers.get("content-type") ?? "", body);
       results.push({ operation: path, passed: true, boundary: true });
     } catch (error) {
       results.push({

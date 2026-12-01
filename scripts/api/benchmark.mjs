@@ -62,6 +62,18 @@ try {
       });
     }
   }
+  // Bounded local-only warm sample; never run a load test against production.
+  const warm = [];
+  for (let i = 0; i < 20; i++) {
+    const start = performance.now();
+    const response = await fetch(base + "/v1/timings/01-12-2026" + query, { signal: AbortSignal.timeout(20000) });
+    const body = await response.json();
+    assert.equal(response.status, 200);
+    assert.equal(body.status, "calculated");
+    warm.push(performance.now() - start);
+  }
+  warm.sort((a, b) => a - b);
+  const warmP95Ms = warm[Math.ceil(warm.length * 0.95) - 1];
   let rssKiB = null;
   try {
     const status = await readFile("/proc/" + server.pid + "/status", "utf8");
@@ -75,6 +87,8 @@ try {
         node: process.version,
         rssKiB,
         samples,
+        warmSampleCount: warm.length,
+        warmP95Ms,
       },
       null,
       2,

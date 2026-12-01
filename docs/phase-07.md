@@ -310,3 +310,12 @@ explicit production dependency gates. Pin CI runners and retry browser
 installation without skipping tests. Replace obsolete Phase 06 live check
 with read-only Phase 07 matrix. No frontend preview or new infrastructure
 included. All new evidence is pending actual CI and live verification.
+
+## Backend closure contract verification
+
+The final candidate verifies the response schemas against actual local Next.js
+responses, including native errors, gated cases, compatibility projections
+and both UAQ date endpoints. The same script can run read-only against the
+released Vercel deployment after promotion. Added local warm p95 sampling
+and explicit weighted-admission/cache/credential isolation tests. Remaining
+distributed traffic, external provider and content approvals are not waived.

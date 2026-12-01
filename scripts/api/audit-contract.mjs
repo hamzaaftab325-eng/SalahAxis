@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { validate } from "./schema-check.mjs";
 import { readFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
 
@@ -24,6 +25,11 @@ assert.deepEqual(
   Object.keys(spec.paths).sort(),
   manifest.inventory.map((item) => item.path).sort(),
 );
+// Regression controls: reject missing fields, ambiguous unions and unknown vocabulary.
+validate({ status: "unavailable", reason: "test" }, spec.components.schemas.Error, spec);
+assert.throws(() => validate({ status: "unavailable" }, spec.components.schemas.Error, spec));
+assert.throws(() => validate(1, { oneOf: [{ type: "number" }, { type: "integer" }] }, spec));
+assert.throws(() => validate(1, { unsupportedKeyword: true }, spec));
 const ids = new Set();
 for (const item of manifest.inventory) {
   const operation = spec.paths[item.path][item.method];

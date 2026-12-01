@@ -201,7 +201,7 @@ export async function withApiPolicy(
     return fail("request-url-too-long", 400);
   if (privateRoute(url.pathname) && request.headers.has("origin"))
     return fail("server-side-geocoding-only", 403);
-  if (request.headers.has("x-geocoding-key") && !privateRoute(url.pathname))
+  if ((request.headers.has("x-geocoding-key") || request.headers.has("x-geocoding-provider")) && !privateRoute(url.pathname))
     return fail("geocoding-credentials-not-applicable", 400);
   stripTracking(url, request.method);
   const formats = url.searchParams.getAll("format");

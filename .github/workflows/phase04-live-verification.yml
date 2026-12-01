@@ -1,9 +1,6 @@
 name: Verify Phase 07 live production (read only)
 on:
   workflow_dispatch:
-  push:
-    branches: [phase-4-testing]
-    paths: [".github/workflows/phase04-live-verification.yml"]
 permissions:
   contents: read
 jobs:
@@ -20,7 +17,7 @@ jobs:
       - name: Read-only production acceptance
         run: |
           set -o pipefail
-          node scripts/api/acceptance.mjs --live | tee /tmp/live-backend-acceptance.json
+          node scripts/api/acceptance.mjs --live --revised | tee /tmp/live-backend-acceptance.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:

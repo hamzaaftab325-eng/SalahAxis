@@ -86,3 +86,16 @@ including both UAQ range endpoints. No automated promotion.
 No 100% claim is made by this register until the remaining in-scope gates
 are actually satisfied. The scoring unit is each numbered part (41 total),
 with deferred requirements separately disclosed rather than silently passed.
+
+## Final engineering acceptance hardening
+
+Baseline 8cec86b passed all three candidate jobs (46672433982). Earlier
+live workflow 46672237708 verified 44 cases: 33 operational and 11 gated.
+This revision adds executable response-schema validation for every matrix
+case and negative response, plus compatibility responses and UAQ boundaries.
+The evaluator deliberately supports only the response vocabulary used in our
+contract; it is not a general OpenAPI validator. Gated success schemas are
+not certified by unavailable responses. Added weighted admission, LRU and
+credential isolation regression tests, and 20-sample local warm p95 evidence.
+No formula, source snapshot or frontend changes. No distributed protection,
+production SLA or religious authority claim. All new checks require actual CI.
