@@ -10,7 +10,8 @@ import {
 
 // Only build-staged immutable data can be read; no runtime network or database.
 const roots = {
-  boundaries: "5e8316d403df83a6869291d53d59163c5ea7b07baffa85e7beb3ca74f97e5776",
+  boundaries:
+    "5e8316d403df83a6869291d53d59163c5ea7b07baffa85e7beb3ca74f97e5776",
   cities: "e00d461e39b8f8cfbc64c115731b35c0fae8bb7ab3a4dd91bb65a8e259739686",
 } as const;
 

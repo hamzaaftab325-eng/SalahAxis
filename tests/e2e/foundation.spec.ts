@@ -35,7 +35,9 @@ test("health reports service status", async ({ request }) => {
   });
 });
 
-test("geographic release is readable in the production build", async ({ request }) => {
+test("geographic release is readable in the production build", async ({
+  request,
+}) => {
   test.skip(!existsSync("generated/geography/boundaries/manifest.json"));
   const response = await request.get("/api/health");
   expect(response.ok()).toBeTruthy();

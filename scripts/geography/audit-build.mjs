@@ -16,31 +16,53 @@ const root = resolve(".");
 const data = await walk("generated/geography");
 const healthTrace = resolve(".next/server/app/api/health/route.js.nft.json");
 const trace = JSON.parse(await readFile(healthTrace, "utf8"));
-const traced = new Set(trace.files.map((file) => resolve(dirname(healthTrace), file)));
-for (const file of data) assert.ok(traced.has(file), "Missing traced geographic file: " + relative(root,file));
+const traced = new Set(
+  trace.files.map((file) => resolve(dirname(healthTrace), file)),
+);
+for (const file of data)
+  assert.ok(
+    traced.has(file),
+    "Missing traced geographic file: " + relative(root, file),
+  );
 let traceBytes = 0;
 for (const file of traced) traceBytes += (await stat(file)).size;
-assert.ok(traceBytes <= 200 * 1024 * 1024, "Health route trace exceeds conservative 200 MiB budget");
-const allTraces = (await walk(".next/server")).filter((file) => file.endsWith(".nft.json"));
+assert.ok(
+  traceBytes <= 200 * 1024 * 1024,
+  "Health route trace exceeds conservative 200 MiB budget",
+);
+const allTraces = (await walk(".next/server")).filter((file) =>
+  file.endsWith(".nft.json"),
+);
 const flagged = new Set();
 for (const file of allTraces) {
   const info = JSON.parse(await readFile(file, "utf8"));
   for (const entry of info.files) {
-    const match = entry.match(/(?:@img[+/]sharp[^/]*|axe-core|lightningcss[^/]*)/u);
+    const match = entry.match(
+      /(?:@img[+/]sharp[^/]*|axe-core|lightningcss[^/]*)/u,
+    );
     if (match) flagged.add(match[0]);
   }
 }
 const publicFiles = await walk(".next/static");
-const flaggedPublic = publicFiles.filter((file) => /(?:\.node$|\.wasm$|sharp|libvips|axe-core|lightningcss)/iu.test(relative(root,file)));
-assert.equal(flaggedPublic.length, 0, "Unexpected public native or flagged dependency file");
+const flaggedPublic = publicFiles.filter((file) =>
+  /(?:\.node$|\.wasm$|sharp|libvips|axe-core|lightningcss)/iu.test(
+    relative(root, file),
+  ),
+);
+assert.equal(
+  flaggedPublic.length,
+  0,
+  "Unexpected public native or flagged dependency file",
+);
 const report = {
-  scope: "Next.js output traces and named public assets, not an inventory of minified JS contents or legal certification",
+  scope:
+    "Next.js output traces and named public assets, not an inventory of minified JS contents or legal certification",
   dataFiles: data.length,
   healthTraceFiles: traced.size,
   healthTraceBytes: traceBytes,
   serverTraces: allTraces.length,
   flaggedServerDependencies: [...flagged].sort(),
-  flaggedPublicFiles: flaggedPublic.map((file) => relative(root,file)),
+  flaggedPublicFiles: flaggedPublic.map((file) => relative(root, file)),
   publicFiles: publicFiles.length,
 };
-console.log(JSON.stringify(report,null,2));
+console.log(JSON.stringify(report, null, 2));
