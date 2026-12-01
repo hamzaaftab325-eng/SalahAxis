@@ -7,10 +7,14 @@ user preferences and approved audio/content delivery.
 
 ## 8.01 Identity
 
-Original compass-star mark: cardinal axes, central precision point and
-a circular orbit. Custom geometric vector wordmark, light/dark/monochrome
-SVG variants, mark variants and favicon. Keep at least one-quarter mark
-width of clear space; minimum mark 24 CSS px, horizontal logo 124 CSS px.
+Owner-selected eight-point architectural frame, crescent, dome, three gold
+arches and sweeping horizon; refined symmetrical vector outlines and leaf
+accent. Twenty SVG variants replace the rejected compass-star identity.
+Flat compact logos serve navigation; dimensional mark serves the hero;
+flat app tile serves favicon. Use a mark at 32 CSS px or larger and compact
+lockup at 160 CSS px or larger. Keep one-quarter mark width of clear space.
+Dimensional versions use local SVG gradients, bevel contours and soft shadows.
+All wordmarks use vector paths; no remote fonts or embedded images.
 Never recolor to low-contrast combinations or distort aspect ratio.
 Retain SalahAxis existing domain and project. A preliminary public search
 found similarly named PrayerAxis, Muslim Axis and Swala Axis. No claim

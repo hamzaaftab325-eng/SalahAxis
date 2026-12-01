@@ -27,8 +27,10 @@
   font-weight: 750;
   text-decoration: none;
 }
-.status-brand span {
-  color: #31715c;
+.status-brand img {
+  display: block;
+  width: clamp(130px, 18vw, 184px);
+  height: auto;
 }
 .status-nav nav {
   display: flex;

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { HealthDashboard } from "./health-dashboard";
 import "./status.css";
 
@@ -13,7 +14,7 @@ export default function StatusPage() {
     <main className="status-shell">
       <header className="status-nav">
         <Link className="status-brand" href="/">
-          <span aria-hidden="true">✦</span> SalahAxis
+          <Image src="/brand/logo-compact-light.svg" alt="SalahAxis" width={184} height={35} unoptimized />
         </Link>
         <nav aria-label="Status navigation">
           <Link href="/">Home</Link>

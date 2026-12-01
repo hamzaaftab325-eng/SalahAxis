@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { BrandMark } from "./brand";
+import Image from "next/image";
 import { Orbit, useDesignMotion } from "./motion";
 import { CalendarNotice } from "@/components/calendar-notice";
 
@@ -76,10 +76,15 @@ export function Studio({ showcase = false }: { showcase?: boolean }) {
       </a>
       <header className="sa-header sa-wrap">
         <Link className="sa-brand" href="/" aria-label="SalahAxis home">
-          <BrandMark className="sa-brand-mark" />
-          <span>
-            SalahAxis<span className="sa-brand-dot">.</span>
-          </span>
+          <Image
+            className="sa-brand-logo"
+            src={dark ? "/brand/logo-compact-dark.svg" : "/brand/logo-compact-light.svg"}
+            alt="SalahAxis"
+            width={224}
+            height={43}
+            unoptimized
+            priority
+          />
         </Link>
         <nav className="sa-nav" aria-label="Main navigation">
           <a href="#tools">Explore</a>

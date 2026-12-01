@@ -58,13 +58,10 @@
   letter-spacing: -0.06em;
   text-decoration: none;
 }
-.sa-brand-mark {
-  width: 40px;
-  height: 40px;
-  color: var(--sa-action);
-}
-.sa-brand-dot {
-  color: var(--sa-action);
+.sa-brand-logo {
+  width: clamp(156px, 19vw, 224px);
+  height: auto;
+  display: block;
 }
 .sa-nav {
   display: flex;
