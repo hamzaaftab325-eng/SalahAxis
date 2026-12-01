@@ -79,6 +79,10 @@ export default function DataNotices() {
           provenance, recording rights and qualified religious review remain
           required.
         </p>
+        <h2>Design system software</h2>
+        <p>
+          Self-hosted fonts retain their original licenses: <a href="/licenses/manrope.txt">Manrope</a>, <a href="/licenses/noto-sans-arabic.txt">Noto Sans Arabic</a>. The original animation uses <a href="/licenses/lottie-web.txt">Lottie Web</a>; GSAP and Lenis retain their upstream terms.
+        </p>
         <p>
           <a href={dataRelease}>Download licensed geographic datasets</a>. The
           separate boundary and city archives include attribution and SHA-256

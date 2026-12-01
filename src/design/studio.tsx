@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import Image from "next/image";
 import { Orbit, useDesignMotion } from "./motion";
 import { ContentPreviews } from "./content-previews";
+import { FeaturePreviews } from "./feature-previews";
 import { CalendarNotice } from "@/components/calendar-notice";
 
 const tools = [
@@ -70,7 +71,7 @@ export function Studio({ showcase = false }: { showcase?: boolean }) {
     school,
   });
   return (
-    <main ref={root} className="sa-shell" data-theme={dark ? "dark" : "light"}>
+    <main ref={root} className="sa-shell" data-theme={dark ? "dark" : "light"} data-motion={motion ? "on" : "off"}>
       <a className="sa-skip" href="#main-title">
         Skip to content
       </a>
@@ -109,7 +110,7 @@ export function Studio({ showcase = false }: { showcase?: boolean }) {
           <p className="sa-kicker">
             <span /> Independent Islamic technology
           </p>
-          <h1 id="main-title">
+          <h1 id="main-title" tabIndex={-1}>
             {showcase ? "Designed with intention." : "Faith. Time. Precision."}
           </h1>
           <p className="sa-lead">
@@ -300,10 +301,11 @@ export function Studio({ showcase = false }: { showcase?: boolean }) {
         </div>
       </section>
       <ContentPreviews />
+      <FeaturePreviews />
       <section className="sa-wrap sa-section" aria-labelledby="identity-title">
         <div className="sa-section-head">
           <div>
-            <p className="sa-kicker">04 / Identity &amp; motion</p>
+            <p className="sa-kicker">05 / Identity &amp; motion</p>
             <h2 id="identity-title">Quiet by design.</h2>
           </div>
           <p>

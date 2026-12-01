@@ -42,7 +42,10 @@ export function useDesignMotion(
         syncTouch: false,
         duration: 0.8,
       });
+      root.current.dataset.motionReady = "true";
+      const element = root.current;
       dispose = () => {
+        delete element.dataset.motionReady;
         lenis.destroy();
         context.revert();
       };

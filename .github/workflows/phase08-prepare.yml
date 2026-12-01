@@ -21,16 +21,15 @@ jobs:
       - name: Resolve and record exact versions
         run: |
           set -eu
-          pnpm add --save-exact -D postcss@8.5.34
-          pnpm pkg set pnpm.overrides.postcss=8.5.34
-          pnpm install --lockfile-only
+          pnpm add --save-exact -D axe-core@4.14.1
           pnpm install --frozen-lockfile
           pnpm format
+          node scripts/design/license-evidence.mjs
           mkdir -p public/licenses
           cp node_modules/@fontsource-variable/manrope/LICENSE public/licenses/manrope.txt
           cp node_modules/@fontsource-variable/noto-sans-arabic/LICENSE public/licenses/noto-sans-arabic.txt
           cp node_modules/lottie-web/LICENSE.md public/licenses/lottie-web.txt
-          git add -N public/licenses
+          git add -N public/licenses docs/phase-08-license-evidence.json
           echo SA_PHASE08_PATCH_BEGIN
           git -c core.quotePath=false diff --no-color --no-ext-diff
           echo SA_PHASE08_PATCH_END

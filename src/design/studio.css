@@ -491,3 +491,24 @@
 .sa-shell input:disabled {
   cursor: not-allowed;
 }
+
+.sa-field { display: grid; gap: 6px; }
+.sa-switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; background: var(--sa-panel); color: var(--sa-text); border: 1px solid var(--sa-control-border); border-radius: 14px; padding: 8px 12px; cursor: pointer; text-align: start; }
+.sa-switch-track { display: flex; align-items: center; flex: 0 0 42px; height: 24px; padding: 3px; border-radius: 20px; background: var(--sa-secondary); }
+.sa-switch-track::before { content: ""; width: 18px; height: 18px; border-radius: 50%; background: var(--sa-panel); }
+.sa-switch[aria-checked="true"] .sa-switch-track { justify-content: flex-end; background: var(--sa-action); }
+.sa-switch[aria-checked="true"] .sa-switch-track::before { background: var(--sa-action-text); }
+.sa-dialog { position: fixed; inset: 0; margin: auto; width: min(440px, calc(100% - 32px)); max-height: 85vh; overflow: auto; background: var(--sa-panel); color: var(--sa-text); border: 1px solid var(--sa-control-border); border-radius: var(--sa-radius); padding: 24px; }
+.sa-dialog::backdrop { background: #071f1bbf; }
+.sa-candidates { display: grid; gap: 8px; margin-top: 16px; }
+.sa-month-grid { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 4px; text-align: center; }
+.sa-day { background: var(--sa-bg); border: 1px solid var(--sa-line); border-radius: 8px; padding-block: 8px; font-variant-numeric: tabular-nums; }
+.sa-code { white-space: pre-wrap; overflow-wrap: anywhere; padding: 16px; background: #102d29; color: #f7f6f0; border-radius: 12px; font-size: .8rem; }
+.sa-compass-preview { width: min(100%, 256px); height: auto; }
+.sa-shell input:not([type="range"]), .sa-shell select, .sa-button-subtle { border-color: var(--sa-control-border); }
+.sa-shell .sa-hero-panel .sa-button-subtle { border-color: #81a99a; }
+.sa-shell[data-motion="on"] .sa-button:not(:disabled), .sa-shell[data-motion="on"] .sa-switch { transition: transform .18s ease, box-shadow .18s ease; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+ .sa-shell[data-motion="on"] .sa-button:not(:disabled):hover { transform: translateY(-2px); box-shadow: 0 4px 12px #102d2926; }
+}
+.sa-shell[data-motion="off"] * { transition: none !important; animation: none !important; }

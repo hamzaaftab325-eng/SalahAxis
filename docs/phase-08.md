@@ -63,3 +63,17 @@ prayer-settings heading no longer uses the card footer's auto top margin.
 Final Phase 08 closure still requires the complete planned component set,
 keyboard/contrast and actual motion verification, dependency review and
 visual acceptance. Phase 09 owns working feature pages.
+
+## Consolidated Phase 08 completion candidate
+
+Added shared preview cards, form fields, switches and links; keyboard-native
+location dialog; Gregorian grid, Ramadan, conversion, static Qibla, preference
+and developer code specimens; names/audio previews; button microinteractions;
+focus and control border tokens. No real data or device-heading simulation
+is invented. Native JSON routes remain unchanged. Tests exercise actual
+Lottie start/stop, GSAP/Lenis lifecycle readiness, reduced-motion changes,
+keyboard navigation, both themes and automated accessibility checks.
+The preparation workflow records exact installed design dependency licenses,
+retains upstream notices and formats the complete candidate. Acceptance
+requires the exact final revision to pass all gates and visual review;
+formal name clearance and public religious content are separate.

@@ -19,6 +19,7 @@
   --sa-panel: var(--sa-surface);
   --sa-secondary: var(--sa-muted);
   --sa-line: var(--sa-border);
+  --sa-control-border: #71867e;
   --sa-action: var(--sa-emerald);
   --sa-action-text: #fff;
   --sa-ring: var(--sa-focus);
@@ -30,6 +31,7 @@
   --sa-panel: #1c3034;
   --sa-secondary: #c0d4cb;
   --sa-line: #47625d;
+  --sa-control-border: #8ca79e;
   --sa-action: #b0d9c8;
   --sa-action-text: #102d29;
   --sa-ring: #d9bb85;

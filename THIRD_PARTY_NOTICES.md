@@ -78,3 +78,13 @@ Research converted full decoded PCM to MP3 without trimming. See the pinned
 [source review](docs/phase-06-sources.md). Neither declared license nor green
 structural tests constitute qualified religious review or proof of upstream
 rights. Public release remains gated. No FFmpeg runtime dependency.
+
+## Phase 08 design dependencies
+
+The original SVG identity and locally authored Lottie JSON are SalahAxis
+artwork. Manrope and Noto Sans Arabic use OFL; GSAP uses its own standard
+license, not MIT. Lenis, Lottie and Tailwind retain their upstream licenses.
+Exact installed package declarations and available notice files are captured
+by scripts/design/license-evidence.mjs. Review that evidence before release;
+do not imply that free use eliminates license obligations. Axe is a test-only
+accessibility tool, not a public application dependency.
