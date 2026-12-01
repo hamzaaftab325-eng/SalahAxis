@@ -10,7 +10,12 @@ import {
 import { PRAYER_VERSION } from "../engines/prayer";
 import { ASTRONOMY_VERSION } from "../engines/astronomy";
 import { loadApiGeography } from "./geography";
-import { calendarDates, nextPrayer, parseAsOf, adjacentDates } from "./prayer-period";
+import {
+  calendarDates,
+  nextPrayer,
+  parseAsOf,
+  adjacentDates,
+} from "./prayer-period";
 import {
   ApiInputError,
   parseDailyRequest,
@@ -131,7 +136,9 @@ async function prayerResponse(
     if (operation.kind === "next") {
       const date = dates[0]!;
       const instant = asOf!;
-      const local = new CivilTimeZone(location.timeZone, rules).localize(instant);
+      const local = new CivilTimeZone(location.timeZone, rules).localize(
+        instant,
+      );
       if (
         date.year !== local.wall.year ||
         date.month !== local.wall.month ||
@@ -139,7 +146,10 @@ async function prayerResponse(
       )
         throw new ApiInputError("at must belong to the requested local date");
       const result = nextPrayer(adjacentDates(date).map(calculate), instant);
-      return json({ ...result, metadata }, result.status === "calculated" ? 200 : 422);
+      return json(
+        { ...result, metadata },
+        result.status === "calculated" ? 200 : 422,
+      );
     }
     if (operation.kind === "calendar") {
       const started = performance.now();

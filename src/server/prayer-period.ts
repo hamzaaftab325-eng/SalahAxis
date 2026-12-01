@@ -88,7 +88,10 @@ export function nextPrayer(schedules: Schedule[], asOf: number) {
   candidates.sort((a, b) => a.event.epochMs - b.event.epochMs);
   const first = candidates[0];
   if (!first)
-    return { status: "unavailable" as const, reason: "no-next-prayer-in-window" };
+    return {
+      status: "unavailable" as const,
+      reason: "no-next-prayer-in-window",
+    };
   if (candidates[1]?.event.epochMs === first.event.epochMs)
     return { status: "unavailable" as const, reason: "ambiguous-next-prayer" };
   return {

@@ -44,7 +44,10 @@ describe("Phase 07 prayer periods", () => {
       ),
     );
     const today = schedules[1]!;
-    if (today.status !== "calculated" || today.timings.Isha.status !== "calculated")
+    if (
+      today.status !== "calculated" ||
+      today.timings.Isha.status !== "calculated"
+    )
       throw new Error("Missing Isha");
     const result = nextPrayer(schedules, today.timings.Isha.epochMs);
     expect(result).toMatchObject({
