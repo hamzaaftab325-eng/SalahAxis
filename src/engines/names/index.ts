@@ -50,7 +50,10 @@ export class NamesDataset {
     private readonly names: readonly NameRecord[],
   ) {}
 
-  static async open(bytes: Uint8Array, metadata: NameSource): Promise<NamesDataset> {
+  static async open(
+    bytes: Uint8Array,
+    metadata: NameSource,
+  ): Promise<NamesDataset> {
     const source = validSource(metadata);
     if (bytes.length < 1 || bytes.length > 256 * 1024)
       throw new RangeError("Names dataset size out of bounds");
@@ -61,7 +64,9 @@ export class NamesDataset {
       (b) => b.toString(16).padStart(2, "0"),
     ).join("");
     if (hash !== source.sha256) throw new Error("Names checksum mismatch");
-    const value: unknown = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(copy));
+    const value: unknown = JSON.parse(
+      new TextDecoder("utf-8", { fatal: true }).decode(copy),
+    );
     if (!Array.isArray(value) || value.length !== 99)
       throw new RangeError("Expected 99 numbered records");
     const names: NameRecord[] = [];
@@ -73,17 +78,25 @@ export class NamesDataset {
       if (row.number !== names.length + 1)
         throw new RangeError("Invalid names numbering");
       const arabic = checkedText(row.arabic, 120);
-      if (!/\p{Script=Arabic}/u.test(arabic) || !/^[\p{Script=Arabic}\p{M} ]+$/u.test(arabic))
+      if (
+        !/\p{Script=Arabic}/u.test(arabic) ||
+        !/^[\p{Script=Arabic}\p{M} ]+$/u.test(arabic)
+      )
         throw new RangeError("Invalid Arabic label");
-      const key = arabic.normalize("NFD").replace(/\p{M}/gu, "").replace(/ +/g, " ");
+      const key = arabic
+        .normalize("NFD")
+        .replace(/\p{M}/gu, "")
+        .replace(/ +/g, " ");
       if (seen.has(key)) throw new RangeError("Duplicate Arabic label");
       seen.add(key);
-      names.push(Object.freeze({
-        number: names.length + 1,
-        arabic,
-        transliteration: checkedText(row.transliteration, 120),
-        meaningEn: checkedText(row.meaningEn, 512),
-      }));
+      names.push(
+        Object.freeze({
+          number: names.length + 1,
+          arabic,
+          transliteration: checkedText(row.transliteration, 120),
+          meaningEn: checkedText(row.meaningEn, 512),
+        }),
+      );
     }
     return new NamesDataset(source, Object.freeze(names));
   }
@@ -105,7 +118,11 @@ export class NamesEngine {
 
   all(): NameResult<readonly NameRecord[]> {
     return this.dataset
-      ? { status: "available", data: this.dataset.all(), source: this.dataset.source }
+      ? {
+          status: "available",
+          data: this.dataset.all(),
+          source: this.dataset.source,
+        }
       : { status: "unavailable", reason: "missing-approved-source" };
   }
 
@@ -113,7 +130,11 @@ export class NamesEngine {
     if (!Number.isSafeInteger(number) || number < 1 || number > 99)
       throw new RangeError("Name number must be an integer 1–99");
     return this.dataset
-      ? { status: "available", data: this.dataset.byNumber(number), source: this.dataset.source }
+      ? {
+          status: "available",
+          data: this.dataset.byNumber(number),
+          source: this.dataset.source,
+        }
       : { status: "unavailable", reason: "missing-approved-source" };
   }
 }
