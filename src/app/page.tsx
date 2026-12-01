@@ -1,6 +1,6 @@
-import { Studio } from "@/design/studio";
-import "@/design/studio.css";
+import { Home } from "@/home/home";
+import "@/home/home.css";
 
-export default function Home() {
-  return <Studio />;
+export default function HomePage() {
+  return <Home />;
 }
