@@ -27,5 +27,4 @@ describe("polar physical events", () => {
     expect(r.raw.Fajr.status).toBe("unavailable");
     expect(r.raw.Isha.status).toBe("unavailable");
   });
-
 });
