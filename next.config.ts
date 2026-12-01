@@ -4,7 +4,7 @@ const config: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   outputFileTracingIncludes: {
-    "/api/health": ["./generated/geography/**/*"],
+    "/api/health": ["./generated/geography/**/*", "./generated/calendar/**/*"],
   },
 };
 export default config;

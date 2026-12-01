@@ -13,7 +13,7 @@ async function walk(dir) {
   return result;
 }
 const root = resolve(".");
-const data = await walk("generated/geography");
+const data = [...(await walk("generated/geography")), ...(await walk("generated/calendar"))];
 const healthTrace = resolve(".next/server/app/api/health/route.js.nft.json");
 const trace = JSON.parse(await readFile(healthTrace, "utf8"));
 const traced = new Set(
@@ -22,7 +22,7 @@ const traced = new Set(
 for (const file of data)
   assert.ok(
     traced.has(file),
-    "Missing traced geographic file: " + relative(root, file),
+    "Missing traced data file: " + relative(root, file),
   );
 let traceBytes = 0;
 for (const file of traced) traceBytes += (await stat(file)).size;

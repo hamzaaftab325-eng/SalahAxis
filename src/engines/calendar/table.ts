@@ -6,7 +6,7 @@ import {
   mathematicalHijriMonthLength,
 } from "./mathematical";
 
-export const CALENDAR_VERSION = "0.5.0-candidate.1";
+export const CALENDAR_VERSION = "0.5.0";
 export const DAY_MS = 86400000;
 export type TableMethod = Exclude<CalendarMethod, "MATHEMATICAL">;
 type Month = { year: number; month: number; start: string; length: number };
