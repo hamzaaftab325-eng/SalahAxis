@@ -50,6 +50,15 @@ const shapes: Record<string, ReactNode> = {
     </>
   ),
   layers: <path d="m12 2 10 6-10 6L2 8l10-6ZM2 12l10 6 10-6M2 16l10 6 10-6" />,
+  chevron: <path d="m6 9 6 6 6-6" />,
+  search: <><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></>,
+  home: <><path d="m3 10 9-7 9 7v11h-6v-7H9v7H3Z" /></>,
+  grid: <><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></>,
+  play: <path d="m7 4 14 8-14 8Z" fill="currentColor" stroke="none" />,
+  bolt: <path d="m13 2-9 12h7l-1 8 10-12h-7Z" />,
+  settings: <><circle cx="12" cy="12" r="3" /><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2" /><circle cx="12" cy="12" r="8" /></>,
+  cloudsun: <><path d="M5 9a5 5 0 0 1 9-4M4 3l1 2M11 1v2M2 9H1M16 2l-1 2M6 20h13a4 4 0 0 0 0-8 6 6 0 0 0-11-1 4.5 4.5 0 0 0-2 9Z" /></>,
+  sunset: <><path d="M2 19h20M7 16a5 5 0 0 1 10 0M12 2v7m-3-3 3 3 3-3M3 10l2 2m14 0 2-2" /></>,
   arrow: <path d="M4 12h15m-6-6 6 6-6 6" />,
   menu: <path d="M4 6h16M4 12h16M4 18h16" />,
   locate: (

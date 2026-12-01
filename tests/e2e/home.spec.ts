@@ -6,12 +6,17 @@ test("homepage renders the selected responsive layout and actual native prayer t
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await expect(
-    page.getByRole("heading", { name: /Faith\. Time\.\s*Precision\./ }),
+    page.getByRole("heading", { name: /The rhythm\s*of your day\./ }),
   ).toBeVisible();
   await expect(page.locator(".home-hero-art img")).toHaveJSProperty(
     "complete",
     true,
   );
+  await expect(page.locator(".home-hero-art img")).toHaveJSProperty(
+    "naturalWidth",
+    1648,
+  );
+  await expect(page.locator(".home-essential .home-tool")).toHaveCount(5);
   await expect(page.locator(".home-time").first().locator("strong")).toHaveText(
     /\d{2}:\d{2} (AM|PM)/,
     { timeout: 20000 },
@@ -73,4 +78,23 @@ test("API viewer preserves native JSON and rejects external or credential-bearin
   await expect(
     page.getByRole("button", { name: "Send request" }),
   ).toBeDisabled();
+});
+
+test("premium homepage search, location picker and mobile navigation remain usable", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 1440, height: 960 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Search SalahAxis" }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.getByLabel("Search tools and resources").fill("Qibla");
+  await expect(page.getByRole("dialog").getByRole("link", { name: "Qibla Finder" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("button", { name: "Search SalahAxis" })).toBeFocused();
+  await page.getByLabel("Change location").click();
+  await expect(page.getByLabel("Country code")).toBeVisible();
+  await page.getByLabel("Change location").click();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.getByRole("navigation", { name: "Mobile shortcuts" })).toBeVisible();
+  await page.getByRole("navigation", { name: "Mobile shortcuts" }).getByRole("link", { name: "Tools" }).click();
+  await expect(page).toHaveURL(/#tools$/);
 });

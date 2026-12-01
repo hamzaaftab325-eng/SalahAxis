@@ -133,6 +133,9 @@ export function Home() {
   const [dark, setDark] = useState(false),
     [motion, setMotion] = useState(true),
     [menu, setMenu] = useState(false);
+  const searchDialog = useRef<HTMLDialogElement>(null);
+  const searchOpener = useRef<HTMLButtonElement>(null);
+  const [search, setSearch] = useState("");
   const [location, setLocation] = useState<Location>(initial),
     [method, setMethod] = useState("1"),
     [school, setSchool] = useState("1");
@@ -192,7 +195,7 @@ export function Home() {
             fill
             priority
             unoptimized
-            sizes="(max-width: 720px) 100vw, 65vw"
+            sizes="(max-width: 780px) 100vw, 70vw"
           />
         </div>
         <header className="home-nav home-wrap">
@@ -230,20 +233,45 @@ export function Home() {
             <a href="#prayer-times" onClick={() => setMenu(false)}>
               Prayer times
             </a>
-            <a href="#calendar" onClick={() => setMenu(false)}>
-              Calendar
-            </a>
+            <details className="home-nav-dropdown">
+              <summary>Calendar <Icon name="chevron" /></summary>
+              <div>
+                <a href="#calendar" onClick={() => setMenu(false)}>Islamic calendar</a>
+                <Link href="/design-system#calendar-preview">Ramadan schedules</Link>
+                <Link href="/design-system#converter-preview">Hijri converter</Link>
+              </div>
+            </details>
             <a href="#qibla" onClick={() => setMenu(false)}>
               Qibla
             </a>
-            <a href="#tools" onClick={() => setMenu(false)}>
-              Islamic tools
-            </a>
-            <a href="#developers" onClick={() => setMenu(false)}>
-              Developers
-            </a>
+            <details className="home-nav-dropdown">
+              <summary>Islamic tools <Icon name="chevron" /></summary>
+              <div>
+                {tools.map((tool) => (
+                  <Link href={tool.href} key={tool.name} onClick={() => setMenu(false)}>{tool.name}</Link>
+                ))}
+              </div>
+            </details>
+            <details className="home-nav-dropdown">
+              <summary>Developers <Icon name="chevron" /></summary>
+              <div>
+                <Link href="/api-viewer">API viewer</Link>
+                <Link href="/status">Service status</Link>
+                <Link href="/data-notices">Data and licenses</Link>
+              </div>
+            </details>
+            <a href="#about" onClick={() => setMenu(false)}>About</a>
           </nav>
           <div className="home-nav-actions">
+            <button
+              ref={searchOpener}
+              type="button"
+              className="home-icon-button home-search-toggle"
+              aria-label="Search SalahAxis"
+              onClick={() => searchDialog.current?.showModal()}
+            >
+              <Icon name="search" />
+            </button>
             <button
               type="button"
               className="home-icon-button"
@@ -258,31 +286,51 @@ export function Home() {
             </a>
           </div>
         </header>
+        <dialog
+          className="home-search-dialog"
+          ref={searchDialog}
+          aria-labelledby="home-search-title"
+          onClose={() => searchOpener.current?.focus()}
+        >
+          <div className="home-search-heading">
+            <h2 id="home-search-title">Find a tool</h2>
+            <button type="button" className="home-button home-outline" onClick={() => searchDialog.current?.close()}>Close</button>
+          </div>
+          <label htmlFor="home-search">Search tools and resources</label>
+          <input id="home-search" type="search" value={search} onChange={(event) => setSearch(event.target.value)} />
+          <div className="home-search-results">
+            {[...tools, { name: "API viewer", href: "/api-viewer", text: "Developer requests", icon: "code" }].filter((tool) => (tool.name + " " + tool.text).toLowerCase().includes(search.toLowerCase())).map((tool) => (
+              <Link key={tool.name} href={tool.href} onClick={() => searchDialog.current?.close()}><Icon name={tool.icon} /> {tool.name} <Icon name="arrow" /></Link>
+            ))}
+            {![...tools, { name: "API viewer", text: "Developer requests" }].some((tool) => (tool.name + " " + tool.text).toLowerCase().includes(search.toLowerCase())) && <p role="status">No matching tool.</p>}
+          </div>
+        </dialog>
         <div className="home-hero-inner home-wrap">
           <div className="home-hero-copy">
             <p className="home-eyebrow" data-hero-reveal>
               Independent Islamic technology
             </p>
             <h1 id="home-title" tabIndex={-1} data-hero-reveal>
-              Faith. Time.
+              The rhythm
               <br />
-              <em>Precision.</em>
+              <em>of your day.</em>
             </h1>
+            <div className="home-reflection" data-hero-reveal>
+              <p lang="ar" dir="rtl">إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَوْقُوتًا</p>
+              <p>Prayer has appointed times. <span>— Qur’an 4:103, paraphrase</span></p>
+            </div>
             <p className="home-intro" data-hero-reveal>
               Accurate prayer times, Qibla direction, Islamic calendars and
               essential tools — built on an independent calculation engine with
               transparency at every step.
             </p>
             <div className="home-actions" data-hero-reveal>
-              <a className="home-button home-gold" href="#tools">
-                Explore tools <Icon name="arrow" />
-              </a>
-              <Link
-                className="home-button home-hero-outline"
-                href="/api-viewer"
-              >
-                View API <Icon name="code" />
+              <Link className="home-button home-gold" href="/api-viewer">
+                <Icon name="code" /> Explore the API <Icon name="arrow" />
               </Link>
+              <a className="home-button home-hero-outline" href="#tools">
+                <Icon name="play" /> Explore tools
+              </a>
             </div>
             <div className="home-values" data-hero-reveal>
               <span>
@@ -298,7 +346,7 @@ export function Home() {
                 &amp; verifiable
               </span>
               <span>
-                <Icon name="clock" />
+                <Icon name="bolt" />
                 Built for
                 <br />
                 every day
@@ -318,6 +366,38 @@ export function Home() {
           setSchool={setSchool}
         />
       </div>
+      <section
+        className="home-wrap home-tool-section home-essential"
+        id="tools"
+        aria-labelledby="tool-title"
+        data-home-reveal
+      >
+        <div className="home-section-heading">
+          <p className="home-eyebrow">Explore</p>
+          <h2 id="tool-title">
+            Essential <em>Islamic Tools.</em>
+          </h2>
+          <p>A complete set of thoughtfully designed tools for your daily Islamic life.</p>
+        </div>
+        <div className="home-tools">
+          {tools.slice(1).map((tool) => (
+            <Link href={tool.href} className="home-tool" key={tool.name}>
+              <div className="home-tool-icon">
+                {tool.icon === "book" ? (
+                  <span lang="ar" dir="rtl" aria-hidden="true" className="home-name-glyph">الله</span>
+                ) : (
+                  <Image src={"/home/icon-" + tool.icon + ".svg"} alt="" width={52} height={52} unoptimized />
+                )}
+              </div>
+              <h3>{tool.name}</h3>
+              <p>{tool.text}</p>
+              <span className="home-tool-arrow">
+                <Icon name="arrow" />
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
       <div className="home-wrap home-feature-grid" data-home-reveal>
         <section
           className="home-feature home-feature-dark home-qibla"
@@ -346,7 +426,7 @@ export function Home() {
             )}
           </div>
           <Image
-            src="/home/qibla-art.webp"
+            src="/home/qibla-art.svg"
             alt=""
             width={208}
             height={136}
@@ -363,7 +443,7 @@ export function Home() {
             </a>
           </div>
           <Image
-            src="/home/solar-art.webp"
+            src="/home/solar-art.svg"
             alt=""
             width={209}
             height={136}
@@ -468,38 +548,10 @@ export function Home() {
           </div>
         </section>
       </div>
-      <section
-        className="home-wrap home-tool-section"
-        id="tools"
-        aria-labelledby="tool-title"
-        data-home-reveal
-      >
-        <div className="home-section-heading">
-          <p className="home-eyebrow">A complete Islamic platform</p>
-          <h2 id="tool-title">
-            Powerful <em>Islamic Tools.</em>
-          </h2>
-          <p>Thoughtfully designed essentials for your daily Islamic life.</p>
-        </div>
-        <div className="home-tools">
-          {tools.map((tool) => (
-            <Link href={tool.href} className="home-tool" key={tool.name}>
-              <div className="home-tool-icon">
-                <Icon name={tool.icon} />
-              </div>
-              <h3>{tool.name}</h3>
-              <p>{tool.text}</p>
-              <span className="home-tool-arrow">
-                <Icon name="arrow" />
-              </span>
-            </Link>
-          ))}
-        </div>
-      </section>
-      <section className="home-wrap home-trust-wrap" data-home-reveal>
+      <section className="home-wrap home-trust-wrap" id="about" data-home-reveal>
         <div className="home-trust">
           <Image
-            src="/home/trust-art.webp"
+            src="/home/trust-art.svg"
             alt=""
             fill
             unoptimized
@@ -582,6 +634,12 @@ export function Home() {
           <span>Independent Islamic technology</span>
         </div>
       </footer>
+      <nav className="home-bottom-nav" aria-label="Mobile shortcuts">
+        <Link href="/" aria-current="page"><Icon name="home" /><span>Home</span></Link>
+        <a href="#prayer-times"><Icon name="clock" /><span>Prayer times</span></a>
+        <a href="#qibla"><Icon name="compass" /><span>Qibla</span></a>
+        <a href="#tools"><Icon name="grid" /><span>Tools</span></a>
+      </nav>
     </main>
   );
 }

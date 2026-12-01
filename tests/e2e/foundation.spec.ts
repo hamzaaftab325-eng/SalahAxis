@@ -6,7 +6,7 @@ test("foundation displays calendar guidance without fake timings", async ({
 }) => {
   await page.goto("/");
   await expect(
-    page.getByRole("heading", { name: /Faith\. Time\.\s*Precision\./ }),
+    page.getByRole("heading", { name: /The rhythm\s*of your day\./ }),
   ).toBeVisible();
   await expect(
     page.getByRole("heading", {

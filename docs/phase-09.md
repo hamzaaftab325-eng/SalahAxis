@@ -29,3 +29,24 @@ The old design-system route remains. No claim of 100% Phase 09 completion.
 Acceptance: exact formatting, lint/typecheck, native regression suite,
 responsive homepage, live calculation and API viewer tests, visual review
 and production authorization. The existing content/provider gates remain.
+
+## Reference-led visual rebuild
+
+The owner rejected the first visual rendition and explicitly requested a
+closer recreation of the approved "The rhythm of your day" desktop/mobile
+reference. The candidate replaces the 30 KB screenshot crop with an original
+1648 × 927 WebP architectural illustration (345860 bytes, SHA-256
+4936ac1049fa0e3eb7da485ba020c505c7de3a99f980dca8ddb31fb946e1ec12).
+The scene is generated artwork, not documentary photography. Compass,
+landscape, sunset and medallion artwork are original scalable SVGs. The
+Qur'an 4:103 excerpt follows the approved design and its English line is
+explicitly an original paraphrase, not a sourced translation dataset.
+Rebuilt the glass dashboard, gold-lit countdown ring, location popover,
+prayer tiles, landscape, compact essential tools row, navigation menus,
+search dialog, mobile bottom navigation and trust band. Real native
+calculation data and source/authority notices remain intact. Search only
+navigates existing public tools. No new font dependency, third-party
+geocoder or data release. The mobile layout prioritizes legibility at 320
+pixels instead of forcing five narrow prayer tiles. The prior homepage
+screenshots are not acceptance evidence for this revision. Require new
+desktop/mobile screenshots and owner visual acceptance before promotion.
