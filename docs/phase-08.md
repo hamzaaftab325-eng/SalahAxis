@@ -52,3 +52,14 @@ unit and API regression checks, production build, browser checks at
 motion, contrast assessment and visual review, exact dependency licensing
 and owner acceptance. No production promotion without validated exact
 revision and authorization. Keep previous data evidence and backend gates.
+
+## Content component preview follow-up
+
+The owner requested useful previews instead of the two passive review-pending
+cards. The design-system candidate adds interactive names layout and audio
+controls without serving an unapproved translation or recording. The design
+specimens are explicitly labelled; neither endpoint gate changes. The
+prayer-settings heading no longer uses the card footer's auto top margin.
+Final Phase 08 closure still requires the complete planned component set,
+keyboard/contrast and actual motion verification, dependency review and
+visual acceptance. Phase 09 owns working feature pages.

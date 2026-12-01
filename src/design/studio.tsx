@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import Image from "next/image";
 import { Orbit, useDesignMotion } from "./motion";
+import { ContentPreviews } from "./content-previews";
 import { CalendarNotice } from "@/components/calendar-notice";
 
 const tools = [
@@ -31,17 +32,16 @@ const tools = [
   },
   {
     title: "Asma al-Husna",
-    detail: "A thoughtful reading experience. Public content awaits review.",
-    label: "Review pending",
-    href: null,
+    detail: "Explore the reading experience and Arabic typography.",
+    label: "Design preview",
+    href: "#names-preview",
     symbol: "04",
   },
   {
     title: "Adhan",
-    detail:
-      "User-controlled audio playback. Recording approval remains pending.",
-    label: "Review pending",
-    href: null,
+    detail: "Explore the audio player and listening preferences.",
+    label: "Design preview",
+    href: "#adhan-preview",
     symbol: "05",
   },
   {
@@ -196,7 +196,7 @@ export function Studio({ showcase = false }: { showcase?: boolean }) {
         </div>
         <div className="sa-lab-grid">
           <article className="sa-card" dir={rtl ? "rtl" : "ltr"}>
-            <div className="sa-card-footer">
+            <div className="sa-card-heading">
               <h3>{rtl ? "إعدادات الصلاة" : "Prayer settings"}</h3>
               <button
                 type="button"
@@ -299,10 +299,11 @@ export function Studio({ showcase = false }: { showcase?: boolean }) {
           </article>
         </div>
       </section>
+      <ContentPreviews />
       <section className="sa-wrap sa-section" aria-labelledby="identity-title">
         <div className="sa-section-head">
           <div>
-            <p className="sa-kicker">03 / Identity &amp; motion</p>
+            <p className="sa-kicker">04 / Identity &amp; motion</p>
             <h2 id="identity-title">Quiet by design.</h2>
           </div>
           <p>

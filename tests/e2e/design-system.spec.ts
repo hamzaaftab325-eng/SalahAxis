@@ -81,3 +81,26 @@ test("header uses the approved light and dark brand variants", async ({
     expect(await response.text()).toContain("<svg");
   }
 });
+
+test("Islamic content cards open honest interactive design previews", async ({
+  page,
+}) => {
+  await page.goto("/design-system");
+  await page.getByRole("link", { name: "Open Asma al-Husna" }).click();
+  await expect(page).toHaveURL(/#names-preview$/);
+  const names = page.locator("#names-preview");
+  await expect(names.getByText("Entry 1 of 99")).toBeVisible();
+  await names.getByRole("button", { name: "Next entry" }).click();
+  await expect(names.getByText("Entry 2 of 99")).toBeVisible();
+  await names.getByRole("button", { name: "Hide meaning field" }).click();
+  await expect(
+    names.getByText("Transliteration and English meaning"),
+  ).toHaveCount(0);
+  await page.getByRole("link", { name: "Open Adhan" }).click();
+  await expect(page).toHaveURL(/#adhan-preview$/);
+  const audio = page.locator("#adhan-preview");
+  await expect(audio.getByRole("button", { name: "Play Adhan" })).toBeDisabled();
+  await audio.getByRole("button", { name: "Mute preview" }).click();
+  await expect(audio.getByRole("slider")).toBeDisabled();
+  await expect(audio.getByText("Preview volume: 0%")).toBeVisible();
+});
