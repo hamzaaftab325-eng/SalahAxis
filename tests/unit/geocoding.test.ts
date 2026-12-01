@@ -50,10 +50,11 @@ describe("Hybrid geocoding (synthetic provider responses only)", () => {
     const url = new URL(String(fetcher.mock.calls[0]![0]));
     expect(url.origin).toBe("https://api.geoapify.com");
     expect(url.searchParams.get("text")).toBe("Example Street");
-    expect(url.searchParams.get("apiKey")).toBe(key);
+    expect(url.searchParams.has("apiKey")).toBe(false);
     expect(fetcher.mock.calls[0]![1]).toMatchObject({
       redirect: "error",
       cache: "no-store",
+      headers: { Accept: "application/json", "x-api-key": key },
     });
     expect(selectAddress(results).coordinates).toEqual({
       latitude: 24.86,

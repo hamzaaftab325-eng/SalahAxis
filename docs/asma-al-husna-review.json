@@ -1,0 +1,14 @@
+{
+  "status": "review-pending",
+  "version": "salahaxis-names-draft-1",
+  "records": 99,
+  "sha256": "bb36813cd9f1cf9c9da0abddd85cf508c96bd07215660b26846dde59a8364e47",
+  "sourceNote": "Common traditional enumeration with independently drafted English glosses; not the NumroQ snapshot. Unvocalized Arabic. The owner has the exact JSON for qualified review. No unapproved religious payload is committed, shipped or served.",
+  "comparisonReferences": [
+    "https://www.islamic-relief.org.uk/resources/knowledge-base/99-names-of-allah/",
+    "https://numroq.com/reference/99-names-of-allah"
+  ],
+  "approval": "pending",
+  "publicRelease": false,
+  "validation": "99 records, sequential numbering, exact fields, NFC, bounded text, no control/format characters, unique Arabic labels, matching checksum independently checked. Not qualified religious or legal certification."
+}

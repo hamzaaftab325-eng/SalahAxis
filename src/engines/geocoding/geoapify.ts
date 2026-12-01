@@ -12,8 +12,7 @@ export async function geoapify(
   url.searchParams.set("text", address);
   url.searchParams.set("format", "json");
   url.searchParams.set("limit", "5");
-  url.searchParams.set("apiKey", key);
-  const payload = await requestProvider(url, fetcher);
+  const payload = await requestProvider(url, fetcher, { "x-api-key": key });
   if (!Array.isArray(payload.results) || payload.results.length > 5)
     throw new GeocodeError(502, "invalid-provider-response");
   return payload.results.map((value) => {

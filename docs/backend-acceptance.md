@@ -118,3 +118,21 @@ additional calendars, unapproved content, extended aliases and street data,
 distributed controls and capacity, exhaustive edge coverage and qualified
 review remain outstanding or deferred as stated above. Physical compass
 acceptance belongs to frontend development. No approved content gate is waived.
+
+## Developer-owned geocoding validation and names review
+
+Owner supplied a GitHub Actions test secret, not a production shared key.
+The Geoapify adapter now uses the documented x-api-key authentication scheme;
+provider body reads receive the timeout signal. The isolated workflow runs
+only with the supplied test secret on the existing validation branch, using
+five public-address discovery fixtures and eight address prayer operations.
+No production provider gate is lifted by this workflow. Review Geoapify
+terms, data-source attribution, privacy and developer-owned key use before
+production activation. References: https://www.geoapify.com/terms-and-conditions/
+and https://www.geoapify.com/geoapify-openapi-specifications-ai-coding-tools/.
+
+The owner has a 99-record independently drafted JSON review file. Its exact
+checksum, provenance limitations and review state are recorded in
+asma-al-husna-review.json; the unapproved payload is not shipped. Approval
+requires verification of all Arabic names, transliteration, meanings and
+source-specific rights. Structural checks do not replace this approval.

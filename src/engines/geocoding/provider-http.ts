@@ -19,7 +19,11 @@ export function safeText(value: unknown, key: string, max = 512): string {
   return value;
 }
 
-export async function requestProvider(url: URL, fetcher: Fetcher) {
+export async function requestProvider(
+  url: URL,
+  fetcher: Fetcher,
+  extraHeaders: Record<string, string> = {},
+) {
   const signal = AbortSignal.timeout(5000);
   try {
     const response = await fetcher(url, {
@@ -27,7 +31,7 @@ export async function requestProvider(url: URL, fetcher: Fetcher) {
       cache: "no-store",
       redirect: "error",
       signal,
-      headers: { Accept: "application/json" },
+      headers: { Accept: "application/json", ...extraHeaders },
     });
     if (!response.ok) {
       void response.body?.cancel().catch(() => {});
@@ -37,7 +41,7 @@ export async function requestProvider(url: URL, fetcher: Fetcher) {
         throw new GeocodeError(403, "geocoding-credentials-rejected");
       throw new GeocodeError(502, "geocoding-provider-unavailable");
     }
-    return record(await boundedJson(response.body, 128 * 1024));
+    return record(await boundedJson(response.body, 128 * 1024, 502, signal));
   } catch (error) {
     if (signal.aborted) throw new GeocodeError(504, "geocoding-timeout");
     if (error instanceof GeocodeError) throw error;
