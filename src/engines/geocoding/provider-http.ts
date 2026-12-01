@@ -19,7 +19,6 @@ export function safeText(value: unknown, key: string, max = 512): string {
   return value;
 }
 
-
 export async function requestProvider(url: URL, fetcher: Fetcher) {
   const signal = AbortSignal.timeout(5000);
   try {

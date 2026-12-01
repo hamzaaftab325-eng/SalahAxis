@@ -34,7 +34,8 @@ export async function here(
       formatted: safeText(record(item.address).label, key),
       precision: type,
       confidence: score,
-      matchType: item.houseNumberType === "PA" ? "point-address" : "query-score",
+      matchType:
+        item.houseNumberType === "PA" ? "point-address" : "query-score",
       attribution: "HERE",
       source: "HERE Geocoding and Search",
     };

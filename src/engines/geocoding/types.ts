@@ -5,7 +5,10 @@ export type Provider = "geoapify" | "here" | "google" | "offline";
 export const providerAttribution = {
   geoapify: { name: "Geoapify", url: "https://www.geoapify.com/" },
   here: { name: "HERE", url: "https://legal.here.com/" },
-  google: { name: "Google Maps", url: "https://developers.google.com/maps/documentation/geocoding/policies" },
+  google: {
+    name: "Google Maps",
+    url: "https://developers.google.com/maps/documentation/geocoding/policies",
+  },
   offline: { name: "Offline dataset", url: null },
 } as const;
 

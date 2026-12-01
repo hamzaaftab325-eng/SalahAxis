@@ -37,7 +37,8 @@ export async function google(
       !isCoordinates(coordinates) ||
       !Array.isArray(item.types) ||
       !item.types.every((type) => typeof type === "string") ||
-      (item.partial_match !== undefined && typeof item.partial_match !== "boolean")
+      (item.partial_match !== undefined &&
+        typeof item.partial_match !== "boolean")
     )
       throw new GeocodeError(502, "invalid-provider-response");
     const precision = safeText(geometry.location_type, key, 64);
@@ -47,7 +48,8 @@ export async function google(
       formatted: safeText(item.formatted_address, key),
       precision,
       confidence: null,
-      matchType: item.partial_match === true ? "partial-match" : "provider-result",
+      matchType:
+        item.partial_match === true ? "partial-match" : "provider-result",
       attribution: "Google Maps",
       source: "Google Geocoding API v3",
     };
