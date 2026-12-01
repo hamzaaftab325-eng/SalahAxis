@@ -1,29 +1,63 @@
 import { expect, test } from "@playwright/test";
 
-test("status dashboard renders the actual API response and raw JSON link", async ({ page, request }) => {
+test("status dashboard renders the actual API response and raw JSON link", async ({
+  page,
+  request,
+}) => {
   const response = await request.get("/api/health");
   expect(response.headers()["content-type"]).toContain("application/json");
   const health = await response.json();
   await page.goto("/status");
-  await expect(page.getByRole("heading", { name: "API status", exact: true })).toBeVisible();
-  await expect(page.getByRole("heading", { name: health.status === "ok" ? "Service healthy" : "Service degraded" })).toBeVisible();
-  await expect(page.getByText(health.geographyEngine, { exact: true })).toBeVisible();
-  await expect(page.getByRole("link", { name: /Raw JSON/ })).toHaveAttribute("href", "/api/health");
+  await expect(
+    page.getByRole("heading", { name: "API status", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", {
+      name: health.status === "ok" ? "Service healthy" : "Service degraded",
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByText(health.geographyEngine, { exact: true }),
+  ).toBeVisible();
+  await expect(page.getByRole("link", { name: /Raw JSON/ })).toHaveAttribute(
+    "href",
+    "/api/health",
+  );
   await expect(page.getByText("Not available", { exact: true })).toBeVisible();
   await page.getByText("View formatted JSON", { exact: true }).click();
-  await expect(page.locator(".status-json pre")).toContainText(health.geography.ruleSha256);
-  await expect(page.locator(".status-json pre")).toContainText('"calculationServices": "not-available"');
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
+  await expect(page.locator(".status-json pre")).toContainText(
+    health.geography.ruleSha256,
+  );
+  await expect(page.locator(".status-json pre")).toContainText(
+    '"calculationServices": "not-available"',
+  );
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBeTruthy();
   await page.getByRole("button", { name: "Refresh status" }).click();
-  await expect(page.getByRole("heading", { name: health.status === "ok" ? "Service healthy" : "Service degraded" })).toBeVisible();
+  await expect(
+    page.getByRole("heading", {
+      name: health.status === "ok" ? "Service healthy" : "Service degraded",
+    }),
+  ).toBeVisible();
 });
 
-test("failed status request does not display a healthy or cached result", async ({ page }) => {
+test("failed status request does not display a healthy or cached result", async ({
+  page,
+}) => {
   await page.route("**/api/health", (route) => route.abort());
   await page.goto("/status");
-  await expect(page.getByRole("heading", { name: "Health unavailable" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Service healthy" })).toHaveCount(0);
+  await expect(
+    page.getByRole("heading", { name: "Health unavailable" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Service healthy" }),
+  ).toHaveCount(0);
   await page.unroute("**/api/health");
   await page.getByRole("button", { name: "Refresh status" }).click();
-  await expect(page.getByRole("heading", { name: /Service (healthy|degraded)/ })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: /Service (healthy|degraded)/ }),
+  ).toBeVisible();
 });
