@@ -134,6 +134,10 @@ test("screen gallery controls and keyboard dialog are usable", async ({
   await expect(
     page.getByRole("link", { name: "Open conversion JSON" }),
   ).toHaveAttribute("href", /hToG/);
+  await page.getByLabel("Hijri date (YYYY-MM-DD)").fill("invalid");
+  await expect(page.getByRole("link", { name: "Open conversion JSON" })).toHaveCount(0);
+  await page.getByLabel("Hijri date (YYYY-MM-DD)").fill("1448-09-01");
+  await expect(page.getByRole("link", { name: "Open conversion JSON" })).toHaveAttribute("href", /hToG/);
   await page.getByRole("switch", { name: "Formatted JSON" }).click();
   await expect(page.getByLabel("Example request JSON")).toContainText(
     "Request specimen",
@@ -169,11 +173,22 @@ test("actual motion playback and cleanup respect preferences", async ({
 
 test("automated accessibility scan in both themes", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/design-system");
-  await page.addScriptTag({ path: "node_modules/axe-core/axe.min.js" });
   for (const theme of ["light", "dark"]) {
+    await page.goto("/design-system");
     if (theme === "dark")
       await page.getByRole("button", { name: "Dark mode" }).click();
+    await expect(page.locator(".sa-shell")).toHaveAttribute("data-theme", theme);
+    await expect(page.locator(".sa-shell")).toHaveCSS(
+      "background-color",
+      theme === "dark" ? "rgb(16, 30, 36)" : "rgb(247, 246, 240)",
+    );
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      await new Promise<void>((resolve) => {
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+      });
+    });
+    await page.addScriptTag({ path: "node_modules/axe-core/axe.min.js" });
     const violations = await page.evaluate(async () => {
       const axe = (
         window as unknown as {
@@ -182,7 +197,7 @@ test("automated accessibility scan in both themes", async ({ page }) => {
               root: Document,
               options: unknown,
             ) => Promise<{
-              violations: { id: string; nodes: { target: unknown }[] }[];
+              violations: { id: string; nodes: { target: unknown; failureSummary?: string }[] }[];
             }>;
           };
         }
@@ -196,7 +211,10 @@ test("automated accessibility scan in both themes", async ({ page }) => {
         })
       ).violations.map((v) => ({
         id: v.id,
-        nodes: v.nodes.map((n) => n.target),
+        nodes: v.nodes.map((n) => ({
+          target: n.target,
+          failure: n.failureSummary,
+        })),
       }));
     });
     expect(violations, theme).toEqual([]);

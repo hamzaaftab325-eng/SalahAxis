@@ -204,7 +204,7 @@ export function FeaturePreviews() {
           <div className="sa-feedback">
             Calculated result will appear in the integrated converter.
           </div>
-          {/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(hijri ? hDate : date) ? (
+          {!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(hijri ? hDate : date) ? (
             <p className="sa-small">Enter a date in YYYY-MM-DD format.</p>
           ) : (
             <PreviewLink

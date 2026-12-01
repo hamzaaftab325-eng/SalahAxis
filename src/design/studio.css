@@ -1,7 +1,17 @@
 @import "./tokens.css";
 @import "lenis/dist/lenis.css";
+body:has(.sa-shell[data-theme="dark"]) {
+  background-color: #101e24;
+  color-scheme: dark;
+}
+.sa-shell .sa-header,
+.sa-shell .sa-hero,
+.sa-shell .sa-section,
+.sa-shell .sa-footer {
+  background-color: var(--sa-bg);
+}
 .sa-shell {
-  background: var(--sa-bg);
+  background-color: var(--sa-bg);
   min-height: 100vh;
   color: var(--sa-text);
   font-family: "Manrope Variable", system-ui, sans-serif;
