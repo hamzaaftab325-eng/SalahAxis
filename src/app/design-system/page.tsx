@@ -4,7 +4,8 @@ import "@/design/studio.css";
 
 export const metadata: Metadata = {
   title: "Design system | SalahAxis",
-  description: "Original SalahAxis identity and accessible component prototypes.",
+  description:
+    "Original SalahAxis identity and accessible component prototypes.",
 };
 
 export default function DesignSystem() {
