@@ -1,4 +1,4 @@
-name: Verify Phase 05 live production (read only)
+name: Verify Phase 06 live production (read only)
 on:
   push:
     branches: [phase-4-testing]
@@ -22,7 +22,7 @@ jobs:
           d=json.loads(Path('/tmp/health.json').read_text())
           print(json.dumps(d,indent=2))
           assert d['service']=='SalahAxis'
-          assert d['status']=='ok' and d['phase']==5
+          assert d['status']=='ok' and d['phase']==6
           assert d['geographyEngine']=='0.4.0'
           assert d['calculationServices']=='not-available'
           g=d['geography']
@@ -35,7 +35,15 @@ jobs:
           assert c['methods']=={'MATHEMATICAL':'verified','UAQ':'verified','HJCoSA':'deferred','DIYANET':'deferred'}
           assert c['authorityReview']=='pending'
           assert c['uaqSha256']=='a808426dc7377c9bdd559c912d2aba773a80353f11cb4dac2373d708e8c0d18f'
-          assert 'Phase 05' in Path('/tmp/home.html').read_text()
+          assert d['qiblaEngine']=='0.6.0'
+          i=d['islamicContent']
+          assert i['qiblaProbe']=='passed' and i['namesEngine']=='verified'
+          assert i['namesDataset']=='review-pending' and i['adhanAudio']=='technically-verified'
+          assert i['authorityReview']=='pending' and i['publicContent']=='not-available'
+          assert i['evidenceScope']=='recorded-research-not-live-assets'
+          assert i['namesCandidateSha256']=='7a62989f353f35f8e4f14c00b7537cf45d5472b4204249bbc20e12aef72ea370'
+          assert i['adhanCandidateSha256']=='5fe730297099bc6d27b2a2ebee6ba4e02ef63e328e133533add2815d26ca75cc'
+          assert 'Phase 06' in Path('/tmp/home.html').read_text()
           home=Path('/tmp/home.html').read_text()
           status=Path('/tmp/status.html').read_text()
           assert 'href="/status"' in home
@@ -43,5 +51,5 @@ jobs:
           assert 'Refresh status' in status
           assert 'Raw JSON' in status
           assert 'href="/api/health"' in status
-          print('Live Phase 05 health, homepage and API dashboard verified')
+          print('Live Phase 06 health, homepage and API dashboard verified')
           PY
