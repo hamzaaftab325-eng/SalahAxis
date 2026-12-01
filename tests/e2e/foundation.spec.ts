@@ -83,7 +83,9 @@ test("geographic release is readable in the production build", async ({
   });
 });
 
-test("data notices reflect the limited production release", async ({ page }) => {
+test("data notices reflect the limited production release", async ({
+  page,
+}) => {
   await page.goto("/data-notices");
   await expect(
     page.getByText("Public coordinate and supported city calculations", {
@@ -91,6 +93,8 @@ test("data notices reflect the limited production release", async ({ page }) => 
     }),
   ).toBeVisible();
   await expect(
-    page.getByText("external address geocoding remains gated", { exact: false }),
+    page.getByText("external address geocoding remains gated", {
+      exact: false,
+    }),
   ).toBeVisible();
 });
