@@ -53,13 +53,28 @@ const sampleRate = 44100;
 const channels = 2;
 const pcm = join(dir, "adhan.pcm");
 const ffmpeg = (...args) =>
-  execFileSync("ffmpeg", ["-nostdin", "-v", "error", "-xerror", "-y", ...args], {
-    stdio: "pipe",
-    timeout: 60000,
-  });
+  execFileSync(
+    "ffmpeg",
+    ["-nostdin", "-v", "error", "-xerror", "-y", ...args],
+    {
+      stdio: "pipe",
+      timeout: 60000,
+    },
+  );
 // Decode the entire source in order, not a duration-limited excerpt.
-ffmpeg("-i", input, "-map", "0:a:0", "-ac", String(channels), "-ar",
-  String(sampleRate), "-f", "s16le", pcm);
+ffmpeg(
+  "-i",
+  input,
+  "-map",
+  "0:a:0",
+  "-ac",
+  String(channels),
+  "-ar",
+  String(sampleRate),
+  "-f",
+  "s16le",
+  pcm,
+);
 const decoded = await readFile(pcm);
 assert.equal(decoded.length % (channels * 2), 0);
 const decodedSeconds = decoded.length / (sampleRate * channels * 2);
@@ -69,14 +84,37 @@ assert.ok(
   "Decoded sample duration disagrees with pinned source duration",
 );
 const normalized = join(dir, "adhan-normalized.mp3");
-ffmpeg("-f", "s16le", "-ar", String(sampleRate), "-ac", String(channels),
-  "-i", pcm, "-map_metadata", "-1", "-c:a", "libmp3lame", "-b:a", "128k",
-  normalized);
+ffmpeg(
+  "-f",
+  "s16le",
+  "-ar",
+  String(sampleRate),
+  "-ac",
+  String(channels),
+  "-i",
+  pcm,
+  "-map_metadata",
+  "-1",
+  "-c:a",
+  "libmp3lame",
+  "-b:a",
+  "128k",
+  normalized,
+);
 const bytes = await readFile(normalized);
 assert.ok(bytes.length > 0 && bytes.length < 4 * 1024 * 1024);
 const roundtrip = join(dir, "normalized.pcm");
-ffmpeg("-i", normalized, "-ac", String(channels), "-ar", String(sampleRate),
-  "-f", "s16le", roundtrip);
+ffmpeg(
+  "-i",
+  normalized,
+  "-ac",
+  String(channels),
+  "-ar",
+  String(sampleRate),
+  "-f",
+  "s16le",
+  roundtrip,
+);
 const normalizedSeconds =
   (await readFile(roundtrip)).length / (sampleRate * channels * 2);
 assert.ok(Math.abs(normalizedSeconds - decodedSeconds) < 0.15);

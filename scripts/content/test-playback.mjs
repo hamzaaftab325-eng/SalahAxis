@@ -5,13 +5,17 @@ import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
 const dir = process.argv[2];
-const evidence = JSON.parse(await readFile(join(dir, "normalization.json"), "utf8"));
+const evidence = JSON.parse(
+  await readFile(join(dir, "normalization.json"), "utf8"),
+);
 const original = await readFile(join(dir, "adhan.ogg"));
 const normalized = await readFile(join(dir, "adhan-normalized.mp3"));
 const server = createServer((req, res) => {
   if (req.url === "/") {
     res.setHeader("Content-Type", "text/html; charset=utf-8");
-    res.end('<button id="play">Play candidate</button><audio controls preload="metadata"></audio><script>const a=document.querySelector("audio");document.querySelector("button").onclick=()=>a.play().catch(e=>document.body.dataset.error=e.name)</script>');
+    res.end(
+      '<button id="play">Play candidate</button><audio controls preload="metadata"></audio><script>const a=document.querySelector("audio");document.querySelector("button").onclick=()=>a.play().catch(e=>document.body.dataset.error=e.name)</script>',
+    );
     return;
   }
   const isOriginal = req.url === "/adhan.ogg";
@@ -28,7 +32,10 @@ const server = createServer((req, res) => {
   if (range) {
     const match = /^bytes=(\d+)-(\d*)$/.exec(range);
     const start = match ? Number(match[1]) : -1;
-    const end = match && match[2] ? Math.min(Number(match[2]), bytes.length - 1) : bytes.length - 1;
+    const end =
+      match && match[2]
+        ? Math.min(Number(match[2]), bytes.length - 1)
+        : bytes.length - 1;
     if (start < 0 || start >= bytes.length || end < start) {
       res.writeHead(416, { "Content-Range": "bytes */" + bytes.length }).end();
       return;
@@ -63,7 +70,9 @@ try {
       });
       return a.duration;
     });
-    await page.locator("audio").evaluate((a) => { a.src = "/adhan.mp3"; });
+    await page.locator("audio").evaluate((a) => {
+      a.src = "/adhan.mp3";
+    });
     await page.waitForFunction(() => {
       const a = document.querySelector("audio");
       return a.readyState >= 1 && a.currentSrc.endsWith(".mp3");
@@ -77,8 +86,11 @@ try {
     });
     await page.getByRole("button", { name: "Play candidate" }).click();
     // Start to ended without seeking, at 4x. This is not a listening review.
-    await page.waitForFunction(() => document.querySelector("audio").ended, {
-    }, { timeout: 90000 });
+    await page.waitForFunction(
+      () => document.querySelector("audio").ended,
+      {},
+      { timeout: 90000 },
+    );
     const result = await page.locator("audio").evaluate((a) => ({
       ended: a.ended,
       finalTime: a.currentTime,
@@ -95,5 +107,18 @@ try {
   await browser.close();
   await new Promise((resolve) => server.close(resolve));
 }
-console.log(JSON.stringify({ tests, scope: "Chromium HTTP byte-range, start-to-end accelerated playback; not human listening or physical device testing" }, null, 2));
-await writeFile(join(dir, "playback.json"), JSON.stringify(tests, null, 2) + "\n");
+console.log(
+  JSON.stringify(
+    {
+      tests,
+      scope:
+        "Chromium HTTP byte-range, start-to-end accelerated playback; not human listening or physical device testing",
+    },
+    null,
+    2,
+  ),
+);
+await writeFile(
+  join(dir, "playback.json"),
+  JSON.stringify(tests, null, 2) + "\n",
+);
