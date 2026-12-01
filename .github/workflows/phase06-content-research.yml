@@ -1,0 +1,47 @@
+name: Phase 06 content source research (no deployment)
+on:
+  workflow_dispatch:
+  push:
+    branches: [phase-4-testing]
+    paths:
+      - ".github/workflows/phase06-content-research.yml"
+      - "scripts/content/**"
+      - "docs/phase-06-content-candidates.json"
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version-file: .node-version
+      - run: npm install --global pnpm@10.34.6
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Acquire pinned research candidates in temporary storage
+        run: |
+          set -eu
+          mkdir /tmp/content-review
+          curl --fail --location --retry 2 --connect-timeout 15 --max-time 60 --max-filesize 262144 https://raw.githubusercontent.com/Suleeyman/api-esmaul-husna/00b26f0a79498e74882853ee2090d745839290f5/assets/esmaul-husna.json -o /tmp/content-review/names.json
+          curl --fail --location --retry 2 --connect-timeout 15 --max-time 60 --max-filesize 16384 https://raw.githubusercontent.com/Suleeyman/api-esmaul-husna/00b26f0a79498e74882853ee2090d745839290f5/LICENSE -o /tmp/content-review/names-LICENSE
+          curl --fail --location --retry 2 --connect-timeout 15 --max-time 60 --max-filesize 2097152 -A 'SalahAxis/0.6 content-license-research (https://github.com/hamzaaftab325-eng/SalahAxis)' https://upload.wikimedia.org/wikipedia/commons/b/b0/Beautiful_adhan.ogg -o /tmp/content-review/adhan.ogg
+      - name: Audit source bytes and decode audio
+        run: node scripts/content/audit-candidates.mjs /tmp/content-review
+      - name: Test user-initiated audio playback
+        run: node scripts/content/test-playback.mjs /tmp/content-review
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: content-research-evidence
+          path: |
+            /tmp/content-review/report.json
+            /tmp/content-review/playback.json
+          if-no-files-found: warn
+      - name: Remove research assets
+        if: always()
+        run: rm -rf /tmp/content-review

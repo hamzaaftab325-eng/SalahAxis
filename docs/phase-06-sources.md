@@ -97,3 +97,28 @@ performer/recordist authority, actual recording content, license and
 attribution, media integrity, browser compatibility and hosting limits.
 Do not use recordings merely copied from YouTube or assume the traditional
 Adhan wording makes modern recordings public domain.
+
+## Additional pinned candidate research (2026-12-01)
+
+- Suleeyman/api-esmaul-husna has a 99-record JSON dataset in commit
+  00b26f0a79498e74882853ee2090d745839290f5; MIT license copyright 2026
+  Suleyman. The file contains Arabic, diacritics, transliterations and
+  English meanings. Translation authorship and upstream rights are not
+  independently verified. The source's own README invites corrections.
+  Audit only; no extraction into production until provenance and qualified
+  content review are approved.
+- Exclude muntasimulhaque/ninetynine: its README explicitly excludes
+  religious text from its MIT code grant. OpenArabic.org applies CC
+  BY-NC-SA 4.0; not selected for a potentially commercial platform.
+- Beautiful adhan.ogg: Wikimedia file page revision 819725347 records
+  uploader Adam-synagda, own work, CC0, 29 April 2022, Ogg Vorbis,
+  1,229,032 bytes, 154.018 seconds, SHA-1 a1fa4fd942401922c5c3301816384aae86956522.
+  This is specific recorded-media permission evidence, not verified
+  reciter identity or a qualified listening review. Retain credit even
+  though CC0 does not require attribution. Do not infer a mosque, reciter
+  or Fajr variant. Audio remains a candidate.
+- The manifest in phase-06-content-candidates.json pins the research
+  inputs. The isolated CI audit downloads them into temporary storage,
+  checks source identities, reports data issues, decodes audio and tests
+  user-initiated playback in Chromium. Only aggregate reports are retained;
+  no source content is published or incorporated into the runtime.
