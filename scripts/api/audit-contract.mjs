@@ -11,11 +11,19 @@ async function walk(path) {
   }
   return files;
 }
-const manifest = JSON.parse(await readFile("docs/phase-07-endpoints.json", "utf8"));
+const manifest = JSON.parse(
+  await readFile("docs/phase-07-endpoints.json", "utf8"),
+);
 const spec = JSON.parse(await readFile("docs/openapi.json", "utf8"));
 const actual = (await walk("src/app/v1")).sort();
-assert.deepEqual([...new Set(manifest.inventory.map((item) => item.source))].sort(), actual);
-assert.deepEqual(Object.keys(spec.paths).sort(), manifest.inventory.map((item) => item.path).sort());
+assert.deepEqual(
+  [...new Set(manifest.inventory.map((item) => item.source))].sort(),
+  actual,
+);
+assert.deepEqual(
+  Object.keys(spec.paths).sort(),
+  manifest.inventory.map((item) => item.path).sort(),
+);
 const ids = new Set();
 for (const item of manifest.inventory) {
   const operation = spec.paths[item.path][item.method];
@@ -23,10 +31,27 @@ for (const item of manifest.inventory) {
   assert.ok(!ids.has(operation.operationId));
   ids.add(operation.operationId);
   for (const match of item.path.matchAll(/\{([^}]+)\}/g)) {
-    assert.ok(operation.parameters.some((p) => p.in === "path" && p.name === match[1] && p.required));
+    assert.ok(
+      operation.parameters.some(
+        (p) => p.in === "path" && p.name === match[1] && p.required,
+      ),
+    );
   }
   const source = await readFile(item.source, "utf8");
-  assert.ok(source.includes("withApiPolicy(") && source.includes("function OPTIONS("));
+  assert.ok(
+    source.includes("withApiPolicy(") && source.includes("function OPTIONS("),
+  );
   assert.ok(source.includes("maxDuration = 30"));
 }
-console.log(JSON.stringify({ contract: manifest.version, routeFiles: actual.length, documentedOperations: ids.size, scope: "Structural inventory, not full external schema parity" }, null, 2));
+console.log(
+  JSON.stringify(
+    {
+      contract: manifest.version,
+      routeFiles: actual.length,
+      documentedOperations: ids.size,
+      scope: "Structural inventory, not full external schema parity",
+    },
+    null,
+    2,
+  ),
+);

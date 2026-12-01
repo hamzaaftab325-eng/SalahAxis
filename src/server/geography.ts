@@ -67,7 +67,10 @@ async function verify() {
     );
     if (rules.version !== ruleRelease.version)
       throw new Error("Unexpected civil rule release");
-    const boundaries = await openBoundaryDataset(read, GEOGRAPHY_DATA_ROOTS.boundaries);
+    const boundaries = await openBoundaryDataset(
+      read,
+      GEOGRAPHY_DATA_ROOTS.boundaries,
+    );
     const cities = await openCityDataset(read, GEOGRAPHY_DATA_ROOTS.cities);
     const coordinates = { latitude: 24.86, longitude: 67.01 };
     const index = await boundaries.indexFor(coordinates);

@@ -143,8 +143,29 @@ export function calendarUtility(
     const p = params(request);
     if (op === "specialDays" || op === "islamicMonths") {
       empty(p);
-      const months = ["Muharram", "Safar", "Rabi al-Awwal", "Rabi al-Thani", "Jumada al-Ula", "Jumada al-Thani", "Rajab", "Shaban", "Ramadan", "Shawwal", "Dhu al-Qadah", "Dhu al-Hijjah"];
-      return json({ status: "available", data: op === "specialDays" ? ISLAMIC_EVENTS : months.map((name, i) => ({ number: i + 1, name })), authorityConfirmed: false, notice: calendarNotice });
+      const months = [
+        "Muharram",
+        "Safar",
+        "Rabi al-Awwal",
+        "Rabi al-Thani",
+        "Jumada al-Ula",
+        "Jumada al-Thani",
+        "Rajab",
+        "Shaban",
+        "Ramadan",
+        "Shawwal",
+        "Dhu al-Qadah",
+        "Dhu al-Hijjah",
+      ];
+      return json({
+        status: "available",
+        data:
+          op === "specialDays"
+            ? ISLAMIC_EVENTS
+            : months.map((name, i) => ({ number: i + 1, name })),
+        authorityConfirmed: false,
+        notice: calendarNotice,
+      });
     }
     const { settings, policy } = calendarQuery(p);
     if (policy !== undefined)
@@ -182,20 +203,47 @@ export function calendarUtility(
       for (const event of ISLAMIC_EVENTS) {
         const hijri = { year, month: event.month, day: event.day };
         const result = engine.toGregorian(hijri, settings);
-        if (result.status !== "calculated") return json({ ...result, metadata }, 422);
-        data.push({ event, hijri, gregorian: result.date, sourceVersion: result.sourceVersion });
+        if (result.status !== "calculated")
+          return json({ ...result, metadata }, 422);
+        data.push({
+          event,
+          hijri,
+          gregorian: result.date,
+          sourceVersion: result.sourceVersion,
+        });
       }
       return json({ status: "calculated", data, metadata });
     }
     if (op === "islamicYearFromGregorianForRamadan") {
       const year = int(values[0] ?? "", 1801, 2099);
       const data = gregorianCalendar(engine, year, undefined, settings);
-      if (data.status !== "calculated" || !("rows" in data)) return json({ ...data, metadata }, 422);
-      const starts = data.rows.filter((row) => row.hijri.status === "calculated" && row.hijri.date.month === 9 && row.hijri.date.day === 1);
-      if (starts.length !== 1) return json({ status: "unavailable", reason: "ramadan-year-selection-required", candidates: starts, metadata }, 409);
+      if (data.status !== "calculated" || !("rows" in data))
+        return json({ ...data, metadata }, 422);
+      const starts = data.rows.filter(
+        (row) =>
+          row.hijri.status === "calculated" &&
+          row.hijri.date.month === 9 &&
+          row.hijri.date.day === 1,
+      );
+      if (starts.length !== 1)
+        return json(
+          {
+            status: "unavailable",
+            reason: "ramadan-year-selection-required",
+            candidates: starts,
+            metadata,
+          },
+          409,
+        );
       const start = starts[0]!;
-      if (start.hijri.status !== "calculated") throw new Error("Unexpected calendar result");
-      return json({ status: "calculated", data: start.hijri.date.year, gregorian: start.gregorian, metadata });
+      if (start.hijri.status !== "calculated")
+        throw new Error("Unexpected calendar result");
+      return json({
+        status: "calculated",
+        data: start.hijri.date.year,
+        gregorian: start.gregorian,
+        metadata,
+      });
     }
     if (op === "gToH" || op === "hToG") {
       const input =

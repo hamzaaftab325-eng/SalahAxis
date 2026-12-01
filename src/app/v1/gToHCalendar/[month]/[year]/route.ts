@@ -5,9 +5,14 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const maxDuration = 30;
 
-export async function GET(request: Request, context: { params: Promise<{ month: string; year: string }> }) {
+export async function GET(
+  request: Request,
+  context: { params: Promise<{ month: string; year: string }> },
+) {
   const { month, year } = await context.params;
-  return withApiPolicy(request, (request) => calendarUtility(request, "gToHCalendar", [month, year]));
+  return withApiPolicy(request, (request) =>
+    calendarUtility(request, "gToHCalendar", [month, year]),
+  );
 }
 
 export function OPTIONS(request: Request) {

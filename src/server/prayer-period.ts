@@ -15,7 +15,9 @@ export function calendarDates(period: string[]): CivilDate[] {
     const count = (end - start) / DAY + 1;
     if (count < 1 || count > 366)
       throw new ApiInputError("Date range must cover 1–366 inclusive days");
-    return Array.from({ length: count }, (_, i) => civilDateAtUtc(start + i * DAY));
+    return Array.from({ length: count }, (_, i) =>
+      civilDateAtUtc(start + i * DAY),
+    );
   }
   const [yearText, monthText] = period;
   if (

@@ -8,7 +8,9 @@ export async function boundedJson(
 ) {
   if (!body) throw new GeocodeError(status, "invalid-json-body");
   const reader = body.getReader();
-  const abort = () => { void reader.cancel().catch(() => {}); };
+  const abort = () => {
+    void reader.cancel().catch(() => {});
+  };
   signal?.addEventListener("abort", abort, { once: true });
   if (signal?.aborted) abort();
   const decoder = new TextDecoder("utf-8", { fatal: true });
@@ -17,7 +19,8 @@ export async function boundedJson(
   try {
     while (true) {
       const { done, value } = await reader.read();
-      if (signal?.aborted) throw new GeocodeError(status === 400 ? 408 : 504, "body-read-timeout");
+      if (signal?.aborted)
+        throw new GeocodeError(status === 400 ? 408 : 504, "body-read-timeout");
       if (done) break;
       size += value.byteLength;
       if (size > maxBytes) {

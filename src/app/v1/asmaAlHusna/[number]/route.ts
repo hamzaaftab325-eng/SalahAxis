@@ -5,7 +5,10 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const maxDuration = 30;
 
-export async function GET(request: Request, context: { params: Promise<{ number: string }> }) {
+export async function GET(
+  request: Request,
+  context: { params: Promise<{ number: string }> },
+) {
   const { number } = await context.params;
   return withApiPolicy(request, (request) => namesResponse(request, number));
 }

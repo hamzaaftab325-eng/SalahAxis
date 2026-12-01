@@ -5,9 +5,14 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const maxDuration = 30;
 
-export async function GET(request: Request, context: { params: Promise<{ day: string; month: string }> }) {
+export async function GET(
+  request: Request,
+  context: { params: Promise<{ day: string; month: string }> },
+) {
   const { day, month } = await context.params;
-  return withApiPolicy(request, (request) => calendarUtility(request, "hijriHolidays", [day, month]));
+  return withApiPolicy(request, (request) =>
+    calendarUtility(request, "hijriHolidays", [day, month]),
+  );
 }
 
 export function OPTIONS(request: Request) {

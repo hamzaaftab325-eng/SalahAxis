@@ -6,7 +6,9 @@ export const dynamic = "force-dynamic";
 export const maxDuration = 30;
 
 export function GET(request: Request) {
-  return withApiPolicy(request, (request) => calendarUtility(request, "islamicMonths"));
+  return withApiPolicy(request, (request) =>
+    calendarUtility(request, "islamicMonths"),
+  );
 }
 
 export function OPTIONS(request: Request) {

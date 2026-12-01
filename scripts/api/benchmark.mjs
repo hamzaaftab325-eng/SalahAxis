@@ -2,15 +2,32 @@ import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { readFile } from "node:fs/promises";
 import { setTimeout as sleep } from "node:timers/promises";
-const server = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "--hostname", "127.0.0.1", "--port", "3101"], { stdio: "ignore" });
+const server = spawn(
+  process.execPath,
+  [
+    "node_modules/next/dist/bin/next",
+    "start",
+    "--hostname",
+    "127.0.0.1",
+    "--port",
+    "3101",
+  ],
+  { stdio: "ignore" },
+);
 const base = "http://127.0.0.1:3101";
 const samples = [];
 try {
   let ready = false;
   for (let i = 0; i < 100; i++) {
     try {
-      const response = await fetch(base + "/v1/methods", { signal: AbortSignal.timeout(1000) });
-      if (response.ok) { await response.arrayBuffer(); ready = true; break; }
+      const response = await fetch(base + "/v1/methods", {
+        signal: AbortSignal.timeout(1000),
+      });
+      if (response.ok) {
+        await response.arrayBuffer();
+        ready = true;
+        break;
+      }
     } catch {}
     await sleep(250);
   }
@@ -23,7 +40,9 @@ try {
   ]) {
     for (const sample of ["first", "repeat"]) {
       const start = performance.now();
-      const response = await fetch(base + path, { signal: AbortSignal.timeout(20000) });
+      const response = await fetch(base + path, {
+        signal: AbortSignal.timeout(20000),
+      });
       const body = await response.text();
       const durationMs = performance.now() - start;
       const bytes = Buffer.byteLength(body);
@@ -32,8 +51,15 @@ try {
       assert.ok(durationMs < 20000);
       const data = JSON.parse(body);
       if (name === "annual-gregorian") assert.equal(data.rows.length, 366);
-      if (name === "annual-hijri") assert.ok([354, 355].includes(data.rows.length));
-      samples.push({ name, sample, durationMs, bytes, cache: response.headers.get("x-salahaxis-cache") });
+      if (name === "annual-hijri")
+        assert.ok([354, 355].includes(data.rows.length));
+      samples.push({
+        name,
+        sample,
+        durationMs,
+        bytes,
+        cache: response.headers.get("x-salahaxis-cache"),
+      });
     }
   }
   let rssKiB = null;
@@ -41,7 +67,19 @@ try {
     const status = await readFile("/proc/" + server.pid + "/status", "utf8");
     rssKiB = Number(/VmRSS:\s+(\d+)/.exec(status)?.[1]) || null;
   } catch {}
-  console.log(JSON.stringify({ scope: "Local production Next.js process, not Vercel cold start or total worker peak", node: process.version, rssKiB, samples }, null, 2));
+  console.log(
+    JSON.stringify(
+      {
+        scope:
+          "Local production Next.js process, not Vercel cold start or total worker peak",
+        node: process.version,
+        rssKiB,
+        samples,
+      },
+      null,
+      2,
+    ),
+  );
 } finally {
   server.kill("SIGTERM");
 }
