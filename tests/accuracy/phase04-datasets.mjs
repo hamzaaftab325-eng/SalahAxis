@@ -122,7 +122,14 @@ try {
   eq(report.polygonCount, 5);
   eq(report.cityCount, 5);
   eq(report.legacyNonIdempotentKeys, 1);
-  for (const name of ["J\u030c", "H\u0331", "T\u0308", "W\u030a", "Y\u030a", "İ"])
+  for (const name of [
+    "J\u030c",
+    "H\u0331",
+    "T\u0308",
+    "W\u030a",
+    "Y\u030a",
+    "İ",
+  ])
     eq(cityKey(cityKey(name)), cityKey(name));
   const local = localReader(output);
   let reads = [];
@@ -181,9 +188,18 @@ try {
   const audit = await city.audit();
   eq(audit.cityCount, 5);
   eq(audit.aliasCount, 7);
-  eq((await city.search("ǰ City")).map((x) => x.id), [5]);
-  eq((await city.search("J\u030c City")).map((x) => x.id), [5]);
-  eq((await city.search("J City")).map((x) => x.id), [5]);
+  eq(
+    (await city.search("ǰ City")).map((x) => x.id),
+    [5],
+  );
+  eq(
+    (await city.search("J\u030c City")).map((x) => x.id),
+    [5],
+  );
+  eq(
+    (await city.search("J City")).map((x) => x.id),
+    [5],
+  );
   reads = [];
   eq(
     (await city.search(" SPRINGFIELD ")).map((x) => x.id),

@@ -273,12 +273,7 @@ export async function openCityDataset(read: ByteReader, rootHash: string) {
   }
   async function readCities(id: string, part: Shard): Promise<NamedCity[]> {
     const data = json(
-      await readVerified(
-        read,
-        `cities/${id}.json.gz`,
-        part.sha256,
-        part.bytes,
-      ),
+      await readVerified(read, `cities/${id}.json.gz`, part.sha256, part.bytes),
     );
     if (!Array.isArray(data)) throw new Error("Invalid city shard");
     const ids = new Set<number>();
@@ -328,7 +323,12 @@ export async function openCityDataset(read: ByteReader, rootHash: string) {
         if (JSON.stringify([...entry.keys].sort()) !== JSON.stringify(expected))
           throw new Error(`Incomplete city aliases: ${id}`);
       }
-      return { shardCount: parts.size, cityCount: seen.size, rowCount, aliasCount };
+      return {
+        shardCount: parts.size,
+        cityCount: seen.size,
+        rowCount,
+        aliasCount,
+      };
     },
     async search(name: string, country?: string) {
       if (
