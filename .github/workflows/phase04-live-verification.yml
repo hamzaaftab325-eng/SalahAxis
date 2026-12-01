@@ -15,6 +15,7 @@ jobs:
           set -eu
           curl --fail --silent --show-error --location --retry 3 --connect-timeout 10 --max-time 30 -H 'Cache-Control: no-cache' https://salahaxis.vercel.app/api/health -o /tmp/health.json
           curl --fail --silent --show-error --location --retry 3 --connect-timeout 10 --max-time 30 https://salahaxis.vercel.app/ -o /tmp/home.html
+          curl --fail --silent --show-error --location --retry 3 --connect-timeout 10 --max-time 30 https://salahaxis.vercel.app/status -o /tmp/status.html
           python3 - <<'PY'
           import json
           from pathlib import Path
@@ -29,5 +30,12 @@ jobs:
           assert g['cuba2026fProbe']=='passed'
           assert g['ruleSha256']=='3d20907fe5c81b52d019f8e8ca6a03f8e630d49473cc757b69504640dd1dc068'
           assert 'Phase 04' in Path('/tmp/home.html').read_text()
-          print('Live Phase 04 health and homepage verified')
+          home=Path('/tmp/home.html').read_text()
+          status=Path('/tmp/status.html').read_text()
+          assert 'href="/status"' in home
+          assert 'API status' in status
+          assert 'Refresh status' in status
+          assert 'Raw JSON' in status
+          assert 'href="/api/health"' in status
+          print('Live Phase 04 health, homepage and API dashboard verified')
           PY
