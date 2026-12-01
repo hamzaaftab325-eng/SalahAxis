@@ -23,6 +23,7 @@ export default function Home() {
         <Link className="status-link" href="/status" prefetch={false}>
           View API health <span aria-hidden="true">↗</span>
         </Link>
+        <p><Link className="status-link" href="/qibla" prefetch={false}>Open Qibla finder <span aria-hidden="true">↗</span></Link></p>
       </section>
       <CalendarNotice />
       <footer>

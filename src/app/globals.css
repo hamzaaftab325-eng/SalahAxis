@@ -91,3 +91,38 @@ footer {
     grid-template-columns: 1fr;
   }
 }
+
+.qibla-intro {
+  padding: 48px 0 24px;
+}
+.qibla-intro h1 {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+}
+.qibla-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.qibla-panel {
+  background: #fff;
+  border: 1px solid #d8dbd1;
+  border-radius: 16px;
+  padding: clamp(18px, 3vw, 28px);
+}
+.qibla-panel h2 { margin: 0 0 16px; font-size: 1.2rem; }
+.qibla-panel label { display: grid; gap: 5px; margin: 14px 0; font-weight: 600; }
+.qibla-panel input, .qibla-panel button {
+  font: inherit;
+  border-radius: 8px;
+  padding: 10px 12px;
+  min-width: 0;
+  border: 1px solid #8b9b91;
+}
+.qibla-panel button { color: #fff; background: #12362f; cursor: pointer; }
+.qibla-panel button:disabled { opacity: .6; cursor: wait; }
+.qibla-panel :focus-visible { outline: 3px solid #31715c; outline-offset: 3px; }
+.qibla-note { font-size: .85rem; color: var(--muted); }
+.qibla-dial { display: block; width: 100%; max-width: 400px; margin: auto; }
+.qibla-bearing { display: block; text-align: center; font-size: 2rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+@media (max-width: 700px) { .qibla-layout { grid-template-columns: 1fr; } }

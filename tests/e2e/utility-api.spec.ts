@@ -41,7 +41,10 @@ test("Phase 07.02 methods, conversions, holidays and Qibla", async ({
   expect((await qibla.json()).direction).toBeCloseTo(255.9122004612, 7);
   const compass = await request.get("/v1/qibla/33.6844/73.0479/compass/128");
   expect(compass.headers()["content-type"]).toContain("image/svg+xml");
-  expect(await compass.text()).toContain('width="128"');
+  const image = await compass.text();
+  expect(image).toContain('width="128"');
+  expect(image).toContain('rotate(255.912200 160 132)');
+  expect(image).toContain("Static diagram · not a live device compass");
 });
 
 test("Phase 07.02 explicit unavailable and invalid results", async ({

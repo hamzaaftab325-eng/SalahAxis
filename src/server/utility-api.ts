@@ -1,3 +1,4 @@
+import { qiblaSvg } from "./qibla-svg";
 import { calendarNotice, type CalendarDate } from "../domain/calendar";
 import {
   CalendarEngine,
@@ -349,9 +350,7 @@ export function qiblaResponse(
         result.status === "calculated" ? 200 : 422,
       );
     const size = int(sizeValue, 64, 1024);
-    const direction = result.direction.toFixed(6);
-    // Static true-north diagram; no device heading or external image assets.
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 256 256" role="img" aria-label="True north Qibla bearing ${direction} degrees"><circle cx="128" cy="128" r="112" fill="white" stroke="#23403b" stroke-width="2"/><g font-family="sans-serif" text-anchor="middle" fill="#23403b" font-size="15"><text x="128" y="35">N</text><text x="228" y="133">E</text><text x="128" y="231">S</text><text x="28" y="133">W</text><text x="128" y="194">${direction}°</text></g><g transform="rotate(${direction} 128 128)"><path d="M128 46 L114 135 L128 122 L142 135 Z" fill="#167a59"/></g><circle cx="128" cy="128" r="4" fill="#23403b"/></svg>`;
+    const svg = qiblaSvg(result.direction, size);
     return new Response(svg, {
       headers: {
         "Content-Type": "image/svg+xml; charset=utf-8",
