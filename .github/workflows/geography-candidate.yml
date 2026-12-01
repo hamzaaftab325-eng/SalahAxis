@@ -95,7 +95,13 @@ jobs:
             exit 1
           fi
       - run: pnpm exec playwright install --with-deps chromium
+      - name: Stage immutable geographic release
+        run: node scripts/geography/stage-release.mjs
       - run: pnpm check
+      - name: Inspect production build traces
+        run: |
+          set -o pipefail
+          node scripts/geography/audit-build.mjs | tee /tmp/geography-build-audit.json
       - run: pnpm audit --audit-level high
       - run: pnpm exec tsc --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --skipLibCheck --target es2022 --module commonjs --rootDir src --outDir /tmp/prayer-js src/engines/prayer/index.ts
       - run: node tests/accuracy/native-accuracy.mjs /tmp/prayer-js/engines/prayer/index.js /tmp/native-accuracy.json
@@ -106,5 +112,6 @@ jobs:
           path: |
             /tmp/geography-format.patch
             /tmp/native-accuracy.json
+            /tmp/geography-build-audit.json
             playwright-report/
             test-results/

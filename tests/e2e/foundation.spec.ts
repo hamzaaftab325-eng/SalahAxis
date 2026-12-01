@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 
 test("foundation displays calendar guidance without fake timings", async ({
@@ -30,6 +31,21 @@ test("health reports service status", async ({ request }) => {
   expect(response.ok()).toBeTruthy();
   expect(await response.json()).toMatchObject({
     service: "SalahAxis",
+    calculationServices: "not-available",
+  });
+});
+
+test("geographic release is readable in the production build", async ({ request }) => {
+  test.skip(!existsSync("generated/geography/boundaries/manifest.json"));
+  const response = await request.get("/api/health");
+  expect(response.ok()).toBeTruthy();
+  expect(await response.json()).toMatchObject({
+    geography: {
+      data: "verified",
+      boundaryVersion: "2026f",
+      citySnapshot: "2026-12-01",
+      ruleReference: "2026f",
+    },
     calculationServices: "not-available",
   });
 });

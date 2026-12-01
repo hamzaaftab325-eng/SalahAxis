@@ -31,8 +31,14 @@ jobs:
       - name: Normalize initial source formatting
         if: steps.install.outputs.bootstrap == 'true'
         run: pnpm format
+      - name: Stage immutable geographic release
+        run: node scripts/geography/stage-release.mjs
       - name: Run quality gate
         run: pnpm check
+      - name: Inspect production build traces
+        run: |
+          set -o pipefail
+          node scripts/geography/audit-build.mjs | tee /tmp/geography-build-audit.json
       - name: Audit dependencies
         run: pnpm audit --audit-level high
       - name: Inventory installed and locked dependency licenses
@@ -101,6 +107,7 @@ jobs:
             pnpm-lock.yaml
             dependency-licenses.json
             installed-licenses.json
+            /tmp/geography-build-audit.json
             phase-01-format.patch
             playwright-report/
             test-results/

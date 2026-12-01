@@ -118,3 +118,12 @@ samples using an independently implemented winding-number reference. Source
 city/zone disagreements are reported rather than silently resolved. An upstream
 source is not independent evidence of legal geographic boundary accuracy.
 The runtime tzdb version and its known version differences must remain explicit.
+
+The Vercel build now stages the immutable licensed data archives using exact
+SHA-256 and manifest roots; every decompressed shard is verified before being
+included in the existing health route trace. This is a fixed engineering probe,
+not an arbitrary public geocoding or religious calculation API. Runtime rules
+and a known 2026f change (Cuba) are reported explicitly. The public Phase 03
+marker is retained until the release gates are passed. The build audit records
+traced file sizes and flagged server dependencies; public asset inspection is
+not an exhaustive license audit of minified bundled JS.
