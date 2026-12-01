@@ -25,7 +25,7 @@ export default function Home() {
       <CalendarNotice />
       <footer>
         Foundation preview · Not a prayer schedule or confirmed religious
-        calendar.
+        calendar. <Link href="/data-notices">Data notices</Link>
       </footer>
     </main>
   );

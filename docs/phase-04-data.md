@@ -21,8 +21,8 @@ build-time acquisition and release check require network access.
   https://creativecommons.org/licenses/by/4.0/. The daily URL is mutable, so
   capture date and actual archive checksum must be reviewed and pinned. Preserve
   attribution, identify transformations (selected fields and normalized name
-  index), and retain the snapshot for repeatability. No archive has been fetched
-  in the current environment. `sourceSha256: null` is deliberately fail-closed.
+  index), and retain the snapshot for repeatability. The snapshot has now been captured and pinned; a changed upstream archive
+  must fail checksum verification.
 - IANA civil-time rules are obtained from the Node/ICU runtime. Record and
   validate runtime tzdb compatibility against the selected boundary release.
 - No Natural Earth dataset is needed for the initial coordinate/city scope.
@@ -59,14 +59,13 @@ file counts, cold-start latency, memory and deployment bundle size require tests
 ## Reproduce
 
 Run the existing full quality gate separately. Compile the engine using the
-existing locked TypeScript version. The proposed manual Actions workflow runs
-source capture, build and smoke tests and uploads only evidence, not public data.
-The scheduled job checks upstream metadata weekly without changing main.
+existing locked TypeScript version. The testing-branch Actions workflow runs pinned acquisition, build, audit,
+smoke tests and licensing packaging. Scheduled updates remain deferred.
 
 ```sh
 pnpm exec tsc --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --skipLibCheck --target es2022 --module commonjs --rootDir src --outDir /tmp/geography-js src/engines/geography/index.ts
 node tests/accuracy/phase04-datasets.mjs /tmp/geography-js /tmp/fixture-evidence.json
-python3 scripts/geography/acquire.py /tmp/geography-input --capture-unpinned
+python3 scripts/geography/acquire.py /tmp/geography-input
 node --max-old-space-size=4096 scripts/geography/pack.mjs /tmp/geography-js /tmp/geography-input /tmp/geography-output
 node scripts/geography/verify-real.mjs /tmp/geography-js /tmp/geography-output
 ```
@@ -79,8 +78,8 @@ Never treat a failed acquisition or incomplete build as a valid dataset.
 
 ## Release boundary
 
-Real-world dataset acquisition and tests have not run here. The workflow is a
-local proposed file; it has not been pushed or activated. The exact original
+Real-world dataset acquisition and tests passed on run 46561353237.
+The testing workflow is active; the production release remains gated. The exact original
 Phase 04 roadmap is unavailable. The owner approved option 2, not a public
 release of unverified datasets. Keep existing public Phase 03 health response
 until full quality, geographic validation, licensing, Vercel eligibility and
@@ -125,3 +124,11 @@ normalizes again after case conversion, applies the runtime validator during
 packing, records observed legacy-key inconsistencies, and audits every city
 shard using the same reader before smoke tests. This is a candidate correction;
 actual global audit and smoke results must be checked in CI.
+
+## Licensing review and packaging
+
+See [Phase 04 licensing policy](phase-04-licensing.md). CI now prepares
+separate licensed candidate archives for the adapted datasets and preserves the
+mutable GeoNames source snapshot for candidate replay. Public release is not
+performed by this workflow. A durable public download and verified attribution
+are required before enabling geographic services.

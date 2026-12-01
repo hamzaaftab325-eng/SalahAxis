@@ -38,6 +38,15 @@ jobs:
       - run: |
           set -o pipefail
           node scripts/geography/verify-real.mjs /tmp/geography-js /tmp/geography-output | tee /tmp/geography-smoke.json
+      - name: Prepare license-compliant candidate archives
+        run: python3 scripts/geography/package-licensed.py /tmp/geography-input /tmp/geography-output /tmp/geography-licensed
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: geography-licensed-candidate
+          path: /tmp/geography-licensed/
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:

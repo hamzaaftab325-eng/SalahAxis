@@ -1,5 +1,53 @@
 # Third-party notices
 
-The foundation uses Next.js, React, TypeScript and development/testing tools listed in package.json. Exact transitive licenses must be audited after lockfile generation. No third-party religious content, geographic datasets or audio recordings are distributed at this phase.
+## Geographic data (Phase 04)
 
-Published mathematical references and AlAdhan API documentation are research references only; no AlAdhan source code or runtime dependency is included.
+The following notices apply to the geographic data, not to SalahAxis's original
+calculation software. The testing branch does not enable public geographic or
+calculation services.
+
+### Timezone boundaries
+
+Source: [Timezone Boundary Builder 2026f](https://github.com/evansiroky/timezone-boundary-builder/releases/tag/2026f).
+Contains data from [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
+The boundary database and the SalahAxis adapted boundary database are available
+under the [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+SalahAxis splits polygons into lossless compressed files, builds a spatial cell
+index and generates a checksum manifest. No coordinate simplification is used.
+The upstream generator code is MIT-licensed; it is not incorporated here.
+
+### Cities
+
+Source: [GeoNames](https://www.geonames.org/export/), cities500 snapshot
+2026-12-01, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+SalahAxis selects fields, normalizes primary and ASCII names, creates a name
+index and compresses its own derived city database. The source and adapted city
+data are provided without warranty. The source data license remains CC BY 4.0.
+
+### Civil time
+
+IANA tzdb rules are supplied by the Node.js/ICU runtime. The
+[IANA tzdb license](https://data.iana.org/time-zones/tzdb-2026e/LICENSE)
+places most tz code and data in the public domain, with specified BSD exceptions.
+The runtime's own Node.js, ICU and other third-party notices apply to its
+distribution; no separately vendored tzdb is introduced in Phase 04.
+
+## Software dependencies
+
+Next.js, React, TypeScript and other packages retain their original licenses.
+See [dependency and data licensing review](docs/phase-04-licensing.md).
+Keep all applicable copyright, license and notice files with redistributed
+software. No dependency is relicensed by this notice.
+
+Published mathematical references and AlAdhan API documentation are research
+references only; no AlAdhan source code or runtime dependency is included.
+No third-party religious content or audio recordings are distributed.
+
+## Access and release
+
+See [data licensing and release policy](docs/phase-04-licensing.md).
+Before enabling any public geographic output, the exact adapted boundary database
+must be offered free of charge in machine-readable form, with an unrestricted,
+version-specific download link and these notices. No such public download is
+represented as already available. Candidate CI archives are not public release
+assets. No additional restrictions may override recipients' data license rights.
