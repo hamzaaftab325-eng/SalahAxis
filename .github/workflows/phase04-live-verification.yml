@@ -1,6 +1,9 @@
 name: Verify Phase 07 live production (read only)
 on:
   workflow_dispatch:
+  push:
+    branches: [phase-4-testing]
+    paths: [".github/workflows/phase04-live-verification.yml"]
 permissions:
   contents: read
 jobs:
