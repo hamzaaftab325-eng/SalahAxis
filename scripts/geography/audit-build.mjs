@@ -51,16 +51,28 @@ const prayerRoutes = [
 ];
 const prayerTraces = [];
 // Phase 06 production has no v1 routes. Phase 07 candidates must have all ten.
-if (allTraces.some((file) => relative(root, file).startsWith(".next/server/app/v1/"))) {
+if (
+  allTraces.some((file) =>
+    relative(root, file).startsWith(".next/server/app/v1/"),
+  )
+) {
   for (const route of prayerRoutes) {
     const file = resolve(".next/server/app/v1", route, "route.js.nft.json");
     const info = JSON.parse(await readFile(file, "utf8"));
-    const entries = new Set(info.files.map((entry) => resolve(dirname(file), entry)));
+    const entries = new Set(
+      info.files.map((entry) => resolve(dirname(file), entry)),
+    );
     for (const source of data)
-      assert.ok(entries.has(source), "Missing prayer trace data: " + route + " " + relative(root, source));
+      assert.ok(
+        entries.has(source),
+        "Missing prayer trace data: " + route + " " + relative(root, source),
+      );
     let bytes = 0;
     for (const entry of entries) bytes += (await stat(entry)).size;
-    assert.ok(bytes <= 200 * 1024 * 1024, "Prayer route exceeds 200 MiB: " + route);
+    assert.ok(
+      bytes <= 200 * 1024 * 1024,
+      "Prayer route exceeds 200 MiB: " + route,
+    );
     prayerTraces.push({ route, bytes, files: entries.size });
   }
 }

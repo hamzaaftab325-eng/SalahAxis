@@ -1,5 +1,10 @@
 import { parseCivilDate, type CivilDate } from "../engines/geography";
-import { resolveMethod, TUNE_ORDER, type Options, type TuneField } from "../engines/prayer";
+import {
+  resolveMethod,
+  TUNE_ORDER,
+  type Options,
+  type TuneField,
+} from "../engines/prayer";
 import type { CustomMethod, Twilight } from "../engines/prayer/methods";
 
 export class ApiInputError extends Error {}
@@ -69,13 +74,19 @@ export function parseDailyRequest(
     const minutes = p.get(name + "Minutes");
     if (angle !== null && minutes !== null)
       throw new ApiInputError("Choose angle or minutes for " + name);
-    if (angle !== null) return { angle: number(angle, name + "Angle", 0.001, 30) };
-    if (minutes !== null) return { minutes: number(minutes, name + "Minutes", 0, 240) };
+    if (angle !== null)
+      return { angle: number(angle, name + "Angle", 0.001, 30) };
+    if (minutes !== null)
+      return { minutes: number(minutes, name + "Minutes", 0, 240) };
     return undefined;
   };
   let custom: CustomMethod | undefined;
   const customKeys = [
-    "fajrAngle", "ishaAngle", "ishaMinutes", "maghribAngle", "maghribMinutes",
+    "fajrAngle",
+    "ishaAngle",
+    "ishaMinutes",
+    "maghribAngle",
+    "maghribMinutes",
   ];
   if (method === 99) {
     const isha = twilight("isha");
@@ -100,7 +111,12 @@ export function parseDailyRequest(
   const rounding = p.get("rounding") ?? "nearest";
   if (rounding !== "nearest" && rounding !== "up" && rounding !== "none")
     throw new ApiInputError("Invalid rounding");
-  const imsakMinutes = integer(p.get("imsakMinutes") ?? "10", "imsakMinutes", 0, 120);
+  const imsakMinutes = integer(
+    p.get("imsakMinutes") ?? "10",
+    "imsakMinutes",
+    0,
+    120,
+  );
   const tune: Partial<Record<TuneField, number>> = {};
   if (p.has("tune")) {
     const parts = p.get("tune")!.split(",");

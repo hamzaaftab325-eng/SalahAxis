@@ -89,7 +89,8 @@ async function prayerResponse(
       operation.kind === "calendar" && operation.hijri
         ? hijriPeriod(engine, operation.period, settings)
         : undefined;
-    const dates = prevalidatedDates ?? periodRows?.map((row) => row.gregorian) ?? [];
+    const dates =
+      prevalidatedDates ?? periodRows?.map((row) => row.gregorian) ?? [];
     const { rules, boundaries, cities } = await loadApiGeography();
     let input: LocationInput;
     let cityMetadata;
