@@ -50,10 +50,27 @@ describe("foundation", () => {
       tuneOrder.indexOf("Sunset"),
     );
   });
-  it("reports unavailable calculation services honestly", async () => {
+  it("reports native calculation readiness without claiming certification", async () => {
     const response = await GET();
     expect(response.status).toBe(200);
-    expect((await response.json()).calculationServices).toBe("not-available");
+    const health = await response.json();
+    const ready =
+      health.geography.data === "verified" &&
+      health.calendar.data === "verified" &&
+      health.islamicContent.qiblaProbe === "passed" &&
+      health.islamicContent.namesEngine === "verified";
+    expect(health).toMatchObject({
+      service: "SalahAxis",
+      status: ready ? "ok" : "degraded",
+      calculationServices: ready ? "native-candidate" : "degraded",
+      apiContract: "1.0.0-candidate.1",
+      releaseScope: "limited-engineering",
+      authorityConfirmed: false,
+      addressGeocoding: "production-gated",
+      islamicContent: { publicContent: "not-available" },
+    });
+    if (ready) expect(health.phase).toBe(7);
+    else expect(health.phase).toBeLessThan(7);
   });
   it("rejects failed captures", async () => {
     await expect(
