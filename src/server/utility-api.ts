@@ -50,7 +50,11 @@ function gregorianDate(value: string): CalendarDate {
   if (!iso && !dayFirst) throw new ApiInputError("Invalid Gregorian date");
   const date = iso
     ? { year: Number(iso[1]), month: Number(iso[2]), day: Number(iso[3]) }
-    : { year: Number(dayFirst![3]), month: Number(dayFirst![2]), day: Number(dayFirst![1]) };
+    : {
+        year: Number(dayFirst![3]),
+        month: Number(dayFirst![2]),
+        day: Number(dayFirst![1]),
+      };
   civilDayNumber(date);
   return date;
 }
