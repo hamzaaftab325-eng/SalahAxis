@@ -97,6 +97,13 @@ jobs:
       - run: pnpm exec playwright install --with-deps chromium
       - name: Stage immutable geographic release
         run: node scripts/geography/stage-release.mjs
+      - name: Generate and validate pinned IANA rules
+        run: |
+          set -o pipefail
+          node scripts/geography/stage-rules.mjs /tmp/iana-reference | tee /tmp/civil-rule-build.json
+          python3 scripts/geography/verify-rules.py generated/geography/civil-rules.json /tmp/iana-reference | tee /tmp/civil-rule-reference.json
+          pnpm exec tsc --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --skipLibCheck --target es2022 --module commonjs --rootDir src --outDir /tmp/civil-rule-js src/engines/geography/index.ts
+          node scripts/geography/verify-rules.mjs /tmp/civil-rule-js | tee /tmp/civil-rule-engine.json
       - run: pnpm check
       - name: Inspect production build traces
         run: |
@@ -113,5 +120,8 @@ jobs:
             /tmp/geography-format.patch
             /tmp/native-accuracy.json
             /tmp/geography-build-audit.json
+            /tmp/civil-rule-build.json
+            /tmp/civil-rule-reference.json
+            /tmp/civil-rule-engine.json
             playwright-report/
             test-results/

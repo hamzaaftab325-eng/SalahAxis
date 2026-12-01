@@ -1,4 +1,6 @@
-/** Civil time is independent of the solar model. Uses the runtime's IANA rules. */
+import type { PinnedCivilRules } from "./pinned-rules";
+
+/** Civil time is independent of the solar model. Pinned rules avoid runtime version drift. */
 export const GEOGRAPHY_VERSION = "0.4.0-candidate.1";
 const DAY = 86_400_000;
 const HOUR = 3_600_000;
@@ -99,15 +101,22 @@ function wallEpoch(wall: WallTime): number {
 
 export class CivilTimeZone {
   readonly timeZone: string;
-  private readonly formatter: Intl.DateTimeFormat;
+  private readonly formatter: Intl.DateTimeFormat | undefined;
+  private readonly rules: PinnedCivilRules | undefined;
 
-  constructor(timeZone: string) {
+  constructor(timeZone: string, rules?: PinnedCivilRules) {
     if (
       typeof timeZone !== "string" ||
       timeZone.length > 128 ||
       !/^[A-Za-z][A-Za-z0-9._+-]*(\/[A-Za-z0-9._+-]+)*$/.test(timeZone)
     )
       throw new RangeError("Expected a named IANA timezone");
+    this.rules = rules;
+    if (rules) {
+      this.timeZone = rules.zone(timeZone);
+      this.formatter = undefined;
+      return;
+    }
     this.formatter = new Intl.DateTimeFormat("en-US", {
       timeZone,
       calendar: "gregory",
@@ -127,7 +136,21 @@ export class CivilTimeZone {
   private wall(epochMs: number): WallTime {
     if (!Number.isSafeInteger(epochMs))
       throw new RangeError("Invalid UTC instant");
-    const parts = this.formatter.formatToParts(epochMs);
+    if (this.rules) {
+      const date = new Date(
+        epochMs + this.rules.offsetSeconds(this.timeZone, epochMs) * 1000,
+      );
+      return {
+        year: date.getUTCFullYear(),
+        month: date.getUTCMonth() + 1,
+        day: date.getUTCDate(),
+        hour: date.getUTCHours(),
+        minute: date.getUTCMinutes(),
+        second: date.getUTCSeconds(),
+        millisecond: date.getUTCMilliseconds(),
+      };
+    }
+    const parts = this.formatter!.formatToParts(epochMs);
     const read = (type: Intl.DateTimeFormatPartTypes): number => {
       const part = parts.find((entry) => entry.type === type);
       if (!part || !/^\d+$/.test(part.value))
@@ -171,6 +194,7 @@ export class CivilTimeZone {
       throw new RangeError("Civil day supported range is 1801–2099");
     const start = base - 2 * DAY;
     const end = base + 3 * DAY;
+    if (this.rules) return this.rules.segments(this.timeZone, start, end);
     const result: OffsetSegment[] = [];
     let segmentStart = start;
     let currentOffset = this.offset(start);

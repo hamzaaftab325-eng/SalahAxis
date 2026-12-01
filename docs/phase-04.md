@@ -127,3 +127,17 @@ and a known 2026f change (Cuba) are reported explicitly. The public Phase 03
 marker is retained until the release gates are passed. The build audit records
 traced file sizes and flagged server dependencies; public asset inspection is
 not an exhaustive license audit of minified bundled JS.
+
+### Pinned civil-rule correction (candidate)
+
+IANA 2026f changes Cuba's 2026–2027 offsets and historical Brazilian rules.
+Node 24.22.3 reports tzdb 2026e, so runtime version identity is not enough to
+claim current civil-rule correctness. The candidate compiles official IANA
+2026f source archives with published SHA-512 checksums using the official zic
+compiler at build time, extracts exact bounded TZif transitions (1800–2100),
+and verifies them against independent Python zoneinfo reading untruncated
+files. The original TypeScript engine gains an explicitly supplied immutable
+rule provider, avoiding hourly-probe assumptions for this data source. The
+runtime fallback remains for research compatibility; the new rule root must
+be reviewed and pinned before production. No hardcoded offset corrections,
+additional hosting platform or runtime dependency is introduced.

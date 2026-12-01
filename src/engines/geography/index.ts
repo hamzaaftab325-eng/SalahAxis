@@ -88,3 +88,4 @@ export function calculateCivilPrayerDay(
 }
 
 export * from "./dataset";
+export * from "./pinned-rules";

@@ -51,7 +51,7 @@ describe("foundation", () => {
     );
   });
   it("reports unavailable calculation services honestly", async () => {
-    const response = GET();
+    const response = await GET();
     expect(response.status).toBe(200);
     expect((await response.json()).calculationServices).toBe("not-available");
   });
