@@ -36,6 +36,29 @@ async function read(path: string): Promise<Uint8Array> {
     : bytes;
 }
 
+// Bounded immutable manifests and pinned civil rules, shared by candidate routes.
+async function openApiGeography() {
+  const rules = await PinnedCivilRules.open(
+    await read("civil-rules.json"),
+    ruleRelease.sha256,
+  );
+  if (rules.version !== ruleRelease.version)
+    throw new Error("Unexpected civil rule release");
+  const [boundaries, cities] = await Promise.all([
+    openBoundaryDataset(read, roots.boundaries),
+    openCityDataset(read, roots.cities),
+  ]);
+  return { rules, boundaries, cities };
+}
+
+let apiGeography: ReturnType<typeof openApiGeography> | undefined;
+export function loadApiGeography() {
+  return (apiGeography ??= openApiGeography().catch((error: unknown) => {
+    apiGeography = undefined;
+    throw error;
+  }));
+}
+
 async function verify() {
   try {
     const rules = await PinnedCivilRules.open(
