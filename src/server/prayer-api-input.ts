@@ -1,5 +1,6 @@
 import { parseCivilDate, type CivilDate } from "../engines/geography";
-import { resolveMethod, type Options } from "../engines/prayer";
+import { resolveMethod, TUNE_ORDER, type Options, type TuneField } from "../engines/prayer";
+import type { CustomMethod, Twilight } from "../engines/prayer/methods";
 
 export class ApiInputError extends Error {}
 
@@ -45,6 +46,15 @@ export function parseDailyRequest(
     "latitudeAdjustmentMethod",
     "midnightMode",
     "ramadan",
+    "shafaq",
+    "tune",
+    "imsakMinutes",
+    "rounding",
+    "fajrAngle",
+    "ishaAngle",
+    "ishaMinutes",
+    "maghribAngle",
+    "maghribMinutes",
     ...(mode === "coordinates"
       ? ["latitude", "longitude", "timezonestring"]
       : ["city", "country", "cityId"]),
@@ -54,12 +64,50 @@ export function parseDailyRequest(
       throw new ApiInputError("Unknown or repeated parameter: " + key);
   }
   const method = integer(p.get("method"), "method", 0, 99);
+  const twilight = (name: "isha" | "maghrib"): Twilight | undefined => {
+    const angle = p.get(name + "Angle");
+    const minutes = p.get(name + "Minutes");
+    if (angle !== null && minutes !== null)
+      throw new ApiInputError("Choose angle or minutes for " + name);
+    if (angle !== null) return { angle: number(angle, name + "Angle", 0.001, 30) };
+    if (minutes !== null) return { minutes: number(minutes, name + "Minutes", 0, 240) };
+    return undefined;
+  };
+  let custom: CustomMethod | undefined;
+  const customKeys = [
+    "fajrAngle", "ishaAngle", "ishaMinutes", "maghribAngle", "maghribMinutes",
+  ];
+  if (method === 99) {
+    const isha = twilight("isha");
+    const maghrib = twilight("maghrib");
+    if (!isha) throw new ApiInputError("Custom Isha rule required");
+    custom = {
+      fajr: number(p.get("fajrAngle"), "fajrAngle", 0.001, 30),
+      isha,
+      ...(maghrib === undefined ? {} : { maghrib }),
+    };
+  } else if (customKeys.some((key) => p.has(key))) {
+    throw new ApiInputError("Custom rules require method 99");
+  }
   try {
-    resolveMethod(method);
+    resolveMethod(method, custom);
   } catch {
-    throw new ApiInputError(
-      "Unsupported method; custom methods are not enabled in this candidate",
-    );
+    throw new ApiInputError("Unsupported prayer method or custom rules");
+  }
+  const shafaq = p.get("shafaq") ?? "general";
+  if (shafaq !== "general" && shafaq !== "ahmer" && shafaq !== "abyad")
+    throw new ApiInputError("Invalid shafaq");
+  const rounding = p.get("rounding") ?? "nearest";
+  if (rounding !== "nearest" && rounding !== "up" && rounding !== "none")
+    throw new ApiInputError("Invalid rounding");
+  const imsakMinutes = integer(p.get("imsakMinutes") ?? "10", "imsakMinutes", 0, 120);
+  const tune: Partial<Record<TuneField, number>> = {};
+  if (p.has("tune")) {
+    const parts = p.get("tune")!.split(",");
+    if (parts.length !== TUNE_ORDER.length)
+      throw new ApiInputError("tune must contain nine integer offsets");
+    for (const [i, field] of TUNE_ORDER.entries())
+      tune[field] = integer(parts[i]!, "tune", -120, 120);
   }
   const school = integer(p.get("school") ?? "0", "school", 0, 1) as 0 | 1;
   const highLatitude = integer(
@@ -80,6 +128,11 @@ export function parseDailyRequest(
     method,
     school,
     highLatitude,
+    shafaq,
+    rounding,
+    imsakMinutes,
+    tune,
+    ...(custom === undefined ? {} : { custom }),
     ...(midnight !== undefined ? { midnight } : {}),
     ...(ramadan !== null ? { ramadan: ramadan === "true" } : {}),
   };

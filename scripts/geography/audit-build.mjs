@@ -36,6 +36,34 @@ assert.ok(
 const allTraces = (await walk(".next/server")).filter((file) =>
   file.endsWith(".nft.json"),
 );
+// Check each calculation route, not only the health handler.
+const prayerRoutes = [
+  "timings/[date]",
+  "timingsByCity/[date]",
+  "nextPrayer",
+  "nextPrayer/[date]",
+  "nextPrayerByCity",
+  "nextPrayerByCity/[date]",
+  "calendar/[...period]",
+  "calendarByCity/[...period]",
+  "hijriCalendar/[...period]",
+  "hijriCalendarByCity/[...period]",
+];
+const prayerTraces = [];
+// Phase 06 production has no v1 routes. Phase 07 candidates must have all ten.
+if (allTraces.some((file) => relative(root, file).startsWith(".next/server/app/v1/"))) {
+  for (const route of prayerRoutes) {
+    const file = resolve(".next/server/app/v1", route, "route.js.nft.json");
+    const info = JSON.parse(await readFile(file, "utf8"));
+    const entries = new Set(info.files.map((entry) => resolve(dirname(file), entry)));
+    for (const source of data)
+      assert.ok(entries.has(source), "Missing prayer trace data: " + route + " " + relative(root, source));
+    let bytes = 0;
+    for (const entry of entries) bytes += (await stat(entry)).size;
+    assert.ok(bytes <= 200 * 1024 * 1024, "Prayer route exceeds 200 MiB: " + route);
+    prayerTraces.push({ route, bytes, files: entries.size });
+  }
+}
 const flagged = new Set();
 for (const file of allTraces) {
   const info = JSON.parse(await readFile(file, "utf8"));
@@ -82,6 +110,7 @@ const report = {
   dataFiles: data.length,
   healthTraceFiles: traced.size,
   healthTraceBytes: traceBytes,
+  prayerTraces,
   serverTraces: allTraces.length,
   flaggedServerDependencies: [...flagged].sort(),
   flaggedPublicFiles: flaggedPublic.map((file) => relative(root, file)),

@@ -77,3 +77,28 @@ test("automatic next prayer, Hijri periods, method 4 and address gate", async ({
     reason: "address-geocoding-not-approved",
   });
 });
+
+test("annual Hijri city period and all address gates are explicit", async ({
+  request,
+}) => {
+  test.skip(!existsSync("generated/calendar/uaq.json"));
+  const year = await request.get(
+    "/v1/hijriCalendarByCity/1445?city=Karachi&country=PK&method=1&calendarMethod=MATHEMATICAL",
+  );
+  expect(year.status()).toBe(200);
+  const data = await year.json();
+  expect([354, 355]).toContain(data.rows.length);
+  expect(data.rows[0].hijri.date).toEqual({ year: 1445, month: 1, day: 1 });
+  expect(data.rows.at(-1).hijri.date.month).toBe(12);
+  for (const path of [
+    "/v1/nextPrayerByAddress/01-12-2026",
+    "/v1/calendarByAddress/2026",
+    "/v1/hijriCalendarByAddress/1445/9",
+  ]) {
+    const blocked = await request.get(path + "?address=Example");
+    expect(blocked.status()).toBe(501);
+    expect(await blocked.json()).toMatchObject({
+      reason: "address-geocoding-not-approved",
+    });
+  }
+});

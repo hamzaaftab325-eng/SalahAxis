@@ -72,6 +72,15 @@ async function prayerResponse(
       );
     if (policy !== undefined && query.options.method !== 4)
       throw new ApiInputError("ramadanPolicy requires method 4");
+    // Validate route dates before opening immutable data files.
+    const prevalidatedDates =
+      operation.kind === "calendar"
+        ? operation.hijri
+          ? undefined
+          : calendarDates(operation.period)
+        : operation.date === undefined
+          ? []
+          : [requestDate(operation.date)];
     const engine =
       settings.method === "MATHEMATICAL"
         ? new CalendarEngine()
@@ -80,13 +89,7 @@ async function prayerResponse(
       operation.kind === "calendar" && operation.hijri
         ? hijriPeriod(engine, operation.period, settings)
         : undefined;
-    const dates =
-      operation.kind === "calendar"
-        ? (periodRows?.map((row) => row.gregorian) ??
-          calendarDates(operation.period))
-        : operation.date === undefined
-          ? []
-          : [requestDate(operation.date)];
+    const dates = prevalidatedDates ?? periodRows?.map((row) => row.gregorian) ?? [];
     const { rules, boundaries, cities } = await loadApiGeography();
     let input: LocationInput;
     let cityMetadata;

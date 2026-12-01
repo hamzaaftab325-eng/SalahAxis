@@ -76,3 +76,28 @@ date-range calendars, full settings and compatibility remain pending.
 - Production stays at Phase 06 until all Phase 07 gates and authorization.
   Compatibility, additional prayer options and resource controls belong
   to later parts. No new dependency or host introduced.
+
+## Part 7.01 post-validation audit (2026-12-01)
+
+Workflow 46639390501 passed all three jobs at a06144c. The Vitest summary
+reported 15 files and 76 tests passed. Green CI does not imply missing
+features are implemented. The follow-up candidate exposes the native
+shafaq, rounding, imsakMinutes, nine-offset tune order and custom method 99
+with explicit Fajr angle and Isha/Maghrib angle or interval. It adds annual
+Hijri city coverage, the missing dated nextPrayerByAddress gate, and checks
+all ten calculation route file traces for pinned data and a 200 MiB budget.
+Invalid Gregorian dates are checked before opening datasets. All new changes
+require fresh validation.
+
+Address review: the documented reference includes nextPrayerByAddress.
+The OSMF public Nominatim policy
+(https://operations.osmfoundation.org/policies/nominatim/) restricts heavy
+use and generic geocoding service integration. Do not adopt it as a free
+unrestricted API backend. OpenAddresses (https://openaddresses.io/attribution/)
+is a possible offline source, but per-source licenses, coverage, index
+size, provenance and deployment constraints require a separate review.
+A hosted geocoder would need owner approval, a suitable usage agreement,
+secret configuration, privacy review and bounded calls. No provider is
+enabled by this audit. Full street address lookup remains blocked, rather
+than treating 501 as successful coverage. Exact compatibility remains a
+later part; no calculation requests to AlAdhan are used.

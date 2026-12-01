@@ -43,6 +43,20 @@ describe("Phase 07 daily prayer request candidate", () => {
   ])("rejects malformed query %s", (query) => {
     expect(() => parseDailyRequest(base + query, "coordinates")).toThrow();
   });
+  it("supports native tuning, twilight, rounding and custom method settings", () => {
+    const query = base + valid + "&tune=1,2,3,4,5,6,7,8,9&shafaq=ahmer&rounding=none&imsakMinutes=12";
+    expect(parseDailyRequest(query, "coordinates").options).toMatchObject({
+      shafaq: "ahmer", rounding: "none", imsakMinutes: 12,
+      tune: { Imsak: 1, Fajr: 2, Maghrib: 6, Sunset: 7, Midnight: 9 },
+    });
+    const custom = base + "latitude=0&longitude=0&method=99&fajrAngle=18&ishaMinutes=90";
+    expect(parseDailyRequest(custom, "coordinates").options.custom).toEqual({
+      fajr: 18, isha: { minutes: 90 },
+    });
+    for (const suffix of ["&ishaAngle=17", "&fajrAngle=20", "&tune=1,2", "&rounding=bad"])
+      expect(() => parseDailyRequest(custom + suffix, "coordinates")).toThrow();
+    expect(() => parseDailyRequest(base + valid + "&fajrAngle=18", "coordinates")).toThrow();
+  });
   it("accepts a city and ISO country code without guessing", () => {
     expect(
       parseDailyRequest(base + "city=Karachi&country=pk&method=1", "city"),
