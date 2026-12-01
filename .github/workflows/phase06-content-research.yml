@@ -37,7 +37,9 @@ jobs:
           curl --fail --location --retry 2 --connect-timeout 15 --max-time 60 --max-filesize 2097152 -A 'SalahAxis/0.6 content-license-research (https://github.com/hamzaaftab325-eng/SalahAxis)' https://upload.wikimedia.org/wikipedia/commons/b/b0/Beautiful_adhan.ogg -o /tmp/content-review/adhan.ogg
       - name: Audit source bytes and decode audio
         run: node scripts/content/audit-candidates.mjs /tmp/content-review
-      - name: Test user-initiated audio playback
+      - name: Audit Ogg streams and normalize full recording
+        run: node scripts/content/normalize-audio.mjs /tmp/content-review
+      - name: Test user-initiated full-length audio playback
         run: node scripts/content/test-playback.mjs /tmp/content-review
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
@@ -46,6 +48,7 @@ jobs:
           path: |
             /tmp/content-review/report.json
             /tmp/content-review/playback.json
+            /tmp/content-review/normalization.json
           if-no-files-found: warn
       - name: Remove research assets
         if: always()

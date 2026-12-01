@@ -130,3 +130,45 @@ no missing content is invented. In research run 46627308119, the downloads
 and source identity assertions succeeded, but the runner lacked ffprobe.
 The subsequent workflow installs FFmpeg solely in the research runner.
 No FFmpeg dependency is added to the application or production host.
+
+## Duration discrepancy and content follow-up
+
+Successful research run 46627599729 preserved aggregate evidence only.
+The source Ogg SHA-256 is
+35fe06b08fe80505c550c33fed8a783fa9901ddc81ac884958b4be048f5b2a79.
+FFmpeg reported 154.017959 seconds; both Chromium viewport tests reported
+87.502358 seconds. The prior test only proved playback started; it did
+not prove full duration. The revised research gate inventories logical
+Ogg stream serials, decodes all PCM samples, checks the decoded duration
+against the pinned source, encodes a continuous MP3 without trimming,
+and checks decoded output duration. Browser tests use local HTTP byte
+ranges and play from start to ended at 4x, with a strict duration check.
+Do not infer the cause before actual evidence. No derived media is shipped.
+CC0 permits adaptation; retain creator credit and disclose conversion.
+Qualified listening, reciter/rights confirmation and physical-device
+coverage are separate gates.
+
+A further names candidate, anno143/99-Names-of-Allah-Asma-ul-Husna-JSON-Dataset
+(commit 565c131f8d5f578185e86afa6bed58e642c8c221, file blob
+3253110b619fb2deb0e0808fbbd2c41a5fa35ccf), passed direct inspection of
+99 sequential records, unique Arabic labels and nonblank normalized Arabic,
+transliteration and English meaning fields. The README permits personal
+and commercial project use with links, and documents revised English
+meanings. However its upstream KabDeveloper/99-Names-Of-Allah has no
+explicit license and lists multiple modern websites as references.
+The derivative's grant cannot independently establish rights to inherited
+wording. Do not import until the selected fields' provenance and permission
+are clarified. Exclude unrelated French/Urdu text and descriptions from
+initial scope. Qualified review remains mandatory for disputed content.
+
+The secondary Postman documentation confirms both Asma routes, and the
+Aladhan.py documentation describes name, transliteration, number and
+English meaning; its data class documents the en.meaning nesting. These
+corroborate the native contract proposal. Exact official OpenAPI envelope
+and error responses remain unverified; record as Phase 07 compatibility
+review rather than claiming exact parity. No reference API calls made.
+
+Next external evidence: a source-specific redistribution grant for the
+99 names' selected fields (or a newly authored/licensed edition with
+qualified review), and a qualified reviewer for both names and audio.
+No approval or public production release is implied by a green research job.
