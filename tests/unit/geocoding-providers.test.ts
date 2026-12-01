@@ -141,8 +141,13 @@ describe("limited Phase 07 production release", () => {
     try {
       const fetcher = fake({});
       for (const provider of ["geoapify", "here", "google"]) {
-        const headers = new Headers({ "X-Geocoding-Provider": provider, "X-Geocoding-Key": key });
-        await expect(resolveCandidates("Example", headers, fetcher)).rejects.toMatchObject({
+        const headers = new Headers({
+          "X-Geocoding-Provider": provider,
+          "X-Geocoding-Key": key,
+        });
+        await expect(
+          resolveCandidates("Example", headers, fetcher),
+        ).rejects.toMatchObject({
           status: 503,
           reason: "geocoding-provider-not-approved",
         });

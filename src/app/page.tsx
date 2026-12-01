@@ -16,9 +16,9 @@ export default function Home() {
         </p>
         <h1 id="main-title">Faith. Time. Precision.</h1>
         <p>
-          Independent Islamic calculation infrastructure. The native API candidate
-          provides calculated prayer schedules, calendar conversions and Qibla
-          bearings, not authority-confirmed religious dates.
+          Independent Islamic calculation infrastructure. The native API
+          candidate provides calculated prayer schedules, calendar conversions
+          and Qibla bearings, not authority-confirmed religious dates.
         </p>
         <Link className="status-link" href="/status" prefetch={false}>
           View API health <span aria-hidden="true">↗</span>
