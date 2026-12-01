@@ -1,0 +1,73 @@
+name: Publish reviewed geographic data candidate
+on:
+  push:
+    branches: [phase-4-testing]
+    paths: [".github/workflows/geography-data-release.yml"]
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.repository == 'hamzaaftab325-eng/SalahAxis' && github.ref == 'refs/heads/phase-4-testing'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          github-token: ${{ github.token }}
+          repository: hamzaaftab325-eng/SalahAxis
+          run-id: 46563010853
+          name: geography-licensed-candidate
+          path: /tmp/reviewed
+      - name: Verify reviewed assets
+        working-directory: /tmp/reviewed
+        run: |
+          set -eu
+          cat > SHA256SUMS.txt <<'CHECKSUMS'
+          592fb39487a15228437eccea1eb18644e7f312a9b3e249c2d18f17bb1b6f2878  salahaxis-boundaries-odbl.zip
+          1e85d1d1ac86e93dd27a62018d074eaa8848c3e11933a8a698c0c60ed4bab078  salahaxis-cities-cc-by.zip
+          8be9c75e183ad1b3f2c1e3664059584a6de642da1a0541704bf00f619910d4af  geonames-cities500-source.zip
+          CHECKSUMS
+          sha256sum -c SHA256SUMS.txt
+          python3 - <<'PY'
+          import zipfile
+          for filename in ("salahaxis-boundaries-odbl.zip", "salahaxis-cities-cc-by.zip"):
+              with zipfile.ZipFile(filename) as z:
+                  assert z.testzip() is None
+                  assert "NOTICE.md" in z.namelist() and "source.json" in z.namelist()
+          PY
+      - name: Publish data-only prerelease
+        working-directory: /tmp/reviewed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: hamzaaftab325-eng/SalahAxis
+        run: |
+          set -eu
+          tag=geography-data-2026f-20261201
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release already exists; refusing to overwrite reviewed assets"
+            exit 1
+          fi
+          cat > /tmp/release-notes.md <<'NOTES'
+          Data-only prerelease. No production application or public calculation service is released.
+          Source: Timezone Boundary Builder 2026f, derived from © OpenStreetMap contributors, under ODbL 1.0: https://opendatacommons.org/licenses/odbl/1-0/ and https://www.openstreetmap.org/copyright.
+          Source: GeoNames cities500, captured 2026-12-01, under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/ and https://www.geonames.org/export/.
+          The adapted databases are separate. Changes and attribution are in each archive's NOTICE.md. Data is provided without warranty; worldwide geographic accuracy and production platform compatibility are not certified.
+          The original GeoNames source archive is retained for repeatability. No additional restrictions apply to these data rights.
+          Verified candidate build: https://github.com/hamzaaftab325-eng/SalahAxis/actions/runs/46563010853.
+          NOTES
+          gh release create "$tag" salahaxis-boundaries-odbl.zip salahaxis-cities-cc-by.zip geonames-cities500-source.zip SHA256SUMS.txt licensing-evidence.json --target 5be4a495fc4657500d58e445ef56bc9f4813a741 --title "Geographic data candidate — 2026f / 2026-12-01" --notes-file /tmp/release-notes.md --draft --prerelease --latest=false
+          gh release edit "$tag" --draft=false
+      - name: Verify anonymous public downloads
+        run: |
+          set -eu
+          mkdir /tmp/public-download
+          cd /tmp/public-download
+          base=https://github.com/hamzaaftab325-eng/SalahAxis/releases/download/geography-data-2026f-20261201
+          for file in salahaxis-boundaries-odbl.zip salahaxis-cities-cc-by.zip geonames-cities500-source.zip SHA256SUMS.txt; do
+            curl --fail --location --retry 5 --retry-all-errors --connect-timeout 15 --max-time 120 "$base/$file" --output "$file"
+          done
+          cmp SHA256SUMS.txt /tmp/reviewed/SHA256SUMS.txt
+          sha256sum -c /tmp/reviewed/SHA256SUMS.txt
