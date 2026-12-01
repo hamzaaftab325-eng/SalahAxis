@@ -49,7 +49,10 @@ async function verify() {
     const coordinates = { latitude: 24.86, longitude: 67.01 };
     const index = await boundaries.indexFor(coordinates);
     const city = (await cities.search("Karachi", "PK"))[0];
-    if (!city || (await resolveCityLocation(city, boundaries)).status !== "resolved")
+    if (
+      !city ||
+      (await resolveCityLocation(city, boundaries)).status !== "resolved"
+    )
       throw new Error("City and boundary runtime probe failed");
     const result = calculateCivilPrayerDay(
       { year: 2026, month: 12, day: 1 },

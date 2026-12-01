@@ -70,7 +70,9 @@ export function resolveLocation(
     throw new Error("Invalid timezone dataset checksum");
   const candidates = [
     ...new Set(
-      index.lookup(coordinates).map((zone) => new CivilTimeZone(zone, rules).timeZone),
+      index
+        .lookup(coordinates)
+        .map((zone) => new CivilTimeZone(zone, rules).timeZone),
     ),
   ].sort();
   const first = candidates[0];
