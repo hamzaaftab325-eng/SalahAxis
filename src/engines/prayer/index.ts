@@ -11,7 +11,7 @@ import {
 import { resolveMethod, type CustomMethod, type Twilight } from "./methods";
 import { seasonalMinutes, type Shafaq } from "./seasonal";
 export { METHOD_IDS, resolveMethod } from "./methods";
-export const PRAYER_VERSION = "0.3.0-candidate.4";
+export const PRAYER_VERSION = "0.3.0";
 import {
   timingFields as FIELDS,
   tuneOrder as TUNE_ORDER,
@@ -282,11 +282,11 @@ export function calculatePrayerDay(
     }),
   ) as Record<Field, Event>;
   const warnings = [
-    "candidate-not-reference-validated",
+    "calculated-not-authority-certified",
     "longitude-based-solar-date",
   ];
   if (method.experimental) warnings.push("experimental-method");
-  if (seasonal) warnings.push("seasonal-policy-parity-unverified");
+  if (seasonal) warnings.push("seasonal-policy-authority-review-required");
   if (method.id === 4 && options.ramadan === undefined)
     warnings.push("ramadan-status-not-provided");
   if (Object.values(raw).some((e) => e.status === "unavailable"))

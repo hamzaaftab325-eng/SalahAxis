@@ -3,6 +3,7 @@
  * Moonsighting.com describes a 60-degree reference latitude for excessive or
  * missing daylight intervals. The full surrogate schedule is returned
  * separately so callers cannot confuse it with local astronomical events.
+ * This is a SalahAxis estimation policy, not an authority-certified timetable.
  * Source: https://www.moonsighting.com/how-we.html
  */
 import { calculatePrayerDay, type Options } from "./index";
@@ -36,7 +37,7 @@ export function seasonalPolarEstimate(
     local,
     estimate: {
       status: "estimated" as const,
-      policy: "moonsighting-reference-latitude-60" as const,
+      policy: "reference-latitude-60" as const,
       referencePoint,
       schedule,
       notice:

@@ -1,5 +1,5 @@
 /** Numeric parameters are facts from the published AlAdhan method registry.
- * The implementation is independent; registry coverage is not verified parity.
+ * Presets are numerical conventions, not certified authority timetables.
  */
 export type Twilight = Readonly<{ angle: number } | { minutes: number }>;
 export type Method = Readonly<{

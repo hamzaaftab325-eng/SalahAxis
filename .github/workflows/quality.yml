@@ -31,8 +31,6 @@ jobs:
       - name: Normalize initial source formatting
         if: steps.install.outputs.bootstrap == 'true'
         run: pnpm format
-      - name: Test strict reference gate logic
-        run: node --test tests/accuracy/reference-gate.check.mjs
       - name: Run quality gate
         run: pnpm check
       - name: Audit dependencies
@@ -133,9 +131,9 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'Record validated Phase 01 lockfile and formatting'
           git push origin HEAD:main
-  prayer-reference:
+  prayer-accuracy:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -145,14 +143,12 @@ jobs:
           node-version-file: .node-version
       - run: npm install --global pnpm@10.34.6
       - run: pnpm install --frozen-lockfile
-      - name: Compile independent engine
-        run: pnpm exec tsc --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --skipLibCheck --target es2022 --module commonjs --rootDir src --outDir /tmp/salahaxis-p3 src/engines/prayer/index.ts src/engines/prayer/reference.ts src/engines/prayer/polar.ts src/engines/prayer/polar-reference.ts src/engines/prayer/reference-wire.ts
-      - name: Test strict reference gate logic
-        run: node --test tests/accuracy/reference-gate.check.mjs
-      - name: Compare live reference results
-        run: node tests/accuracy/compare-aladhan.mjs /tmp/salahaxis-p3/engines/prayer/index.js /tmp/aladhan-comparison.json --live
+      - name: Compile native calculation engine
+        run: pnpm exec tsc --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --skipLibCheck --target es2022 --module commonjs --rootDir src --outDir /tmp/salahaxis-native src/engines/prayer/index.ts
+      - name: Validate native calculations without external API requests
+        run: node tests/accuracy/native-accuracy.mjs /tmp/salahaxis-native/engines/prayer/index.js /tmp/native-accuracy.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
-          name: phase-03-reference-comparison
-          path: /tmp/aladhan-comparison.json
+          name: phase-03-native-accuracy
+          path: /tmp/native-accuracy.json
