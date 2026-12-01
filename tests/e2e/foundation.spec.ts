@@ -46,7 +46,17 @@ test("geographic release is readable in the production build", async ({
   expect(response.ok()).toBeTruthy();
   expect(await response.json()).toMatchObject({
     status: "ok",
-    phase: 5,
+    phase: 6,
+    qiblaEngine: "0.6.0",
+    islamicContent: {
+      qiblaProbe: "passed",
+      namesEngine: "verified",
+      namesDataset: "review-pending",
+      adhanAudio: "technically-verified",
+      authorityReview: "pending",
+      publicContent: "not-available",
+      evidenceScope: "recorded-research-not-live-assets",
+    },
     calendarEngine: "0.5.0",
     calendar: {
       data: "verified",

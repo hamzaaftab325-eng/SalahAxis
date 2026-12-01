@@ -61,3 +61,17 @@ calendar data, not an independently certified Saudi authority release. See the
 the generated snapshot and full license are staged together. Unicode-3.0 and
 applicable historical ICU notices are retained. HJCoSA and Diyanet data are not distributed. Calendar
 calculation services remain gated.
+
+## Islamic content research (Phase 06)
+
+No religious names dataset or audio binary is shipped. The research candidate
+from NumroQ is advertised as CC BY 4.0; attribution: NumroQ, The 99 Names of
+Allah (2026), https://numroq.com/reference/99-names-of-allah. Research selected
+four text fields and normalized Unicode; no numerology. Audio candidate:
+Beautiful adhan.ogg, Adam-synagda, CC0 1.0, source revision 819725347 at
+https://commons.wikimedia.org/w/index.php?title=File:Beautiful_adhan.ogg&oldid=819725347.
+Research converted full decoded PCM to MP3 without trimming. See the pinned
+[content research evidence](docs/phase-06-content-evidence.json) and
+[source review](docs/phase-06-sources.md). Neither declared license nor green
+structural tests constitute qualified religious review or proof of upstream
+rights. Public release remains gated. No FFmpeg runtime dependency.

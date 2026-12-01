@@ -100,3 +100,27 @@ The timestamp regression also passed. See [source review and API contract
 inventory](phase-06-sources.md) for Parts 6.03–6.05. Names retrieval and
 integrity validation are implemented with synthetic tests only; approved
 religious data and audio remain unavailable. No production release.
+
+## Owner-approved Option 2 release scope (2026-12-01)
+
+The owner approved release of the engineering foundation and explicit deferral
+of public names/audio and exact reference API compatibility. The original
+checklist above remains the full scope, including its unchecked external
+gates. Under the revised scope, the following engineering acceptance items
+were validated before integration: independent Qibla geometry (64,637
+comparisons), edge cases, API route inventory and native contract proposal,
+names loader and retrieval, complete pinned candidate and RTL layout, CC0
+recording checksum, duration and full accelerated Chromium playback. Exact
+revision 6349a50 passed the regression and both content research workflows
+46630448141, 46630448149 and 46630448201. Evidence and source links are in
+[phase-06-content-evidence.json](phase-06-content-evidence.json) and
+[phase-06-sources.md](phase-06-sources.md).
+
+The final integration uses fixed Qibla and synthetic names validation probes.
+Historical candidate evidence is labeled as such; names/audio are not staged
+or distributed. No default names dataset is enabled. Full religious review,
+translation provenance, performer authority and rights, actual device testing,
+and exact API response compatibility remain deferred. Ramadan evening policy
+remains under qualified review. No public calculation or content routes.
+Phase 06 health is contingent on geographic, calendar, Qibla and names probes.
+Promotion requires the exact integrated revision to pass all quality gates.

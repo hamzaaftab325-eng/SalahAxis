@@ -11,6 +11,22 @@ type Health = {
   geographyEngine: string;
   calculationServices: string;
   calendarEngine: string;
+  qiblaEngine: string;
+  islamicContent: {
+    qiblaProbe: string;
+    namesEngine: string;
+    namesDataset: string;
+    namesCandidateLicense: string;
+    namesCandidateSha256: string;
+    namesEvidenceRun: number;
+    adhanAudio: string;
+    adhanCandidateLicense: string;
+    adhanCandidateSha256: string;
+    adhanEvidenceRun: number;
+    authorityReview: string;
+    publicContent: string;
+    evidenceScope: string;
+  };
   calendar: {
     data: string;
     methods: {
@@ -55,6 +71,7 @@ function parseHealth(value: unknown): Health {
   const geo = object(data.geography);
   const calendar = object(data.calendar);
   const methods = object(calendar.methods);
+  const content = object(data.islamicContent);
   if (
     data.service !== "SalahAxis" ||
     (data.status !== "ok" && data.status !== "degraded") ||
@@ -65,6 +82,7 @@ function parseHealth(value: unknown): Health {
       "astronomyEngine",
       "geographyEngine",
       "calendarEngine",
+      "qiblaEngine",
       "calculationServices",
     ].every((key) => typeof data[key] === "string") ||
     ![
@@ -88,7 +106,9 @@ function parseHealth(value: unknown): Health {
     ].every((key) => typeof calendar[key] === "string") ||
     !["MATHEMATICAL", "UAQ", "HJCoSA", "DIYANET"].every(
       (key) => typeof methods[key] === "string",
-    )
+    ) ||
+    !["qiblaProbe","namesEngine","namesDataset","namesCandidateLicense","namesCandidateSha256","adhanAudio","adhanCandidateLicense","adhanCandidateSha256","authorityReview","publicContent","evidenceScope"].every(key => typeof content[key] === "string") ||
+    !["namesEvidenceRun","adhanEvidenceRun"].every(key => typeof content[key] === "number" && Number.isSafeInteger(content[key]))
   )
     throw new Error("Invalid health response");
   return value as Health;
@@ -182,6 +202,7 @@ export function HealthDashboard() {
   const health = snapshot?.health;
   const geo = health?.geography;
   const calendar = health?.calendar;
+  const content = health?.islamicContent;
   const healthy = health?.status === "ok";
   const json = health ? JSON.stringify(health, null, 2) : "";
   async function copyJson() {
@@ -202,8 +223,8 @@ export function HealthDashboard() {
           <p className="status-kicker">Developer portal / Service health</p>
           <h1 id="status-title">API status</h1>
           <p>
-            Live engineering checks, engine versions and geographic and calendar
-            data provenance.
+            Live engineering checks, engine versions and geographic, calendar and Islamic content
+            provenance.
           </p>
         </div>
         <div className="status-actions">
@@ -269,7 +290,7 @@ export function HealthDashboard() {
           )}
         </div>
       </section>
-      {health && geo && calendar && (
+      {health && geo && calendar && content && (
         <>
           <div className="status-overview">
             <article>
@@ -318,6 +339,7 @@ export function HealthDashboard() {
                 version={health.calendarEngine}
                 description="Hijri conversion and Ramadan integration."
               />
+              <Engine name="Qibla" version={health.qiblaEngine} description="Independent true-north great-circle bearing." />
             </div>
           </section>
           <section className="status-section" aria-labelledby="data-heading">
@@ -391,6 +413,29 @@ export function HealthDashboard() {
               </dl>
             </div>
           </section>
+          <section className="status-section" aria-labelledby="content-heading">
+            <div className="status-section-heading">
+              <h2 id="content-heading">Qibla &amp; Islamic content</h2>
+              <a href="/data-notices">Content source notices ↗</a>
+            </div>
+            <div className="status-data">
+              <dl>
+                <Field name="Qibla runtime probe" value={content.qiblaProbe} />
+                <Field name="Names engine probe" value={content.namesEngine} />
+                <Field name="Names dataset" value={content.namesDataset} />
+                <Field name="Names candidate license" value={content.namesCandidateLicense} />
+                <Field name="Adhan candidate" value={content.adhanAudio} />
+                <Field name="Adhan candidate license" value={content.adhanCandidateLicense} />
+                <Field name="Content authority review" value={content.authorityReview} />
+                <Field name="Public Islamic content" value={content.publicContent} />
+              </dl>
+              <p className="status-note">Qibla and the names engine use fixed internal runtime probes. Names and audio candidate evidence comes from recorded research tests, not live assets. Neither candidate is shipped or served until qualified review and rights verification pass. Exact API compatibility is deferred to Phase 07.</p>
+              <dl className="status-hash">
+                <Field name="Names candidate SHA-256" value={content.namesCandidateSha256} />
+                <Field name="Adhan candidate SHA-256" value={content.adhanCandidateSha256} />
+              </dl>
+            </div>
+          </section>
           <section
             className="status-section"
             aria-labelledby="response-heading"
@@ -421,7 +466,7 @@ export function HealthDashboard() {
       <p className="status-disclaimer">
         This is a point-in-time engineering check, not an uptime history or
         confirmation of religious calculation accuracy. Public prayer and
-        calendar calculation services remain subject to their release gates.
+        calendar calculation services and Islamic content remain subject to their release gates.
       </p>
     </>
   );
