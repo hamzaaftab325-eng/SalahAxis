@@ -49,7 +49,19 @@ for (const feature of boundaries.features) {
     if (id.length !== 6) throw new Error("Too many polygons");
     const part = { type: "FeatureCollection", features: [{ type: "Feature", properties: { tzid: feature.properties.tzid }, geometry: { type: "Polygon", coordinates: rings } }] };
     const bytes = encode(part);
-    await buildBoundaryIndex({ ...data.boundaries.source, sha256: sha(bytes) }, bytes);
+    try {
+      await buildBoundaryIndex({ ...data.boundaries.source, sha256: sha(bytes) }, bytes);
+    } catch (error) {
+      const edges = [];
+      for (const [ringIndex, ring] of rings.entries()) {
+        for (let i = 1; i < ring.length; i++) {
+          if (Math.abs(ring[i][0] - ring[i - 1][0]) > 180 && edges.length < 8)
+            edges.push({ ringIndex, index: i, a: ring[i - 1], b: ring[i], vertices: ring.length });
+        }
+      }
+      console.error("GEOGRAPHY_GEOMETRY_DIAGNOSTIC", JSON.stringify({ zone: feature.properties.tzid, polygon: id, edges, ringCount: rings.length, reason: String(error) }));
+      throw error;
+    }
     let west = 180, east = -180, south = 90, north = -90;
     for (const [x, y] of rings[0]) { west = Math.min(west, x); east = Math.max(east, x); south = Math.min(south, y); north = Math.max(north, y); }
     for (let x = axis(west - 1e-9, 180, 71); x <= axis(east + 1e-9, 180, 71); x++) for (let y = axis(south - 1e-9, 90, 35); y <= axis(north + 1e-9, 90, 35); y++) (cells[y * 72 + x] ??= []).push(id);

@@ -9,7 +9,8 @@
   "cities": {
     "source": "https://download.geonames.org/export/dump/cities500.zip",
     "license": "CC-BY-4.0",
-    "version": null,
-    "sourceSha256": null
+    "version": "2026-12-01",
+    "sourceSha256": "8be9c75e183ad1b3f2c1e3664059584a6de642da1a0541704bf00f619910d4af",
+    "archiveBytes": 13943121
   }
 }

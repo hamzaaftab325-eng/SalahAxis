@@ -33,7 +33,7 @@ jobs:
       - run: python3 tests/accuracy/phase04-reference.py /tmp/geography-reference.json
       - run: node tests/accuracy/phase04-geography.mjs /tmp/geography-js /tmp/geography-reference.json /tmp/geography-civil.json
       - run: node tests/accuracy/phase04-boundary.mjs /tmp/geography-js /tmp/geography-boundary.json
-      - run: python3 scripts/geography/acquire.py /tmp/geography-input --capture-unpinned
+      - run: python3 scripts/geography/acquire.py /tmp/geography-input
       - run: node --max-old-space-size=4096 scripts/geography/pack.mjs /tmp/geography-js /tmp/geography-input /tmp/geography-output
       - run: node scripts/geography/verify-real.mjs /tmp/geography-js /tmp/geography-output > /tmp/geography-smoke.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
@@ -60,10 +60,17 @@ jobs:
           node-version-file: .node-version
       - run: npm install --global pnpm@10.34.6
       - run: pnpm install --frozen-lockfile
-      - run: pnpm exec playwright install --with-deps chromium
       - name: Check exact candidate formatting
         run: |
-          pnpm format:check || { pnpm format; git diff > /tmp/geography-format.patch; exit 1; }
+          if ! pnpm format:check; then
+            pnpm format
+            git -c core.quotePath=false diff --no-color --no-ext-diff > /tmp/geography-format.patch
+            echo SA_FORMAT_PATCH_BEGIN
+            cat /tmp/geography-format.patch
+            echo SA_FORMAT_PATCH_END
+            exit 1
+          fi
+      - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm check
       - run: pnpm audit --audit-level high
       - run: pnpm exec tsc --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --skipLibCheck --target es2022 --module commonjs --rootDir src --outDir /tmp/prayer-js src/engines/prayer/index.ts

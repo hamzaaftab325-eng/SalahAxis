@@ -98,3 +98,12 @@ deployment step. Automated scheduled updates remain deferred until release.
 The archive evidence remains local/CI-only until redistribution arrangements
 are reviewed. Do not merge or change the production health response on the
 basis of fixture tests or an initial smoke test.
+
+## Initial real-source capture (2026-12-01)
+
+Testing run 46557403195 successfully acquired both archives. The observed
+GeoNames snapshot checksum is pinned in sources.json. This is an integrity
+pin, not a guarantee that the mutable upstream URL retains the same snapshot.
+The first packing run failed on an antimeridian edge; the strict geometry gate
+remains active while the source geometry is diagnosed. Formatting also failed.
+The Node 24 fixture and civil-time checks passed. No public release is approved.
