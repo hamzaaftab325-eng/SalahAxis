@@ -224,9 +224,9 @@ export function Home() {
               if (e.key === "Escape") setMenu(false);
             }}
           >
-            <a href="/" aria-current="page" onClick={() => setMenu(false)}>
+            <Link href="/" aria-current="page" onClick={() => setMenu(false)}>
               Home
-            </a>
+            </Link>
             <a href="#prayer-times" onClick={() => setMenu(false)}>
               Prayer times
             </a>
