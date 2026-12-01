@@ -42,13 +42,15 @@ test("status dashboard renders the actual API response and raw JSON link", async
     "href",
     "/api/health",
   );
-  await expect(page.getByText("Not available", { exact: true })).toBeVisible();
+  await expect(
+    page.getByText(health.calculationServices === "native-candidate" ? "Native API candidate" : health.calculationServices, { exact: true }),
+  ).toBeVisible();
   await page.getByText("View formatted JSON", { exact: true }).click();
   await expect(page.locator(".status-json pre")).toContainText(
     health.geography.ruleSha256,
   );
   await expect(page.locator(".status-json pre")).toContainText(
-    '"calculationServices": "not-available"',
+    JSON.stringify({ calculationServices: health.calculationServices }, null, 2).split("\n")[1]!.trim(),
   );
   expect(
     await page.evaluate(

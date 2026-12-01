@@ -28,3 +28,11 @@
 - Only approved licensed datasets, translations and audio. No secrets or raw captures committed without review. No mock prayer times in production.
 - Keep server/client imports separate; accessible responsive interface and reduced motion. No inline styling. Install Tailwind, GSAP and Lenis when their actual features are introduced.
 - Require a committed genuine lockfile, clean install, lint, strict typecheck, unit/property checks, production build, browser testing, security and license review. No claim of 100% completion without evidence. Verify existing Vercel Git connection and deployment. No duplicate resources.
+
+- Owner authorized Phase 07 limited engineering promotion to main (2026-12-01).
+  Public native calculated endpoints are candidate services, not religious
+  certification or exact reference parity. All external geocoding remains
+  blocked in Vercel production pending live provider and contract approval;
+  names/audio and unsupported calendar methods remain gated. Distributed
+  protection and production runtime acceptance remain open. Only promote
+  the exact validated revision and verify the existing Vercel deployment.

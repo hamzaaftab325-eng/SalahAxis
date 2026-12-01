@@ -31,7 +31,8 @@ test("health reports service status", async ({ request }) => {
   expect(response.ok()).toBeTruthy();
   expect(await response.json()).toMatchObject({
     service: "SalahAxis",
-    calculationServices: "not-available",
+    apiContract: "1.0.0-candidate.1",
+    authorityConfirmed: false,
   });
 });
 
@@ -46,7 +47,7 @@ test("geographic release is readable in the production build", async ({
   expect(response.ok()).toBeTruthy();
   expect(await response.json()).toMatchObject({
     status: "ok",
-    phase: 6,
+    phase: 7,
     qiblaEngine: "0.6.0",
     islamicContent: {
       qiblaProbe: "passed",
@@ -69,6 +70,7 @@ test("geographic release is readable in the production build", async ({
       ramadanProbe: "passed",
       authorityReview: "pending",
     },
+    calculationServices: "native-candidate",
     geographyEngine: "0.4.0",
     geography: {
       data: "verified",

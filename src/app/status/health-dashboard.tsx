@@ -323,7 +323,9 @@ export function HealthDashboard() {
               <strong>
                 {health.calculationServices === "not-available"
                   ? "Not available"
-                  : health.calculationServices}
+                  : health.calculationServices === "native-candidate"
+                    ? "Native API candidate"
+                    : health.calculationServices}
               </strong>
               <p>Public release availability</p>
             </article>
@@ -425,7 +427,7 @@ export function HealthDashboard() {
                 The approved engineering scope includes Mathematical Hijri and
                 ICU-derived Umm al-Qura. HJCoSA and Diyanet are deferred pending
                 licensed sources. Calculated dates are not confirmed moon
-                sightings; public calculations remain gated.
+                sightings; the native API is a limited engineering release.
               </p>
               <dl className="status-hash">
                 <Field name="Umm al-Qura SHA-256" value={calendar.uaqSha256} />
@@ -465,7 +467,7 @@ export function HealthDashboard() {
                 Names and audio candidate evidence comes from recorded research
                 tests, not live assets. Neither candidate is shipped or served
                 until qualified review and rights verification pass. Exact API
-                compatibility is deferred to Phase 07.
+                compatibility remains subject to contract acceptance.
               </p>
               <dl className="status-hash">
                 <Field
@@ -509,8 +511,8 @@ export function HealthDashboard() {
       <p className="status-disclaimer">
         This is a point-in-time engineering check, not an uptime history or
         confirmation of religious calculation accuracy. Public prayer and
-        calendar calculation services and Islamic content remain subject to
-        their release gates.
+        calendar results are calculated, not authority-confirmed. Unapproved
+        content and live geocoding remain subject to release gates.
       </p>
     </>
   );

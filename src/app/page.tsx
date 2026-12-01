@@ -12,13 +12,13 @@ export default function Home() {
       </header>
       <section className="intro" aria-labelledby="main-title">
         <p className="eyebrow">
-          Independent prayer, calendar and Qibla engines · Phase 06
+          Independent prayer, calendar and Qibla engines · Phase 07
         </p>
         <h1 id="main-title">Faith. Time. Precision.</h1>
         <p>
-          Independent Islamic calculation infrastructure, under development.
-          Prayer schedules and calendar calculations will be available only
-          after their accuracy and source validation gates pass.
+          Independent Islamic calculation infrastructure. The native API candidate
+          provides calculated prayer schedules, calendar conversions and Qibla
+          bearings, not authority-confirmed religious dates.
         </p>
         <Link className="status-link" href="/status" prefetch={false}>
           View API health <span aria-hidden="true">↗</span>
@@ -26,7 +26,7 @@ export default function Home() {
       </section>
       <CalendarNotice />
       <footer>
-        Foundation preview · Not a prayer schedule or confirmed religious
+        Engineering preview · Not a prayer schedule or confirmed religious
         calendar. <Link href="/data-notices">Data notices</Link>
       </footer>
     </main>

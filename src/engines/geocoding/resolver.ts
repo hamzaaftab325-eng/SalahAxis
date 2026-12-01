@@ -33,6 +33,9 @@ export async function resolveCandidates(
   if (local.length) return local;
   if (provider === null || key === null)
     throw new GeocodeError(428, "developer-geocoding-credentials-required");
+  // Live provider acceptance is deferred for this production release.
+  if (process.env.VERCEL_ENV === "production")
+    throw new GeocodeError(503, "geocoding-provider-not-approved");
   // Public activation requires separate provider-contract approval.
   if (
     provider !== "geoapify" &&

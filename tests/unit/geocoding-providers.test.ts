@@ -133,3 +133,23 @@ describe("Optional HERE and Google provider adapters", () => {
     }
   });
 });
+
+describe("limited Phase 07 production release", () => {
+  it("blocks all external providers in Vercel production before any fetch", async () => {
+    vi.stubEnv("VERCEL_ENV", "production");
+    vi.stubEnv("SALAHAXIS_APPROVED_GEOCODERS", "geoapify,here,google");
+    try {
+      const fetcher = fake({});
+      for (const provider of ["geoapify", "here", "google"]) {
+        const headers = new Headers({ "X-Geocoding-Provider": provider, "X-Geocoding-Key": key });
+        await expect(resolveCandidates("Example", headers, fetcher)).rejects.toMatchObject({
+          status: 503,
+          reason: "geocoding-provider-not-approved",
+        });
+      }
+      expect(fetcher).not.toHaveBeenCalled();
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+});

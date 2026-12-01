@@ -1,3 +1,4 @@
+import { API_CONTRACT_VERSION } from "../../../server/api-contract";
 import { ASTRONOMY_VERSION } from "../../../engines/astronomy";
 
 import { PRAYER_VERSION } from "../../../engines/prayer";
@@ -28,7 +29,7 @@ export async function GET() {
       service: "SalahAxis",
       status: ready ? "ok" : "degraded",
       phase: ready
-        ? 6
+        ? 7
         : calendarReady
           ? 5
           : geography.data === "verified"
@@ -42,7 +43,11 @@ export async function GET() {
       calendar,
       qiblaEngine: QIBLA_VERSION,
       islamicContent,
-      calculationServices: "not-available",
+      calculationServices: ready ? "native-candidate" : "degraded",
+      apiContract: API_CONTRACT_VERSION,
+      releaseScope: "limited-engineering",
+      authorityConfirmed: false,
+      addressGeocoding: "production-gated",
     },
     { headers: { "Cache-Control": "no-store" } },
   );

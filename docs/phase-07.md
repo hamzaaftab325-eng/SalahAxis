@@ -254,3 +254,24 @@ peak. No CI or live pass claimed until evidence exists. OpenAPI response schemas
 are preliminary and require full field-level and reference-contract acceptance.
 Existing provider, content, authority and data rights gates remain.
 No production promotion or new infrastructure. Phase 08 and later remain separate.
+
+## Limited production engineering release preparation
+
+Owner authorized promotion to main and the existing Vercel deployment on
+2026-12-01. Validated baseline 572b121, workflow 46653816506: 101 unit
+tests, 32 browser/API tests, 35 route files, 44 documented operations.
+Local daily first/repeat 198.47/10.23 ms, annual Gregorian 528.40 ms
+(1321209 bytes), annual Hijri 543.98 ms (1277945 bytes). These are
+local production-build measurements, not live capacity guarantees.
+
+Prepare limited native engineering release only. Phase 07 health and
+homepage identify the native API candidate, not religious certification
+or exact AlAdhan parity. Unapproved names/audio and unsupported calendar
+methods remain unavailable. All external geocoders are explicitly blocked
+in Vercel production, including Geoapify, even with supplied credentials
+or approval environment variables. No live provider calls in production
+until a separate tested release after documented acceptance. Local
+synthetic and authorized smoke testing remain possible. No shared key.
+Distributed protection and live runtime verification remain outstanding;
+do not advertise production SLA or high-traffic readiness. Validate the
+exact prepared revision before promotion. No deployment claimed here.
