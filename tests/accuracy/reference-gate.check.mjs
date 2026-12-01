@@ -35,8 +35,9 @@ test("raw differences and polar review still block exact parity", () => {
 test("missing captures and fields fail independently", () => {
   const summary = { ...passed, captured: 1, errors: 1 };
   const actual = referenceFailures(summary, 11, 11);
-  const expected = ["Incomplete reference capture", "Incomplete field coverage"];
-  assert.deepEqual(actual, expected);
+  assert.equal(actual.length, 2);
+  assert.equal(actual[0], "Incomplete reference capture");
+  assert.equal(actual[1], "Incomplete field coverage");
 });
 
 test("unresolved serialized values cannot silently pass", () => {
