@@ -1,6 +1,13 @@
 import { calendarNotice } from "../domain/calendar";
-import { resolveCandidates, selectAddress } from "../engines/geocoding/resolver";
-import { GeocodeError, type Candidate, type Fetcher } from "../engines/geocoding/types";
+import {
+  resolveCandidates,
+  selectAddress,
+} from "../engines/geocoding/resolver";
+import {
+  GeocodeError,
+  type Candidate,
+  type Fetcher,
+} from "../engines/geocoding/types";
 import { geocodeErrorResponse } from "./address-api";
 import {
   calculateCivilPrayerDay,
@@ -133,7 +140,9 @@ async function prayerResponse(
         timeZone: city.timeZone,
       };
     } else if (query.mode === "address") {
-      addressMetadata = selectAddress(await resolveCandidates(query.address, request.headers, fetcher));
+      addressMetadata = selectAddress(
+        await resolveCandidates(query.address, request.headers, fetcher),
+      );
       input = { coordinates: addressMetadata.coordinates };
     } else {
       input = query.input;
@@ -171,7 +180,15 @@ async function prayerResponse(
     const metadata = {
       location,
       ...(cityMetadata ? { city: cityMetadata } : {}),
-      ...(addressMetadata ? { address: addressMetadata, providerAttribution: { name: "Geoapify", url: "https://www.geoapify.com/" } } : {}),
+      ...(addressMetadata
+        ? {
+            address: addressMetadata,
+            providerAttribution: {
+              name: "Geoapify",
+              url: "https://www.geoapify.com/",
+            },
+          }
+        : {}),
       prayerEngine: PRAYER_VERSION,
       astronomyEngine: ASTRONOMY_VERSION,
       geographyEngine: GEOGRAPHY_VERSION,
@@ -290,7 +307,12 @@ export function calendarPrayerResponse(
   hijri = false,
   fetcher?: Fetcher,
 ) {
-  return prayerResponse(request, { kind: "calendar", period, hijri }, mode, fetcher);
+  return prayerResponse(
+    request,
+    { kind: "calendar", period, hijri },
+    mode,
+    fetcher,
+  );
 }
 
 export function nextPrayerResponse(

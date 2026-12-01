@@ -106,10 +106,14 @@ test("annual Hijri city period and all address gates are explicit", async ({
 test("geocoding endpoint requires developer credentials and rejects unsafe input", async ({
   request,
 }) => {
-  const missing = await request.post("/v1/geocode", { data: { address: "Example" } });
+  const missing = await request.post("/v1/geocode", {
+    data: { address: "Example" },
+  });
   expect(missing.status()).toBe(428);
   expect(missing.headers()["cache-control"]).toBe("no-store");
-  const invalid = await request.post("/v1/geocode", { data: { address: "Example", key: "test" } });
+  const invalid = await request.post("/v1/geocode", {
+    data: { address: "Example", key: "test" },
+  });
   expect(invalid.status()).toBe(400);
   const unsupported = await request.post("/v1/geocode", {
     data: { address: "Example" },

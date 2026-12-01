@@ -174,7 +174,11 @@ export function parseDailyRequest(
     };
   }
   if (mode === "address")
-    return { mode: "address" as const, options, address: normalizeAddress(p.get("address")) };
+    return {
+      mode: "address" as const,
+      options,
+      address: normalizeAddress(p.get("address")),
+    };
   const city = p.get("city");
   const country = p.get("country");
   if (

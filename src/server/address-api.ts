@@ -7,7 +7,9 @@ export function geocodeErrorResponse(error: GeocodeError) {
     {
       status: "unavailable",
       reason: error.reason,
-      ...(error.candidates === undefined ? {} : { candidates: error.candidates }),
+      ...(error.candidates === undefined
+        ? {}
+        : { candidates: error.candidates }),
     },
     { status: error.status, headers: { "Cache-Control": "no-store" } },
   );
@@ -18,7 +20,9 @@ export async function geocodeResponse(request: Request) {
     if (
       request.url.length > 2048 ||
       new URL(request.url).search !== "" ||
-      !/^application\/json(?:\s*;|$)/i.test(request.headers.get("content-type") ?? "")
+      !/^application\/json(?:\s*;|$)/i.test(
+        request.headers.get("content-type") ?? "",
+      )
     )
       throw new GeocodeError(400, "expected-json-address");
     const body = await boundedJson(request.body, 2048, 400);
