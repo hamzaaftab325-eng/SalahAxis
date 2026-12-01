@@ -55,8 +55,7 @@ date-range calendars, full settings and compatibility remain pending.
 
 ## Part 7.01 follow-up candidate
 
-- Corrected Gregorian/next-prayer candidate a19ff13 passed workflow
-  46638277146. This new revision requires independent validation.
+- Corrected Gregorian/next-prayer candidate a19ff13 passed workflow 46638277146. This new revision requires independent validation.
 - Next prayer now accepts optional at (server UTC time when omitted),
   optional date (resolved from the pinned local timezone), and coordinates
   or city. Explicit dated requests must still match the resolved local date.

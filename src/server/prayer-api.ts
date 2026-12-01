@@ -10,7 +10,12 @@ import {
 import { PRAYER_VERSION, type Options } from "../engines/prayer";
 import { CalendarEngine, CALENDAR_VERSION } from "../engines/calendar/table";
 import { loadApiCalendar } from "./calendar";
-import { calendarQuery, CalendarUnavailable, hijriPeriod, ramadanForDate } from "./prayer-calendar-policy";
+import {
+  calendarQuery,
+  CalendarUnavailable,
+  hijriPeriod,
+  ramadanForDate,
+} from "./prayer-calendar-policy";
 import { ASTRONOMY_VERSION } from "../engines/astronomy";
 import { loadApiGeography } from "./geography";
 import {
@@ -184,7 +189,16 @@ async function prayerResponse(
         throw new ApiInputError("at must belong to the requested local date");
       const result = nextPrayer(adjacentDates(date).map(calculate), instant);
       return json(
-        { ...result, metadata, ...(result.status === "calculated" ? { hijri: engine.toHijri(result.date, settings), options: optionsFor(result.date) } : {}) },
+        {
+          ...result,
+          metadata,
+          ...(result.status === "calculated"
+            ? {
+                hijri: engine.toHijri(result.date, settings),
+                options: optionsFor(result.date),
+              }
+            : {}),
+        },
         result.status === "calculated" ? 200 : 422,
       );
     }
@@ -209,7 +223,12 @@ async function prayerResponse(
             : { status: "unavailable", date, reason: schedule.reason },
         );
       }
-      const body = { status: "calculated", calendar: operation.hijri ? "hijri" : "gregorian", rows, metadata };
+      const body = {
+        status: "calculated",
+        calendar: operation.hijri ? "hijri" : "gregorian",
+        rows,
+        metadata,
+      };
       if (Buffer.byteLength(JSON.stringify(body)) > 3 * 1024 * 1024)
         return unavailable("response-budget-exceeded", 503);
       return json(body, 200);
@@ -234,8 +253,7 @@ async function prayerResponse(
       200,
     );
   } catch (error) {
-    if (error instanceof CalendarUnavailable)
-      return unavailable(error.message);
+    if (error instanceof CalendarUnavailable) return unavailable(error.message);
     if (error instanceof ApiInputError)
       return json({ status: "invalid-input", reason: error.message }, 400);
     return unavailable("calculation-or-data-unavailable", 503);

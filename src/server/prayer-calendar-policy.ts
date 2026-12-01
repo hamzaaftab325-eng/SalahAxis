@@ -15,8 +15,7 @@ export type RamadanPolicy = "civil-day" | "sunset-next-day";
 
 function take(params: URLSearchParams, name: string) {
   const values = params.getAll(name);
-  if (values.length > 1)
-    throw new ApiInputError("Repeated parameter: " + name);
+  if (values.length > 1) throw new ApiInputError("Repeated parameter: " + name);
   params.delete(name);
   return values[0];
 }
@@ -32,7 +31,11 @@ export function calendarQuery(params: URLSearchParams) {
   if (!/^(?:-?[12]|0)$/.test(adjustment))
     throw new ApiInputError("adjustment must be an integer from -2 to 2");
   const policy = take(params, "ramadanPolicy");
-  if (policy !== undefined && policy !== "civil-day" && policy !== "sunset-next-day")
+  if (
+    policy !== undefined &&
+    policy !== "civil-day" &&
+    policy !== "sunset-next-day"
+  )
     throw new ApiInputError("Invalid ramadanPolicy");
   const settings: CalendarSettings = {
     method: method as CalendarMethod,
@@ -49,9 +52,7 @@ export function ramadanForDate(
   policy: RamadanPolicy,
 ) {
   const labelDate =
-    policy === "sunset-next-day"
-      ? dateFromDay(civilDayNumber(date) + 1)
-      : date;
+    policy === "sunset-next-day" ? dateFromDay(civilDayNumber(date) + 1) : date;
   const result = engine.toHijri(labelDate, settings);
   if (result.status !== "calculated")
     throw new CalendarUnavailable("ramadan-calendar-date-unavailable");
@@ -79,8 +80,7 @@ export function hijriPeriod(
   )
     throw new ApiInputError("Expected Hijri year or year/month");
   const year = Number(yearText);
-  if (year < 1 || year > 9998)
-    throw new ApiInputError("Invalid Hijri year");
+  if (year < 1 || year > 9998) throw new ApiInputError("Invalid Hijri year");
   const result = hijriCalendar(
     engine,
     year,
@@ -91,7 +91,9 @@ export function hijriPeriod(
     throw new CalendarUnavailable("hijri-period-unavailable");
   if (
     result.rows.length > 366 ||
-    result.rows.some((row) => row.gregorian.year < 1801 || row.gregorian.year > 2099)
+    result.rows.some(
+      (row) => row.gregorian.year < 1801 || row.gregorian.year > 2099,
+    )
   )
     throw new CalendarUnavailable("prayer-date-range-unavailable");
   return result.rows;

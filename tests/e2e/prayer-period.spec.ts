@@ -63,9 +63,17 @@ test("automatic next prayer, Hijri periods, method 4 and address gate", async ({
   );
   expect(method4.status()).toBe(200);
   const rows = (await method4.json()).rows;
-  expect(rows.some((row: { options: { ramadan: boolean } }) => row.options.ramadan)).toBe(true);
-  expect(rows.some((row: { options: { ramadan: boolean } }) => !row.options.ramadan)).toBe(true);
-  const blocked = await request.get("/v1/timingsByAddress/01-12-2026?address=Example");
+  expect(
+    rows.some((row: { options: { ramadan: boolean } }) => row.options.ramadan),
+  ).toBe(true);
+  expect(
+    rows.some((row: { options: { ramadan: boolean } }) => !row.options.ramadan),
+  ).toBe(true);
+  const blocked = await request.get(
+    "/v1/timingsByAddress/01-12-2026?address=Example",
+  );
   expect(blocked.status()).toBe(501);
-  expect(await blocked.json()).toMatchObject({ reason: "address-geocoding-not-approved" });
+  expect(await blocked.json()).toMatchObject({
+    reason: "address-geocoding-not-approved",
+  });
 });
