@@ -12,7 +12,7 @@ export default function Home() {
       </header>
       <section className="intro" aria-labelledby="main-title">
         <p className="eyebrow">
-          Independent prayer and geography engines · Phase 04
+          Independent prayer, geography and calendar engines · Phase 05
         </p>
         <h1 id="main-title">Faith. Time. Precision.</h1>
         <p>

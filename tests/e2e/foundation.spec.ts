@@ -38,12 +38,19 @@ test("health reports service status", async ({ request }) => {
 test("geographic release is readable in the production build", async ({
   request,
 }) => {
-  test.skip(!existsSync("generated/geography/boundaries/manifest.json"));
+  test.skip(!existsSync("generated/geography/boundaries/manifest.json") || !existsSync("generated/calendar/uaq.json"));
   const response = await request.get("/api/health");
   expect(response.ok()).toBeTruthy();
   expect(await response.json()).toMatchObject({
     status: "ok",
-    phase: 4,
+    phase: 5,
+    calendarEngine: "0.5.0",
+    calendar: {
+      data: "verified",
+      methods: { MATHEMATICAL: "verified", UAQ: "verified", HJCoSA: "deferred", DIYANET: "deferred" },
+      ramadanProbe: "passed",
+      authorityReview: "pending",
+    },
     geographyEngine: "0.4.0",
     geography: {
       data: "verified",

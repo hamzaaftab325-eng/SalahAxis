@@ -10,6 +10,17 @@ type Health = {
   astronomyEngine: string;
   geographyEngine: string;
   calculationServices: string;
+  calendarEngine: string;
+  calendar: {
+    data: string;
+    methods: { MATHEMATICAL: string; UAQ: string; HJCoSA: string; DIYANET: string };
+    uaqSource: string;
+    uaqSha256: string;
+    uaqFirstDate: string;
+    uaqLastDate: string;
+    ramadanProbe: string;
+    authorityReview: string;
+  };
   geography: {
     data: string;
     boundaryVersion: string;
@@ -37,6 +48,8 @@ function object(value: unknown): Record<string, unknown> {
 function parseHealth(value: unknown): Health {
   const data = object(value);
   const geo = object(data.geography);
+  const calendar = object(data.calendar);
+  const methods = object(calendar.methods);
   if (
     data.service !== "SalahAxis" ||
     (data.status !== "ok" && data.status !== "degraded") ||
@@ -46,6 +59,7 @@ function parseHealth(value: unknown): Health {
       "prayerEngine",
       "astronomyEngine",
       "geographyEngine",
+      "calendarEngine",
       "calculationServices",
     ].every((key) => typeof data[key] === "string") ||
     ![
@@ -57,7 +71,9 @@ function parseHealth(value: unknown): Health {
       "ruleReference",
       "ruleSha256",
       "cuba2026fProbe",
-    ].every((key) => typeof geo[key] === "string")
+    ].every((key) => typeof geo[key] === "string") ||
+    !["data","uaqSource","uaqSha256","uaqFirstDate","uaqLastDate","ramadanProbe","authorityReview"].every(key=>typeof calendar[key]==="string") ||
+    !["MATHEMATICAL","UAQ","HJCoSA","DIYANET"].every(key=>typeof methods[key]==="string")
   )
     throw new Error("Invalid health response");
   return value as Health;
@@ -150,6 +166,7 @@ export function HealthDashboard() {
   const snapshot = state.kind === "ready" ? state.snapshot : null;
   const health = snapshot?.health;
   const geo = health?.geography;
+  const calendar = health?.calendar;
   const healthy = health?.status === "ok";
   const json = health ? JSON.stringify(health, null, 2) : "";
   async function copyJson() {
@@ -170,7 +187,7 @@ export function HealthDashboard() {
           <p className="status-kicker">Developer portal / Service health</p>
           <h1 id="status-title">API status</h1>
           <p>
-            Live engineering checks, engine versions and geographic data
+            Live engineering checks, engine versions and geographic and calendar data
             provenance.
           </p>
         </div>
@@ -237,7 +254,7 @@ export function HealthDashboard() {
           )}
         </div>
       </section>
-      {health && geo && (
+      {health && geo && calendar && (
         <>
           <div className="status-overview">
             <article>
@@ -281,6 +298,7 @@ export function HealthDashboard() {
                 version={health.geographyEngine}
                 description="City, boundary and civil-time integration."
               />
+              <Engine name="Calendar" version={health.calendarEngine} description="Hijri conversion and Ramadan integration." />
             </div>
           </section>
           <section className="status-section" aria-labelledby="data-heading">
@@ -304,6 +322,30 @@ export function HealthDashboard() {
               </p>
               <dl className="status-hash">
                 <Field name="Rule SHA-256" value={geo.ruleSha256} />
+              </dl>
+            </div>
+          </section>
+          <section className="status-section" aria-labelledby="calendar-heading">
+            <div className="status-section-heading">
+              <h2 id="calendar-heading">Calendar data &amp; methods</h2>
+              <a href="/data-notices">Calendar source notices ↗</a>
+            </div>
+            <div className="status-data">
+              <dl>
+                <Field name="Calendar dataset probe" value={calendar.data} />
+                <Field name="Mathematical Hijri" value={calendar.methods.MATHEMATICAL} />
+                <Field name="Umm al-Qura" value={calendar.methods.UAQ} />
+                <Field name="HJCoSA" value={calendar.methods.HJCoSA} />
+                <Field name="Diyanet" value={calendar.methods.DIYANET} />
+                <Field name="Umm al-Qura source" value={calendar.uaqSource} />
+                <Field name="Conversion coverage starts" value={calendar.uaqFirstDate} />
+                <Field name="Conversion coverage ends" value={calendar.uaqLastDate} />
+                <Field name="Ramadan integration probe" value={calendar.ramadanProbe} />
+                <Field name="Religious authority review" value={calendar.authorityReview} />
+              </dl>
+              <p className="status-note">The approved engineering scope includes Mathematical Hijri and ICU-derived Umm al-Qura. HJCoSA and Diyanet are deferred pending licensed sources. Calculated dates are not confirmed moon sightings; public calculations remain gated.</p>
+              <dl className="status-hash">
+                <Field name="Umm al-Qura SHA-256" value={calendar.uaqSha256} />
               </dl>
             </div>
           </section>
