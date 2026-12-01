@@ -110,6 +110,8 @@ jobs:
           node tests/accuracy/phase05-mathematical.mjs /tmp/hijri-js /tmp/hijri-evidence.json
       - name: Audit pinned ICU Umm al-Qura research candidate
         run: node scripts/calendar/audit-uaq.mjs /tmp/uaq-evidence.json
+      - name: Stage reviewed calendar snapshot without runtime ICU dependency
+        run: node scripts/calendar/stage-uaq.mjs
       - name: Validate bounded calendar conversion and Ramadan integration
         run: |
           pnpm exec tsc --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --skipLibCheck --target es2022 --module commonjs --rootDir src --outDir /tmp/calendar-js src/engines/calendar/schedules.ts

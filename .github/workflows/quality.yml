@@ -35,6 +35,13 @@ jobs:
         run: |
           node scripts/geography/stage-release.mjs
           node scripts/geography/stage-rules.mjs
+          node scripts/calendar/stage-uaq.mjs
+      - name: Validate calendar engineering release
+        run: |
+          set -eu
+          pnpm exec tsc --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --skipLibCheck --target es2022 --module commonjs --rootDir src --outDir /tmp/calendar-js src/engines/calendar/schedules.ts
+          node tests/accuracy/phase05-mathematical.mjs /tmp/calendar-js /tmp/hijri-evidence.json
+          node tests/accuracy/phase05-calendar.mjs /tmp/calendar-js /tmp/calendar-evidence.json
       - name: Run quality gate
         run: pnpm check
       - name: Inspect production build traces
@@ -110,6 +117,8 @@ jobs:
             dependency-licenses.json
             installed-licenses.json
             /tmp/geography-build-audit.json
+            /tmp/hijri-evidence.json
+            /tmp/calendar-evidence.json
             phase-01-format.patch
             playwright-report/
             test-results/

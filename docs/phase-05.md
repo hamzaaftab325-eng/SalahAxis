@@ -88,6 +88,20 @@ The existing prayer/geographic engine limits fasting timetable generation
 to 1801–2099; the longer UAQ range applies to date conversion only.
 
 HJCoSA and DIYANET remain blocked by verified source availability and
-redistribution rights. Religious authority acceptance and owner approval
-of these explicit exclusions remain open. The existing main branch and
-production release are unchanged. This is not full four-method parity.
+redistribution rights. Religious authority acceptance remains open. The owner subsequently approved
+Option 2: explicitly defer these two methods and release the two-method
+engineering foundation. This is not full four-method parity.
+
+## Approved Phase 05 release scope
+
+Owner approved Option 2 and the production-promotion sequence on 2026-12-01.
+All three jobs passed for candidate 95e6743 in run 46607289998, including the
+final supported month regression. The release build reconstructs the reviewed
+UAQ snapshot from 301 licensed ICU year masks, using the independently audited
+first month anchor, and verifies the exact pinned SHA-256. The full Unicode
+license travels with the staged data; no new dependency or live API is added.
+The health route reports Phase 05 only after fixed geography, calendar,
+conversion and Ramadan integration probes succeed. The dashboard reports both
+deferred methods and pending authority review. Phase 05 is an engineering
+milestone; public religious calculations remain unavailable. Full parity and
+religious authority acceptance remain future release gates.

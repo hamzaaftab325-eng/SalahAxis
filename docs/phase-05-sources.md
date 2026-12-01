@@ -93,3 +93,11 @@ reserves rights. Saat Tarih advertises CC BY 4.0 on its own Diyanet-aligned
 data at https://time.bumba.tr/en/developers/ but the JSON endpoint could not
 be retrieved during this review. The claimed alignment is not proof of
 source equivalence or authority provenance. No data were imported.
+
+## Owner-approved Option 2
+
+The owner approved the two-method engineering scope and production integration.
+The Unicode ICU month-length data and full associated license are retained in
+this repository; the generated month table must reproduce the previously
+audited checksum. HJCoSA and DIYANET are explicitly deferred. Public
+calculation availability and authoritative religious certification remain gated.

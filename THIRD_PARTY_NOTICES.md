@@ -52,11 +52,12 @@ version-specific download link and these notices. The [verified data-only prerel
 The release was anonymously downloaded and checksum-verified in workflow 46564059136. No additional restrictions may override recipients' data license rights.
 Public geographic services remain gated.
 
-## Calendar data (Phase 05 candidate)
+## Calendar data (Phase 05)
 
-The approved source candidate is derived from Unicode ICU 78.3 islamic-umalqura
+The approved internal calendar source is derived from Unicode ICU 78.3 islamic-umalqura
 calendar data, not an independently certified Saudi authority release. See the
 [ICU license and applicable notices](licenses/icu-calendar.txt) and
-[calendar source review](docs/phase-05-sources.md). The generated data retains
-Unicode-3.0 notices. HJCoSA and Diyanet data are not distributed. Calendar
+[calendar source review](docs/phase-05-sources.md). The original month-length values are retained in data/calendar/uaq-month-lengths.json;
+the generated snapshot and full license are staged together. Unicode-3.0 and
+applicable historical ICU notices are retained. HJCoSA and Diyanet data are not distributed. Calendar
 calculation services remain gated.
