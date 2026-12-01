@@ -23,6 +23,11 @@ jobs:
       - run: npm install --global pnpm@10.34.6
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
+      - name: Install test-only media decoder
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          ffprobe -version | head -n 1
       - name: Acquire pinned research candidates in temporary storage
         run: |
           set -eu

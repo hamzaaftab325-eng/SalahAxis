@@ -122,3 +122,11 @@ Adhan wording makes modern recordings public domain.
   checks source identities, reports data issues, decodes audio and tests
   user-initiated playback in Chromium. Only aggregate reports are retained;
   no source content is published or incorporated into the runtime.
+
+Direct inspection of the pinned names blob found 99 numbered records, 96
+missing English meanings, six missing vocalized Arabic labels and four
+Arabic normalization/control-character issues. This candidate is rejected;
+no missing content is invented. In research run 46627308119, the downloads
+and source identity assertions succeeded, but the runner lacked ffprobe.
+The subsequent workflow installs FFmpeg solely in the research runner.
+No FFmpeg dependency is added to the application or production host.
