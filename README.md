@@ -17,5 +17,6 @@ Production is deployed exclusively from GitHub main to the existing Vercel proje
 ## Status
 
 - Homepage: foundation status, not prayer timings.
+- /status: human-readable API status dashboard; live response, versions, provenance and formatted JSON.
 - GET /api/health: reports engineering service status, calculations unavailable.
 - Read AGENTS.md, docs/phase-03.md and docs/phase-04.md before development.

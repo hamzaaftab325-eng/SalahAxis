@@ -18,7 +18,7 @@ test("foundation displays calendar guidance without fake timings", async ({
   ).toBeVisible();
   await expect(
     page.getByRole("link", { name: /View API health/ }),
-  ).toHaveAttribute("href", "/api/health");
+  ).toHaveAttribute("href", "/status");
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth,

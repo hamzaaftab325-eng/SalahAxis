@@ -20,7 +20,7 @@ export default function Home() {
           Prayer schedules and calendar calculations will be available only
           after their accuracy and source validation gates pass.
         </p>
-        <Link className="status-link" href="/api/health" prefetch={false}>
+        <Link className="status-link" href="/status" prefetch={false}>
           View API health <span aria-hidden="true">↗</span>
         </Link>
       </section>
