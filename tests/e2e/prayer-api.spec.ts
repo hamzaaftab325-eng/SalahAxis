@@ -3,15 +3,23 @@ import { expect, test } from "@playwright/test";
 
 const path = "/v1/timings/01-12-2026";
 const query = "?latitude=24.86&longitude=67.01&method=1";
-test("daily candidate rejects invalid requests before data access", async ({ request }) => {
-  for (const url of [path, path + query + "&method=2", "/v1/timings/31-02-2026" + query]) {
+test("daily candidate rejects invalid requests before data access", async ({
+  request,
+}) => {
+  for (const url of [
+    path,
+    path + query + "&method=2",
+    "/v1/timings/31-02-2026" + query,
+  ]) {
     const response = await request.get(url);
     expect(response.status()).toBe(400);
     expect(await response.json()).toMatchObject({ status: "invalid-input" });
   }
 });
 
-test("daily candidate uses pinned civil rules and native calculation", async ({ request }) => {
+test("daily candidate uses pinned civil rules and native calculation", async ({
+  request,
+}) => {
   test.skip(!existsSync("generated/geography/boundaries/manifest.json"));
   const response = await request.get(path + query);
   expect(response.status()).toBe(200);

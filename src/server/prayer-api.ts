@@ -8,7 +8,11 @@ import {
 import { PRAYER_VERSION } from "../engines/prayer";
 import { ASTRONOMY_VERSION } from "../engines/astronomy";
 import { loadApiGeography } from "./geography";
-import { ApiInputError, parseDailyRequest, requestDate } from "./prayer-api-input";
+import {
+  ApiInputError,
+  parseDailyRequest,
+  requestDate,
+} from "./prayer-api-input";
 
 function json(body: unknown, status: number) {
   return Response.json(body, {
@@ -54,7 +58,9 @@ export async function dailyPrayerResponse(
           409,
         );
       const city = matches[0]!;
-      input = { coordinates: { latitude: city.latitude, longitude: city.longitude } };
+      input = {
+        coordinates: { latitude: city.latitude, longitude: city.longitude },
+      };
       cityMetadata = {
         id: city.id,
         name: city.name,
@@ -81,14 +87,20 @@ export async function dailyPrayerResponse(
         ? await boundaries.indexFor(input.coordinates)
         : undefined;
     const location = resolveLocation(input, index, rules);
-    if (location.status === "unavailable")
-      return json(location, 422);
+    if (location.status === "unavailable") return json(location, 422);
     if (
       cityMetadata &&
-      new CivilTimeZone(cityMetadata.timeZone, rules).timeZone !== location.timeZone
+      new CivilTimeZone(cityMetadata.timeZone, rules).timeZone !==
+        location.timeZone
     )
       return unavailable("timezone-source-disagreement");
-    const schedule = calculateCivilPrayerDay(date, input, query.options, index, rules);
+    const schedule = calculateCivilPrayerDay(
+      date,
+      input,
+      query.options,
+      index,
+      rules,
+    );
     if (schedule.status !== "calculated") return json(schedule, 422);
     return json(
       {

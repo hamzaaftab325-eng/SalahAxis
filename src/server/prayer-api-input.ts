@@ -1,7 +1,4 @@
-import {
-  parseCivilDate,
-  type CivilDate,
-} from "../engines/geography";
+import { parseCivilDate, type CivilDate } from "../engines/geography";
 import { resolveMethod, type Options } from "../engines/prayer";
 
 export class ApiInputError extends Error {}
@@ -14,16 +11,14 @@ export function requestDate(value: string): CivilDate {
     if (date.year < 1801 || date.year > 2099) throw new RangeError();
     return date;
   } catch {
-    throw new ApiInputError("Invalid date; use DD-MM-YYYY or YYYY-MM-DD (1801–2099)");
+    throw new ApiInputError(
+      "Invalid date; use DD-MM-YYYY or YYYY-MM-DD (1801–2099)",
+    );
   }
 }
 
 function number(value: string | null, name: string, min: number, max: number) {
-  if (
-    value === null ||
-    value.length > 32 ||
-    !/^-?\d+(?:\.\d+)?$/.test(value)
-  )
+  if (value === null || value.length > 32 || !/^-?\d+(?:\.\d+)?$/.test(value))
     throw new ApiInputError("Invalid " + name);
   const n = Number(value);
   if (!Number.isFinite(n) || n < min || n > max)
@@ -58,7 +53,9 @@ export function parseDailyRequest(url: string, mode: "coordinates" | "city") {
   try {
     resolveMethod(method);
   } catch {
-    throw new ApiInputError("Unsupported method; custom methods are not enabled in this candidate");
+    throw new ApiInputError(
+      "Unsupported method; custom methods are not enabled in this candidate",
+    );
   }
   const school = integer(p.get("school") ?? "0", "school", 0, 1) as 0 | 1;
   const highLatitude = integer(
@@ -102,7 +99,12 @@ export function parseDailyRequest(url: string, mode: "coordinates" | "city") {
   }
   const city = p.get("city");
   const country = p.get("country");
-  if (!city || city.trim() !== city || city.length > 200 || !/[\p{L}\p{N}]/u.test(city))
+  if (
+    !city ||
+    city.trim() !== city ||
+    city.length > 200 ||
+    !/[\p{L}\p{N}]/u.test(city)
+  )
     throw new ApiInputError("Invalid city");
   if (!country || !/^[A-Za-z]{2}$/.test(country))
     throw new ApiInputError("Country must be an ISO 3166-1 alpha-2 code");
