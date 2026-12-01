@@ -35,7 +35,9 @@ jobs:
       - run: node tests/accuracy/phase04-boundary.mjs /tmp/geography-js /tmp/geography-boundary.json
       - run: python3 scripts/geography/acquire.py /tmp/geography-input
       - run: node --max-old-space-size=4096 scripts/geography/pack.mjs /tmp/geography-js /tmp/geography-input /tmp/geography-output
-      - run: node scripts/geography/verify-real.mjs /tmp/geography-js /tmp/geography-output > /tmp/geography-smoke.json
+      - run: |
+          set -o pipefail
+          node scripts/geography/verify-real.mjs /tmp/geography-js /tmp/geography-output | tee /tmp/geography-smoke.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:

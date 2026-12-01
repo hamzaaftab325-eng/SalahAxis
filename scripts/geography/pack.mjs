@@ -15,6 +15,7 @@ const {
   buildBoundaryIndex,
   cityKey,
   cityBucket,
+  parseCity,
   CivilTimeZone,
 } = require(join(resolve(compiled), "engines/geography/index.js"));
 const sha = (bytes) => createHash("sha256").update(bytes).digest("hex");
@@ -149,7 +150,17 @@ for (const feature of boundaries.features) {
 data.boundaries.cells = cells;
 const cityText = await verified("cities", "cities.txt", "CC-BY-4.0");
 const buckets = new Map(),
-  ids = new Set();
+  ids = new Set(),
+  zoneCache = new Map();
+let legacyNonIdempotentKeys = 0;
+const legacyExamples = [];
+const legacyKey = (name) =>
+  name.normalize("NFKC").trim().replace(/\s+/gu, " ").toLowerCase();
+function canonicalZone(zone) {
+  if (!zoneCache.has(zone))
+    zoneCache.set(zone, new CivilTimeZone(zone).timeZone);
+  return zoneCache.get(zone);
+}
 const number = (value) => {
   if (!value.trim() || !Number.isFinite(Number(value)))
     throw new Error("Invalid numeric city field");
@@ -183,11 +194,20 @@ for (const line of cityText.split(/\r?\n/u)) {
     city.population < 0
   )
     throw new Error("Invalid or duplicate city");
-  new CivilTimeZone(city.timeZone);
+  canonicalZone(city.timeZone);
   ids.add(city.id);
+  for (const name of [city.name, city.ascii]) {
+    const legacy = legacyKey(name);
+    if (legacyKey(legacy) !== legacy) {
+      legacyNonIdempotentKeys++;
+      if (legacyExamples.length < 5)
+        legacyExamples.push({ id: city.id, legacy, normalized: cityKey(name) });
+    }
+  }
   const keys = [
     ...new Set([city.name, city.ascii].map(cityKey).filter(Boolean)),
   ];
+  if (!keys.length) throw new Error(`No city aliases: ${city.id}`);
   const perCity = new Map();
   for (const key of keys) {
     const id = cityBucket(key);
@@ -196,7 +216,9 @@ for (const line of cityText.split(/\r?\n/u)) {
   }
   for (const [id, keys] of perCity) {
     if (!buckets.has(id)) buckets.set(id, []);
-    buckets.get(id).push({ ...city, keys });
+    const row = { ...city, keys };
+    parseCity(row, canonicalZone);
+    buckets.get(id).push(row);
   }
 }
 if (!ids.size) throw new Error("Empty city dataset");
@@ -221,6 +243,8 @@ const report = {
   manifestHashes,
   polygonCount,
   cityCount: ids.size,
+  legacyNonIdempotentKeys,
+  legacyExamples,
   totalCompressed,
   maximumUncompressedShard,
   runtime: process.versions,

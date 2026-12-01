@@ -114,3 +114,14 @@ accepts exact opposite-antimeridian endpoints only when they share the exact
 geographic pole. Ordinary uncut antimeridian edges remain rejected and exact
 pole lookups remain unavailable. Seven additional synthetic assertions passed
 locally. All 11 CI formatting changes were applied with verified Git blob hashes.
+
+## City lookup correction
+
+Run 46558017584 passed the general quality job and packed 1,217 polygons and
+237,527 cities into 63,412,620 bytes, but the runtime smoke test rejected a city
+record. The former normalization was demonstrably non-idempotent for some
+Unicode sequences (for example capital J plus combining caron). The revision
+normalizes again after case conversion, applies the runtime validator during
+packing, records observed legacy-key inconsistencies, and audits every city
+shard using the same reader before smoke tests. This is a candidate correction;
+actual global audit and smoke results must be checked in CI.

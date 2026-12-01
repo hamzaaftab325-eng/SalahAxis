@@ -31,7 +31,13 @@ export type City = Readonly<{
 export type NamedCity = City & { keys: readonly string[] };
 
 export function cityKey(name: string): string {
-  return name.normalize("NFKC").trim().replace(/\s+/gu, " ").toLowerCase();
+  // Case conversion can create a newly composable Unicode sequence.
+  return name
+    .normalize("NFKC")
+    .toLowerCase()
+    .normalize("NFKC")
+    .trim()
+    .replace(/\s+/gu, " ");
 }
 
 export function cityBucket(key: string): string {
@@ -202,7 +208,11 @@ export async function openBoundaryDataset(read: ByteReader, rootHash: string) {
   });
 }
 
-function parseCity(value: unknown): NamedCity {
+export function parseCity(
+  value: unknown,
+  canonicalZone: (zone: string) => string = (zone) =>
+    new CivilTimeZone(zone).timeZone,
+): NamedCity {
   const v = record(value);
   const coordinates = { latitude: v.latitude, longitude: v.longitude };
   if (
@@ -221,19 +231,26 @@ function parseCity(value: unknown): NamedCity {
       (key) => typeof key !== "string" || !key || cityKey(key) !== key,
     )
   )
-    throw new Error("Invalid city record");
+    throw new Error(`Invalid city record: ${String(v.id)}`);
+  const name = string(v.name);
+  const expectedKeys = new Set([name, v.ascii].map(cityKey).filter(Boolean));
+  if (
+    new Set(v.keys).size !== v.keys.length ||
+    v.keys.some((key) => !expectedKeys.has(key))
+  )
+    throw new Error(`Invalid city aliases: ${v.id}`);
   const country = string(v.country);
   if (!/^[A-Z]{2}$/.test(country)) throw new Error("Invalid country code");
   return {
     id: v.id,
-    name: string(v.name),
+    name,
     ascii: v.ascii,
     country,
     admin1: v.admin1,
     latitude: coordinates.latitude,
     longitude: coordinates.longitude,
     population: v.population,
-    timeZone: new CivilTimeZone(string(v.timeZone)).timeZone,
+    timeZone: canonicalZone(string(v.timeZone)),
     keys: v.keys as string[],
   };
 }
@@ -246,9 +263,73 @@ export async function openCityDataset(read: ByteReader, rootHash: string) {
     throw new Error("Invalid city dataset format");
   const provenance = source(manifest.source, "CC-BY-4.0");
   const parts = shards(manifest.shards, /^[a-f0-9]{2}$/);
+  const zoneCache = new Map<string, string>();
+  function canonicalZone(zone: string): string {
+    const cached = zoneCache.get(zone);
+    if (cached !== undefined) return cached;
+    const canonical = new CivilTimeZone(zone).timeZone;
+    if (zoneCache.size < 1024) zoneCache.set(zone, canonical);
+    return canonical;
+  }
+  async function readCities(id: string, part: Shard): Promise<NamedCity[]> {
+    const data = json(
+      await readVerified(
+        read,
+        `cities/${id}.json.gz`,
+        part.sha256,
+        part.bytes,
+      ),
+    );
+    if (!Array.isArray(data)) throw new Error("Invalid city shard");
+    const ids = new Set<number>();
+    return data.map((raw) => {
+      const city = parseCity(raw, canonicalZone);
+      if (ids.has(city.id))
+        throw new Error(`Duplicate city ID: ${city.id} in ${id}`);
+      ids.add(city.id);
+      const expected = [...new Set([city.name, city.ascii].map(cityKey))]
+        .filter((key) => key && cityBucket(key) === id)
+        .sort();
+      if (JSON.stringify([...city.keys].sort()) !== JSON.stringify(expected))
+        throw new Error(`Invalid city bucket or aliases: ${city.id} in ${id}`);
+      return city;
+    });
+  }
   return Object.freeze({
     ...provenance,
     sha256: rootHash,
+    // Build-time exhaustive check. Not called on individual user requests.
+    async audit() {
+      const seen = new Map<number, { record: string; keys: Set<string> }>();
+      let rowCount = 0;
+      let aliasCount = 0;
+      for (const [id, part] of parts) {
+        for (const { keys, ...city } of await readCities(id, part)) {
+          rowCount++;
+          const record = JSON.stringify(city);
+          const previous = seen.get(city.id);
+          if (previous && previous.record !== record)
+            throw new Error(`Inconsistent city copies: ${city.id}`);
+          const entry = previous ?? { record, keys: new Set<string>() };
+          for (const key of keys) {
+            if (entry.keys.has(key))
+              throw new Error(`Duplicate city alias: ${city.id}`);
+            entry.keys.add(key);
+            aliasCount++;
+          }
+          seen.set(city.id, entry);
+        }
+      }
+      for (const [id, entry] of seen) {
+        const city = JSON.parse(entry.record) as City;
+        const expected = [...new Set([city.name, city.ascii].map(cityKey))]
+          .filter(Boolean)
+          .sort();
+        if (JSON.stringify([...entry.keys].sort()) !== JSON.stringify(expected))
+          throw new Error(`Incomplete city aliases: ${id}`);
+      }
+      return { shardCount: parts.size, cityCount: seen.size, rowCount, aliasCount };
+    },
     async search(name: string, country?: string) {
       if (
         typeof name !== "string" ||
@@ -261,20 +342,8 @@ export async function openCityDataset(read: ByteReader, rootHash: string) {
       const id = cityBucket(key);
       const part = parts.get(id);
       if (!part) return [] as City[];
-      const data = json(
-        await readVerified(
-          read,
-          `cities/${id}.json.gz`,
-          part.sha256,
-          part.bytes,
-        ),
-      );
-      if (!Array.isArray(data)) throw new Error("Invalid city shard");
       const results = new Map<number, City>();
-      for (const raw of data) {
-        const { keys, ...city } = parseCity(raw);
-        if (keys.some((k) => cityBucket(k) !== id))
-          throw new Error("City stored in wrong shard");
+      for (const { keys, ...city } of await readCities(id, part)) {
         if (
           keys.includes(key) &&
           (country === undefined || city.country === country)

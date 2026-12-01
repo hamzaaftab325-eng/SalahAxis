@@ -21,6 +21,8 @@ const boundary = await openBoundaryDataset(
   report.manifestHashes.boundaries,
 );
 const cities = await openCityDataset(read, report.manifestHashes.cities);
+const cityAudit = await cities.audit();
+assert.equal(cityAudit.cityCount, report.cityCount, "All packed city IDs");
 // Interior reference coordinates, not border or address precision fixtures.
 const samples = [
   ["Karachi", "PK", 24.86, 67.01, "Asia/Karachi"],
@@ -57,6 +59,8 @@ console.log(
     {
       scope: "interior city smoke tests, not full geographic validation",
       results,
+      cityAudit,
+      legacyNonIdempotentKeys: report.legacyNonIdempotentKeys,
       resourceBudget: report.totalCompressed,
     },
     null,

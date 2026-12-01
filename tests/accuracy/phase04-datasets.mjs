@@ -13,6 +13,7 @@ const {
   openCityDataset,
   buildBoundaryIndex,
   calculateCivilPrayerDay,
+  cityKey,
 } = require(join(compiled, "engines/geography/index.js"));
 const sha = (bytes) => createHash("sha256").update(bytes).digest("hex");
 const encode = (value) => Buffer.from(JSON.stringify(value));
@@ -85,6 +86,7 @@ try {
       row(2, "Springfield", "Springfield", 2, 2, "GB", 200, "Europe/London"),
       row(3, "Zürich", "Zurich", 47, 8, "CH", 300, "Europe/Zurich"),
       row(4, "Karachi", "Karachi", 24.86, 67.01, "PK", 400, "Asia/Karachi"),
+      row(5, "J\u030c City", "J City", 1, 2, "CZ", 500, "Europe/Prague"),
     ].join("\n") + "\n",
   );
   const capture = Object.fromEntries(
@@ -118,7 +120,10 @@ try {
   eq(report.manifestHashes, again.manifestHashes);
   eq(report.totalCompressed, again.totalCompressed);
   eq(report.polygonCount, 5);
-  eq(report.cityCount, 4);
+  eq(report.cityCount, 5);
+  eq(report.legacyNonIdempotentKeys, 1);
+  for (const name of ["J\u030c", "H\u0331", "T\u0308", "W\u030a", "Y\u030a", "İ"])
+    eq(cityKey(cityKey(name)), cityKey(name));
   const local = localReader(output);
   let reads = [];
   const read = async (path) => {
@@ -173,6 +178,12 @@ try {
   });
   eq(reads.length, 0);
   const city = await openCityDataset(read, report.manifestHashes.cities);
+  const audit = await city.audit();
+  eq(audit.cityCount, 5);
+  eq(audit.aliasCount, 7);
+  eq((await city.search("ǰ City")).map((x) => x.id), [5]);
+  eq((await city.search("J\u030c City")).map((x) => x.id), [5]);
+  eq((await city.search("J City")).map((x) => x.id), [5]);
   reads = [];
   eq(
     (await city.search(" SPRINGFIELD ")).map((x) => x.id),
@@ -207,6 +218,7 @@ try {
   await rejects(() => broken.indexFor(prayerPoint));
   const damaged = await openCityDataset(corrupt, report.manifestHashes.cities);
   await rejects(() => damaged.search("Karachi"));
+  await rejects(() => damaged.audit());
   const index = await boundary.indexFor(prayerPoint);
   assert.throws(() => index.lookup({ longitude: 1, latitude: 2 }));
   checks++;
