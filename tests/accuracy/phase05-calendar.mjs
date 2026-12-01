@@ -111,6 +111,16 @@ for (const [year, month, day, expected] of sample)
     formatCalendarDate(engine.toGregorian({ year, month, day }, settings).date),
     expected,
   );
+for (const invalidDay of [NaN, Infinity, start + 0.5])
+  assert.throws(() => table.toHijri(invalidDay), RangeError);
+const finalMonth = hijriCalendar(engine, 1600, 12, settings);
+assert.equal(finalMonth.status, "calculated");
+assert.equal(finalMonth.rows.length, 30);
+assert.deepEqual(finalMonth.rows.at(-1).gregorian, table.coverage.gregorianEnd);
+assert.equal(
+  hijriCalendar(engine, 1600, 12, { ...settings, adjustment: -1 }).status,
+  "unavailable",
+);
 let calendarDays = 0;
 for (const method of ["MATHEMATICAL", "UAQ"]) {
   const opts = { method };

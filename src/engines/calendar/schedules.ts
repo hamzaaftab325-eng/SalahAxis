@@ -111,20 +111,21 @@ export function hijriCalendar(
     { year, month: month ?? 1, day: 1 },
     settings,
   );
-  const next = engine.toGregorian(
-    month === undefined || month === 12
-      ? { year: year + 1, month: 1, day: 1 }
-      : { year, month: month + 1, day: 1 },
+  if (first.status !== "calculated") return first;
+  const finalMonth = month ?? 12;
+  const finalLength = engine.monthLength(year, finalMonth, settings.method);
+  if (finalLength === undefined) return unavailable("unsupported-range");
+  const last = engine.toGregorian(
+    { year, month: finalMonth, day: finalLength },
     settings,
   );
-  if (first.status !== "calculated") return first;
-  if (next.status !== "calculated") return next;
+  if (last.status !== "calculated") return last;
   const start = civilDayNumber(first.date),
-    end = civilDayNumber(next.date);
+    end = civilDayNumber(last.date) + 1;
   if (
     month === undefined
       ? end - start < 348 || end - start > 360
-      : end - start < 29 || end - start > 30
+      : end - start !== finalLength
   )
     throw new Error("Invalid Hijri period");
   const rows: Row[] = [];

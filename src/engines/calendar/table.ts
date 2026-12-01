@@ -3,6 +3,7 @@ import type { CalendarMethod } from "../../domain/calendar";
 import {
   gregorianToMathematicalHijri,
   mathematicalHijriToGregorian,
+  mathematicalHijriMonthLength,
 } from "./mathematical";
 
 export const CALENDAR_VERSION = "0.5.0-candidate.1";
@@ -176,6 +177,7 @@ export class MonthTable {
   }
 
   toHijri(day: number): Calculated | Unavailable {
+    if (!Number.isSafeInteger(day)) throw new RangeError("Invalid day number");
     const first = this.rows[0]!;
     const last = this.rows.at(-1)!;
     if (day < first.epochDay || day >= last.epochDay + last.length)
@@ -246,6 +248,14 @@ export class CalendarEngine {
     if (table.toHijri(day).status === "unavailable")
       return unavailable("unsupported-range");
     return table.toHijri(day + adjustment);
+  }
+
+  monthLength(year: number, month: number, method: CalendarMethod): number | undefined {
+    checkMethod(method);
+    validateFields({ year, month, day: 1 });
+    if (method === "MATHEMATICAL")
+      return year <= 1600 ? mathematicalHijriMonthLength(year, month) : undefined;
+    return this.table(method)?.monthLength(year, month);
   }
 
   toGregorian(date: CalendarDate, settings: CalendarSettings): CalendarResult {

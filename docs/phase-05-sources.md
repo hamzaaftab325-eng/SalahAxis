@@ -2,7 +2,8 @@
 
 Reviewed 2026-12-01. The master plan requires acquisition, date-range and
 licensing review of UAQ, HJCoSA and DIYANET before implementation. This is
-research evidence, not approval to distribute any new dataset.
+research evidence; the owner subsequently authorized the ICU-derived UAQ
+candidate for internal engineering, not a public production release.
 
 ## Mathematical milestone
 
@@ -12,7 +13,7 @@ Node 24.22.3 / ICU 78.3: 109,938 supported Gregorian days, 109,938 forward
 and 109,938 reverse matches, 3,722 month transitions, 113 leap-year
 transitions, zero mismatches. No moon-sighting or authority validation claim.
 
-## UAQ — proposed permissively licensed candidate
+## UAQ — approved internal dataset candidate
 
 - Source: https://github.com/unicode-org/icu/tree/release-78.3
 - Calendar source: https://github.com/unicode-org/icu/blob/release-78.3/icu4c/source/i18n/islamcal.cpp
@@ -32,8 +33,9 @@ transitions, zero mismatches. No moon-sighting or authority validation claim.
   verified direct KACST release, and parity with the official site is not
   established by extracting ICU's own output. Compare permitted samples and
   restrict product coverage to approved dates before release.
-- Decision pending: owner approval of this specific derived dataset and
-  independent authority comparison. No new package or runtime service.
+- Owner authorized proceeding with the ICU-derived candidate. The exact
+  snapshot is pinned in phase-05-uaq-release.json; independent authority
+  comparison remains pending. No new package or runtime service.
 
 ## HJCoSA — blocked pending source and rights
 
@@ -75,10 +77,19 @@ adjustments cannot be known. No HJCoSA date-range claim or fallback.
 ## Release controls
 
 Keep each source separate, preserve hashes, version, license and date
-bounds. Part 5.02 remains open until the owner approves eligible sources
-or explicit method exclusions. All unapproved methods remain unavailable;
+bounds. Part 5.02 remains open for the two blocked methods until eligible sources
+or explicit method exclusions are approved. All unapproved methods remain unavailable;
 no bulk AlAdhan or government-site requests, no paid service, no new hosting,
 no production push. Part 5.03 may implement bounded generic table conversion
 only after the relevant source decision; test fixtures must be synthetic
 or permitted and labeled. No future calculated date is an official
 moon-sighting announcement.
+
+## Further source checks
+
+Diyanet's official 2026 calendar (https://vakithesaplama.diyanet.gov.tr/dinigunler.php?yil=2026)
+shows a distinct Ramadan start from the UAQ civil calendar and explicitly
+reserves rights. Saat Tarih advertises CC BY 4.0 on its own Diyanet-aligned
+data at https://time.bumba.tr/en/developers/ but the JSON endpoint could not
+be retrieved during this review. The claimed alignment is not proof of
+source equivalence or authority provenance. No data were imported.

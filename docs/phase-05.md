@@ -9,10 +9,10 @@ decisions remain in effect.
 | Part | Scope                                                                 | Status                           |
 | ---- | --------------------------------------------------------------------- | -------------------------------- |
 | 5.01 | Mathematical Hijri conversion, month lengths, leap years, round trips | Validated                        |
-| 5.02 | Umm al-Qura, HJCoSA, Diyanet source and license review                | Source review; approvals pending |
-| 5.03 | Dataset conversion, adjustment, formatting and range handling         | Not started                      |
-| 5.04 | Gregorian/Hijri calendars, holidays and Ramadan timetable             | Not started                      |
-| 5.05 | Separate calculated, predicted and locally confirmed dates            | Not started                      |
+| 5.02 | Umm al-Qura, HJCoSA, Diyanet source and license review | UAQ pinned; other two blocked |
+| 5.03 | Dataset conversion, adjustment, formatting and range handling | Two available methods validated |
+| 5.04 | Gregorian/Hijri calendars, holidays and Ramadan timetable | Candidate validated |
+| 5.05 | Separate calculated, predicted and locally confirmed dates | Implemented; authority review remains |
 
 ## Part 5.01 convention
 
@@ -73,3 +73,21 @@ separately verified authority evidence. No public services or production push.
 
 Additional reference sample: https://webspace.science.uu.nl/~gent0113/islam/ummalqura_principal.htm
 (Utrecht University; seven date comparisons, not a complete authority audit).
+
+## Integration evidence and remaining gates
+
+Candidate 9878b4a passed all three GitHub validation jobs in
+https://github.com/hamzaaftab325-eng/SalahAxis/actions/runs/46606619065.
+The reviewed ICU-derived UAQ table contains 3,612 months and 106,665 days
+(1882-11-12 through 2174-11-25). Every day matched in both conversion
+directions; 426,654 valid adjusted round trips passed, together with seven
+published reference samples, 2,901 calendar days and 177 Ramadan schedule
+days in Karachi, Toronto and Tromso. The same-source ICU comparison checks
+conversion integrity, not independent religious authority certification.
+The existing prayer/geographic engine limits fasting timetable generation
+to 1801–2099; the longer UAQ range applies to date conversion only.
+
+HJCoSA and DIYANET remain blocked by verified source availability and
+redistribution rights. Religious authority acceptance and owner approval
+of these explicit exclusions remain open. The existing main branch and
+production release are unchanged. This is not full four-method parity.
