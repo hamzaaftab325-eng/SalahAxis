@@ -66,7 +66,9 @@ try {
   const warm = [];
   for (let i = 0; i < 20; i++) {
     const start = performance.now();
-    const response = await fetch(base + "/v1/timings/01-12-2026" + query, { signal: AbortSignal.timeout(20000) });
+    const response = await fetch(base + "/v1/timings/01-12-2026" + query, {
+      signal: AbortSignal.timeout(20000),
+    });
     const body = await response.json();
     assert.equal(response.status, 200);
     assert.equal(body.status, "calculated");

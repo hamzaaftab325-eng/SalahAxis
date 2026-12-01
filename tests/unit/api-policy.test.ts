@@ -62,19 +62,36 @@ describe("Phase 07 policy", () => {
   });
   it("evicts oldest cache entries and excludes credential-bearing requests", () => {
     const cache = new ResponseCache();
-    for (let i = 0; i <= API_LIMITS.cacheEntries; i++) cache.put(String(i), "value", 100);
+    for (let i = 0; i <= API_LIMITS.cacheEntries; i++)
+      cache.put(String(i), "value", 100);
     expect(cache.get("0", 101)).toBeUndefined();
     expect(cache.get(String(API_LIMITS.cacheEntries), 101)).toBe("value");
     const url = "https://example.test/v1/methods";
-    for (const header of ["authorization", "cookie", "x-geocoding-key", "x-geocoding-provider"]) {
-      expect(cacheKey(new Request(url, { headers: { [header]: "synthetic" } }))).toBeUndefined();
+    for (const header of [
+      "authorization",
+      "cookie",
+      "x-geocoding-key",
+      "x-geocoding-provider",
+    ]) {
+      expect(
+        cacheKey(new Request(url, { headers: { [header]: "synthetic" } })),
+      ).toBeUndefined();
     }
   });
   it("rejects misplaced provider credentials before invoking the handler", async () => {
     for (const header of ["x-geocoding-key", "x-geocoding-provider"]) {
-      const result = await withApiPolicy(new Request("https://example.test/v1/methods", { headers: { [header]: "synthetic" } }), () => { throw new Error("handler must not run"); });
+      const result = await withApiPolicy(
+        new Request("https://example.test/v1/methods", {
+          headers: { [header]: "synthetic" },
+        }),
+        () => {
+          throw new Error("handler must not run");
+        },
+      );
       expect(result.status).toBe(400);
-      expect(await result.json()).toMatchObject({ reason: "geocoding-credentials-not-applicable" });
+      expect(await result.json()).toMatchObject({
+        reason: "geocoding-credentials-not-applicable",
+      });
     }
   });
   it("normalizes only allowlisted tracking parameters in public GET cache keys", () => {

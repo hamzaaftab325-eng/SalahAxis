@@ -97,7 +97,14 @@ try {
     try {
       const { response, body, bytes } = await call(item.path, options);
       assert.equal(response.status, item.expected, item.operation);
-      validateResponse(spec, item.operation, item.method, response.status, response.headers.get("content-type") ?? "", body);
+      validateResponse(
+        spec,
+        item.operation,
+        item.method,
+        response.status,
+        response.headers.get("content-type") ?? "",
+        body,
+      );
       assert.equal(
         response.headers.get("x-salahaxis-contract"),
         "1.0.0-candidate.1",
@@ -149,11 +156,32 @@ try {
             options,
           );
       assert.equal(invalid.response.status, privateRoute ? 403 : 400);
-      validateResponse(spec, item.operation, item.method, invalid.response.status, invalid.response.headers.get("content-type") ?? "", invalid.body);
-      if (!privateRoute && item.expected === 200 && /^\/(timings|calendar|hijriCalendar)/.test(item.operation)) {
-        const projected = await call(item.path + "&format=compat&iso8601=true", options);
+      validateResponse(
+        spec,
+        item.operation,
+        item.method,
+        invalid.response.status,
+        invalid.response.headers.get("content-type") ?? "",
+        invalid.body,
+      );
+      if (
+        !privateRoute &&
+        item.expected === 200 &&
+        /^\/(timings|calendar|hijriCalendar)/.test(item.operation)
+      ) {
+        const projected = await call(
+          item.path + "&format=compat&iso8601=true",
+          options,
+        );
         assert.equal(projected.response.status, 200);
-        validateResponse(spec, item.operation, item.method, 200, projected.response.headers.get("content-type") ?? "", projected.body);
+        validateResponse(
+          spec,
+          item.operation,
+          item.method,
+          200,
+          projected.response.headers.get("content-type") ?? "",
+          projected.body,
+        );
       }
       results.push({
         operation: item.operation,
@@ -177,7 +205,14 @@ try {
       const { response, body } = await call(path);
       assert.equal(response.status, 200, path);
       assert.equal(JSON.parse(body).status, "calculated");
-      validateResponse(spec, "/gToH/{date}", "GET", 200, response.headers.get("content-type") ?? "", body);
+      validateResponse(
+        spec,
+        "/gToH/{date}",
+        "GET",
+        200,
+        response.headers.get("content-type") ?? "",
+        body,
+      );
       results.push({ operation: path, passed: true, boundary: true });
     } catch (error) {
       results.push({

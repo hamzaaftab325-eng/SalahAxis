@@ -59,30 +59,8 @@
             "schema": {
               "type": "integer",
               "enum": [
-                0,
-                1,
-                2,
-                3,
-                4,
-                5,
-                7,
-                8,
-                9,
-                10,
-                11,
-                12,
-                13,
-                14,
-                15,
-                16,
-                17,
-                18,
-                19,
-                20,
-                21,
-                22,
-                23,
-                99
+                0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18,
+                19, 20, 21, 22, 23, 99
               ]
             }
           },
@@ -124,11 +102,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "general",
-                "ahmer",
-                "abyad"
-              ],
+              "enum": ["general", "ahmer", "abyad"],
               "default": "general"
             }
           },
@@ -138,11 +112,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "nearest",
-                "up",
-                "none"
-              ],
+              "enum": ["nearest", "up", "none"],
               "default": "nearest"
             }
           },
@@ -172,10 +142,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
+              "enum": ["true", "false"]
             }
           },
           {
@@ -184,10 +151,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "civil-day",
-                "sunset-next-day"
-              ]
+              "enum": ["civil-day", "sunset-next-day"]
             }
           },
           {
@@ -246,12 +210,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "UAQ",
-                "MATHEMATICAL",
-                "HJCoSA",
-                "DIYANET"
-              ],
+              "enum": ["UAQ", "MATHEMATICAL", "HJCoSA", "DIYANET"],
               "default": "UAQ"
             }
           },
@@ -272,10 +231,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "native",
-                "compat"
-              ],
+              "enum": ["native", "compat"],
               "default": "native"
             }
           },
@@ -285,10 +241,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
+              "enum": ["true", "false"]
             }
           }
         ],
@@ -540,30 +493,8 @@
             "schema": {
               "type": "integer",
               "enum": [
-                0,
-                1,
-                2,
-                3,
-                4,
-                5,
-                7,
-                8,
-                9,
-                10,
-                11,
-                12,
-                13,
-                14,
-                15,
-                16,
-                17,
-                18,
-                19,
-                20,
-                21,
-                22,
-                23,
-                99
+                0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18,
+                19, 20, 21, 22, 23, 99
               ]
             }
           },
@@ -605,11 +536,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "general",
-                "ahmer",
-                "abyad"
-              ],
+              "enum": ["general", "ahmer", "abyad"],
               "default": "general"
             }
           },
@@ -619,11 +546,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "nearest",
-                "up",
-                "none"
-              ],
+              "enum": ["nearest", "up", "none"],
               "default": "nearest"
             }
           },
@@ -653,10 +576,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
+              "enum": ["true", "false"]
             }
           },
           {
@@ -665,10 +585,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "civil-day",
-                "sunset-next-day"
-              ]
+              "enum": ["civil-day", "sunset-next-day"]
             }
           },
           {
@@ -727,12 +644,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "UAQ",
-                "MATHEMATICAL",
-                "HJCoSA",
-                "DIYANET"
-              ],
+              "enum": ["UAQ", "MATHEMATICAL", "HJCoSA", "DIYANET"],
               "default": "UAQ"
             }
           },
@@ -928,30 +840,8 @@
             "schema": {
               "type": "integer",
               "enum": [
-                0,
-                1,
-                2,
-                3,
-                4,
-                5,
-                7,
-                8,
-                9,
-                10,
-                11,
-                12,
-                13,
-                14,
-                15,
-                16,
-                17,
-                18,
-                19,
-                20,
-                21,
-                22,
-                23,
-                99
+                0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18,
+                19, 20, 21, 22, 23, 99
               ]
             }
           },
@@ -993,11 +883,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "general",
-                "ahmer",
-                "abyad"
-              ],
+              "enum": ["general", "ahmer", "abyad"],
               "default": "general"
             }
           },
@@ -1007,11 +893,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "nearest",
-                "up",
-                "none"
-              ],
+              "enum": ["nearest", "up", "none"],
               "default": "nearest"
             }
           },
@@ -1041,10 +923,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
+              "enum": ["true", "false"]
             }
           },
           {
@@ -1053,10 +932,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "civil-day",
-                "sunset-next-day"
-              ]
+              "enum": ["civil-day", "sunset-next-day"]
             }
           },
           {
@@ -1115,12 +991,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "UAQ",
-                "MATHEMATICAL",
-                "HJCoSA",
-                "DIYANET"
-              ],
+              "enum": ["UAQ", "MATHEMATICAL", "HJCoSA", "DIYANET"],
               "default": "UAQ"
             }
           },
@@ -1316,30 +1187,8 @@
             "schema": {
               "type": "integer",
               "enum": [
-                0,
-                1,
-                2,
-                3,
-                4,
-                5,
-                7,
-                8,
-                9,
-                10,
-                11,
-                12,
-                13,
-                14,
-                15,
-                16,
-                17,
-                18,
-                19,
-                20,
-                21,
-                22,
-                23,
-                99
+                0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18,
+                19, 20, 21, 22, 23, 99
               ]
             }
           },
@@ -1381,11 +1230,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "general",
-                "ahmer",
-                "abyad"
-              ],
+              "enum": ["general", "ahmer", "abyad"],
               "default": "general"
             }
           },
@@ -1395,11 +1240,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "nearest",
-                "up",
-                "none"
-              ],
+              "enum": ["nearest", "up", "none"],
               "default": "nearest"
             }
           },
@@ -1429,10 +1270,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
+              "enum": ["true", "false"]
             }
           },
           {
@@ -1441,10 +1279,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "civil-day",
-                "sunset-next-day"
-              ]
+              "enum": ["civil-day", "sunset-next-day"]
             }
           },
           {
@@ -1503,12 +1338,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "UAQ",
-                "MATHEMATICAL",
-                "HJCoSA",
-                "DIYANET"
-              ],
+              "enum": ["UAQ", "MATHEMATICAL", "HJCoSA", "DIYANET"],
               "default": "UAQ"
             }
           },
@@ -1529,10 +1359,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "native",
-                "compat"
-              ],
+              "enum": ["native", "compat"],
               "default": "native"
             }
           },
@@ -1542,10 +1369,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
+              "enum": ["true", "false"]
             }
           }
         ],
@@ -1813,30 +1637,8 @@
             "schema": {
               "type": "integer",
               "enum": [
-                0,
-                1,
-                2,
-                3,
-                4,
-                5,
-                7,
-                8,
-                9,
-                10,
-                11,
-                12,
-                13,
-                14,
-                15,
-                16,
-                17,
-                18,
-                19,
-                20,
-                21,
-                22,
-                23,
-                99
+                0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18,
+                19, 20, 21, 22, 23, 99
               ]
             }
           },
@@ -1878,11 +1680,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "general",
-                "ahmer",
-                "abyad"
-              ],
+              "enum": ["general", "ahmer", "abyad"],
               "default": "general"
             }
           },
@@ -1892,11 +1690,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "nearest",
-                "up",
-                "none"
-              ],
+              "enum": ["nearest", "up", "none"],
               "default": "nearest"
             }
           },
@@ -1926,10 +1720,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
+              "enum": ["true", "false"]
             }
           },
           {
@@ -1938,10 +1729,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "civil-day",
-                "sunset-next-day"
-              ]
+              "enum": ["civil-day", "sunset-next-day"]
             }
           },
           {
@@ -2000,12 +1788,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "UAQ",
-                "MATHEMATICAL",
-                "HJCoSA",
-                "DIYANET"
-              ],
+              "enum": ["UAQ", "MATHEMATICAL", "HJCoSA", "DIYANET"],
               "default": "UAQ"
             }
           },
@@ -2026,10 +1809,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "native",
-                "compat"
-              ],
+              "enum": ["native", "compat"],
               "default": "native"
             }
           },
@@ -2039,10 +1819,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
+              "enum": ["true", "false"]
             }
           }
         ],
@@ -2310,30 +2087,8 @@
             "schema": {
               "type": "integer",
               "enum": [
-                0,
-                1,
-                2,
-                3,
-                4,
-                5,
-                7,
-                8,
-                9,
-                10,
-                11,
-                12,
-                13,
-                14,
-                15,
-                16,
-                17,
-                18,
-                19,
-                20,
-                21,
-                22,
-                23,
-                99
+                0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18,
+                19, 20, 21, 22, 23, 99
               ]
             }
           },
@@ -2375,11 +2130,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "general",
-                "ahmer",
-                "abyad"
-              ],
+              "enum": ["general", "ahmer", "abyad"],
               "default": "general"
             }
           },
@@ -2389,11 +2140,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "nearest",
-                "up",
-                "none"
-              ],
+              "enum": ["nearest", "up", "none"],
               "default": "nearest"
             }
           },
@@ -2423,10 +2170,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
+              "enum": ["true", "false"]
             }
           },
           {
@@ -2435,10 +2179,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "civil-day",
-                "sunset-next-day"
-              ]
+              "enum": ["civil-day", "sunset-next-day"]
             }
           },
           {
@@ -2497,12 +2238,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "UAQ",
-                "MATHEMATICAL",
-                "HJCoSA",
-                "DIYANET"
-              ],
+              "enum": ["UAQ", "MATHEMATICAL", "HJCoSA", "DIYANET"],
               "default": "UAQ"
             }
           },
@@ -2523,10 +2259,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "native",
-                "compat"
-              ],
+              "enum": ["native", "compat"],
               "default": "native"
             }
           },
@@ -2536,10 +2269,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
+              "enum": ["true", "false"]
             }
           }
         ],
@@ -2799,30 +2529,8 @@
             "schema": {
               "type": "integer",
               "enum": [
-                0,
-                1,
-                2,
-                3,
-                4,
-                5,
-                7,
-                8,
-                9,
-                10,
-                11,
-                12,
-                13,
-                14,
-                15,
-                16,
-                17,
-                18,
-                19,
-                20,
-                21,
-                22,
-                23,
-                99
+                0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18,
+                19, 20, 21, 22, 23, 99
               ]
             }
           },
@@ -2864,11 +2572,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "general",
-                "ahmer",
-                "abyad"
-              ],
+              "enum": ["general", "ahmer", "abyad"],
               "default": "general"
             }
           },
@@ -2878,11 +2582,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "nearest",
-                "up",
-                "none"
-              ],
+              "enum": ["nearest", "up", "none"],
               "default": "nearest"
             }
           },
@@ -2912,10 +2612,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
+              "enum": ["true", "false"]
             }
           },
           {
@@ -2924,10 +2621,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "civil-day",
-                "sunset-next-day"
-              ]
+              "enum": ["civil-day", "sunset-next-day"]
             }
           },
           {
@@ -2986,12 +2680,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "UAQ",
-                "MATHEMATICAL",
-                "HJCoSA",
-                "DIYANET"
-              ],
+              "enum": ["UAQ", "MATHEMATICAL", "HJCoSA", "DIYANET"],
               "default": "UAQ"
             }
           },
@@ -3012,10 +2701,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "native",
-                "compat"
-              ],
+              "enum": ["native", "compat"],
               "default": "native"
             }
           },
@@ -3025,10 +2711,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
+              "enum": ["true", "false"]
             }
           }
         ],
@@ -3296,30 +2979,8 @@
             "schema": {
               "type": "integer",
               "enum": [
-                0,
-                1,
-                2,
-                3,
-                4,
-                5,
-                7,
-                8,
-                9,
-                10,
-                11,
-                12,
-                13,
-                14,
-                15,
-                16,
-                17,
-                18,
-                19,
-                20,
-                21,
-                22,
-                23,
-                99
+                0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18,
+                19, 20, 21, 22, 23, 99
               ]
             }
           },
@@ -3361,11 +3022,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "general",
-                "ahmer",
-                "abyad"
-              ],
+              "enum": ["general", "ahmer", "abyad"],
               "default": "general"
             }
           },
@@ -3375,11 +3032,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "nearest",
-                "up",
-                "none"
-              ],
+              "enum": ["nearest", "up", "none"],
               "default": "nearest"
             }
           },
@@ -3409,10 +3062,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
+              "enum": ["true", "false"]
             }
           },
           {
@@ -3421,10 +3071,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "civil-day",
-                "sunset-next-day"
-              ]
+              "enum": ["civil-day", "sunset-next-day"]
             }
           },
           {
@@ -3483,12 +3130,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "UAQ",
-                "MATHEMATICAL",
-                "HJCoSA",
-                "DIYANET"
-              ],
+              "enum": ["UAQ", "MATHEMATICAL", "HJCoSA", "DIYANET"],
               "default": "UAQ"
             }
           },
@@ -3509,10 +3151,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "native",
-                "compat"
-              ],
+              "enum": ["native", "compat"],
               "default": "native"
             }
           },
@@ -3522,10 +3161,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
+              "enum": ["true", "false"]
             }
           }
         ],
@@ -3784,30 +3420,8 @@
             "schema": {
               "type": "integer",
               "enum": [
-                0,
-                1,
-                2,
-                3,
-                4,
-                5,
-                7,
-                8,
-                9,
-                10,
-                11,
-                12,
-                13,
-                14,
-                15,
-                16,
-                17,
-                18,
-                19,
-                20,
-                21,
-                22,
-                23,
-                99
+                0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18,
+                19, 20, 21, 22, 23, 99
               ]
             }
           },
@@ -3849,11 +3463,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "general",
-                "ahmer",
-                "abyad"
-              ],
+              "enum": ["general", "ahmer", "abyad"],
               "default": "general"
             }
           },
@@ -3863,11 +3473,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "nearest",
-                "up",
-                "none"
-              ],
+              "enum": ["nearest", "up", "none"],
               "default": "nearest"
             }
           },
@@ -3897,10 +3503,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
+              "enum": ["true", "false"]
             }
           },
           {
@@ -3909,10 +3512,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "civil-day",
-                "sunset-next-day"
-              ]
+              "enum": ["civil-day", "sunset-next-day"]
             }
           },
           {
@@ -3971,12 +3571,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "UAQ",
-                "MATHEMATICAL",
-                "HJCoSA",
-                "DIYANET"
-              ],
+              "enum": ["UAQ", "MATHEMATICAL", "HJCoSA", "DIYANET"],
               "default": "UAQ"
             }
           },
@@ -3997,10 +3592,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "native",
-                "compat"
-              ],
+              "enum": ["native", "compat"],
               "default": "native"
             }
           },
@@ -4010,10 +3602,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
+              "enum": ["true", "false"]
             }
           }
         ],
@@ -4264,30 +3853,8 @@
             "schema": {
               "type": "integer",
               "enum": [
-                0,
-                1,
-                2,
-                3,
-                4,
-                5,
-                7,
-                8,
-                9,
-                10,
-                11,
-                12,
-                13,
-                14,
-                15,
-                16,
-                17,
-                18,
-                19,
-                20,
-                21,
-                22,
-                23,
-                99
+                0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18,
+                19, 20, 21, 22, 23, 99
               ]
             }
           },
@@ -4329,11 +3896,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "general",
-                "ahmer",
-                "abyad"
-              ],
+              "enum": ["general", "ahmer", "abyad"],
               "default": "general"
             }
           },
@@ -4343,11 +3906,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "nearest",
-                "up",
-                "none"
-              ],
+              "enum": ["nearest", "up", "none"],
               "default": "nearest"
             }
           },
@@ -4377,10 +3936,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
+              "enum": ["true", "false"]
             }
           },
           {
@@ -4389,10 +3945,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "civil-day",
-                "sunset-next-day"
-              ]
+              "enum": ["civil-day", "sunset-next-day"]
             }
           },
           {
@@ -4451,12 +4004,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "UAQ",
-                "MATHEMATICAL",
-                "HJCoSA",
-                "DIYANET"
-              ],
+              "enum": ["UAQ", "MATHEMATICAL", "HJCoSA", "DIYANET"],
               "default": "UAQ"
             }
           },
@@ -4651,30 +4199,8 @@
             "schema": {
               "type": "integer",
               "enum": [
-                0,
-                1,
-                2,
-                3,
-                4,
-                5,
-                7,
-                8,
-                9,
-                10,
-                11,
-                12,
-                13,
-                14,
-                15,
-                16,
-                17,
-                18,
-                19,
-                20,
-                21,
-                22,
-                23,
-                99
+                0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18,
+                19, 20, 21, 22, 23, 99
               ]
             }
           },
@@ -4716,11 +4242,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "general",
-                "ahmer",
-                "abyad"
-              ],
+              "enum": ["general", "ahmer", "abyad"],
               "default": "general"
             }
           },
@@ -4730,11 +4252,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "nearest",
-                "up",
-                "none"
-              ],
+              "enum": ["nearest", "up", "none"],
               "default": "nearest"
             }
           },
@@ -4764,10 +4282,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
+              "enum": ["true", "false"]
             }
           },
           {
@@ -4776,10 +4291,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "civil-day",
-                "sunset-next-day"
-              ]
+              "enum": ["civil-day", "sunset-next-day"]
             }
           },
           {
@@ -4838,12 +4350,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "UAQ",
-                "MATHEMATICAL",
-                "HJCoSA",
-                "DIYANET"
-              ],
+              "enum": ["UAQ", "MATHEMATICAL", "HJCoSA", "DIYANET"],
               "default": "UAQ"
             }
           },
@@ -5038,30 +4545,8 @@
             "schema": {
               "type": "integer",
               "enum": [
-                0,
-                1,
-                2,
-                3,
-                4,
-                5,
-                7,
-                8,
-                9,
-                10,
-                11,
-                12,
-                13,
-                14,
-                15,
-                16,
-                17,
-                18,
-                19,
-                20,
-                21,
-                22,
-                23,
-                99
+                0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18,
+                19, 20, 21, 22, 23, 99
               ]
             }
           },
@@ -5103,11 +4588,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "general",
-                "ahmer",
-                "abyad"
-              ],
+              "enum": ["general", "ahmer", "abyad"],
               "default": "general"
             }
           },
@@ -5117,11 +4598,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "nearest",
-                "up",
-                "none"
-              ],
+              "enum": ["nearest", "up", "none"],
               "default": "nearest"
             }
           },
@@ -5151,10 +4628,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
+              "enum": ["true", "false"]
             }
           },
           {
@@ -5163,10 +4637,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "civil-day",
-                "sunset-next-day"
-              ]
+              "enum": ["civil-day", "sunset-next-day"]
             }
           },
           {
@@ -5225,12 +4696,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "UAQ",
-                "MATHEMATICAL",
-                "HJCoSA",
-                "DIYANET"
-              ],
+              "enum": ["UAQ", "MATHEMATICAL", "HJCoSA", "DIYANET"],
               "default": "UAQ"
             }
           },
@@ -5251,10 +4717,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "native",
-                "compat"
-              ],
+              "enum": ["native", "compat"],
               "default": "native"
             }
           },
@@ -5264,10 +4727,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
+              "enum": ["true", "false"]
             }
           }
         ],
@@ -5534,30 +4994,8 @@
             "schema": {
               "type": "integer",
               "enum": [
-                0,
-                1,
-                2,
-                3,
-                4,
-                5,
-                7,
-                8,
-                9,
-                10,
-                11,
-                12,
-                13,
-                14,
-                15,
-                16,
-                17,
-                18,
-                19,
-                20,
-                21,
-                22,
-                23,
-                99
+                0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18,
+                19, 20, 21, 22, 23, 99
               ]
             }
           },
@@ -5599,11 +5037,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "general",
-                "ahmer",
-                "abyad"
-              ],
+              "enum": ["general", "ahmer", "abyad"],
               "default": "general"
             }
           },
@@ -5613,11 +5047,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "nearest",
-                "up",
-                "none"
-              ],
+              "enum": ["nearest", "up", "none"],
               "default": "nearest"
             }
           },
@@ -5647,10 +5077,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
+              "enum": ["true", "false"]
             }
           },
           {
@@ -5659,10 +5086,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "civil-day",
-                "sunset-next-day"
-              ]
+              "enum": ["civil-day", "sunset-next-day"]
             }
           },
           {
@@ -5721,12 +5145,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "UAQ",
-                "MATHEMATICAL",
-                "HJCoSA",
-                "DIYANET"
-              ],
+              "enum": ["UAQ", "MATHEMATICAL", "HJCoSA", "DIYANET"],
               "default": "UAQ"
             }
           },
@@ -5747,10 +5166,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "native",
-                "compat"
-              ],
+              "enum": ["native", "compat"],
               "default": "native"
             }
           },
@@ -5760,10 +5176,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
+              "enum": ["true", "false"]
             }
           }
         ],
@@ -6030,30 +5443,8 @@
             "schema": {
               "type": "integer",
               "enum": [
-                0,
-                1,
-                2,
-                3,
-                4,
-                5,
-                7,
-                8,
-                9,
-                10,
-                11,
-                12,
-                13,
-                14,
-                15,
-                16,
-                17,
-                18,
-                19,
-                20,
-                21,
-                22,
-                23,
-                99
+                0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18,
+                19, 20, 21, 22, 23, 99
               ]
             }
           },
@@ -6095,11 +5486,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "general",
-                "ahmer",
-                "abyad"
-              ],
+              "enum": ["general", "ahmer", "abyad"],
               "default": "general"
             }
           },
@@ -6109,11 +5496,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "nearest",
-                "up",
-                "none"
-              ],
+              "enum": ["nearest", "up", "none"],
               "default": "nearest"
             }
           },
@@ -6143,10 +5526,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
+              "enum": ["true", "false"]
             }
           },
           {
@@ -6155,10 +5535,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "civil-day",
-                "sunset-next-day"
-              ]
+              "enum": ["civil-day", "sunset-next-day"]
             }
           },
           {
@@ -6217,12 +5594,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "UAQ",
-                "MATHEMATICAL",
-                "HJCoSA",
-                "DIYANET"
-              ],
+              "enum": ["UAQ", "MATHEMATICAL", "HJCoSA", "DIYANET"],
               "default": "UAQ"
             }
           },
@@ -6243,10 +5615,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "native",
-                "compat"
-              ],
+              "enum": ["native", "compat"],
               "default": "native"
             }
           },
@@ -6256,10 +5625,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
+              "enum": ["true", "false"]
             }
           }
         ],
@@ -6518,30 +5884,8 @@
             "schema": {
               "type": "integer",
               "enum": [
-                0,
-                1,
-                2,
-                3,
-                4,
-                5,
-                7,
-                8,
-                9,
-                10,
-                11,
-                12,
-                13,
-                14,
-                15,
-                16,
-                17,
-                18,
-                19,
-                20,
-                21,
-                22,
-                23,
-                99
+                0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18,
+                19, 20, 21, 22, 23, 99
               ]
             }
           },
@@ -6583,11 +5927,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "general",
-                "ahmer",
-                "abyad"
-              ],
+              "enum": ["general", "ahmer", "abyad"],
               "default": "general"
             }
           },
@@ -6597,11 +5937,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "nearest",
-                "up",
-                "none"
-              ],
+              "enum": ["nearest", "up", "none"],
               "default": "nearest"
             }
           },
@@ -6631,10 +5967,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
+              "enum": ["true", "false"]
             }
           },
           {
@@ -6643,10 +5976,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "civil-day",
-                "sunset-next-day"
-              ]
+              "enum": ["civil-day", "sunset-next-day"]
             }
           },
           {
@@ -6705,12 +6035,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "UAQ",
-                "MATHEMATICAL",
-                "HJCoSA",
-                "DIYANET"
-              ],
+              "enum": ["UAQ", "MATHEMATICAL", "HJCoSA", "DIYANET"],
               "default": "UAQ"
             }
           },
@@ -6731,10 +6056,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "native",
-                "compat"
-              ],
+              "enum": ["native", "compat"],
               "default": "native"
             }
           },
@@ -6744,10 +6066,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
+              "enum": ["true", "false"]
             }
           }
         ],
@@ -7014,30 +6333,8 @@
             "schema": {
               "type": "integer",
               "enum": [
-                0,
-                1,
-                2,
-                3,
-                4,
-                5,
-                7,
-                8,
-                9,
-                10,
-                11,
-                12,
-                13,
-                14,
-                15,
-                16,
-                17,
-                18,
-                19,
-                20,
-                21,
-                22,
-                23,
-                99
+                0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18,
+                19, 20, 21, 22, 23, 99
               ]
             }
           },
@@ -7079,11 +6376,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "general",
-                "ahmer",
-                "abyad"
-              ],
+              "enum": ["general", "ahmer", "abyad"],
               "default": "general"
             }
           },
@@ -7093,11 +6386,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "nearest",
-                "up",
-                "none"
-              ],
+              "enum": ["nearest", "up", "none"],
               "default": "nearest"
             }
           },
@@ -7127,10 +6416,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
+              "enum": ["true", "false"]
             }
           },
           {
@@ -7139,10 +6425,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "civil-day",
-                "sunset-next-day"
-              ]
+              "enum": ["civil-day", "sunset-next-day"]
             }
           },
           {
@@ -7201,12 +6484,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "UAQ",
-                "MATHEMATICAL",
-                "HJCoSA",
-                "DIYANET"
-              ],
+              "enum": ["UAQ", "MATHEMATICAL", "HJCoSA", "DIYANET"],
               "default": "UAQ"
             }
           },
@@ -7227,10 +6505,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "native",
-                "compat"
-              ],
+              "enum": ["native", "compat"],
               "default": "native"
             }
           },
@@ -7240,10 +6515,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
+              "enum": ["true", "false"]
             }
           }
         ],
@@ -7484,30 +6756,8 @@
             "schema": {
               "type": "integer",
               "enum": [
-                0,
-                1,
-                2,
-                3,
-                4,
-                5,
-                7,
-                8,
-                9,
-                10,
-                11,
-                12,
-                13,
-                14,
-                15,
-                16,
-                17,
-                18,
-                19,
-                20,
-                21,
-                22,
-                23,
-                99
+                0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18,
+                19, 20, 21, 22, 23, 99
               ]
             }
           },
@@ -7549,11 +6799,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "general",
-                "ahmer",
-                "abyad"
-              ],
+              "enum": ["general", "ahmer", "abyad"],
               "default": "general"
             }
           },
@@ -7563,11 +6809,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "nearest",
-                "up",
-                "none"
-              ],
+              "enum": ["nearest", "up", "none"],
               "default": "nearest"
             }
           },
@@ -7597,10 +6839,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
+              "enum": ["true", "false"]
             }
           },
           {
@@ -7609,10 +6848,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "civil-day",
-                "sunset-next-day"
-              ]
+              "enum": ["civil-day", "sunset-next-day"]
             }
           },
           {
@@ -7671,12 +6907,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "UAQ",
-                "MATHEMATICAL",
-                "HJCoSA",
-                "DIYANET"
-              ],
+              "enum": ["UAQ", "MATHEMATICAL", "HJCoSA", "DIYANET"],
               "default": "UAQ"
             }
           },
@@ -7697,10 +6928,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "native",
-                "compat"
-              ],
+              "enum": ["native", "compat"],
               "default": "native"
             }
           },
@@ -7710,10 +6938,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
+              "enum": ["true", "false"]
             }
           },
           {
@@ -7722,11 +6947,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "enum": [
-                "geoapify",
-                "here",
-                "google"
-              ]
+              "enum": ["geoapify", "here", "google"]
             }
           }
         ],
@@ -7965,30 +7186,8 @@
             "schema": {
               "type": "integer",
               "enum": [
-                0,
-                1,
-                2,
-                3,
-                4,
-                5,
-                7,
-                8,
-                9,
-                10,
-                11,
-                12,
-                13,
-                14,
-                15,
-                16,
-                17,
-                18,
-                19,
-                20,
-                21,
-                22,
-                23,
-                99
+                0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18,
+                19, 20, 21, 22, 23, 99
               ]
             }
           },
@@ -8030,11 +7229,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "general",
-                "ahmer",
-                "abyad"
-              ],
+              "enum": ["general", "ahmer", "abyad"],
               "default": "general"
             }
           },
@@ -8044,11 +7239,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "nearest",
-                "up",
-                "none"
-              ],
+              "enum": ["nearest", "up", "none"],
               "default": "nearest"
             }
           },
@@ -8078,10 +7269,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
+              "enum": ["true", "false"]
             }
           },
           {
@@ -8090,10 +7278,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "civil-day",
-                "sunset-next-day"
-              ]
+              "enum": ["civil-day", "sunset-next-day"]
             }
           },
           {
@@ -8152,12 +7337,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "UAQ",
-                "MATHEMATICAL",
-                "HJCoSA",
-                "DIYANET"
-              ],
+              "enum": ["UAQ", "MATHEMATICAL", "HJCoSA", "DIYANET"],
               "default": "UAQ"
             }
           },
@@ -8186,11 +7366,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "enum": [
-                "geoapify",
-                "here",
-                "google"
-              ]
+              "enum": ["geoapify", "here", "google"]
             }
           }
         ],
@@ -8353,30 +7529,8 @@
             "schema": {
               "type": "integer",
               "enum": [
-                0,
-                1,
-                2,
-                3,
-                4,
-                5,
-                7,
-                8,
-                9,
-                10,
-                11,
-                12,
-                13,
-                14,
-                15,
-                16,
-                17,
-                18,
-                19,
-                20,
-                21,
-                22,
-                23,
-                99
+                0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18,
+                19, 20, 21, 22, 23, 99
               ]
             }
           },
@@ -8418,11 +7572,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "general",
-                "ahmer",
-                "abyad"
-              ],
+              "enum": ["general", "ahmer", "abyad"],
               "default": "general"
             }
           },
@@ -8432,11 +7582,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "nearest",
-                "up",
-                "none"
-              ],
+              "enum": ["nearest", "up", "none"],
               "default": "nearest"
             }
           },
@@ -8466,10 +7612,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
+              "enum": ["true", "false"]
             }
           },
           {
@@ -8478,10 +7621,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "civil-day",
-                "sunset-next-day"
-              ]
+              "enum": ["civil-day", "sunset-next-day"]
             }
           },
           {
@@ -8540,12 +7680,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "UAQ",
-                "MATHEMATICAL",
-                "HJCoSA",
-                "DIYANET"
-              ],
+              "enum": ["UAQ", "MATHEMATICAL", "HJCoSA", "DIYANET"],
               "default": "UAQ"
             }
           },
@@ -8574,11 +7709,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "enum": [
-                "geoapify",
-                "here",
-                "google"
-              ]
+              "enum": ["geoapify", "here", "google"]
             }
           }
         ],
@@ -8741,30 +7872,8 @@
             "schema": {
               "type": "integer",
               "enum": [
-                0,
-                1,
-                2,
-                3,
-                4,
-                5,
-                7,
-                8,
-                9,
-                10,
-                11,
-                12,
-                13,
-                14,
-                15,
-                16,
-                17,
-                18,
-                19,
-                20,
-                21,
-                22,
-                23,
-                99
+                0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18,
+                19, 20, 21, 22, 23, 99
               ]
             }
           },
@@ -8806,11 +7915,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "general",
-                "ahmer",
-                "abyad"
-              ],
+              "enum": ["general", "ahmer", "abyad"],
               "default": "general"
             }
           },
@@ -8820,11 +7925,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "nearest",
-                "up",
-                "none"
-              ],
+              "enum": ["nearest", "up", "none"],
               "default": "nearest"
             }
           },
@@ -8854,10 +7955,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
+              "enum": ["true", "false"]
             }
           },
           {
@@ -8866,10 +7964,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "civil-day",
-                "sunset-next-day"
-              ]
+              "enum": ["civil-day", "sunset-next-day"]
             }
           },
           {
@@ -8928,12 +8023,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "UAQ",
-                "MATHEMATICAL",
-                "HJCoSA",
-                "DIYANET"
-              ],
+              "enum": ["UAQ", "MATHEMATICAL", "HJCoSA", "DIYANET"],
               "default": "UAQ"
             }
           },
@@ -8954,10 +8044,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "native",
-                "compat"
-              ],
+              "enum": ["native", "compat"],
               "default": "native"
             }
           },
@@ -8967,10 +8054,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
+              "enum": ["true", "false"]
             }
           },
           {
@@ -8979,11 +8063,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "enum": [
-                "geoapify",
-                "here",
-                "google"
-              ]
+              "enum": ["geoapify", "here", "google"]
             }
           }
         ],
@@ -9238,30 +8318,8 @@
             "schema": {
               "type": "integer",
               "enum": [
-                0,
-                1,
-                2,
-                3,
-                4,
-                5,
-                7,
-                8,
-                9,
-                10,
-                11,
-                12,
-                13,
-                14,
-                15,
-                16,
-                17,
-                18,
-                19,
-                20,
-                21,
-                22,
-                23,
-                99
+                0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18,
+                19, 20, 21, 22, 23, 99
               ]
             }
           },
@@ -9303,11 +8361,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "general",
-                "ahmer",
-                "abyad"
-              ],
+              "enum": ["general", "ahmer", "abyad"],
               "default": "general"
             }
           },
@@ -9317,11 +8371,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "nearest",
-                "up",
-                "none"
-              ],
+              "enum": ["nearest", "up", "none"],
               "default": "nearest"
             }
           },
@@ -9351,10 +8401,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
+              "enum": ["true", "false"]
             }
           },
           {
@@ -9363,10 +8410,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "civil-day",
-                "sunset-next-day"
-              ]
+              "enum": ["civil-day", "sunset-next-day"]
             }
           },
           {
@@ -9425,12 +8469,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "UAQ",
-                "MATHEMATICAL",
-                "HJCoSA",
-                "DIYANET"
-              ],
+              "enum": ["UAQ", "MATHEMATICAL", "HJCoSA", "DIYANET"],
               "default": "UAQ"
             }
           },
@@ -9451,10 +8490,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "native",
-                "compat"
-              ],
+              "enum": ["native", "compat"],
               "default": "native"
             }
           },
@@ -9464,10 +8500,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
+              "enum": ["true", "false"]
             }
           },
           {
@@ -9476,11 +8509,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "enum": [
-                "geoapify",
-                "here",
-                "google"
-              ]
+              "enum": ["geoapify", "here", "google"]
             }
           }
         ],
@@ -9735,30 +8764,8 @@
             "schema": {
               "type": "integer",
               "enum": [
-                0,
-                1,
-                2,
-                3,
-                4,
-                5,
-                7,
-                8,
-                9,
-                10,
-                11,
-                12,
-                13,
-                14,
-                15,
-                16,
-                17,
-                18,
-                19,
-                20,
-                21,
-                22,
-                23,
-                99
+                0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18,
+                19, 20, 21, 22, 23, 99
               ]
             }
           },
@@ -9800,11 +8807,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "general",
-                "ahmer",
-                "abyad"
-              ],
+              "enum": ["general", "ahmer", "abyad"],
               "default": "general"
             }
           },
@@ -9814,11 +8817,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "nearest",
-                "up",
-                "none"
-              ],
+              "enum": ["nearest", "up", "none"],
               "default": "nearest"
             }
           },
@@ -9848,10 +8847,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
+              "enum": ["true", "false"]
             }
           },
           {
@@ -9860,10 +8856,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "civil-day",
-                "sunset-next-day"
-              ]
+              "enum": ["civil-day", "sunset-next-day"]
             }
           },
           {
@@ -9922,12 +8915,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "UAQ",
-                "MATHEMATICAL",
-                "HJCoSA",
-                "DIYANET"
-              ],
+              "enum": ["UAQ", "MATHEMATICAL", "HJCoSA", "DIYANET"],
               "default": "UAQ"
             }
           },
@@ -9948,10 +8936,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "native",
-                "compat"
-              ],
+              "enum": ["native", "compat"],
               "default": "native"
             }
           },
@@ -9961,10 +8946,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
+              "enum": ["true", "false"]
             }
           },
           {
@@ -9973,11 +8955,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "enum": [
-                "geoapify",
-                "here",
-                "google"
-              ]
+              "enum": ["geoapify", "here", "google"]
             }
           }
         ],
@@ -10224,30 +9202,8 @@
             "schema": {
               "type": "integer",
               "enum": [
-                0,
-                1,
-                2,
-                3,
-                4,
-                5,
-                7,
-                8,
-                9,
-                10,
-                11,
-                12,
-                13,
-                14,
-                15,
-                16,
-                17,
-                18,
-                19,
-                20,
-                21,
-                22,
-                23,
-                99
+                0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18,
+                19, 20, 21, 22, 23, 99
               ]
             }
           },
@@ -10289,11 +9245,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "general",
-                "ahmer",
-                "abyad"
-              ],
+              "enum": ["general", "ahmer", "abyad"],
               "default": "general"
             }
           },
@@ -10303,11 +9255,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "nearest",
-                "up",
-                "none"
-              ],
+              "enum": ["nearest", "up", "none"],
               "default": "nearest"
             }
           },
@@ -10337,10 +9285,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
+              "enum": ["true", "false"]
             }
           },
           {
@@ -10349,10 +9294,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "civil-day",
-                "sunset-next-day"
-              ]
+              "enum": ["civil-day", "sunset-next-day"]
             }
           },
           {
@@ -10411,12 +9353,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "UAQ",
-                "MATHEMATICAL",
-                "HJCoSA",
-                "DIYANET"
-              ],
+              "enum": ["UAQ", "MATHEMATICAL", "HJCoSA", "DIYANET"],
               "default": "UAQ"
             }
           },
@@ -10437,10 +9374,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "native",
-                "compat"
-              ],
+              "enum": ["native", "compat"],
               "default": "native"
             }
           },
@@ -10450,10 +9384,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
+              "enum": ["true", "false"]
             }
           },
           {
@@ -10462,11 +9393,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "enum": [
-                "geoapify",
-                "here",
-                "google"
-              ]
+              "enum": ["geoapify", "here", "google"]
             }
           }
         ],
@@ -10721,30 +9648,8 @@
             "schema": {
               "type": "integer",
               "enum": [
-                0,
-                1,
-                2,
-                3,
-                4,
-                5,
-                7,
-                8,
-                9,
-                10,
-                11,
-                12,
-                13,
-                14,
-                15,
-                16,
-                17,
-                18,
-                19,
-                20,
-                21,
-                22,
-                23,
-                99
+                0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18,
+                19, 20, 21, 22, 23, 99
               ]
             }
           },
@@ -10786,11 +9691,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "general",
-                "ahmer",
-                "abyad"
-              ],
+              "enum": ["general", "ahmer", "abyad"],
               "default": "general"
             }
           },
@@ -10800,11 +9701,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "nearest",
-                "up",
-                "none"
-              ],
+              "enum": ["nearest", "up", "none"],
               "default": "nearest"
             }
           },
@@ -10834,10 +9731,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
+              "enum": ["true", "false"]
             }
           },
           {
@@ -10846,10 +9740,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "civil-day",
-                "sunset-next-day"
-              ]
+              "enum": ["civil-day", "sunset-next-day"]
             }
           },
           {
@@ -10908,12 +9799,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "UAQ",
-                "MATHEMATICAL",
-                "HJCoSA",
-                "DIYANET"
-              ],
+              "enum": ["UAQ", "MATHEMATICAL", "HJCoSA", "DIYANET"],
               "default": "UAQ"
             }
           },
@@ -10934,10 +9820,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "native",
-                "compat"
-              ],
+              "enum": ["native", "compat"],
               "default": "native"
             }
           },
@@ -10947,10 +9830,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ]
+              "enum": ["true", "false"]
             }
           },
           {
@@ -10959,11 +9839,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "enum": [
-                "geoapify",
-                "here",
-                "google"
-              ]
+              "enum": ["geoapify", "here", "google"]
             }
           }
         ],
@@ -11192,11 +10068,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "enum": [
-                "geoapify",
-                "here",
-                "google"
-              ]
+              "enum": ["geoapify", "here", "google"]
             }
           }
         ],
@@ -11333,9 +10205,7 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "address"
-                ],
+                "required": ["address"],
                 "additionalProperties": false,
                 "properties": {
                   "address": {
@@ -11627,12 +10497,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "UAQ",
-                "MATHEMATICAL",
-                "HJCoSA",
-                "DIYANET"
-              ],
+              "enum": ["UAQ", "MATHEMATICAL", "HJCoSA", "DIYANET"],
               "default": "UAQ"
             }
           },
@@ -11792,12 +10657,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "UAQ",
-                "MATHEMATICAL",
-                "HJCoSA",
-                "DIYANET"
-              ],
+              "enum": ["UAQ", "MATHEMATICAL", "HJCoSA", "DIYANET"],
               "default": "UAQ"
             }
           },
@@ -11965,12 +10825,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "UAQ",
-                "MATHEMATICAL",
-                "HJCoSA",
-                "DIYANET"
-              ],
+              "enum": ["UAQ", "MATHEMATICAL", "HJCoSA", "DIYANET"],
               "default": "UAQ"
             }
           },
@@ -12137,12 +10992,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "UAQ",
-                "MATHEMATICAL",
-                "HJCoSA",
-                "DIYANET"
-              ],
+              "enum": ["UAQ", "MATHEMATICAL", "HJCoSA", "DIYANET"],
               "default": "UAQ"
             }
           },
@@ -12293,12 +11143,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "UAQ",
-                "MATHEMATICAL",
-                "HJCoSA",
-                "DIYANET"
-              ],
+              "enum": ["UAQ", "MATHEMATICAL", "HJCoSA", "DIYANET"],
               "default": "UAQ"
             }
           },
@@ -12457,12 +11302,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "UAQ",
-                "MATHEMATICAL",
-                "HJCoSA",
-                "DIYANET"
-              ],
+              "enum": ["UAQ", "MATHEMATICAL", "HJCoSA", "DIYANET"],
               "default": "UAQ"
             }
           },
@@ -12621,12 +11461,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "UAQ",
-                "MATHEMATICAL",
-                "HJCoSA",
-                "DIYANET"
-              ],
+              "enum": ["UAQ", "MATHEMATICAL", "HJCoSA", "DIYANET"],
               "default": "UAQ"
             }
           },
@@ -13051,12 +11886,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "UAQ",
-                "MATHEMATICAL",
-                "HJCoSA",
-                "DIYANET"
-              ],
+              "enum": ["UAQ", "MATHEMATICAL", "HJCoSA", "DIYANET"],
               "default": "UAQ"
             }
           },
@@ -13215,12 +12045,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "UAQ",
-                "MATHEMATICAL",
-                "HJCoSA",
-                "DIYANET"
-              ],
+              "enum": ["UAQ", "MATHEMATICAL", "HJCoSA", "DIYANET"],
               "default": "UAQ"
             }
           },
@@ -13387,12 +12212,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "UAQ",
-                "MATHEMATICAL",
-                "HJCoSA",
-                "DIYANET"
-              ],
+              "enum": ["UAQ", "MATHEMATICAL", "HJCoSA", "DIYANET"],
               "default": "UAQ"
             }
           },
@@ -14259,9 +13079,7 @@
     "schemas": {
       "NativeResult": {
         "type": "object",
-        "required": [
-          "status"
-        ],
+        "required": ["status"],
         "properties": {
           "status": {
             "enum": [
@@ -14283,22 +13101,13 @@
           },
           {
             "type": "object",
-            "required": [
-              "code",
-              "status",
-              "data",
-              "contract",
-              "compatibility"
-            ],
+            "required": ["code", "status", "data", "contract", "compatibility"],
             "properties": {
               "code": {
                 "type": "integer"
               },
               "status": {
-                "enum": [
-                  "OK",
-                  "ERROR"
-                ]
+                "enum": ["OK", "ERROR"]
               },
               "data": {
                 "type": "object"
@@ -14315,16 +13124,10 @@
       },
       "Error": {
         "type": "object",
-        "required": [
-          "status",
-          "reason"
-        ],
+        "required": ["status", "reason"],
         "properties": {
           "status": {
-            "enum": [
-              "invalid-input",
-              "unavailable"
-            ]
+            "enum": ["invalid-input", "unavailable"]
           },
           "reason": {
             "type": "string"
@@ -14334,11 +13137,7 @@
       },
       "CivilDate": {
         "type": "object",
-        "required": [
-          "year",
-          "month",
-          "day"
-        ],
+        "required": ["year", "month", "day"],
         "properties": {
           "year": {
             "type": "integer"
@@ -14393,13 +13192,7 @@
       },
       "LocalInstant": {
         "type": "object",
-        "required": [
-          "epochMs",
-          "utc",
-          "timeZone",
-          "wall",
-          "offsetSeconds"
-        ],
+        "required": ["epochMs", "utc", "timeZone", "wall", "offsetSeconds"],
         "properties": {
           "epochMs": {
             "type": "integer"
@@ -14422,10 +13215,7 @@
       },
       "Unavailable": {
         "type": "object",
-        "required": [
-          "status",
-          "reason"
-        ],
+        "required": ["status", "reason"],
         "properties": {
           "status": {
             "const": "unavailable"
@@ -14440,12 +13230,7 @@
         "oneOf": [
           {
             "type": "object",
-            "required": [
-              "status",
-              "epochMs",
-              "basis",
-              "local"
-            ],
+            "required": ["status", "epochMs", "basis", "local"],
             "properties": {
               "status": {
                 "const": "calculated"
@@ -14523,12 +13308,7 @@
         "oneOf": [
           {
             "type": "object",
-            "required": [
-              "status",
-              "method",
-              "sourceVersion",
-              "date"
-            ],
+            "required": ["status", "method", "sourceVersion", "date"],
             "properties": {
               "status": {
                 "const": "calculated"
@@ -14568,22 +13348,14 @@
         "properties": {
           "location": {
             "type": "object",
-            "required": [
-              "status",
-              "coordinates",
-              "timeZone",
-              "provenance"
-            ],
+            "required": ["status", "coordinates", "timeZone", "provenance"],
             "properties": {
               "status": {
                 "const": "resolved"
               },
               "coordinates": {
                 "type": "object",
-                "required": [
-                  "latitude",
-                  "longitude"
-                ],
+                "required": ["latitude", "longitude"],
                 "properties": {
                   "latitude": {
                     "type": "number"
@@ -14632,10 +13404,7 @@
           },
           "notice": {
             "type": "object",
-            "required": [
-              "title",
-              "body"
-            ],
+            "required": ["title", "body"],
             "properties": {
               "title": {
                 "type": "string"
@@ -14651,12 +13420,7 @@
       },
       "PrayerDay": {
         "type": "object",
-        "required": [
-          "status",
-          "date",
-          "timings",
-          "hijri"
-        ],
+        "required": ["status", "date", "timings", "hijri"],
         "properties": {
           "status": {
             "const": "calculated"
@@ -14680,9 +13444,7 @@
           },
           {
             "type": "object",
-            "required": [
-              "metadata"
-            ],
+            "required": ["metadata"],
             "properties": {
               "metadata": {
                 "$ref": "#/components/schemas/PrayerMetadata"
@@ -14694,21 +13456,13 @@
       },
       "PrayerPeriod": {
         "type": "object",
-        "required": [
-          "status",
-          "calendar",
-          "rows",
-          "metadata"
-        ],
+        "required": ["status", "calendar", "rows", "metadata"],
         "properties": {
           "status": {
             "const": "calculated"
           },
           "calendar": {
-            "enum": [
-              "hijri",
-              "gregorian"
-            ]
+            "enum": ["hijri", "gregorian"]
           },
           "rows": {
             "type": "array",
@@ -14726,9 +13480,7 @@
                     },
                     {
                       "type": "object",
-                      "required": [
-                        "date"
-                      ],
+                      "required": ["date"],
                       "properties": {
                         "date": {
                           "$ref": "#/components/schemas/CivilDate"
@@ -14768,13 +13520,7 @@
             "format": "date-time"
           },
           "prayer": {
-            "enum": [
-              "Fajr",
-              "Dhuhr",
-              "Asr",
-              "Maghrib",
-              "Isha"
-            ]
+            "enum": ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"]
           },
           "event": {
             "$ref": "#/components/schemas/PrayerEvent"
@@ -14824,10 +13570,7 @@
           },
           "target": {
             "type": "object",
-            "required": [
-              "latitude",
-              "longitude"
-            ],
+            "required": ["latitude", "longitude"],
             "properties": {
               "latitude": {
                 "type": "number"
@@ -14848,10 +13591,7 @@
           },
           {
             "type": "object",
-            "required": [
-              "input",
-              "metadata"
-            ],
+            "required": ["input", "metadata"],
             "properties": {
               "input": {
                 "$ref": "#/components/schemas/CivilDate"
@@ -14889,11 +13629,7 @@
             "type": "array",
             "items": {
               "type": "object",
-              "required": [
-                "gregorian",
-                "hijri",
-                "events"
-              ],
+              "required": ["gregorian", "hijri", "events"],
               "properties": {
                 "gregorian": {
                   "$ref": "#/components/schemas/CivilDate"
@@ -14913,10 +13649,7 @@
           },
           "notice": {
             "type": "object",
-            "required": [
-              "title",
-              "body"
-            ],
+            "required": ["title", "body"],
             "properties": {
               "title": {
                 "type": "string"
@@ -14938,16 +13671,10 @@
       },
       "ListResult": {
         "type": "object",
-        "required": [
-          "status",
-          "data"
-        ],
+        "required": ["status", "data"],
         "properties": {
           "status": {
-            "enum": [
-              "calculated",
-              "available"
-            ]
+            "enum": ["calculated", "available"]
           },
           "data": {
             "type": "array",
@@ -14960,10 +13687,7 @@
       },
       "NumberResult": {
         "type": "object",
-        "required": [
-          "status",
-          "data"
-        ],
+        "required": ["status", "data"],
         "properties": {
           "status": {
             "const": "calculated"
@@ -14976,22 +13700,13 @@
       },
       "CompatEnvelope": {
         "type": "object",
-        "required": [
-          "code",
-          "status",
-          "data",
-          "contract",
-          "compatibility"
-        ],
+        "required": ["code", "status", "data", "contract", "compatibility"],
         "properties": {
           "code": {
             "type": "integer"
           },
           "status": {
-            "enum": [
-              "OK",
-              "ERROR"
-            ]
+            "enum": ["OK", "ERROR"]
           },
           "data": {
             "type": "object"
@@ -15007,12 +13722,7 @@
       },
       "EventDefinition": {
         "type": "object",
-        "required": [
-          "month",
-          "day",
-          "id",
-          "name"
-        ],
+        "required": ["month", "day", "id", "name"],
         "properties": {
           "month": {
             "type": "integer",
@@ -15053,10 +13763,7 @@
           },
           "notice": {
             "type": "object",
-            "required": [
-              "title",
-              "body"
-            ],
+            "required": ["title", "body"],
             "properties": {
               "title": {
                 "type": "string"
@@ -15095,10 +13802,7 @@
           },
           "reference": {
             "type": "object",
-            "required": [
-              "date",
-              "convention"
-            ],
+            "required": ["date", "convention"],
             "properties": {
               "date": {
                 "$ref": "#/components/schemas/CivilDate"
@@ -15117,13 +13821,7 @@
       },
       "CompatError": {
         "type": "object",
-        "required": [
-          "code",
-          "status",
-          "data",
-          "contract",
-          "compatibility"
-        ],
+        "required": ["code", "status", "data", "contract", "compatibility"],
         "properties": {
           "code": {
             "type": "integer"
@@ -15274,13 +13972,7 @@
       },
       "CompatDay": {
         "type": "object",
-        "required": [
-          "status",
-          "date",
-          "timings",
-          "timingDetails",
-          "hijri"
-        ],
+        "required": ["status", "date", "timings", "timingDetails", "hijri"],
         "properties": {
           "status": {
             "const": "calculated"
@@ -15302,13 +13994,7 @@
       },
       "CompatDaily": {
         "type": "object",
-        "required": [
-          "code",
-          "status",
-          "data",
-          "contract",
-          "compatibility"
-        ],
+        "required": ["code", "status", "data", "contract", "compatibility"],
         "properties": {
           "code": {
             "const": 200
@@ -15323,9 +14009,7 @@
               },
               {
                 "type": "object",
-                "required": [
-                  "metadata"
-                ],
+                "required": ["metadata"],
                 "properties": {
                   "metadata": {
                     "$ref": "#/components/schemas/PrayerMetadata"
@@ -15346,13 +14030,7 @@
       },
       "CompatPeriod": {
         "type": "object",
-        "required": [
-          "code",
-          "status",
-          "data",
-          "contract",
-          "compatibility"
-        ],
+        "required": ["code", "status", "data", "contract", "compatibility"],
         "properties": {
           "code": {
             "const": 200
@@ -15362,21 +14040,13 @@
           },
           "data": {
             "type": "object",
-            "required": [
-              "status",
-              "calendar",
-              "rows",
-              "metadata"
-            ],
+            "required": ["status", "calendar", "rows", "metadata"],
             "properties": {
               "status": {
                 "const": "calculated"
               },
               "calendar": {
-                "enum": [
-                  "hijri",
-                  "gregorian"
-                ]
+                "enum": ["hijri", "gregorian"]
               },
               "rows": {
                 "type": "array",
@@ -15394,9 +14064,7 @@
                         },
                         {
                           "type": "object",
-                          "required": [
-                            "date"
-                          ],
+                          "required": ["date"],
                           "properties": {
                             "date": {
                               "$ref": "#/components/schemas/CivilDate"
@@ -15426,25 +14094,16 @@
       },
       "MonthList": {
         "type": "object",
-        "required": [
-          "status",
-          "data"
-        ],
+        "required": ["status", "data"],
         "properties": {
           "status": {
-            "enum": [
-              "calculated",
-              "available"
-            ]
+            "enum": ["calculated", "available"]
           },
           "data": {
             "type": "array",
             "items": {
               "type": "object",
-              "required": [
-                "number",
-                "name"
-              ],
+              "required": ["number", "name"],
               "properties": {
                 "number": {
                   "type": "integer",
@@ -15463,16 +14122,10 @@
       },
       "EventList": {
         "type": "object",
-        "required": [
-          "status",
-          "data"
-        ],
+        "required": ["status", "data"],
         "properties": {
           "status": {
-            "enum": [
-              "calculated",
-              "available"
-            ]
+            "enum": ["calculated", "available"]
           },
           "data": {
             "type": "array",
@@ -15485,27 +14138,16 @@
       },
       "HolidayList": {
         "type": "object",
-        "required": [
-          "status",
-          "data"
-        ],
+        "required": ["status", "data"],
         "properties": {
           "status": {
-            "enum": [
-              "calculated",
-              "available"
-            ]
+            "enum": ["calculated", "available"]
           },
           "data": {
             "type": "array",
             "items": {
               "type": "object",
-              "required": [
-                "event",
-                "hijri",
-                "gregorian",
-                "sourceVersion"
-              ],
+              "required": ["event", "hijri", "gregorian", "sourceVersion"],
               "properties": {
                 "event": {
                   "$ref": "#/components/schemas/EventDefinition"
