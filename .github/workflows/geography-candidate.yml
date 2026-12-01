@@ -33,7 +33,13 @@ jobs:
       - run: python3 tests/accuracy/phase04-reference.py /tmp/geography-reference.json
       - run: node tests/accuracy/phase04-geography.mjs /tmp/geography-js /tmp/geography-reference.json /tmp/geography-civil.json
       - run: node tests/accuracy/phase04-boundary.mjs /tmp/geography-js /tmp/geography-boundary.json
-      - run: python3 scripts/geography/acquire.py /tmp/geography-input
+      - name: Replay pinned public source archives
+        run: |
+          set -eu
+          mkdir /tmp/geography-archives
+          curl --fail --location --retry 3 --connect-timeout 15 --max-time 120 https://github.com/evansiroky/timezone-boundary-builder/releases/download/2026f/timezones.geojson.zip --output /tmp/geography-archives/boundaries.zip
+          curl --fail --location --retry 3 --connect-timeout 15 --max-time 120 https://github.com/hamzaaftab325-eng/SalahAxis/releases/download/geography-data-2026f-20261201/geonames-cities500-source.zip --output /tmp/geography-archives/cities.zip
+          python3 scripts/geography/acquire.py /tmp/geography-input --archives /tmp/geography-archives
       - run: node --max-old-space-size=4096 scripts/geography/pack.mjs /tmp/geography-js /tmp/geography-input /tmp/geography-output
       - run: |
           set -o pipefail

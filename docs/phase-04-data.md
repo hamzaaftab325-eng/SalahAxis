@@ -133,3 +133,10 @@ mutable GeoNames source snapshot for candidate replay. Public release is not
 performed by this regular workflow. A separate release workflow has published
 and anonymously verified the pinned data archives; see the licensing policy.
 Public geographic services remain gated.
+
+## Reproducible release replay
+
+The mutable GeoNames download changed after the reviewed capture. CI now
+replays the version-specific public GeoNames source archive and the pinned
+upstream boundary release. Both original archive lengths and SHA-256 digests
+remain mandatory. This does not change the dataset version or provenance.
