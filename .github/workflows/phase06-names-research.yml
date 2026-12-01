@@ -6,20 +6,38 @@ on:
     paths:
       - ".github/workflows/phase06-names-research.yml"
       - "scripts/content/audit-open-names.py"
+      - "scripts/content/verify-names-candidate.mjs"
+      - "docs/phase-06-content-evidence.json"
+      - "src/engines/names/**"
 permissions:
   contents: read
 jobs:
   source-review:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
       - name: Inspect explicitly licensed names table candidates
         run: python3 scripts/content/audit-open-names.py /tmp/open-names-evidence.json
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version-file: .node-version
+      - run: npm install --global pnpm@10.34.6
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Validate exact pinned names snapshot and RTL layout
+        run: |
+          pnpm exec tsc --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --skipLibCheck --target es2022 --module commonjs --rootDir src --outDir /tmp/names-js src/engines/names/index.ts
+          node scripts/content/verify-names-candidate.mjs /tmp/names-js /tmp/names-runtime-evidence.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: open-names-evidence
-          path: /tmp/open-names-evidence.json
+          path: |
+            /tmp/open-names-evidence.json
+            /tmp/names-runtime-evidence.json
           if-no-files-found: error
+      - name: Remove temporary research snapshot
+        if: always()
+        run: rm -f /tmp/numroq-names.json

@@ -148,6 +148,12 @@ def get_report(source):
             if result["licenseMarkerFound"] and not issues
             else "review-required"
         )
+        if source["id"] == "numroq" and result["status"] == "structural-pass-review-required":
+            pin = json.loads(Path("docs/phase-06-content-evidence.json").read_text())["names"]["preferredCandidate"]
+            if result["candidateSha256"] != pin["candidateSha256"] or len(canonical) != pin["bytes"]:
+                raise ValueError("Preferred candidate snapshot changed")
+            # Research runner only. Never upload this file or add to the runtime.
+            Path("/tmp/numroq-names.json").write_bytes(canonical)
         result["scope"] = "text only; no images, audio, numerology or claims of religious approval"
     except Exception as error:
         result["error"] = type(error).__name__ + ": " + str(error)[:240]

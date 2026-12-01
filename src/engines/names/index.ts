@@ -43,6 +43,59 @@ function validSource(source: NameSource): NameSource {
   return Object.freeze({ ...source });
 }
 
+/** Check a research snapshot without making it an approved dataset. */
+export async function validateNamesSnapshot(
+  bytes: Uint8Array,
+  expectedSha256: string,
+): Promise<readonly NameRecord[]> {
+  if (!/^[0-9a-f]{64}$/.test(expectedSha256))
+    throw new RangeError("Invalid names checksum");
+  if (bytes.length < 1 || bytes.length > 256 * 1024)
+    throw new RangeError("Names dataset size out of bounds");
+  const copy = new Uint8Array(bytes.length);
+  copy.set(bytes);
+  const hash = Array.from(
+    new Uint8Array(await crypto.subtle.digest("SHA-256", copy)),
+    (b) => b.toString(16).padStart(2, "0"),
+  ).join("");
+  if (hash !== expectedSha256) throw new Error("Names checksum mismatch");
+  const value: unknown = JSON.parse(
+    new TextDecoder("utf-8", { fatal: true }).decode(copy),
+  );
+  if (!Array.isArray(value) || value.length !== 99)
+    throw new RangeError("Expected 99 numbered records");
+  const names: NameRecord[] = [];
+  const seen = new Set<string>();
+  for (const item of value as unknown[]) {
+    if (!item || typeof item !== "object" || Array.isArray(item))
+      throw new RangeError("Invalid names record");
+    const row = item as Record<string, unknown>;
+    if (row.number !== names.length + 1)
+      throw new RangeError("Invalid names numbering");
+    const arabic = checkedText(row.arabic, 120);
+    if (
+      !/\p{Script=Arabic}/u.test(arabic) ||
+      !/^[\p{Script=Arabic}\p{M} ]+$/u.test(arabic)
+    )
+      throw new RangeError("Invalid Arabic label");
+    const key = arabic
+      .normalize("NFD")
+      .replace(/\p{M}/gu, "")
+      .replace(/ +/g, " ");
+    if (seen.has(key)) throw new RangeError("Duplicate Arabic label");
+    seen.add(key);
+    names.push(
+      Object.freeze({
+        number: names.length + 1,
+        arabic,
+        transliteration: checkedText(row.transliteration, 120),
+        meaningEn: checkedText(row.meaningEn, 512),
+      }),
+    );
+  }
+  return Object.freeze(names);
+}
+
 /** Integrity and schema validation, not authentication of religious approval. */
 export class NamesDataset {
   private constructor(
@@ -55,50 +108,8 @@ export class NamesDataset {
     metadata: NameSource,
   ): Promise<NamesDataset> {
     const source = validSource(metadata);
-    if (bytes.length < 1 || bytes.length > 256 * 1024)
-      throw new RangeError("Names dataset size out of bounds");
-    const copy = new Uint8Array(bytes.length);
-    copy.set(bytes);
-    const hash = Array.from(
-      new Uint8Array(await crypto.subtle.digest("SHA-256", copy)),
-      (b) => b.toString(16).padStart(2, "0"),
-    ).join("");
-    if (hash !== source.sha256) throw new Error("Names checksum mismatch");
-    const value: unknown = JSON.parse(
-      new TextDecoder("utf-8", { fatal: true }).decode(copy),
-    );
-    if (!Array.isArray(value) || value.length !== 99)
-      throw new RangeError("Expected 99 numbered records");
-    const names: NameRecord[] = [];
-    const seen = new Set<string>();
-    for (const item of value as unknown[]) {
-      if (!item || typeof item !== "object" || Array.isArray(item))
-        throw new RangeError("Invalid names record");
-      const row = item as Record<string, unknown>;
-      if (row.number !== names.length + 1)
-        throw new RangeError("Invalid names numbering");
-      const arabic = checkedText(row.arabic, 120);
-      if (
-        !/\p{Script=Arabic}/u.test(arabic) ||
-        !/^[\p{Script=Arabic}\p{M} ]+$/u.test(arabic)
-      )
-        throw new RangeError("Invalid Arabic label");
-      const key = arabic
-        .normalize("NFD")
-        .replace(/\p{M}/gu, "")
-        .replace(/ +/g, " ");
-      if (seen.has(key)) throw new RangeError("Duplicate Arabic label");
-      seen.add(key);
-      names.push(
-        Object.freeze({
-          number: names.length + 1,
-          arabic,
-          transliteration: checkedText(row.transliteration, 120),
-          meaningEn: checkedText(row.meaningEn, 512),
-        }),
-      );
-    }
-    return new NamesDataset(source, Object.freeze(names));
+    const names = await validateNamesSnapshot(bytes, source.sha256);
+    return new NamesDataset(source, names);
   }
 
   all(): readonly NameRecord[] {

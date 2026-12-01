@@ -203,3 +203,21 @@ structural issues and candidate hashes only; it does not approve or
 publish either dataset. Qualified review and source selection remain
 required. A green workflow means evidence was produced, not that a
 source was necessarily reachable or valid.
+
+## Preferred names candidate retrieved
+
+Run 46629982829 retrieved the NumroQ table with a visible license marker,
+99 sequential records, 99 unique normalized Arabic labels and no detected
+missing/unsafe fields. The exact 10,137-byte text-only candidate is pinned
+in phase-06-content-evidence.json. The next validation exercises the actual
+engine's structural validator without marking the data approved, and checks
+all 99 Arabic rows in a research-only Chromium RTL layout. The Wikipedia
+source was retrieved but ambiguous table selection failed; do not select
+it automatically. The NumroQ table contains numerological material outside
+our scope; none of those fields are used. Obtain qualified approval of the
+chosen list and each Arabic spelling, transliteration and English gloss;
+verify translator provenance, confirm the source-specific grant and retain
+CC BY 4.0 attribution with the exact approved snapshot. If corrections are
+required, pin and re-review the modified edition. Audio requires a qualified
+full listening review and creator/performer authority confirmation. These
+are real external review gates, not automated approvals.

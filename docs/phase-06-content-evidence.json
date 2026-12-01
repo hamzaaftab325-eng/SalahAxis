@@ -23,6 +23,26 @@
       "records": 99,
       "structuralIssues": 0,
       "license": "upstream rights unresolved"
+    },
+    "preferredCandidate": {
+      "source": "https://numroq.com/reference/99-names-of-allah",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "NumroQ, The 99 Names of Allah (2026)",
+      "run": 46629982829,
+      "revision": "a403540efb71fc5830c282943d59294f7082c043",
+      "sourceSha256": "aeb5e910f6b5f09dd750a90bc29726d1f3721f0e480610af9bf35c33c13f718b",
+      "candidateSha256": "7a62989f353f35f8e4f14c00b7537cf45d5472b4204249bbc20e12aef72ea370",
+      "bytes": 10137,
+      "records": 99,
+      "structuralIssues": 0,
+      "review": "pending-qualified-content-and-provenance-review",
+      "fields": [
+        "number",
+        "arabic",
+        "transliteration",
+        "meaningEn"
+      ]
     }
   }
 }
