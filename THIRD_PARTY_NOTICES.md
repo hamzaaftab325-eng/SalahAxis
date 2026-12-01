@@ -51,3 +51,12 @@ must be offered free of charge in machine-readable form, with an unrestricted,
 version-specific download link and these notices. The [verified data-only prerelease](https://github.com/hamzaaftab325-eng/SalahAxis/releases/tag/geography-data-2026f-20261201) offers both adapted archives and the original GeoNames snapshot at no charge.
 The release was anonymously downloaded and checksum-verified in workflow 46564059136. No additional restrictions may override recipients' data license rights.
 Public geographic services remain gated.
+
+## Calendar data (Phase 05 candidate)
+
+The approved source candidate is derived from Unicode ICU 78.3 islamic-umalqura
+calendar data, not an independently certified Saudi authority release. See the
+[ICU license and applicable notices](licenses/icu-calendar.txt) and
+[calendar source review](docs/phase-05-sources.md). The generated data retains
+Unicode-3.0 notices. HJCoSA and Diyanet data are not distributed. Calendar
+calculation services remain gated.

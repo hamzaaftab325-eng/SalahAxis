@@ -55,3 +55,21 @@ No public phase change or production push is authorized by this part.
 
 Part 5.01 validation evidence and Part 5.02 source decisions are recorded in
 [the calendar source review](phase-05-sources.md).
+
+## Parts 5.02–5.05 integration candidate
+
+Owner authorized proceeding with the reviewed ICU-derived source. The pinned
+snapshot is generated only from Node 24.22.3 / ICU 78.3 and must match the
+reviewed hash before use. HJCoSA and DIYANET remain explicitly missing-source;
+no silent substitutions. The TypeScript month-table loader verifies a pinned
+hash and contiguous dates. Positive adjustment advances the Hijri label; the
+inverse subtracts that adjustment. Initial bound is ±2 days, an engineering
+policy pending API compatibility review. Periods requiring unavailable dates
+return unavailable rather than partial schedules. Ramadan combines named
+calendar dates, explicit prayer options and pinned civil-time rules; Fajr is
+the calculated fasting-start event, Imsak advisory, Maghrib the Iftar event.
+Dates remain calculated/predicted, not confirmed. Local confirmation requires
+separately verified authority evidence. No public services or production push.
+
+Additional reference sample: https://webspace.science.uu.nl/~gent0113/islam/ummalqura_principal.htm
+(Utrecht University; seven date comparisons, not a complete authority audit).

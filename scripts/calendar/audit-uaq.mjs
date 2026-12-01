@@ -1,7 +1,7 @@
-// Research only: collect a candidate from the exact reviewed ICU release.
+// Generate and verify the reviewed ICU month-start snapshot at build time.
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 
 assert.equal(process.version, "v24.22.3");
 assert.equal(process.versions.icu, "78.3");
@@ -75,7 +75,7 @@ const payload = JSON.stringify(records) + "\n";
 const firstDate = records[0].start;
 const lastDate = new Date(previous.instant).toISOString().slice(0, 10);
 const report = {
-  status: "research-candidate-not-approved",
+  status: "verified-source-snapshot",
   method: "UAQ",
   source: "Unicode ICU 78.3 islamic-umalqura",
   sourceBlob: "e847ac28c894cca1ba0ef3e14765d5f8edb7666a",
@@ -96,4 +96,18 @@ const report = {
 console.log(JSON.stringify(report, null, 2));
 if (process.argv[2])
   await writeFile(process.argv[2], JSON.stringify(report, null, 2) + "\n");
-// The full candidate remains ephemeral; do not upload or ship without approval.
+const reviewed = JSON.parse(
+  await readFile("docs/phase-05-uaq-release.json", "utf8"),
+);
+assert.equal(report.candidateSha256, reviewed.sha256);
+assert.equal(report.candidateBytes, reviewed.bytes);
+assert.equal(report.months, reviewed.months);
+assert.equal(report.days, reviewed.days);
+assert.equal(report.firstDate, reviewed.firstDate);
+assert.equal(report.lastDate, reviewed.lastDate);
+await mkdir("generated/calendar", { recursive: true });
+await writeFile("generated/calendar/uaq.json", payload);
+await writeFile(
+  "generated/calendar/LICENSE.txt",
+  await readFile("licenses/icu-calendar.txt"),
+);

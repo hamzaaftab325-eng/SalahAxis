@@ -1,0 +1,17 @@
+{
+  "method": "UAQ",
+  "version": "icu-78.3-uaq.1",
+  "source": "https://github.com/unicode-org/icu/blob/release-78.3/icu4c/source/i18n/islamcal.cpp",
+  "sourceBlob": "e847ac28c894cca1ba0ef3e14765d5f8edb7666a",
+  "license": "Unicode-3.0",
+  "licenseUrl": "https://github.com/unicode-org/icu/blob/release-78.3/LICENSE",
+  "sha256": "a808426dc7377c9bdd559c912d2aba773a80353f11cb4dac2373d708e8c0d18f",
+  "bytes": 206789,
+  "months": 3612,
+  "days": 106665,
+  "firstDate": "1882-11-12",
+  "lastDate": "2174-11-25",
+  "firstHijri": "1300-01-01",
+  "lastHijri": "1600-12-30",
+  "referenceRun": 46603399270
+}
