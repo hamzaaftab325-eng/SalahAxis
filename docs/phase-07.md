@@ -188,3 +188,29 @@ source, establish a checksum and attribution manifest and geographic
 coverage, test exact address matching, ambiguous variants and bounded
 shard sizes, then independently validate before enabling in runtime.
 No worldwide dataset or new hosting resources approved or acquired.
+
+## Part 7.01 engineering handover and Part 7.02 candidate
+
+Workflow 46650022845 at 757e093 passed all three jobs, 17 Vitest files
+and 96 tests. Part 7.01 engineering implementation and synthetic
+validation are complete under the hybrid architecture. Live provider
+credentials, provider-contract approval and full offline street coverage
+are not certified; they remain release gates or future expansion.
+Proceed with unrelated Part 7.02 without changing those gates.
+
+Part 7.02 adds native date conversions (gToH/hToG), monthly conversion
+calendars (month/year), methods and Islamic calendar methods, current
+Hijri month/year, next calculated Hijri holiday and day/month holiday
+lookup, numeric Qibla and original static SVG compass with optional
+64–1024 pixel size, and all/single/comma-selected names routes. Current
+calendar utilities use the UTC civil date, with explicit asOf override.
+Next holiday is strictly after that date; event inventory is the existing
+Phase 05 calculated convention, not a confirmed local announcement.
+Names remain explicitly unavailable (503) until an approved dataset is
+available; invalid selections return 400. No content candidate is shipped.
+Compass SVG is native output, not PNG parity or device heading.
+Reference research: Phase 00 dossier, master plan page 11,
+https://aladhan.com/islamic-calendar-api and https://aladhan.com/qibla-api.
+This is not a full reference schema/variant audit; Part 7.03 must record
+and approve differences. No runtime reference calculation calls.
+New candidate requires CI validation; production remains unchanged.
