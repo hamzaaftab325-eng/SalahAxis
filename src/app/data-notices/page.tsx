@@ -1,5 +1,8 @@
 import Link from "next/link";
 
+const dataRelease =
+  "https://github.com/hamzaaftab325-eng/SalahAxis/releases/tag/geography-data-2026f-20261201";
+
 export default function DataNotices() {
   return (
     <main className="foundation">
@@ -7,8 +10,8 @@ export default function DataNotices() {
         <h1 id="data-title">Geographic data notices</h1>
         <p>
           SalahAxis uses independently developed calculation software. The
-          following third-party data is being validated; public geographic
-          services and dataset downloads are not yet available.
+          following third-party data is available as a data-only prerelease;
+          public geographic calculation services are not yet available.
         </p>
         <h2>Timezone boundaries</h2>
         <p>
@@ -37,7 +40,9 @@ export default function DataNotices() {
           provided by the runtime. Geographic data is provided without warranty.
         </p>
         <p>
-          Public data downloads will be linked here only after verified release.
+          <a href={dataRelease}>Download licensed geographic datasets</a>.
+          The separate boundary and city archives include attribution and
+          SHA-256 checksums. This is not a production calculation release.
           <br />
           <Link href="/">Return to SalahAxis</Link>
         </p>

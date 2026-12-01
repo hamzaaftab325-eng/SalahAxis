@@ -130,5 +130,6 @@ actual global audit and smoke results must be checked in CI.
 See [Phase 04 licensing policy](phase-04-licensing.md). CI now prepares
 separate licensed candidate archives for the adapted datasets and preserves the
 mutable GeoNames source snapshot for candidate replay. Public release is not
-performed by this workflow. A durable public download and verified attribution
-are required before enabling geographic services.
+performed by this regular workflow. A separate release workflow has published
+and anonymously verified the pinned data archives; see the licensing policy.
+Public geographic services remain gated.

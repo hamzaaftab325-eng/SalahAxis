@@ -1,0 +1,30 @@
+{
+  "status": "data-only-prerelease-verified",
+  "tag": "geography-data-2026f-20261201",
+  "sourceCommit": "5be4a495fc4657500d58e445ef56bc9f4813a741",
+  "candidateRun": "https://github.com/hamzaaftab325-eng/SalahAxis/actions/runs/46563010853",
+  "publicationRun": "https://github.com/hamzaaftab325-eng/SalahAxis/actions/runs/46564059136",
+  "releaseUrl": "https://github.com/hamzaaftab325-eng/SalahAxis/releases/tag/geography-data-2026f-20261201",
+  "assets": [
+    {
+      "file": "salahaxis-boundaries-odbl.zip",
+      "license": "ODbL-1.0",
+      "sha256": "592fb39487a15228437eccea1eb18644e7f312a9b3e249c2d18f17bb1b6f2878",
+      "url": "https://github.com/hamzaaftab325-eng/SalahAxis/releases/download/geography-data-2026f-20261201/salahaxis-boundaries-odbl.zip"
+    },
+    {
+      "file": "salahaxis-cities-cc-by.zip",
+      "license": "CC-BY-4.0",
+      "sha256": "1e85d1d1ac86e93dd27a62018d074eaa8848c3e11933a8a698c0c60ed4bab078",
+      "url": "https://github.com/hamzaaftab325-eng/SalahAxis/releases/download/geography-data-2026f-20261201/salahaxis-cities-cc-by.zip"
+    },
+    {
+      "file": "geonames-cities500-source.zip",
+      "license": "CC-BY-4.0",
+      "sha256": "8be9c75e183ad1b3f2c1e3664059584a6de642da1a0541704bf00f619910d4af",
+      "url": "https://github.com/hamzaaftab325-eng/SalahAxis/releases/download/geography-data-2026f-20261201/geonames-cities500-source.zip"
+    }
+  ],
+  "anonymousDownloadVerification": "passed",
+  "productionApproved": false
+}

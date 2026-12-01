@@ -42,7 +42,8 @@ creates an evidence report containing hashes and sizes of the two archives.
 
 The source GeoNames URL is mutable. Retain the exact reviewed archive in
 durable storage; a temporary CI artifact is not sufficient permanent retention.
-No source snapshot or adapted dataset is automatically published by CI.
+The regular candidate CI does not publish data. The separately authorized,
+one-shot data-release workflow publishes only pinned, reviewed archives.
 
 ## Mandatory public-use gate
 
@@ -104,5 +105,9 @@ References: [LGPL 3.0](https://www.gnu.org/licenses/lgpl-3.0.html),
 Run 46561353237 on e144d7e passed all three jobs, including the complete city
 audit (237,527 unique IDs, 286,314 aliases, 256 city shards) and ten interior
 city checks. That is engineering evidence, not legal certification.
-Public download publication, unauthenticated verification, production bundle
-review and deployment validation remain release gates.
+The data-only prerelease was published and anonymous SHA-256 verification
+passed in [run 46564059136](https://github.com/hamzaaftab325-eng/SalahAxis/actions/runs/46564059136).
+The exact URLs and digests are recorded in [the release record](phase-04-release.json).
+Production bundle review, expanded geographic acceptance, runtime tzdb
+compatibility and target platform deployment validation remain release gates.
+Neither main nor the production phase marker is advanced by the data release.
