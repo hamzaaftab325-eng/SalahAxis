@@ -3,8 +3,8 @@
 ## Geographic data (Phase 04)
 
 The following notices apply to the geographic data, not to SalahAxis's original
-calculation software. The testing branch does not enable public geographic or
-calculation services.
+calculation software. The limited Phase 07 production release enables independent geographic and
+calculated calendar services; religious authority confirmation is not claimed.
 
 ### Timezone boundaries
 
@@ -26,11 +26,13 @@ data are provided without warranty. The source data license remains CC BY 4.0.
 
 ### Civil time
 
-IANA tzdb rules are supplied by the Node.js/ICU runtime. The
-[IANA tzdb license](https://data.iana.org/time-zones/tzdb-2026e/LICENSE)
+SalahAxis uses checksum-pinned IANA 2026f civil rules independently of the
+Node.js/ICU runtime tzdb. The
+[IANA tzdb license](https://data.iana.org/time-zones/tzdb-2026f/LICENSE)
 places most tz code and data in the public domain, with specified BSD exceptions.
 The runtime's own Node.js, ICU and other third-party notices apply to its
-distribution; no separately vendored tzdb is introduced in Phase 04.
+distribution. The pinned 2026f rule data and applicable license are staged
+together; see [the rule release record](docs/phase-04-rule-release.json).
 
 ## Software dependencies
 
@@ -50,7 +52,8 @@ Before enabling any public geographic output, the exact adapted boundary databas
 must be offered free of charge in machine-readable form, with an unrestricted,
 version-specific download link and these notices. The [verified data-only prerelease](https://github.com/hamzaaftab325-eng/SalahAxis/releases/tag/geography-data-2026f-20261201) offers both adapted archives and the original GeoNames snapshot at no charge.
 The release was anonymously downloaded and checksum-verified in workflow 46564059136. No additional restrictions may override recipients' data license rights.
-Public geographic services remain gated.
+Public coordinate and supported city calculations are enabled; external
+address geocoding remains production gated.
 
 ## Calendar data (Phase 05)
 
@@ -59,8 +62,8 @@ calendar data, not an independently certified Saudi authority release. See the
 [ICU license and applicable notices](licenses/icu-calendar.txt) and
 [calendar source review](docs/phase-05-sources.md). The original month-length values are retained in data/calendar/uaq-month-lengths.json;
 the generated snapshot and full license are staged together. Unicode-3.0 and
-applicable historical ICU notices are retained. HJCoSA and Diyanet data are not distributed. Calendar
-calculation services remain gated.
+applicable historical ICU notices are retained. HJCoSA and Diyanet data are not distributed. Mathematical Hijri and Umm al-Qura calculated services are enabled;
+confirmed religious dates and other methods remain gated.
 
 ## Islamic content research (Phase 06)
 

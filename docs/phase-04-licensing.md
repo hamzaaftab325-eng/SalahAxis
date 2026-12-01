@@ -123,3 +123,14 @@ application code and the public calculation interface remains disabled.
 This review covers the observed build artifacts, not a formal legal opinion
 or an exhaustive audit of minified client code. Any future redistribution of
 native binaries or public calculation output requires a scope-specific review.
+
+## Phase 07 production evidence
+
+Production a3437d6 passed candidate 46673707652, main 46674491017 and
+live acceptance 46675051803. Pinned IANA 2026f rules, not runtime 2026e,
+are used for native civil-time calculations. The data-only release remains
+separately downloadable. Public coordinate and supported city calculations
+are enabled under the limited engineering release; address geocoding is
+gated. Build trace checks passed again; the 27 manually flagged package
+entries retain their documented redistribution conditions. This is not legal
+certification or a waiver of any distribution obligation.

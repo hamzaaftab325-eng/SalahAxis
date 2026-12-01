@@ -99,3 +99,22 @@ not certified by unavailable responses. Added weighted admission, LRU and
 credential isolation regression tests, and 20-sample local warm p95 evidence.
 No formula, source snapshot or frontend changes. No distributed protection,
 production SLA or religious authority claim. All new checks require actual CI.
+
+## Verified production release — 2026-12-01
+
+Deployed a3437d6: candidate workflow 46673707652 and main workflow
+46674491017 passed all applicable jobs. 107 unit tests passed in both
+normal and Vercel production environments; 34 browser/API tests passed.
+No known dependency vulnerabilities reported. 450 locked package license
+declarations were inventoried; 27 flagged entries retain the documented
+redistribution conditions. Vercel commit status is successful.
+Live workflow 46675051803 passed 46/46 checks: 33 operational API cases,
+11 expected dependency gates and two UAQ boundary checks. Local warm p95
+was 5.096 ms over 20 samples in main CI, not a live capacity guarantee.
+
+Every executed gate passed for this limited release. No blanket claim of
+100% original-roadmap completion or universal accuracy. Provider activation,
+additional calendars, unapproved content, extended aliases and street data,
+distributed controls and capacity, exhaustive edge coverage and qualified
+review remain outstanding or deferred as stated above. Physical compass
+acceptance belongs to frontend development. No approved content gate is waived.

@@ -10,8 +10,9 @@ export default function DataNotices() {
         <h1 id="data-title">Data and content notices</h1>
         <p>
           SalahAxis uses independently developed calculation software. The
-          following third-party data is available as a data-only prerelease;
-          public geographic calculation services are not yet available.
+          following third-party data is available as a data-only prerelease.
+          Public coordinate and supported city calculations are enabled in the
+          limited engineering release; external address geocoding remains gated.
         </p>
         <h2>Timezone boundaries</h2>
         <p>
@@ -81,7 +82,7 @@ export default function DataNotices() {
         <p>
           <a href={dataRelease}>Download licensed geographic datasets</a>. The
           separate boundary and city archives include attribution and SHA-256
-          checksums. This is not a production calculation release.
+          checksums. The linked archives are a separate data-only release.
           <br />
           <Link href="/">Return to SalahAxis</Link>
         </p>
