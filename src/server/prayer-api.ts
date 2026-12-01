@@ -2,12 +2,15 @@ import { calendarNotice } from "../domain/calendar";
 import {
   calculateCivilPrayerDay,
   CivilTimeZone,
+  type CivilDate,
+  GEOGRAPHY_VERSION,
   resolveLocation,
   type LocationInput,
 } from "../engines/geography";
 import { PRAYER_VERSION } from "../engines/prayer";
 import { ASTRONOMY_VERSION } from "../engines/astronomy";
 import { loadApiGeography } from "./geography";
+import { calendarDates, nextPrayer, parseAsOf, adjacentDates } from "./prayer-period";
 import {
   ApiInputError,
   parseDailyRequest,
@@ -26,14 +29,31 @@ function unavailable(reason: string, status = 422) {
 }
 
 /** Native candidate contract, not a parity or religious-authority claim. */
-export async function dailyPrayerResponse(
+type Operation =
+  | { kind: "daily"; date: string }
+  | { kind: "calendar"; period: string[] }
+  | { kind: "next"; date: string };
+
+async function prayerResponse(
   request: Request,
-  dateValue: string,
+  operation: Operation,
   mode: "coordinates" | "city",
 ) {
   try {
-    const date = requestDate(dateValue);
-    const query = parseDailyRequest(request.url, mode);
+    if (request.url.length > 2048)
+      throw new ApiInputError("Request URL too long");
+    const url = new URL(request.url);
+    const asOf =
+      operation.kind === "next" ? parseAsOf(url.searchParams) : undefined;
+    const dates =
+      operation.kind === "calendar"
+        ? calendarDates(operation.period)
+        : [requestDate(operation.date)];
+    const query = parseDailyRequest(url.toString(), mode);
+    if (operation.kind !== "daily" && query.options.method === 4)
+      throw new ApiInputError(
+        "Multi-day method 4 requires a reviewed Ramadan evening policy",
+      );
     const { rules, boundaries, cities } = await loadApiGeography();
     let input: LocationInput;
     let cityMetadata;
@@ -94,13 +114,59 @@ export async function dailyPrayerResponse(
         location.timeZone
     )
       return unavailable("timezone-source-disagreement");
-    const schedule = calculateCivilPrayerDay(
-      date,
-      input,
-      query.options,
-      index,
-      rules,
-    );
+    const calculate = (date: CivilDate) =>
+      calculateCivilPrayerDay(date, input, query.options, index, rules);
+    const metadata = {
+      location,
+      ...(cityMetadata ? { city: cityMetadata } : {}),
+      prayerEngine: PRAYER_VERSION,
+      astronomyEngine: ASTRONOMY_VERSION,
+      geographyEngine: GEOGRAPHY_VERSION,
+      timeZoneRuleVersion: rules.version,
+      timeZoneRuleSha256: rules.sha256,
+      options: query.options,
+      authorityConfirmed: false,
+      notice: calendarNotice,
+    };
+    if (operation.kind === "next") {
+      const date = dates[0]!;
+      const instant = asOf!;
+      const local = new CivilTimeZone(location.timeZone, rules).localize(instant);
+      if (
+        date.year !== local.wall.year ||
+        date.month !== local.wall.month ||
+        date.day !== local.wall.day
+      )
+        throw new ApiInputError("at must belong to the requested local date");
+      const result = nextPrayer(adjacentDates(date).map(calculate), instant);
+      return json({ ...result, metadata }, result.status === "calculated" ? 200 : 422);
+    }
+    if (operation.kind === "calendar") {
+      const started = performance.now();
+      const rows = [];
+      for (const date of dates) {
+        if (performance.now() - started > 10_000)
+          return unavailable("calculation-budget-exceeded", 503);
+        const schedule = calculate(date);
+        rows.push(
+          schedule.status === "calculated"
+            ? {
+                status: "calculated",
+                date,
+                timings: schedule.timings,
+                solarDate: schedule.solarDate,
+                warnings: schedule.warnings,
+              }
+            : { status: "unavailable", date, reason: schedule.reason },
+        );
+      }
+      const body = { status: "calculated", rows, metadata };
+      if (Buffer.byteLength(JSON.stringify(body)) > 3 * 1024 * 1024)
+        return unavailable("response-budget-exceeded", 503);
+      return json(body, 200);
+    }
+    const date = dates[0]!;
+    const schedule = calculate(date);
     if (schedule.status !== "calculated") return json(schedule, 422);
     return json(
       {
@@ -108,19 +174,10 @@ export async function dailyPrayerResponse(
         date,
         timings: schedule.timings,
         metadata: {
-          location: schedule.location,
-          ...(cityMetadata ? { city: cityMetadata } : {}),
-          prayerEngine: PRAYER_VERSION,
-          astronomyEngine: ASTRONOMY_VERSION,
-          geographyEngine: schedule.version,
-          timeZoneRuleVersion: schedule.timeZoneRuleVersion,
-          timeZoneRuleSha256: rules.sha256,
+          ...metadata,
           solarDate: schedule.solarDate,
-          options: query.options,
           midnightMode: schedule.native.midnightMode,
-          authorityConfirmed: false,
           warnings: schedule.warnings,
-          notice: calendarNotice,
         },
       },
       200,
@@ -130,4 +187,24 @@ export async function dailyPrayerResponse(
       return json({ status: "invalid-input", reason: error.message }, 400);
     return unavailable("calculation-or-data-unavailable", 503);
   }
+}
+
+export function dailyPrayerResponse(
+  request: Request,
+  date: string,
+  mode: "coordinates" | "city",
+) {
+  return prayerResponse(request, { kind: "daily", date }, mode);
+}
+
+export function calendarPrayerResponse(
+  request: Request,
+  period: string[],
+  mode: "coordinates" | "city",
+) {
+  return prayerResponse(request, { kind: "calendar", period }, mode);
+}
+
+export function nextPrayerResponse(request: Request, date: string) {
+  return prayerResponse(request, { kind: "next", date }, "coordinates");
 }
