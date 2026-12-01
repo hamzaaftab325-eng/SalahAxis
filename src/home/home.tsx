@@ -2,82 +2,586 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import {useEffect,useRef,useState} from "react";
-import {CalendarNotice} from "@/components/calendar-notice";
-import {DashboardPanel,useDashboard} from "./dashboard";
-import {iso,queryFor,record,type Location} from "./data";
-import {Icon} from "./icons";
+import { useEffect, useRef, useState } from "react";
+import { CalendarNotice } from "@/components/calendar-notice";
+import { DashboardPanel, useDashboard } from "./dashboard";
+import { iso, queryFor, record, type Location } from "./data";
+import { Icon } from "./icons";
 
-const initial:Location={kind:"city",city:"Islamabad",country:"PK"};
-const tools=[
- {name:"Prayer Times",text:"Daily times for your location.",icon:"mosque",href:"#prayer-times"},
- {name:"Prayer Calendar",text:"Monthly and Ramadan timetables.",icon:"calendar",href:"#calendar"},
- {name:"Qibla Finder",text:"Calculated direction to the Kaaba.",icon:"compass",href:"#qibla"},
- {name:"Hijri Converter",text:"Convert between calendar dates.",icon:"moon",href:"/design-system#converter-preview"},
- {name:"Asma al-Husna",text:"Explore the reading experience.",icon:"book",href:"/design-system#names-preview"},
- {name:"Adhan",text:"Explore the listening interface.",icon:"audio",href:"/design-system#adhan-preview"}
+const initial: Location = { kind: "city", city: "Islamabad", country: "PK" };
+const tools = [
+  {
+    name: "Prayer Times",
+    text: "Daily times for your location.",
+    icon: "mosque",
+    href: "#prayer-times",
+  },
+  {
+    name: "Prayer Calendar",
+    text: "Monthly and Ramadan timetables.",
+    icon: "calendar",
+    href: "#calendar",
+  },
+  {
+    name: "Qibla Finder",
+    text: "Calculated direction to the Kaaba.",
+    icon: "compass",
+    href: "#qibla",
+  },
+  {
+    name: "Hijri Converter",
+    text: "Convert between calendar dates.",
+    icon: "moon",
+    href: "/design-system#converter-preview",
+  },
+  {
+    name: "Asma al-Husna",
+    text: "Explore the reading experience.",
+    icon: "book",
+    href: "/design-system#names-preview",
+  },
+  {
+    name: "Adhan",
+    text: "Explore the listening interface.",
+    icon: "audio",
+    href: "/design-system#adhan-preview",
+  },
 ];
-function useHomeMotion(root:React.RefObject<HTMLElement|null>,enabled:boolean){
- useEffect(()=>{
-  const media=window.matchMedia("(prefers-reduced-motion: reduce)");
-  let sequence=0;let cleanup=()=>{};
-  async function start(){const id=++sequence;cleanup();cleanup=()=>{};if(!enabled||media.matches)return;
-   const [{gsap},{ScrollTrigger},{default:Lenis}]=await Promise.all([import("gsap"),import("gsap/ScrollTrigger"),import("lenis")]);
-   if(id!==sequence||!root.current||media.matches)return;
-   gsap.registerPlugin(ScrollTrigger);
-   const el=root.current;
-   const context=gsap.context(()=>{
-    gsap.fromTo("[data-hero-reveal]",{y:18,opacity:.8},{y:0,opacity:1,stagger:.12,duration:.8,ease:"power3.out",clearProps:"transform,opacity"});
-    gsap.utils.toArray<HTMLElement>("[data-home-reveal]").forEach(section=>gsap.fromTo(section,{y:20},{y:0,duration:.85,ease:"power2.out",clearProps:"transform",scrollTrigger:{trigger:section,start:"top 92%",once:true}}));
-   },el);
-   const lenis=new Lenis({autoRaf:true,smoothWheel:true,syncTouch:false,duration:.9});lenis.on("scroll",ScrollTrigger.update);
-   el.dataset.motionReady="true";
-   cleanup=()=>{delete el.dataset.motionReady;lenis.destroy();context.revert();};
-  }
-  const change=()=>{void start().catch(()=>{});};change();media.addEventListener("change",change);
-  return()=>{sequence++;media.removeEventListener("change",change);cleanup();};
- },[root,enabled]);
+function useHomeMotion(
+  root: React.RefObject<HTMLElement | null>,
+  enabled: boolean,
+) {
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let sequence = 0;
+    let cleanup = () => {};
+    async function start() {
+      const id = ++sequence;
+      cleanup();
+      cleanup = () => {};
+      if (!enabled || media.matches) return;
+      const [{ gsap }, { ScrollTrigger }, { default: Lenis }] =
+        await Promise.all([
+          import("gsap"),
+          import("gsap/ScrollTrigger"),
+          import("lenis"),
+        ]);
+      if (id !== sequence || !root.current || media.matches) return;
+      gsap.registerPlugin(ScrollTrigger);
+      const el = root.current;
+      const context = gsap.context(() => {
+        gsap.fromTo(
+          "[data-hero-reveal]",
+          { y: 18, opacity: 0.8 },
+          {
+            y: 0,
+            opacity: 1,
+            stagger: 0.12,
+            duration: 0.8,
+            ease: "power3.out",
+            clearProps: "transform,opacity",
+          },
+        );
+        gsap.utils
+          .toArray<HTMLElement>("[data-home-reveal]")
+          .forEach((section) =>
+            gsap.fromTo(
+              section,
+              { y: 20 },
+              {
+                y: 0,
+                duration: 0.85,
+                ease: "power2.out",
+                clearProps: "transform",
+                scrollTrigger: {
+                  trigger: section,
+                  start: "top 92%",
+                  once: true,
+                },
+              },
+            ),
+          );
+      }, el);
+      const lenis = new Lenis({
+        autoRaf: true,
+        smoothWheel: true,
+        syncTouch: false,
+        duration: 0.9,
+      });
+      lenis.on("scroll", ScrollTrigger.update);
+      el.dataset.motionReady = "true";
+      cleanup = () => {
+        delete el.dataset.motionReady;
+        lenis.destroy();
+        context.revert();
+      };
+    }
+    const change = () => {
+      void start().catch(() => {});
+    };
+    change();
+    media.addEventListener("change", change);
+    return () => {
+      sequence++;
+      media.removeEventListener("change", change);
+      cleanup();
+    };
+  }, [root, enabled]);
 }
-export function Home(){
- const root=useRef<HTMLElement>(null);
- const [dark,setDark]=useState(false),[motion,setMotion]=useState(true),[menu,setMenu]=useState(false);
- const [location,setLocation]=useState<Location>(initial),[method,setMethod]=useState("1"),[school,setSchool]=useState("1");
- const dash=useDashboard(location,method,school);
- useHomeMotion(root,motion);
- const coords=dash.data?.coordinates;
- const bearingPath=coords?"/v1/qibla/"+coords.latitude+"/"+coords.longitude:null;
- const daily=dash.data;
- const calendarPath=daily?"/v1/calendar"+(location.kind==="city"?"ByCity":"")+"/"+daily.date.year+"/"+daily.date.month+"?"+queryFor(location,method,school):null;
- const raw=daily?record(daily.raw):null;
- const preview=raw?JSON.stringify({status:raw.status,date:iso(daily!.date),timings:Object.fromEntries(Object.entries(daily!.timings).map(([k,e])=>[k,e?String(e.hour).padStart(2,"0")+":"+String(e.minute).padStart(2,"0"):null]))},null,2):"Waiting for the live calculation…";
- return <main ref={root} className="home-shell" data-theme={dark?"dark":"light"} data-motion={motion?"on":"off"}>
-  <a href="#home-title" className="home-skip">Skip to content</a>
-  <div className="home-hero">
-   <div className="home-hero-art"><Image src="/home/hero-architecture.webp" alt="" fill priority unoptimized sizes="(max-width: 720px) 100vw, 65vw"/></div>
-   <header className="home-nav home-wrap">
-    <Link href="/" className="home-brand" aria-label="SalahAxis home"><Image src="/brand/logo-compact-dark.svg" alt="SalahAxis" width={210} height={40} unoptimized priority/></Link>
-    <button type="button" className="home-mobile-toggle" aria-label={menu?"Close navigation":"Open navigation"} aria-expanded={menu} aria-controls="home-nav-links" onClick={()=>setMenu(v=>!v)}><Icon name="menu"/></button>
-    <nav id="home-nav-links" aria-label="Main navigation" data-open={menu} onKeyDown={e=>{if(e.key==="Escape")setMenu(false);}}><a href="/" aria-current="page" onClick={()=>setMenu(false)}>Home</a><a href="#prayer-times" onClick={()=>setMenu(false)}>Prayer times</a><a href="#calendar" onClick={()=>setMenu(false)}>Calendar</a><a href="#qibla" onClick={()=>setMenu(false)}>Qibla</a><a href="#tools" onClick={()=>setMenu(false)}>Islamic tools</a><a href="#developers" onClick={()=>setMenu(false)}>Developers</a></nav>
-    <div className="home-nav-actions"><button type="button" className="home-icon-button" aria-label={dark?"Light mode":"Dark mode"} aria-pressed={dark} onClick={()=>setDark(v=>!v)}><Icon name={dark?"sun":"moon"}/></button><a href="#prayer-times" className="home-button home-gold">Get started <Icon name="arrow"/></a></div>
-   </header>
-   <div className="home-hero-inner home-wrap"><div className="home-hero-copy">
-    <p className="home-eyebrow" data-hero-reveal>Independent Islamic technology</p>
-    <h1 id="home-title" tabIndex={-1} data-hero-reveal>Faith. Time.<br/><em>Precision.</em></h1>
-    <p className="home-intro" data-hero-reveal>Accurate prayer times, Qibla direction, Islamic calendars and essential tools — built on an independent calculation engine with transparency at every step.</p>
-    <div className="home-actions" data-hero-reveal><a className="home-button home-gold" href="#tools">Explore tools <Icon name="arrow"/></a><Link className="home-button home-hero-outline" href="/api-viewer">View API <Icon name="code"/></Link></div>
-    <div className="home-values" data-hero-reveal><span><Icon name="layers"/>Independent<br/>calculations</span><span><Icon name="shield"/>Transparent<br/>&amp; verifiable</span><span><Icon name="clock"/>Built for<br/>every day</span></div>
-   </div></div>
-  </div>
-  <div className="home-wrap home-dashboard-wrap"><DashboardPanel {...dash} location={location} setLocation={setLocation} method={method} setMethod={setMethod} school={school} setSchool={setSchool}/></div>
-  <div className="home-wrap home-feature-grid" data-home-reveal>
-   <section className="home-feature home-feature-dark home-qibla" id="qibla"><div className="home-feature-copy"><p className="home-eyebrow">Direction</p><h2>Qibla Finder</h2><p>Find the calculated direction to the Kaaba from your location.</p>{bearingPath?<Link className="home-button home-gold" href={"/api-viewer?request="+encodeURIComponent(bearingPath)}>View bearing <Icon name="arrow"/></Link>:<Link className="home-button home-gold" href="/design-system#qibla-preview">Explore Qibla <Icon name="arrow"/></Link>}</div><Image src="/home/qibla-art.webp" alt="" width={208} height={136} unoptimized/></section>
-   <section className="home-feature home-feature-dark home-solar-feature"><div className="home-feature-copy"><p className="home-eyebrow">Daylight</p><h2>The Solar Journey</h2><p>Follow sunrise, solar noon and sunset through your day.</p><a href="#prayer-times" className="home-button home-gold">View today <Icon name="arrow"/></a></div><Image src="/home/solar-art.webp" alt="" width={209} height={136} unoptimized/></section>
-   <section className="home-feature home-calendar" id="calendar"><div className="home-feature-copy"><p className="home-eyebrow">Time &amp; dates</p><h2>Islamic Calendar</h2><p>Explore Hijri and Gregorian dates, prayer schedules and Ramadan.</p>{calendarPath?<Link className="home-button home-outline" href={"/api-viewer?request="+encodeURIComponent(calendarPath)}>Open calendar <Icon name="arrow"/></Link>:<Link className="home-button home-outline" href="/design-system#calendar-preview">Explore calendar <Icon name="arrow"/></Link>}</div><div className="home-mini-calendar"><strong>{daily?new Intl.DateTimeFormat("en",{month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(Date.UTC(daily.date.year,daily.date.month-1,1))):"Calendar"}</strong><div>{["S","M","T","W","T","F","S"].map((d,i)=><span key={i}>{d}</span>)}{daily&&Array.from({length:new Date(Date.UTC(daily.date.year,daily.date.month-1,1)).getUTCDay()},(_,i)=><span key={"blank"+i}/>)}{daily&&Array.from({length:new Date(Date.UTC(daily.date.year,daily.date.month,0)).getUTCDate()},(_,i)=><span key={i+7} data-today={daily.date.day===i+1}>{i+1}</span>)}</div></div></section>
-   <section className="home-feature home-feature-dark home-api" id="developers"><div className="home-feature-copy"><p className="home-eyebrow">For developers</p><h2>The SalahAxis API</h2><p>Independent prayer calculations, calendars and direction through our REST API.</p><Link className="home-button home-gold" href="/api-viewer">Try the API viewer <Icon name="code"/></Link><Link className="home-status-link" href="/status">View API health</Link></div><div className="home-code-preview"><div><i/><i/><i/><span>GET /v1/timings</span></div><pre><code>{preview}</code></pre><small>Live compact display · native response preserved</small></div></section>
-  </div>
-  <section className="home-wrap home-tool-section" id="tools" aria-labelledby="tool-title" data-home-reveal><div className="home-section-heading"><p className="home-eyebrow">A complete Islamic platform</p><h2 id="tool-title">Powerful <em>Islamic Tools.</em></h2><p>Thoughtfully designed essentials for your daily Islamic life.</p></div><div className="home-tools">{tools.map(tool=><Link href={tool.href} className="home-tool" key={tool.name}><div className="home-tool-icon"><Icon name={tool.icon}/></div><h3>{tool.name}</h3><p>{tool.text}</p><span className="home-tool-arrow"><Icon name="arrow"/></span></Link>)}</div></section>
-  <section className="home-wrap home-trust-wrap" data-home-reveal><div className="home-trust"><Image src="/home/trust-art.webp" alt="" fill unoptimized sizes="600px"/><div className="home-trust-copy"><p className="home-eyebrow">Built on transparency</p><h2>Independent. Transparent. Reliable.</h2><p>Our own calculation engine, documented methods and source provenance.</p><Link href="/data-notices">Explore data and methodology <Icon name="arrow"/></Link></div><div className="home-trust-values"><span><Icon name="layers"/>Independent engine</span><span><Icon name="code"/>Open API contract</span><span><Icon name="shield"/>Verifiable results</span></div></div></section>
-  <div className="home-wrap home-calendar-note"><CalendarNotice/></div>
-  <footer className="home-footer"><div className="home-wrap home-footer-grid"><div><Image src="/brand/logo-compact-dark.svg" width={210} height={40} alt="SalahAxis" unoptimized/><p>Faith. Time. Precision.</p><small>Calculated guidance, not authority-certified dates.</small></div><div><h3>Tools</h3>{tools.map(t=><Link href={t.href} key={t.name}>{t.name}</Link>)}</div><div><h3>Developers</h3><Link href="/api-viewer">API viewer</Link><Link href="/status">Service status</Link><Link href="/design-system">Design system</Link></div><div><h3>Preferences</h3><button type="button" onClick={()=>setDark(v=>!v)}>{dark?"Light":"Dark"} appearance</button><button type="button" aria-pressed={motion} onClick={()=>setMotion(v=>!v)}>{motion?"Disable":"Enable"} motion</button><Link href="/data-notices">Data and licenses</Link></div></div><div className="home-wrap home-footer-bottom"><span>© SalahAxis</span><span>Independent Islamic technology</span></div></footer>
- </main>;
+export function Home() {
+  const root = useRef<HTMLElement>(null);
+  const [dark, setDark] = useState(false),
+    [motion, setMotion] = useState(true),
+    [menu, setMenu] = useState(false);
+  const [location, setLocation] = useState<Location>(initial),
+    [method, setMethod] = useState("1"),
+    [school, setSchool] = useState("1");
+  const dash = useDashboard(location, method, school);
+  useHomeMotion(root, motion);
+  const coords = dash.data?.coordinates;
+  const bearingPath = coords
+    ? "/v1/qibla/" + coords.latitude + "/" + coords.longitude
+    : null;
+  const daily = dash.data;
+  const calendarPath = daily
+    ? "/v1/calendar" +
+      (location.kind === "city" ? "ByCity" : "") +
+      "/" +
+      daily.date.year +
+      "/" +
+      daily.date.month +
+      "?" +
+      queryFor(location, method, school)
+    : null;
+  const raw = daily ? record(daily.raw) : null;
+  const preview = raw
+    ? JSON.stringify(
+        {
+          status: raw.status,
+          date: iso(daily!.date),
+          timings: Object.fromEntries(
+            Object.entries(daily!.timings).map(([k, e]) => [
+              k,
+              e
+                ? String(e.hour).padStart(2, "0") +
+                  ":" +
+                  String(e.minute).padStart(2, "0")
+                : null,
+            ]),
+          ),
+        },
+        null,
+        2,
+      )
+    : "Waiting for the live calculation…";
+  return (
+    <main
+      ref={root}
+      className="home-shell"
+      data-theme={dark ? "dark" : "light"}
+      data-motion={motion ? "on" : "off"}
+    >
+      <a href="#home-title" className="home-skip">
+        Skip to content
+      </a>
+      <div className="home-hero">
+        <div className="home-hero-art">
+          <Image
+            src="/home/hero-architecture.webp"
+            alt=""
+            fill
+            priority
+            unoptimized
+            sizes="(max-width: 720px) 100vw, 65vw"
+          />
+        </div>
+        <header className="home-nav home-wrap">
+          <Link href="/" className="home-brand" aria-label="SalahAxis home">
+            <Image
+              src="/brand/logo-compact-dark.svg"
+              alt="SalahAxis"
+              width={210}
+              height={40}
+              unoptimized
+              priority
+            />
+          </Link>
+          <button
+            type="button"
+            className="home-mobile-toggle"
+            aria-label={menu ? "Close navigation" : "Open navigation"}
+            aria-expanded={menu}
+            aria-controls="home-nav-links"
+            onClick={() => setMenu((v) => !v)}
+          >
+            <Icon name="menu" />
+          </button>
+          <nav
+            id="home-nav-links"
+            aria-label="Main navigation"
+            data-open={menu}
+            onKeyDown={(e) => {
+              if (e.key === "Escape") setMenu(false);
+            }}
+          >
+            <a href="/" aria-current="page" onClick={() => setMenu(false)}>
+              Home
+            </a>
+            <a href="#prayer-times" onClick={() => setMenu(false)}>
+              Prayer times
+            </a>
+            <a href="#calendar" onClick={() => setMenu(false)}>
+              Calendar
+            </a>
+            <a href="#qibla" onClick={() => setMenu(false)}>
+              Qibla
+            </a>
+            <a href="#tools" onClick={() => setMenu(false)}>
+              Islamic tools
+            </a>
+            <a href="#developers" onClick={() => setMenu(false)}>
+              Developers
+            </a>
+          </nav>
+          <div className="home-nav-actions">
+            <button
+              type="button"
+              className="home-icon-button"
+              aria-label={dark ? "Light mode" : "Dark mode"}
+              aria-pressed={dark}
+              onClick={() => setDark((v) => !v)}
+            >
+              <Icon name={dark ? "sun" : "moon"} />
+            </button>
+            <a href="#prayer-times" className="home-button home-gold">
+              Get started <Icon name="arrow" />
+            </a>
+          </div>
+        </header>
+        <div className="home-hero-inner home-wrap">
+          <div className="home-hero-copy">
+            <p className="home-eyebrow" data-hero-reveal>
+              Independent Islamic technology
+            </p>
+            <h1 id="home-title" tabIndex={-1} data-hero-reveal>
+              Faith. Time.
+              <br />
+              <em>Precision.</em>
+            </h1>
+            <p className="home-intro" data-hero-reveal>
+              Accurate prayer times, Qibla direction, Islamic calendars and
+              essential tools — built on an independent calculation engine with
+              transparency at every step.
+            </p>
+            <div className="home-actions" data-hero-reveal>
+              <a className="home-button home-gold" href="#tools">
+                Explore tools <Icon name="arrow" />
+              </a>
+              <Link
+                className="home-button home-hero-outline"
+                href="/api-viewer"
+              >
+                View API <Icon name="code" />
+              </Link>
+            </div>
+            <div className="home-values" data-hero-reveal>
+              <span>
+                <Icon name="layers" />
+                Independent
+                <br />
+                calculations
+              </span>
+              <span>
+                <Icon name="shield" />
+                Transparent
+                <br />
+                &amp; verifiable
+              </span>
+              <span>
+                <Icon name="clock" />
+                Built for
+                <br />
+                every day
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="home-wrap home-dashboard-wrap">
+        <DashboardPanel
+          {...dash}
+          location={location}
+          setLocation={setLocation}
+          method={method}
+          setMethod={setMethod}
+          school={school}
+          setSchool={setSchool}
+        />
+      </div>
+      <div className="home-wrap home-feature-grid" data-home-reveal>
+        <section
+          className="home-feature home-feature-dark home-qibla"
+          id="qibla"
+        >
+          <div className="home-feature-copy">
+            <p className="home-eyebrow">Direction</p>
+            <h2>Qibla Finder</h2>
+            <p>
+              Find the calculated direction to the Kaaba from your location.
+            </p>
+            {bearingPath ? (
+              <Link
+                className="home-button home-gold"
+                href={"/api-viewer?request=" + encodeURIComponent(bearingPath)}
+              >
+                View bearing <Icon name="arrow" />
+              </Link>
+            ) : (
+              <Link
+                className="home-button home-gold"
+                href="/design-system#qibla-preview"
+              >
+                Explore Qibla <Icon name="arrow" />
+              </Link>
+            )}
+          </div>
+          <Image
+            src="/home/qibla-art.webp"
+            alt=""
+            width={208}
+            height={136}
+            unoptimized
+          />
+        </section>
+        <section className="home-feature home-feature-dark home-solar-feature">
+          <div className="home-feature-copy">
+            <p className="home-eyebrow">Daylight</p>
+            <h2>The Solar Journey</h2>
+            <p>Follow sunrise, solar noon and sunset through your day.</p>
+            <a href="#prayer-times" className="home-button home-gold">
+              View today <Icon name="arrow" />
+            </a>
+          </div>
+          <Image
+            src="/home/solar-art.webp"
+            alt=""
+            width={209}
+            height={136}
+            unoptimized
+          />
+        </section>
+        <section className="home-feature home-calendar" id="calendar">
+          <div className="home-feature-copy">
+            <p className="home-eyebrow">Time &amp; dates</p>
+            <h2>Islamic Calendar</h2>
+            <p>
+              Explore Hijri and Gregorian dates, prayer schedules and Ramadan.
+            </p>
+            {calendarPath ? (
+              <Link
+                className="home-button home-outline"
+                href={"/api-viewer?request=" + encodeURIComponent(calendarPath)}
+              >
+                Open calendar <Icon name="arrow" />
+              </Link>
+            ) : (
+              <Link
+                className="home-button home-outline"
+                href="/design-system#calendar-preview"
+              >
+                Explore calendar <Icon name="arrow" />
+              </Link>
+            )}
+          </div>
+          <div className="home-mini-calendar">
+            <strong>
+              {daily
+                ? new Intl.DateTimeFormat("en", {
+                    month: "long",
+                    year: "numeric",
+                    timeZone: "UTC",
+                  }).format(
+                    new Date(
+                      Date.UTC(daily.date.year, daily.date.month - 1, 1),
+                    ),
+                  )
+                : "Calendar"}
+            </strong>
+            <div>
+              {["S", "M", "T", "W", "T", "F", "S"].map((d, i) => (
+                <span key={i}>{d}</span>
+              ))}
+              {daily &&
+                Array.from(
+                  {
+                    length: new Date(
+                      Date.UTC(daily.date.year, daily.date.month - 1, 1),
+                    ).getUTCDay(),
+                  },
+                  (_, i) => <span key={"blank" + i} />,
+                )}
+              {daily &&
+                Array.from(
+                  {
+                    length: new Date(
+                      Date.UTC(daily.date.year, daily.date.month, 0),
+                    ).getUTCDate(),
+                  },
+                  (_, i) => (
+                    <span key={i + 7} data-today={daily.date.day === i + 1}>
+                      {i + 1}
+                    </span>
+                  ),
+                )}
+            </div>
+          </div>
+        </section>
+        <section
+          className="home-feature home-feature-dark home-api"
+          id="developers"
+        >
+          <div className="home-feature-copy">
+            <p className="home-eyebrow">For developers</p>
+            <h2>The SalahAxis API</h2>
+            <p>
+              Independent prayer calculations, calendars and direction through
+              our REST API.
+            </p>
+            <Link className="home-button home-gold" href="/api-viewer">
+              Try the API viewer <Icon name="code" />
+            </Link>
+            <Link className="home-status-link" href="/status">
+              View API health
+            </Link>
+          </div>
+          <div className="home-code-preview">
+            <div>
+              <i />
+              <i />
+              <i />
+              <span>GET /v1/timings</span>
+            </div>
+            <pre>
+              <code>{preview}</code>
+            </pre>
+            <small>Live compact display · native response preserved</small>
+          </div>
+        </section>
+      </div>
+      <section
+        className="home-wrap home-tool-section"
+        id="tools"
+        aria-labelledby="tool-title"
+        data-home-reveal
+      >
+        <div className="home-section-heading">
+          <p className="home-eyebrow">A complete Islamic platform</p>
+          <h2 id="tool-title">
+            Powerful <em>Islamic Tools.</em>
+          </h2>
+          <p>Thoughtfully designed essentials for your daily Islamic life.</p>
+        </div>
+        <div className="home-tools">
+          {tools.map((tool) => (
+            <Link href={tool.href} className="home-tool" key={tool.name}>
+              <div className="home-tool-icon">
+                <Icon name={tool.icon} />
+              </div>
+              <h3>{tool.name}</h3>
+              <p>{tool.text}</p>
+              <span className="home-tool-arrow">
+                <Icon name="arrow" />
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
+      <section className="home-wrap home-trust-wrap" data-home-reveal>
+        <div className="home-trust">
+          <Image
+            src="/home/trust-art.webp"
+            alt=""
+            fill
+            unoptimized
+            sizes="600px"
+          />
+          <div className="home-trust-copy">
+            <p className="home-eyebrow">Built on transparency</p>
+            <h2>Independent. Transparent. Reliable.</h2>
+            <p>
+              Our own calculation engine, documented methods and source
+              provenance.
+            </p>
+            <Link href="/data-notices">
+              Explore data and methodology <Icon name="arrow" />
+            </Link>
+          </div>
+          <div className="home-trust-values">
+            <span>
+              <Icon name="layers" />
+              Independent engine
+            </span>
+            <span>
+              <Icon name="code" />
+              Open API contract
+            </span>
+            <span>
+              <Icon name="shield" />
+              Verifiable results
+            </span>
+          </div>
+        </div>
+      </section>
+      <div className="home-wrap home-calendar-note">
+        <CalendarNotice />
+      </div>
+      <footer className="home-footer">
+        <div className="home-wrap home-footer-grid">
+          <div>
+            <Image
+              src="/brand/logo-compact-dark.svg"
+              width={210}
+              height={40}
+              alt="SalahAxis"
+              unoptimized
+            />
+            <p>Faith. Time. Precision.</p>
+            <small>Calculated guidance, not authority-certified dates.</small>
+          </div>
+          <div>
+            <h3>Tools</h3>
+            {tools.map((t) => (
+              <Link href={t.href} key={t.name}>
+                {t.name}
+              </Link>
+            ))}
+          </div>
+          <div>
+            <h3>Developers</h3>
+            <Link href="/api-viewer">API viewer</Link>
+            <Link href="/status">Service status</Link>
+            <Link href="/design-system">Design system</Link>
+          </div>
+          <div>
+            <h3>Preferences</h3>
+            <button type="button" onClick={() => setDark((v) => !v)}>
+              {dark ? "Light" : "Dark"} appearance
+            </button>
+            <button
+              type="button"
+              aria-pressed={motion}
+              onClick={() => setMotion((v) => !v)}
+            >
+              {motion ? "Disable" : "Enable"} motion
+            </button>
+            <Link href="/data-notices">Data and licenses</Link>
+          </div>
+        </div>
+        <div className="home-wrap home-footer-bottom">
+          <span>© SalahAxis</span>
+          <span>Independent Islamic technology</span>
+        </div>
+      </footer>
+    </main>
+  );
 }
