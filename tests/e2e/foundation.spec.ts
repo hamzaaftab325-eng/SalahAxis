@@ -80,6 +80,5 @@ test("geographic release is readable in the production build", async ({
       timezoneRules: "2026f",
       cuba2026fProbe: "passed",
     },
-    calculationServices: "not-available",
   });
 });
