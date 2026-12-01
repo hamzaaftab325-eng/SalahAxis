@@ -14,7 +14,10 @@ async function verify() {
       Math.abs(result.direction - 255.91220046120006) < 1e-7 &&
       calculateQibla(KAABA).status === "unavailable" &&
       calculateQibla({ latitude: 90, longitude: 0 }).status === "unavailable" &&
-      calculateQibla({ latitude: -KAABA.latitude, longitude: KAABA.longitude - 180 }).status === "unavailable";
+      calculateQibla({
+        latitude: -KAABA.latitude,
+        longitude: KAABA.longitude - 180,
+      }).status === "unavailable";
   } catch {
     qibla = false;
   }
@@ -22,7 +25,9 @@ async function verify() {
     // Artificial validation labels; never a religious dataset or public response.
     const rows = Array.from({ length: 99 }, (_, i) => ({
       number: i + 1,
-      arabic: "اختبار" + String.fromCharCode(0x0628 + (i % 8)) +
+      arabic:
+        "اختبار" +
+        String.fromCharCode(0x0628 + (i % 8)) +
         String.fromCharCode(0x0633 + Math.floor(i / 8)),
       transliteration: "Synthetic label " + (i + 1),
       meaningEn: "Synthetic test meaning " + (i + 1),

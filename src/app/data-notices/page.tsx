@@ -58,21 +58,25 @@ export default function DataNotices() {
         <h2>Islamic content research</h2>
         <p>
           The names candidate is based on the table at{" "}
-          <a href="https://numroq.com/reference/99-names-of-allah">NumroQ</a>
-          , advertised under{" "}
+          <a href="https://numroq.com/reference/99-names-of-allah">NumroQ</a>,
+          advertised under{" "}
           <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
-          Only the name, number, transliteration and English meaning fields
-          were assessed. Numerology fields are excluded.
+          Only the name, number, transliteration and English meaning fields were
+          assessed. Numerology fields are excluded.
         </p>
         <p>
           The Adhan candidate is{" "}
-          <a href="https://commons.wikimedia.org/w/index.php?title=File:Beautiful_adhan.ogg&oldid=819725347">Beautiful adhan.ogg</a>
+          <a href="https://commons.wikimedia.org/w/index.php?title=File:Beautiful_adhan.ogg&oldid=819725347">
+            Beautiful adhan.ogg
+          </a>
           , credited to Adam-synagda, with a{" "}
-          <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>
-          {" "}dedication. Research tested a converted MP3 without trimming.
-          Neither names nor audio assets are distributed by this release.
-          Source provenance, recording rights and qualified religious review
-          remain required.
+          <a href="https://creativecommons.org/publicdomain/zero/1.0/">
+            CC0 1.0
+          </a>{" "}
+          dedication. Research tested a converted MP3 without trimming. Neither
+          names nor audio assets are distributed by this release. Source
+          provenance, recording rights and qualified religious review remain
+          required.
         </p>
         <p>
           <a href={dataRelease}>Download licensed geographic datasets</a>. The

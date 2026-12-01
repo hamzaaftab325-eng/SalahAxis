@@ -25,11 +25,17 @@ test("status dashboard renders the actual API response and raw JSON link", async
   await expect(
     page.getByText(health.calendarEngine, { exact: true }),
   ).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Qibla & Islamic content" })).toBeVisible();
-  await expect(page.getByText(health.qiblaEngine, { exact: true })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Qibla & Islamic content" }),
+  ).toBeVisible();
+  await expect(
+    page.getByText(health.qiblaEngine, { exact: true }),
+  ).toBeVisible();
   await expect(page.getByText("Names dataset", { exact: true })).toBeVisible();
   await expect(page.getByText("review-pending", { exact: true })).toBeVisible();
-  await expect(page.getByText("technically-verified", { exact: true })).toBeVisible();
+  await expect(
+    page.getByText("technically-verified", { exact: true }),
+  ).toBeVisible();
   await expect(page.getByText("HJCoSA", { exact: true })).toBeVisible();
   await expect(page.getByText("Diyanet", { exact: true })).toBeVisible();
   await expect(page.getByRole("link", { name: /Raw JSON/ })).toHaveAttribute(

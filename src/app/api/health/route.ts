@@ -17,13 +17,23 @@ export async function GET() {
     calendarRuntimeStatus(),
     islamicContentRuntimeStatus(),
   ]);
-  const calendarReady = geography.data === "verified" && calendar.data === "verified";
-  const ready = calendarReady && islamicContent.qiblaProbe === "passed" && islamicContent.namesEngine === "verified";
+  const calendarReady =
+    geography.data === "verified" && calendar.data === "verified";
+  const ready =
+    calendarReady &&
+    islamicContent.qiblaProbe === "passed" &&
+    islamicContent.namesEngine === "verified";
   return Response.json(
     {
       service: "SalahAxis",
       status: ready ? "ok" : "degraded",
-      phase: ready ? 6 : calendarReady ? 5 : geography.data === "verified" ? 4 : 3,
+      phase: ready
+        ? 6
+        : calendarReady
+          ? 5
+          : geography.data === "verified"
+            ? 4
+            : 3,
       prayerEngine: PRAYER_VERSION,
       astronomyEngine: ASTRONOMY_VERSION,
       geographyEngine: GEOGRAPHY_VERSION,

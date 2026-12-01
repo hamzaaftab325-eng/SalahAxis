@@ -38,12 +38,7 @@
       "records": 99,
       "structuralIssues": 0,
       "review": "pending-qualified-content-and-provenance-review",
-      "fields": [
-        "number",
-        "arabic",
-        "transliteration",
-        "meaningEn"
-      ],
+      "fields": ["number", "arabic", "transliteration", "meaningEn"],
       "nativeValidationRun": 46630448149,
       "nativeValidationRevision": "6349a50d7fd36c886d546f491f754c5d2b5f9603",
       "nativeValidation": "99 records, two RTL viewport checks; release unavailable"
