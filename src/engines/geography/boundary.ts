@@ -62,7 +62,13 @@ function ring(value: unknown): Ring {
   for (let i = 1; i < points.length; i++) {
     const a = points[i - 1]!;
     const b = points[i]!;
-    if (Math.abs(a[0] - b[0]) > 180)
+    // The two antimeridian endpoints coincide at an exact geographic pole.
+    const polarClosure =
+      Math.abs(a[0]) === 180 &&
+      a[0] === -b[0] &&
+      Math.abs(a[1]) === 90 &&
+      a[1] === b[1];
+    if (Math.abs(a[0] - b[0]) > 180 && !polarClosure)
       throw new RangeError("Polygon must be cut at the antimeridian");
     area += (a[0] - first[0]) * (b[1] - first[1]);
     area -= (b[0] - first[0]) * (a[1] - first[1]);

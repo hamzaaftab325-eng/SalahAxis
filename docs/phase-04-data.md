@@ -107,3 +107,10 @@ pin, not a guarantee that the mutable upstream URL retains the same snapshot.
 The first packing run failed on an antimeridian edge; the strict geometry gate
 remains active while the source geometry is diagnosed. Formatting also failed.
 The Node 24 fixture and civil-time checks passed. No public release is approved.
+
+Run 46557709696 isolated the rejected edge to Antarctica/McMurdo, where
+[180, -90] and [-180, -90] coincide at the South Pole. The parser now
+accepts exact opposite-antimeridian endpoints only when they share the exact
+geographic pole. Ordinary uncut antimeridian edges remain rejected and exact
+pole lookups remain unavailable. Seven additional synthetic assertions passed
+locally. All 11 CI formatting changes were applied with verified Git blob hashes.

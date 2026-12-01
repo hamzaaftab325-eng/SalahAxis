@@ -133,6 +133,42 @@ await reject(
   () => buildBoundaryIndex(invalidZone.manifest, invalidZone.bytes),
   "invalid timezone identifier",
 );
+// Synthetic polar closure reproduces the upstream McMurdo edge topology.
+const polar = pack({
+  type: "FeatureCollection",
+  features: [
+    feature("Antarctica/McMurdo", "Polygon", [
+      [
+        [-180, -90],
+        [-180, -80],
+        [0, -80],
+        [180, -80],
+        [180, -90],
+        [-180, -90],
+      ],
+    ]),
+  ],
+});
+const polarIndex = await buildBoundaryIndex(polar.manifest, polar.bytes);
+const polarZone = new Intl.DateTimeFormat("en", {
+  timeZone: "Antarctica/McMurdo",
+}).resolvedOptions().timeZone;
+for (const longitude of [-180, -90, 0, 90, 180])
+  eq(
+    polarIndex.lookup({ latitude: -85, longitude }),
+    [polarZone],
+    "polar closure interior",
+  );
+eq(
+  polarIndex.lookup({ latitude: -90, longitude: 0 }),
+  [],
+  "exact pole requires explicit timezone",
+);
+eq(
+  polarIndex.lookup({ latitude: -79, longitude: 0 }),
+  [],
+  "outside polar closure",
+);
 let gridCases = 0;
 for (let x = -1; x <= 21; x += 0.25)
   for (let y = -1; y <= 14; y += 0.25) {
