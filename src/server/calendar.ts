@@ -10,6 +10,32 @@ import { PinnedCivilRules } from "../engines/geography";
 import pin from "../../docs/phase-05-uaq-release.json";
 import rulePin from "../../docs/phase-04-rule-release.json";
 
+async function openApiCalendar() {
+  const file = join(process.cwd(), "generated", "calendar", "uaq.json");
+  const info = await stat(file);
+  if (!info.isFile() || info.size !== pin.bytes)
+    throw new Error("Unexpected calendar data size");
+  const table = await MonthTable.open(await readFile(file), {
+    method: "UAQ",
+    version: pin.version,
+    sha256: pin.sha256,
+  });
+  if (
+    formatCalendarDate(table.coverage.gregorianStart) !== pin.firstDate ||
+    formatCalendarDate(table.coverage.gregorianEnd) !== pin.lastDate
+  )
+    throw new Error("Calendar coverage mismatch");
+  return new CalendarEngine({ UAQ: table });
+}
+
+let apiCalendar: ReturnType<typeof openApiCalendar> | undefined;
+export function loadApiCalendar() {
+  return (apiCalendar ??= openApiCalendar().catch((error: unknown) => {
+    apiCalendar = undefined;
+    throw error;
+  }));
+}
+
 async function verify() {
   try {
     const directory = join(process.cwd(), "generated");

@@ -52,3 +52,28 @@ loop budget and 3 MiB JSON budget. These are candidate limits, not
 measured Vercel performance guarantees. Multi-day method 4 is blocked
 pending the Ramadan evening policy. Hijri schedules, address operations,
 date-range calendars, full settings and compatibility remain pending.
+
+## Part 7.01 follow-up candidate
+
+- Corrected Gregorian/next-prayer candidate a19ff13 passed workflow
+  46638277146. This new revision requires independent validation.
+- Next prayer now accepts optional at (server UTC time when omitted),
+  optional date (resolved from the pinned local timezone), and coordinates
+  or city. Explicit dated requests must still match the resolved local date.
+- Gregorian and Hijri monthly/annual calendars use the same civil prayer
+  engine. Hijri calendarMethod selects UAQ (default) or MATHEMATICAL.
+  adjustment is -2 to 2. HJCoSA and DIYANET remain unavailable.
+- Method 4 daily or period requests can select ramadanPolicy=civil-day
+  (the civil day's Hijri label) or sunset-next-day (the following civil
+  day's Hijri label for the evening), with a named calculated calendar
+  method and adjustment. Per-day options are included in results.
+  Explicit daily ramadan overrides remain available. Periods reject an
+  unreviewed global Boolean. Neither convention is authority-confirmed.
+  Qualified review is still mandatory before any certified claim.
+- Address operations explicitly return 501 for valid address queries
+  until a licensed approved geocoder is selected. No false city fallback,
+  runtime provider, or invented coordinate. Full address calculation
+  remains an external dependency and cannot be marked complete.
+- Production stays at Phase 06 until all Phase 07 gates and authorization.
+  Compatibility, additional prayer options and resource controls belong
+  to later parts. No new dependency or host introduced.

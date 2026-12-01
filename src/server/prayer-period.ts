@@ -42,8 +42,9 @@ export function adjacentDates(date: CivilDate): CivilDate[] {
   return dates;
 }
 
-export function parseAsOf(params: URLSearchParams): number {
+export function parseAsOf(params: URLSearchParams, now = Date.now()): number {
   const values = params.getAll("at");
+  if (values.length === 0) return now;
   const value = values[0];
   if (
     values.length !== 1 ||

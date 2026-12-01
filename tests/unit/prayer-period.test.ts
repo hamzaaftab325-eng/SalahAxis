@@ -24,6 +24,7 @@ describe("Phase 07 prayer periods", () => {
     const params = new URLSearchParams("at=2026-12-01T12:00:00Z");
     expect(parseAsOf(params)).toBe(Date.UTC(2026, 11, 1, 12));
     expect(params.has("at")).toBe(false);
+    expect(parseAsOf(new URLSearchParams(), 1234)).toBe(1234);
     for (const value of [
       "2026-02-30T12:00:00Z",
       "2026-12-01T24:00:00Z",

@@ -32,7 +32,11 @@ function integer(value: string | null, name: string, min: number, max: number) {
   return n;
 }
 
-export function parseDailyRequest(url: string, mode: "coordinates" | "city") {
+export function parseDailyRequest(
+  url: string,
+  mode: "coordinates" | "city",
+  deriveRamadan = false,
+) {
   if (url.length > 2048) throw new ApiInputError("Request URL too long");
   const p = new URL(url).searchParams;
   const allowed = new Set([
@@ -70,7 +74,7 @@ export function parseDailyRequest(url: string, mode: "coordinates" | "city") {
   const ramadan = p.get("ramadan");
   if (ramadan !== null && ramadan !== "true" && ramadan !== "false")
     throw new ApiInputError("ramadan must be true or false");
-  if (method === 4 && ramadan === null)
+  if (method === 4 && ramadan === null && !deriveRamadan)
     throw new ApiInputError("Method 4 requires an explicit ramadan setting");
   const options: Options = {
     method,
