@@ -158,3 +158,25 @@ API-specific use acceptance before production activation.
 Owner indicated content approval in chat; no independent qualified review
 of the exact 99-record draft or audio recording has been supplied. The
 existing Phase 06 source-specific and qualified review gates remain intact.
+
+## Owner approval and successful Geoapify acceptance
+
+On 2026-12-01 the owner accepted applicable Geoapify production terms and
+approved the original SalahAxis names draft 2. The names review manifest now
+pins the exact full editorial and API projection hashes. No external modern
+translation or description is licensed by that approval; qualified content
+and source-specific rights review remain mandatory. No names payload ships.
+
+Live Geoapify run 46682784276 at 495557cb901ca66b00496de7fbcee8f60d719eb3
+passed all five public-address discovery cases and all eight address prayer
+operations, plus browser credential rejection. New York took 5761 ms; the
+12-second bound resolved the observed five-second timeout without a runtime
+retry. Consolidated candidate run 46682784347 passed all three jobs at the
+same revision. Owner terms acceptance is distinct from Geoapify permission
+for a public proxy or sublicensing arrangement; its published terms expressly
+restrict sublicensing. Retain the production gate until applicable use is
+confirmed. No shared credentials, paid plan or new service was introduced.
+
+The older live-smoke script remains intentionally retained for manual
+single-request checks of optional adapters; it is referenced by Phase 07
+and is not dead production code. Keep historical evidence and active tests.

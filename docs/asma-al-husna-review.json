@@ -1,14 +1,23 @@
 {
-  "status": "review-pending",
-  "version": "salahaxis-names-draft-1",
+  "status": "owner-approved-qualified-review-pending",
+  "version": "salahaxis-names-draft-2",
   "records": 99,
-  "sha256": "bb36813cd9f1cf9c9da0abddd85cf508c96bd07215660b26846dde59a8364e47",
-  "sourceNote": "Common traditional enumeration with independently drafted English glosses; not the NumroQ snapshot. Unvocalized Arabic. The owner has the exact JSON for qualified review. No unapproved religious payload is committed, shipped or served.",
+  "sha256": "0e2e764146b21affcaa37ad9f218539738e42e421bf5603ed53d0c1436679a20",
+  "fullEditorialSha256": "d83129bdd8e6fc608a933979177ff31d9edf314d01ee903b0fc33f285debf04d",
+  "sourceNote": "Traditional enumeration, independently drafted English glosses and descriptions, standardized Arabic spelling. Nisa Foundation wording is not imported into the release. Unvocalized Arabic; numbering describes this edition, not a universal canonical ordering.",
   "comparisonReferences": [
     "https://www.islamic-relief.org.uk/resources/knowledge-base/99-names-of-allah/",
-    "https://numroq.com/reference/99-names-of-allah"
+    "https://www.whoisallah.org.uk/names/explorer",
+    "Quran 7:180; 57:3; 112:1-4"
   ],
-  "approval": "pending",
+  "approval": "owner-approved",
+  "ownerApprovalDate": "2026-12-01",
+  "qualifiedReview": "pending",
+  "sourceSpecificRightsReview": "pending",
   "publicRelease": false,
-  "validation": "99 records, sequential numbering, exact fields, NFC, bounded text, no control/format characters, unique Arabic labels, matching checksum independently checked. Not qualified religious or legal certification."
+  "validation": "Exact 99 sequential records, unique Arabic after removing combining marks, NFC, nonempty bounded text, no control or format characters, exact API projection and both SHA-256 checksums verified. Not qualified religious or legal certification.",
+  "supersededDraft": {
+    "version": "salahaxis-names-draft-1",
+    "sha256": "bb36813cd9f1cf9c9da0abddd85cf508c96bd07215660b26846dde59a8364e47"
+  }
 }
