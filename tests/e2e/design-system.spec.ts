@@ -135,9 +135,13 @@ test("screen gallery controls and keyboard dialog are usable", async ({
     page.getByRole("link", { name: "Open conversion JSON" }),
   ).toHaveAttribute("href", /hToG/);
   await page.getByLabel("Hijri date (YYYY-MM-DD)").fill("invalid");
-  await expect(page.getByRole("link", { name: "Open conversion JSON" })).toHaveCount(0);
+  await expect(
+    page.getByRole("link", { name: "Open conversion JSON" }),
+  ).toHaveCount(0);
   await page.getByLabel("Hijri date (YYYY-MM-DD)").fill("1448-09-01");
-  await expect(page.getByRole("link", { name: "Open conversion JSON" })).toHaveAttribute("href", /hToG/);
+  await expect(
+    page.getByRole("link", { name: "Open conversion JSON" }),
+  ).toHaveAttribute("href", /hToG/);
   await page.getByRole("switch", { name: "Formatted JSON" }).click();
   await expect(page.getByLabel("Example request JSON")).toContainText(
     "Request specimen",
@@ -177,7 +181,10 @@ test("automated accessibility scan in both themes", async ({ page }) => {
     await page.goto("/design-system");
     if (theme === "dark")
       await page.getByRole("button", { name: "Dark mode" }).click();
-    await expect(page.locator(".sa-shell")).toHaveAttribute("data-theme", theme);
+    await expect(page.locator(".sa-shell")).toHaveAttribute(
+      "data-theme",
+      theme,
+    );
     await expect(page.locator(".sa-shell")).toHaveCSS(
       "background-color",
       theme === "dark" ? "rgb(16, 30, 36)" : "rgb(247, 246, 240)",
@@ -197,7 +204,10 @@ test("automated accessibility scan in both themes", async ({ page }) => {
               root: Document,
               options: unknown,
             ) => Promise<{
-              violations: { id: string; nodes: { target: unknown; failureSummary?: string }[] }[];
+              violations: {
+                id: string;
+                nodes: { target: unknown; failureSummary?: string }[];
+              }[];
             }>;
           };
         }
