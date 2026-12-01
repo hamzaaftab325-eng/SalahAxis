@@ -179,8 +179,12 @@ export function DashboardPanel({
         </div>
         <div className="home-preferences">
           <label>
-            Calculation
-            <select value={method} onChange={(e) => setMethod(e.target.value)}>
+            <span id="home-calculation-label">Calculation</span>
+            <select
+              aria-labelledby="home-calculation-label"
+              value={method}
+              onChange={(e) => setMethod(e.target.value)}
+            >
               <option value="1">Karachi</option>
               <option value="3">Muslim World League</option>
               <option value="2">ISNA</option>
@@ -188,8 +192,12 @@ export function DashboardPanel({
             </select>
           </label>
           <label>
-            Asr
-            <select value={school} onChange={(e) => setSchool(e.target.value)}>
+            <span id="home-asr-label">Asr</span>
+            <select
+              aria-labelledby="home-asr-label"
+              value={school}
+              onChange={(e) => setSchool(e.target.value)}
+            >
               <option value="1">Hanafi</option>
               <option value="0">Standard</option>
             </select>
