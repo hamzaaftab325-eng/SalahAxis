@@ -101,6 +101,21 @@ const group = (path: string) => path.split("/")[2] ?? "";
 const privateRoute = (path: string) =>
   group(path).endsWith("ByAddress") || group(path) === "geocode";
 
+// Only these non-semantic marketing parameters may be ignored.
+const trackingParameters = [
+  "utm_source",
+  "utm_medium",
+  "utm_campaign",
+  "utm_term",
+  "utm_content",
+  "utm_id",
+] as const;
+
+function stripTracking(url: URL, method: string) {
+  if (method !== "GET" || privateRoute(url.pathname)) return;
+  for (const name of trackingParameters) url.searchParams.delete(name);
+}
+
 export function cacheKey(request: Request, version = DATA_ID) {
   const url = new URL(request.url);
   if (
@@ -115,6 +130,7 @@ export function cacheKey(request: Request, version = DATA_ID) {
     url.pathname.includes("/compass")
   )
     return undefined;
+  stripTracking(url, request.method);
   url.searchParams.sort();
   return version + ":" + url.pathname + "?" + url.searchParams.toString();
 }
@@ -187,6 +203,7 @@ export async function withApiPolicy(
     return fail("server-side-geocoding-only", 403);
   if (request.headers.has("x-geocoding-key") && !privateRoute(url.pathname))
     return fail("geocoding-credentials-not-applicable", 400);
+  stripTracking(url, request.method);
   const formats = url.searchParams.getAll("format");
   const isoValues = url.searchParams.getAll("iso8601");
   const compatibility = formats[0] === "compat";

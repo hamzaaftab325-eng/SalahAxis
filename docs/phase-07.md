@@ -287,3 +287,15 @@ the explicit production-gate test for all three providers, and run the
 full unit suite again under VERCEL_ENV=production in both GitHub workflows.
 No runtime code or production geocoding restrictions are changed. This
 fix requires exact candidate validation before production promotion.
+
+## Public shared-link usability correction
+
+Production user screenshots show public prayer and Qibla links rejected
+because the referring application appended utm_source=chatgpt.com.
+Normalize only the explicitly listed six UTM parameters at the common
+public GET boundary and in cache keys. Enforce the original raw URL size
+limit before normalization. Preserve duplicate/unknown calculation
+parameter rejection and leave private address/geocode operations unchanged.
+Regression tests cover public utility and prayer routes, response equality,
+and invalid inputs. No calculation formula or religious/provider release
+gate changes. Validate the exact revision before promotion.

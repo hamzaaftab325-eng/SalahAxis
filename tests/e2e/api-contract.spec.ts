@@ -64,3 +64,41 @@ test("calendar utilities and range projection", async ({ request }) => {
     ).status(),
   ).toBe(400);
 });
+
+test("shared links ignore known tracking tags but preserve strict inputs", async ({
+  request,
+}) => {
+  const query = "latitude=33.6844&longitude=73.0479&method=1";
+  const paths = [
+    "/v1/methods",
+    "/v1/qibla/33.6844/73.0479",
+    "/v1/qibla/33.6844/73.0479/compass/512",
+    "/v1/gToH/01-12-2026?calendarMethod=MATHEMATICAL",
+  ];
+  if (existsSync("generated/calendar/uaq.json")) {
+    paths.push(
+      "/v1/timings/01-12-2026?" + query,
+      "/v1/timingsByCity/01-12-2026?city=Karachi&country=PK&method=1",
+      "/v1/nextPrayer?" + query + "&at=2026-12-01T12:00:00Z",
+      "/v1/calendar/2026/12?" + query,
+    );
+  }
+  for (const path of paths) {
+    const clean = await request.get(path);
+    const separator = path.includes("?") ? "&" : "?";
+    const tagged = await request.get(
+      path + separator + "utm_source=chatgpt.com&utm_medium=referral",
+    );
+    expect(clean.status(), path).toBe(200);
+    expect(tagged.status(), path).toBe(200);
+    expect(await tagged.text(), path).toBe(await clean.text());
+  }
+  for (const path of [
+    "/v1/qibla/33.6844/73.0479?utm_unknown=x",
+    "/v1/methods?utm_source=chatgpt.com&unknown=1",
+    "/v1/timings/01-12-2026?" + query + "&method=2&utm_source=chatgpt.com",
+    "/v1/timings/01-12-2026?latitude=999&longitude=73&method=1&utm_source=chatgpt.com",
+  ]) {
+    expect((await request.get(path)).status(), path).toBe(400);
+  }
+});

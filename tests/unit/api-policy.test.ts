@@ -5,6 +5,7 @@ import {
   ResponseCache,
   cacheKey,
   preflight,
+  withApiPolicy,
 } from "../../src/server/api-policy";
 import { formatLocal } from "../../src/server/api-contract";
 import { calendarDates } from "../../src/server/prayer-period";
@@ -48,6 +49,39 @@ describe("Phase 07 policy", () => {
         ),
       ),
     ).toBeUndefined();
+  });
+  it("normalizes only allowlisted tracking parameters in public GET cache keys", () => {
+    const url = "https://example.test/v1/timings/01-12-2026?method=1";
+    const clean = new Request(url);
+    expect(
+      cacheKey(new Request(url + "&utm_source=chatgpt.com&utm_campaign=test")),
+    ).toBe(cacheKey(clean));
+    expect(cacheKey(new Request(url + "&utm_unknown=x"))).not.toBe(
+      cacheKey(clean),
+    );
+    expect(cacheKey(new Request(url + "&method=2"))).not.toBe(cacheKey(clean));
+  });
+  it("strips tracking without changing duplicate inputs or private requests", async () => {
+    const echo = (request: Request) =>
+      Response.json({ query: new URL(request.url).searchParams.toString() });
+    const publicResponse = await withApiPolicy(
+      new Request(
+        "https://example.test/v1/nextPrayer?method=1&method=2&utm_source=a&utm_source=b&unknown=x",
+      ),
+      echo,
+    );
+    expect(await publicResponse.json()).toEqual({
+      query: "method=1&method=2&unknown=x",
+    });
+    const privateResponse = await withApiPolicy(
+      new Request(
+        "https://example.test/v1/nextPrayerByAddress?address=Example&utm_source=a",
+      ),
+      echo,
+    );
+    expect(await privateResponse.json()).toEqual({
+      query: "address=Example&utm_source=a",
+    });
   });
   it("allows public preflight but rejects browser geocoding", () => {
     expect(
