@@ -1,0 +1,280 @@
+[
+  {
+    "operation": "/timings/{date}",
+    "method": "GET",
+    "path": "/v1/timings/01-12-2026?method=1&latitude=24.86&longitude=67.01&calendarMethod=MATHEMATICAL",
+    "expected": 200
+  },
+  {
+    "operation": "/nextPrayer",
+    "method": "GET",
+    "path": "/v1/nextPrayer?method=1&latitude=24.86&longitude=67.01&at=2026-12-01T18%3A00%3A00Z&calendarMethod=MATHEMATICAL",
+    "expected": 200
+  },
+  {
+    "operation": "/nextPrayer/{date}",
+    "method": "GET",
+    "path": "/v1/nextPrayer/01-12-2026?method=1&latitude=24.86&longitude=67.01&at=2026-12-01T18%3A00%3A00Z&calendarMethod=MATHEMATICAL",
+    "expected": 200
+  },
+  {
+    "operation": "/calendar/{year}",
+    "method": "GET",
+    "path": "/v1/calendar/2024?method=1&latitude=24.86&longitude=67.01&calendarMethod=MATHEMATICAL",
+    "expected": 200
+  },
+  {
+    "operation": "/calendar/{year}/{month}",
+    "method": "GET",
+    "path": "/v1/calendar/2024/2?method=1&latitude=24.86&longitude=67.01&calendarMethod=MATHEMATICAL",
+    "expected": 200
+  },
+  {
+    "operation": "/calendar/from/{start}/to/{end}",
+    "method": "GET",
+    "path": "/v1/calendar/from/28-02-2024/to/01-03-2024?method=1&latitude=24.86&longitude=67.01&calendarMethod=MATHEMATICAL",
+    "expected": 200
+  },
+  {
+    "operation": "/hijriCalendar/{year}",
+    "method": "GET",
+    "path": "/v1/hijriCalendar/1445?method=1&latitude=24.86&longitude=67.01&calendarMethod=MATHEMATICAL",
+    "expected": 200
+  },
+  {
+    "operation": "/hijriCalendar/{year}/{month}",
+    "method": "GET",
+    "path": "/v1/hijriCalendar/1445/9?method=1&latitude=24.86&longitude=67.01&calendarMethod=MATHEMATICAL",
+    "expected": 200
+  },
+  {
+    "operation": "/timingsByCity/{date}",
+    "method": "GET",
+    "path": "/v1/timingsByCity/01-12-2026?method=1&city=Karachi&country=PK&calendarMethod=MATHEMATICAL",
+    "expected": 200
+  },
+  {
+    "operation": "/nextPrayerByCity",
+    "method": "GET",
+    "path": "/v1/nextPrayerByCity?method=1&city=Karachi&country=PK&at=2026-12-01T18%3A00%3A00Z&calendarMethod=MATHEMATICAL",
+    "expected": 200
+  },
+  {
+    "operation": "/nextPrayerByCity/{date}",
+    "method": "GET",
+    "path": "/v1/nextPrayerByCity/01-12-2026?method=1&city=Karachi&country=PK&at=2026-12-01T18%3A00%3A00Z&calendarMethod=MATHEMATICAL",
+    "expected": 200
+  },
+  {
+    "operation": "/calendarByCity/{year}",
+    "method": "GET",
+    "path": "/v1/calendarByCity/2024?method=1&city=Karachi&country=PK&calendarMethod=MATHEMATICAL",
+    "expected": 200
+  },
+  {
+    "operation": "/calendarByCity/{year}/{month}",
+    "method": "GET",
+    "path": "/v1/calendarByCity/2024/2?method=1&city=Karachi&country=PK&calendarMethod=MATHEMATICAL",
+    "expected": 200
+  },
+  {
+    "operation": "/calendarByCity/from/{start}/to/{end}",
+    "method": "GET",
+    "path": "/v1/calendarByCity/from/28-02-2024/to/01-03-2024?method=1&city=Karachi&country=PK&calendarMethod=MATHEMATICAL",
+    "expected": 200
+  },
+  {
+    "operation": "/hijriCalendarByCity/{year}",
+    "method": "GET",
+    "path": "/v1/hijriCalendarByCity/1445?method=1&city=Karachi&country=PK&calendarMethod=MATHEMATICAL",
+    "expected": 200
+  },
+  {
+    "operation": "/hijriCalendarByCity/{year}/{month}",
+    "method": "GET",
+    "path": "/v1/hijriCalendarByCity/1445/9?method=1&city=Karachi&country=PK&calendarMethod=MATHEMATICAL",
+    "expected": 200
+  },
+  {
+    "operation": "/timingsByAddress/{date}",
+    "method": "GET",
+    "path": "/v1/timingsByAddress/01-12-2026?method=1&address=Example&calendarMethod=MATHEMATICAL",
+    "expected": 428,
+    "reason": "developer-geocoding-credentials-required"
+  },
+  {
+    "operation": "/nextPrayerByAddress",
+    "method": "GET",
+    "path": "/v1/nextPrayerByAddress?method=1&address=Example&at=2026-12-01T18%3A00%3A00Z&calendarMethod=MATHEMATICAL",
+    "expected": 428,
+    "reason": "developer-geocoding-credentials-required"
+  },
+  {
+    "operation": "/nextPrayerByAddress/{date}",
+    "method": "GET",
+    "path": "/v1/nextPrayerByAddress/01-12-2026?method=1&address=Example&at=2026-12-01T18%3A00%3A00Z&calendarMethod=MATHEMATICAL",
+    "expected": 428,
+    "reason": "developer-geocoding-credentials-required"
+  },
+  {
+    "operation": "/calendarByAddress/{year}",
+    "method": "GET",
+    "path": "/v1/calendarByAddress/2024?method=1&address=Example&calendarMethod=MATHEMATICAL",
+    "expected": 428,
+    "reason": "developer-geocoding-credentials-required"
+  },
+  {
+    "operation": "/calendarByAddress/{year}/{month}",
+    "method": "GET",
+    "path": "/v1/calendarByAddress/2024/2?method=1&address=Example&calendarMethod=MATHEMATICAL",
+    "expected": 428,
+    "reason": "developer-geocoding-credentials-required"
+  },
+  {
+    "operation": "/calendarByAddress/from/{start}/to/{end}",
+    "method": "GET",
+    "path": "/v1/calendarByAddress/from/28-02-2024/to/01-03-2024?method=1&address=Example&calendarMethod=MATHEMATICAL",
+    "expected": 428,
+    "reason": "developer-geocoding-credentials-required"
+  },
+  {
+    "operation": "/hijriCalendarByAddress/{year}",
+    "method": "GET",
+    "path": "/v1/hijriCalendarByAddress/1445?method=1&address=Example&calendarMethod=MATHEMATICAL",
+    "expected": 428,
+    "reason": "developer-geocoding-credentials-required"
+  },
+  {
+    "operation": "/hijriCalendarByAddress/{year}/{month}",
+    "method": "GET",
+    "path": "/v1/hijriCalendarByAddress/1445/9?method=1&address=Example&calendarMethod=MATHEMATICAL",
+    "expected": 428,
+    "reason": "developer-geocoding-credentials-required"
+  },
+  {
+    "operation": "/geocode",
+    "method": "POST",
+    "path": "/v1/geocode",
+    "expected": 428,
+    "reason": "developer-geocoding-credentials-required",
+    "body": {
+      "address": "Example"
+    }
+  },
+  {
+    "operation": "/methods",
+    "method": "GET",
+    "path": "/v1/methods",
+    "expected": 200
+  },
+  {
+    "operation": "/islamicCalendar/methods",
+    "method": "GET",
+    "path": "/v1/islamicCalendar/methods",
+    "expected": 200
+  },
+  {
+    "operation": "/gToH/{date}",
+    "method": "GET",
+    "path": "/v1/gToH/11-03-2024?calendarMethod=MATHEMATICAL",
+    "expected": 200
+  },
+  {
+    "operation": "/hToG/{date}",
+    "method": "GET",
+    "path": "/v1/hToG/01-09-1445?calendarMethod=MATHEMATICAL",
+    "expected": 200
+  },
+  {
+    "operation": "/gToHCalendar/{month}/{year}",
+    "method": "GET",
+    "path": "/v1/gToHCalendar/2/2024?calendarMethod=MATHEMATICAL",
+    "expected": 200
+  },
+  {
+    "operation": "/hToGCalendar/{month}/{year}",
+    "method": "GET",
+    "path": "/v1/hToGCalendar/9/1445?calendarMethod=MATHEMATICAL",
+    "expected": 200
+  },
+  {
+    "operation": "/currentIslamicMonth",
+    "method": "GET",
+    "path": "/v1/currentIslamicMonth?calendarMethod=MATHEMATICAL&asOf=11-03-2024",
+    "expected": 200
+  },
+  {
+    "operation": "/currentIslamicYear",
+    "method": "GET",
+    "path": "/v1/currentIslamicYear?calendarMethod=MATHEMATICAL&asOf=11-03-2024",
+    "expected": 200
+  },
+  {
+    "operation": "/nextHijriHoliday",
+    "method": "GET",
+    "path": "/v1/nextHijriHoliday?calendarMethod=MATHEMATICAL&asOf=11-03-2024",
+    "expected": 200
+  },
+  {
+    "operation": "/specialDays",
+    "method": "GET",
+    "path": "/v1/specialDays",
+    "expected": 200
+  },
+  {
+    "operation": "/islamicMonths",
+    "method": "GET",
+    "path": "/v1/islamicMonths",
+    "expected": 200
+  },
+  {
+    "operation": "/islamicHolidaysByHijriYear/{year}",
+    "method": "GET",
+    "path": "/v1/islamicHolidaysByHijriYear/1445?calendarMethod=MATHEMATICAL",
+    "expected": 200
+  },
+  {
+    "operation": "/islamicYearFromGregorianForRamadan/{year}",
+    "method": "GET",
+    "path": "/v1/islamicYearFromGregorianForRamadan/2024?calendarMethod=MATHEMATICAL",
+    "expected": 200
+  },
+  {
+    "operation": "/hijriHolidays/{day}/{month}",
+    "method": "GET",
+    "path": "/v1/hijriHolidays/10/12?calendarMethod=MATHEMATICAL",
+    "expected": 200
+  },
+  {
+    "operation": "/qibla/{latitude}/{longitude}",
+    "method": "GET",
+    "path": "/v1/qibla/33.6844/73.0479",
+    "expected": 200
+  },
+  {
+    "operation": "/qibla/{latitude}/{longitude}/compass",
+    "method": "GET",
+    "path": "/v1/qibla/33.6844/73.0479/compass",
+    "expected": 200
+  },
+  {
+    "operation": "/qibla/{latitude}/{longitude}/compass/{size}",
+    "method": "GET",
+    "path": "/v1/qibla/33.6844/73.0479/compass/128",
+    "expected": 200
+  },
+  {
+    "operation": "/asmaAlHusna",
+    "method": "GET",
+    "path": "/v1/asmaAlHusna",
+    "expected": 503,
+    "reason": "missing-approved-source"
+  },
+  {
+    "operation": "/asmaAlHusna/{number}",
+    "method": "GET",
+    "path": "/v1/asmaAlHusna/1",
+    "expected": 503,
+    "reason": "missing-approved-source"
+  }
+]

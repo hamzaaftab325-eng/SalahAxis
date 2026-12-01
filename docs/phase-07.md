@@ -300,21 +300,13 @@ Regression tests cover public utility and prayer routes, response equality,
 and invalid inputs. No calculation formula or religious/provider release
 gate changes. Validate the exact revision before promotion.
 
-## Qibla compass usability follow-up
+## Consolidated backend closure candidate
 
-Production d1a86c3 deployed successfully; user supplied a calculated
-Islamabad bearing of 255.9122004612 degrees and the static SVG. An
-independent Cartesian tangent-vector calculation returned
-255.9122004612001 degrees for the same coordinates and Kaaba target.
-No change to the spherical great-circle model or numerical engine.
-Redesign static SVG with dial ticks, explicit true-north and static labels.
-Add a /qibla preview with manual coordinates, optional browser location
-permission, local calculation and optional independently measured true
-heading. No sensor reading, magnetic declination model or certified
-alignment; no user location sent to the server by the finder. Physical
-device orientation and magnetic-to-true-north conversion remain a later
-acceptance gate. Apple WebKit heading uses magnetic north; see
-https://developer.apple.com/documentation/webkitjs/deviceorientationevent/1804777-webkitcompassheading
-and https://www.w3.org/TR/orientation-event/ .
-Unit and browser regression tests added; no production promotion until
-validation and authorization. 
+See backend-acceptance.md for all 41 original parts and approved changes.
+Correct Gregorian conversion parsing to honor the calendar dataset range
+rather than the narrower prayer date window. Expand native response schemas
+and execute all 44 documented operations with negative controls, including
+explicit production dependency gates. Pin CI runners and retry browser
+installation without skipping tests. Replace obsolete Phase 06 live check
+with read-only Phase 07 matrix. No frontend preview or new infrastructure
+included. All new evidence is pending actual CI and live verification.

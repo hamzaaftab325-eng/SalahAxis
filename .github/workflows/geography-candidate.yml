@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   check:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -18,7 +18,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
   candidate:
     if: github.ref == 'refs/heads/phase-4-testing'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -73,7 +73,7 @@ jobs:
             /tmp/geography-expanded.json
   quality:
     if: github.ref == 'refs/heads/phase-4-testing'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -94,7 +94,16 @@ jobs:
             echo SA_FORMAT_PATCH_END
             exit 1
           fi
-      - run: pnpm exec playwright install --with-deps chromium
+      - name: Install Chromium and required system dependencies
+        run: |
+          set -eu
+          for attempt in 1 2 3; do
+            if pnpm exec playwright install --with-deps chromium; then
+              exit 0
+            fi
+            if [ "$attempt" = 3 ]; then exit 1; fi
+            sleep 10
+          done
       - name: Stage immutable geographic release
         run: node scripts/geography/stage-release.mjs
       - name: Generate and validate pinned IANA rules
@@ -130,6 +139,10 @@ jobs:
           set -o pipefail
           node scripts/api/audit-contract.mjs | tee /tmp/api-contract-audit.json
           node scripts/api/benchmark.mjs | tee /tmp/api-benchmark.json
+      - name: Exercise every documented API operation
+        run: |
+          set -o pipefail
+          node scripts/api/acceptance.mjs | tee /tmp/backend-acceptance.json
       - name: Inspect production build traces
         run: |
           set -o pipefail
@@ -149,6 +162,7 @@ jobs:
             /tmp/calendar-evidence.json
             /tmp/qibla-evidence.json
             /tmp/geography-build-audit.json
+            /tmp/backend-acceptance.json
             /tmp/api-contract-audit.json
             /tmp/api-benchmark.json
             /tmp/civil-rule-build.json

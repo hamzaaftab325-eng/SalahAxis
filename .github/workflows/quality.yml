@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     outputs:
       bootstrap: ${{ steps.install.outputs.bootstrap }}
@@ -27,7 +27,16 @@ jobs:
             pnpm install --lockfile-only
           fi
           pnpm install --frozen-lockfile
-      - run: pnpm exec playwright install --with-deps chromium
+      - name: Install Chromium and required system dependencies
+        run: |
+          set -eu
+          for attempt in 1 2 3; do
+            if pnpm exec playwright install --with-deps chromium; then
+              exit 0
+            fi
+            if [ "$attempt" = 3 ]; then exit 1; fi
+            sleep 10
+          done
       - name: Normalize initial source formatting
         if: steps.install.outputs.bootstrap == 'true'
         run: pnpm format
@@ -52,6 +61,15 @@ jobs:
         env:
           VERCEL_ENV: production
         run: pnpm test
+      - name: Audit API contract and measure local production requests
+        run: |
+          set -o pipefail
+          node scripts/api/audit-contract.mjs | tee /tmp/api-contract-audit.json
+          node scripts/api/benchmark.mjs | tee /tmp/api-benchmark.json
+      - name: Exercise every documented API operation
+        run: |
+          set -o pipefail
+          node scripts/api/acceptance.mjs | tee /tmp/backend-acceptance.json
       - name: Inspect production build traces
         run: |
           set -o pipefail
@@ -125,6 +143,9 @@ jobs:
             dependency-licenses.json
             installed-licenses.json
             /tmp/geography-build-audit.json
+            /tmp/backend-acceptance.json
+            /tmp/api-contract-audit.json
+            /tmp/api-benchmark.json
             /tmp/hijri-evidence.json
             /tmp/calendar-evidence.json
             /tmp/qibla-evidence.json
@@ -134,7 +155,7 @@ jobs:
   record-lockfile:
     needs: validate
     if: needs.validate.outputs.bootstrap == 'true' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: write
     steps:
@@ -159,7 +180,7 @@ jobs:
           git commit -m 'Record validated Phase 01 lockfile and formatting'
           git push origin HEAD:main
   prayer-accuracy:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1

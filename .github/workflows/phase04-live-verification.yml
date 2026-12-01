@@ -1,5 +1,6 @@
-name: Verify Phase 06 live production (read only)
+name: Verify Phase 07 live production (read only)
 on:
+  workflow_dispatch:
   push:
     branches: [phase-4-testing]
     paths: [".github/workflows/phase04-live-verification.yml"]
@@ -7,49 +8,21 @@ permissions:
   contents: read
 jobs:
   live:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
-      - name: Verify public production endpoints
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version-file: .node-version
+      - name: Read-only production acceptance
         run: |
-          set -eu
-          curl --fail --silent --show-error --location --retry 3 --connect-timeout 10 --max-time 30 -H 'Cache-Control: no-cache' https://salahaxis.vercel.app/api/health -o /tmp/health.json
-          curl --fail --silent --show-error --location --retry 3 --connect-timeout 10 --max-time 30 https://salahaxis.vercel.app/ -o /tmp/home.html
-          curl --fail --silent --show-error --location --retry 3 --connect-timeout 10 --max-time 30 https://salahaxis.vercel.app/status -o /tmp/status.html
-          python3 - <<'PY'
-          import json
-          from pathlib import Path
-          d=json.loads(Path('/tmp/health.json').read_text())
-          print(json.dumps(d,indent=2))
-          assert d['service']=='SalahAxis'
-          assert d['status']=='ok' and d['phase']==6
-          assert d['geographyEngine']=='0.4.0'
-          assert d['calculationServices']=='not-available'
-          g=d['geography']
-          assert g['data']=='verified' and g['timezoneRules']=='2026f'
-          assert g['cuba2026fProbe']=='passed'
-          assert g['ruleSha256']=='3d20907fe5c81b52d019f8e8ca6a03f8e630d49473cc757b69504640dd1dc068'
-          assert d['calendarEngine']=='0.5.0'
-          c=d['calendar']
-          assert c['data']=='verified' and c['ramadanProbe']=='passed'
-          assert c['methods']=={'MATHEMATICAL':'verified','UAQ':'verified','HJCoSA':'deferred','DIYANET':'deferred'}
-          assert c['authorityReview']=='pending'
-          assert c['uaqSha256']=='a808426dc7377c9bdd559c912d2aba773a80353f11cb4dac2373d708e8c0d18f'
-          assert d['qiblaEngine']=='0.6.0'
-          i=d['islamicContent']
-          assert i['qiblaProbe']=='passed' and i['namesEngine']=='verified'
-          assert i['namesDataset']=='review-pending' and i['adhanAudio']=='technically-verified'
-          assert i['authorityReview']=='pending' and i['publicContent']=='not-available'
-          assert i['evidenceScope']=='recorded-research-not-live-assets'
-          assert i['namesCandidateSha256']=='7a62989f353f35f8e4f14c00b7537cf45d5472b4204249bbc20e12aef72ea370'
-          assert i['adhanCandidateSha256']=='5fe730297099bc6d27b2a2ebee6ba4e02ef63e328e133533add2815d26ca75cc'
-          assert 'Phase 06' in Path('/tmp/home.html').read_text()
-          home=Path('/tmp/home.html').read_text()
-          status=Path('/tmp/status.html').read_text()
-          assert 'href="/status"' in home
-          assert 'API status' in status
-          assert 'Refresh status' in status
-          assert 'Raw JSON' in status
-          assert 'href="/api/health"' in status
-          print('Live Phase 06 health, homepage and API dashboard verified')
-          PY
+          set -o pipefail
+          node scripts/api/acceptance.mjs --live | tee /tmp/live-backend-acceptance.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: live-backend-acceptance
+          path: /tmp/live-backend-acceptance.json
