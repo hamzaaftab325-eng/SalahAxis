@@ -17,27 +17,30 @@ test("complete exact comparison passes", () => {
 });
 
 test("a wire mismatch cannot pass with exact raw timestamps", () => {
-  assert.deepEqual(referenceFailures({ ...passed, wireDifferences: 1 }, 22, 11), [
-    "Reference-format differences: 1",
-  ]);
+  const summary = { ...passed, wireDifferences: 1 };
+  const actual = referenceFailures(summary, 22, 11);
+  assert.deepEqual(actual, ["Reference-format differences: 1"]);
 });
 
 test("raw differences and polar review still block exact parity", () => {
-  assert.deepEqual(
-    referenceFailures({ ...passed, differences: 1, requiresReview: 53 }, 22, 11),
-    ["Raw timestamp differences: 1", "Unresolved event comparisons: 53"],
-  );
+  const summary = { ...passed, differences: 1, requiresReview: 53 };
+  const actual = referenceFailures(summary, 22, 11);
+  const expected = [
+    "Raw timestamp differences: 1",
+    "Unresolved event comparisons: 53",
+  ];
+  assert.deepEqual(actual, expected);
 });
 
 test("missing captures and fields fail independently", () => {
-  assert.deepEqual(
-    referenceFailures({ ...passed, captured: 1, errors: 1 }, 11, 11),
-    ["Incomplete reference capture", "Incomplete field coverage"],
-  );
+  const summary = { ...passed, captured: 1, errors: 1 };
+  const actual = referenceFailures(summary, 11, 11);
+  const expected = ["Incomplete reference capture", "Incomplete field coverage"];
+  assert.deepEqual(actual, expected);
 });
 
 test("unresolved serialized values cannot silently pass", () => {
-  assert.deepEqual(referenceFailures({ ...passed, wireUnresolved: 1 }, 22, 11), [
-    "Unresolved reference formats: 1",
-  ]);
+  const summary = { ...passed, wireUnresolved: 1 };
+  const actual = referenceFailures(summary, 22, 11);
+  assert.deepEqual(actual, ["Unresolved reference formats: 1"]);
 });
