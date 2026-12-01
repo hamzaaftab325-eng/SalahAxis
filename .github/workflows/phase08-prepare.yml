@@ -1,0 +1,46 @@
+name: Phase 08 prepare exact dependency lock and format (no deployment)
+on:
+  push:
+    branches: [phase-4-testing]
+    paths: [".github/workflows/phase08-prepare.yml"]
+permissions:
+  contents: read
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/phase-4-testing'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version-file: .node-version
+      - run: npm install --global pnpm@10.34.6
+      - name: Resolve and record exact versions
+        run: |
+          set -eu
+          pnpm add --save-exact gsap@3.13.0 lenis@1.3.29 lottie-web@5.13.0 @fontsource-variable/manrope@latest @fontsource-variable/noto-sans-arabic@latest
+          pnpm add --save-exact -D tailwindcss@4.1.18 @tailwindcss/postcss@4.1.18 postcss@8.5.6
+          pnpm format
+          mkdir -p public/licenses
+          cp node_modules/@fontsource-variable/manrope/LICENSE public/licenses/manrope.txt
+          cp node_modules/@fontsource-variable/noto-sans-arabic/LICENSE public/licenses/noto-sans-arabic.txt
+          cp node_modules/lottie-web/LICENSE.md public/licenses/lottie-web.txt
+          git add -N public/licenses
+          echo SA_PHASE08_PATCH_BEGIN
+          git -c core.quotePath=false diff --no-color --no-ext-diff
+          echo SA_PHASE08_PATCH_END
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: phase08-prepared-source
+          path: |
+            package.json
+            pnpm-lock.yaml
+            public/licenses/
+            src/
+            tests/e2e/design-system.spec.ts
+            docs/phase-08.md
+            postcss.config.mjs
