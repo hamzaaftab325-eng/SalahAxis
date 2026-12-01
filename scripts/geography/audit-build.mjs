@@ -57,7 +57,13 @@ assert.equal(
   0,
   "Unexpected public native or flagged dependency file",
 );
+// No reviewed candidate binaries or religious text snapshots may ship in Phase 06.
+const contentAssets = [...publicFiles, ...(await walk(".next/server")), ...(await walk("public").catch((error) => { if (error.code === "ENOENT") return []; throw error; }))].filter((file) =>
+  /(?:\.(?:ogg|mp3|wav|m4a|aac|flac)$|(?:numroq-names|esmaul-husna|99_names_of_allah|adhan-normalized)\.json$)/iu.test(file),
+);
+assert.equal(contentAssets.length, 0, "Unapproved content asset in production output");
 const report = {
+  unapprovedContentAssets: contentAssets.length,
   scope:
     "Next.js output traces and named public assets, not an inventory of minified JS contents or legal certification",
   dataFiles: data.length,

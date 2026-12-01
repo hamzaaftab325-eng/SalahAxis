@@ -42,6 +42,10 @@ jobs:
           pnpm exec tsc --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --skipLibCheck --target es2022 --module commonjs --rootDir src --outDir /tmp/calendar-js src/engines/calendar/schedules.ts
           node tests/accuracy/phase05-mathematical.mjs /tmp/calendar-js /tmp/hijri-evidence.json
           node tests/accuracy/phase05-calendar.mjs /tmp/calendar-js /tmp/calendar-evidence.json
+      - name: Validate independent Qibla geometry
+        run: |
+          pnpm exec tsc --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --skipLibCheck --target es2022 --module commonjs --rootDir src --outDir /tmp/qibla-js src/engines/qibla/index.ts
+          node tests/accuracy/phase06-qibla.mjs /tmp/qibla-js /tmp/qibla-evidence.json
       - name: Run quality gate
         run: pnpm check
       - name: Inspect production build traces
@@ -119,6 +123,7 @@ jobs:
             /tmp/geography-build-audit.json
             /tmp/hijri-evidence.json
             /tmp/calendar-evidence.json
+            /tmp/qibla-evidence.json
             phase-01-format.patch
             playwright-report/
             test-results/

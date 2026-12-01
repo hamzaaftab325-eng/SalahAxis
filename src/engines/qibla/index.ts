@@ -1,4 +1,4 @@
-export const QIBLA_VERSION = "0.6.0-candidate.1";
+export const QIBLA_VERSION = "0.6.0";
 export const KAABA = Object.freeze({
   latitude: 21.4225,
   longitude: 39.8262,

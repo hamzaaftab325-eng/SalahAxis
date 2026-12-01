@@ -11,7 +11,8 @@
     "normalizedSha256": "5fe730297099bc6d27b2a2ebee6ba4e02ef63e328e133533add2815d26ca75cc",
     "browserTests": "two Chromium viewports completed accelerated playback",
     "license": "CC0-1.0",
-    "releaseApproval": "pending"
+    "releaseApproval": "pending",
+    "finalResearchRun": 46630448201
   },
   "names": {
     "review": "pending",
@@ -37,7 +38,23 @@
       "records": 99,
       "structuralIssues": 0,
       "review": "pending-qualified-content-and-provenance-review",
-      "fields": ["number", "arabic", "transliteration", "meaningEn"]
+      "fields": [
+        "number",
+        "arabic",
+        "transliteration",
+        "meaningEn"
+      ],
+      "nativeValidationRun": 46630448149,
+      "nativeValidationRevision": "6349a50d7fd36c886d546f491f754c5d2b5f9603",
+      "nativeValidation": "99 records, two RTL viewport checks; release unavailable"
     }
+  },
+  "approvedScope": {
+    "option": 2,
+    "date": "2026-12-01",
+    "publicContent": "not-available",
+    "authorityReview": "pending",
+    "exactApiCompatibility": "phase-07",
+    "productionAssets": "none"
   }
 }
