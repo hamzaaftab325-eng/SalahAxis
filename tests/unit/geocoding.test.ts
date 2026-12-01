@@ -62,6 +62,17 @@ describe("Hybrid geocoding (synthetic provider responses only)", () => {
     });
     expect(JSON.stringify(results)).not.toContain(key);
   });
+  it("does not retry a quota or provider failure", async () => {
+    for (const status of [429, 500, 503]) {
+      const fetcher = vi.fn<typeof fetch>(
+        async () => new Response(null, { status }),
+      );
+      await expect(
+        resolveCandidates("Example", headers, fetcher),
+      ).rejects.toMatchObject({ status: status === 429 ? 429 : 502 });
+      expect(fetcher).toHaveBeenCalledTimes(1);
+    }
+  });
   it("does not call a provider without credentials or with an arbitrary provider", async () => {
     const fetcher = fake();
     await expect(

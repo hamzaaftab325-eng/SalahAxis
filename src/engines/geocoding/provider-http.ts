@@ -24,7 +24,9 @@ export async function requestProvider(
   fetcher: Fetcher,
   extraHeaders: Record<string, string> = {},
 ) {
-  const signal = AbortSignal.timeout(5000);
+  // Geocoding can be slower on cross-region requests. Bound the entire
+  // fetch and response-body read to 12 seconds, with no automatic retry.
+  const signal = AbortSignal.timeout(12000);
   try {
     const response = await fetcher(url, {
       method: "GET",

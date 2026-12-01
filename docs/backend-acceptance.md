@@ -136,3 +136,25 @@ checksum, provenance limitations and review state are recorded in
 asma-al-husna-review.json; the unapproved payload is not shipped. Approval
 requires verification of all Arabic names, transliteration, meanings and
 source-specific rights. Structural checks do not replace this approval.
+
+## Geoapify timeout follow-up — 2026-12-01
+
+Two live attempts of run 46679017018 authenticated successfully and passed
+four public-address discovery cases; New York returned HTTP 504 both times.
+The production gate remains closed. The next candidate bounds provider fetch
+and body reads to 12 seconds (previously 5) and does not retry in application
+code. The live test alone retries a timed-out discovery once, logs the first
+attempt, records elapsed time and candidate/precision counts, and continues
+with the eight prayer operations if a genuinely unambiguous fixture exists.
+All final discovery and operation cases must still pass. No credential or
+raw provider payload is logged. Free-plan commercial production is described
+on https://www.geoapify.com/pricing/ and https://www.geoapify.com/geocoding-api/;
+terms https://www.geoapify.com/terms-and-conditions/ (v5, 2 February 2024)
+require OSM and free-plan Geoapify attribution, plan compliance, and restrict
+sublicensing. Retain developer-owned keys; no shared public key, payment or
+provider activation authorized by this change. Owner must confirm terms and
+API-specific use acceptance before production activation.
+
+Owner indicated content approval in chat; no independent qualified review
+of the exact 99-record draft or audio recording has been supplied. The
+existing Phase 06 source-specific and qualified review gates remain intact.

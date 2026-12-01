@@ -27,6 +27,7 @@ function check(condition, reason) {
   if (!condition) throw new Error(reason);
 }
 async function call(path, init = {}) {
+  const started = performance.now();
   const response = await fetch(base + path, {
     ...init,
     redirect: "error",
@@ -38,7 +39,11 @@ async function call(path, init = {}) {
     response.headers.get("cache-control") === "no-store",
     "unexpected-cache-policy",
   );
-  return { status: response.status, data: JSON.parse(body) };
+  return {
+    status: response.status,
+    data: JSON.parse(body),
+    elapsedMs: Math.round(performance.now() - started),
+  };
 }
 async function geocode(address) {
   return call("/v1/geocode", {
@@ -61,7 +66,8 @@ try {
     await sleep(250);
   }
   check(ready, "local-build-not-ready");
-  // Public places only. At most five discovery calls, eight prayer calls.
+  // Public places only. At most five discovery calls plus one retry per
+  // timed-out discovery, and eight prayer calls; no retries on quota errors.
   const fixtures = [
     ["Faisal Mosque, Islamabad, Pakistan", 33.73, 73.04],
     ["11 Avenue de la Bourdonnais, 75007 Paris, France", 48.86, 2.3],
@@ -72,7 +78,17 @@ try {
   let selected;
   let successful = 0;
   for (const [address, lat, lon] of fixtures) {
-    const result = await geocode(address);
+    let result = await geocode(address);
+    if (result.status === 504) {
+      evidence.push({
+        check: "discovery-timeout-first-attempt",
+        address,
+        status: result.status,
+        elapsedMs: result.elapsedMs,
+      });
+      await sleep(1000);
+      result = await geocode(address);
+    }
     const candidates = result.data.candidates;
     const valid =
       result.status === 200 &&
@@ -98,6 +114,16 @@ try {
       check: "public-address",
       address,
       status: result.status,
+      elapsedMs: result.elapsedMs,
+      candidateCount: Array.isArray(candidates) ? candidates.length : 0,
+      eligibleCount: Array.isArray(candidates)
+        ? candidates.filter(
+            (c) =>
+              c.confidence >= 0.9 &&
+              c.matchType === "full_match" &&
+              ["building", "street", "amenity"].includes(c.precision),
+          ).length
+        : 0,
       passed: valid,
     });
     if (!valid) continue;
@@ -112,7 +138,14 @@ try {
     )
       selected = { address, candidate };
   }
-  check(successful === fixtures.length, "one-or-more-geocode-fixtures-failed");
+  evidence.push({
+    check: "all-discovery-fixtures",
+    passed: successful === fixtures.length,
+  });
+  evidence.push({
+    check: "unambiguous-precise-address",
+    passed: Boolean(selected),
+  });
   check(selected, "no-unambiguous-precise-address-under-existing-policy");
   const query = new URLSearchParams({
     address: selected.address,
@@ -162,7 +195,7 @@ try {
     passed: denied.status === 403,
   });
   check(
-    evidence.every((entry) => entry.passed),
+    evidence.every((entry) => entry.passed !== false),
     "one-or-more-route-checks-failed",
   );
   console.log(

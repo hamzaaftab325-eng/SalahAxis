@@ -3,7 +3,9 @@ on:
   workflow_dispatch:
   push:
     branches: [phase-4-testing]
-    paths: [".github/workflows/geoapify-live-acceptance.yml"]
+    paths:
+      - ".github/workflows/geoapify-live-acceptance.yml"
+      - "scripts/geocoding/live-acceptance.mjs"
 permissions:
   contents: read
 jobs:
