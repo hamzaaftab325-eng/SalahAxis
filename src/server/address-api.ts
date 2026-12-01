@@ -1,16 +1,55 @@
-/** Full address geocoding requires a separately approved source and usage policy. */
-export function addressUnavailable(request: Request) {
-  const url = new URL(request.url);
-  const address = url.searchParams.getAll("address");
-  const invalid =
-    request.url.length > 2048 ||
-    address.length !== 1 ||
-    !address[0]?.trim() ||
-    address[0].length > 200;
+import { boundedJson } from "../engines/geocoding/bounded-json";
+import { resolveCandidates } from "../engines/geocoding/resolver";
+import { GeocodeError } from "../engines/geocoding/types";
+
+export function geocodeErrorResponse(error: GeocodeError) {
   return Response.json(
-    invalid
-      ? { status: "invalid-input", reason: "Expected one bounded address" }
-      : { status: "unavailable", reason: "address-geocoding-not-approved" },
-    { status: invalid ? 400 : 501, headers: { "Cache-Control": "no-store" } },
+    {
+      status: "unavailable",
+      reason: error.reason,
+      ...(error.candidates === undefined ? {} : { candidates: error.candidates }),
+    },
+    { status: error.status, headers: { "Cache-Control": "no-store" } },
   );
+}
+
+export async function geocodeResponse(request: Request) {
+  try {
+    if (
+      request.url.length > 2048 ||
+      new URL(request.url).search !== "" ||
+      !/^application\/json(?:\s*;|$)/i.test(request.headers.get("content-type") ?? "")
+    )
+      throw new GeocodeError(400, "expected-json-address");
+    const body = await boundedJson(request.body, 2048, 400);
+    if (
+      !body ||
+      typeof body !== "object" ||
+      Array.isArray(body) ||
+      Object.keys(body).length !== 1 ||
+      !Object.hasOwn(body, "address")
+    )
+      throw new GeocodeError(400, "expected-json-address");
+    const candidates = await resolveCandidates(
+      (body as { address: unknown }).address,
+      request.headers,
+    );
+    return Response.json(
+      {
+        status: "candidates",
+        candidates,
+        providerAttribution: {
+          name: "Geoapify",
+          url: "https://www.geoapify.com/",
+        },
+      },
+      { headers: { "Cache-Control": "no-store" } },
+    );
+  } catch (error) {
+    return geocodeErrorResponse(
+      error instanceof GeocodeError
+        ? error
+        : new GeocodeError(503, "geocoding-unavailable"),
+    );
+  }
 }

@@ -70,11 +70,11 @@ test("automatic next prayer, Hijri periods, method 4 and address gate", async ({
     rows.some((row: { options: { ramadan: boolean } }) => !row.options.ramadan),
   ).toBe(true);
   const blocked = await request.get(
-    "/v1/timingsByAddress/01-12-2026?address=Example",
+    "/v1/timingsByAddress/01-12-2026?address=Example&method=1",
   );
-  expect(blocked.status()).toBe(501);
+  expect(blocked.status()).toBe(428);
   expect(await blocked.json()).toMatchObject({
-    reason: "address-geocoding-not-approved",
+    reason: "developer-geocoding-credentials-required",
   });
 });
 
@@ -95,10 +95,25 @@ test("annual Hijri city period and all address gates are explicit", async ({
     "/v1/calendarByAddress/2026",
     "/v1/hijriCalendarByAddress/1445/9",
   ]) {
-    const blocked = await request.get(path + "?address=Example");
-    expect(blocked.status()).toBe(501);
+    const blocked = await request.get(path + "?address=Example&method=1");
+    expect(blocked.status()).toBe(428);
     expect(await blocked.json()).toMatchObject({
-      reason: "address-geocoding-not-approved",
+      reason: "developer-geocoding-credentials-required",
     });
   }
+});
+
+test("geocoding endpoint requires developer credentials and rejects unsafe input", async ({
+  request,
+}) => {
+  const missing = await request.post("/v1/geocode", { data: { address: "Example" } });
+  expect(missing.status()).toBe(428);
+  expect(missing.headers()["cache-control"]).toBe("no-store");
+  const invalid = await request.post("/v1/geocode", { data: { address: "Example", key: "test" } });
+  expect(invalid.status()).toBe(400);
+  const unsupported = await request.post("/v1/geocode", {
+    data: { address: "Example" },
+    headers: { "X-Geocoding-Provider": "unapproved" },
+  });
+  expect(unsupported.status()).toBe(400);
 });

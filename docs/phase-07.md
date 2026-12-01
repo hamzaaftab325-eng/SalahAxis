@@ -101,3 +101,47 @@ secret configuration, privacy review and bounded calls. No provider is
 enabled by this audit. Full street address lookup remains blocked, rather
 than treating 501 as successful coverage. Exact compatibility remains a
 later part; no calculation requests to AlAdhan are used.
+
+## Owner-approved hybrid address resolution candidate
+
+Approval on 2026-12-01: no shared SalahAxis provider key, no mandatory external
+geocoding for coordinate/city operations, optional developer-owned credentials,
+progressive licensed offline datasets, future self-hosting only with separate
+approval. Candidate implements the first Geoapify adapter and an offline
+lookup interface. No real offline street-address dataset is installed, and
+HERE/Google adapters are not yet implemented.
+
+POST /v1/geocode accepts a bounded JSON object with address only and returns
+candidate coordinates and provenance. GET address-based daily, next-prayer,
+Gregorian and Hijri operations accept address and ordinary prayer parameters.
+Supply X-Geocoding-Provider: geoapify and X-Geocoding-Key in headers from the
+integrator's backend, never in a browser bundle or URL. The provider itself
+requires apiKey in its outbound query; do not log the outbound URL, errors,
+headers or raw body. No caching, shared key, redirects or retries. Addresses
+in GET URLs may be recorded by hosting/access logs; prefer POST geocode then
+reuse coordinates. Use HTTPS. Provider quotas belong to the key owner.
+
+Return 428 for missing credentials, 403 for rejected credentials, 429 for
+quota exhaustion, 404 for no matches, 409 with candidates for ambiguous or
+imprecise addresses, 502 for invalid/upstream failures, and 504 for timeout.
+Bounded response reads, fixed HTTPS host and five-second timeout. Automatic
+selection requires one full match with confidence >= 0.9 and precision
+building/street/amenity; this conservative threshold is a candidate engineering
+policy, not validated worldwide. Preserve source attribution and precision.
+Street centroids are not exact building coordinates. Developers can select a
+candidate and use coordinate APIs. All calculations and timezone resolution
+remain native; no shared fallback or provider requests for coordinate/city.
+
+Research: https://apidocs.geoapify.com/docs/geocoding/ documents JSON results,
+rank confidence and match type. https://www.geoapify.com/geocoding-api/
+requires data-source attribution and a Geoapify follow link for applicable
+plans; integrators must retain them. https://openaddresses.io/attribution/
+lists source-specific reuse requirements; research only, no source acquisition
+or redistribution here. Offline release requires a pinned source/rights
+manifest, size and coverage audit, explicit precision, reproducible indexing,
+independent reference samples and build trace validation.
+
+Fixtures are synthetic and tests do not contact the provider. Actual provider
+schema, coverage, attribution compliance, privacy and key restrictions require
+a live test with authorized credentials. No new paid infrastructure or
+production push. Earlier 501 gate is superseded by optional address resolution.

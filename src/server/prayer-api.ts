@@ -1,4 +1,7 @@
 import { calendarNotice } from "../domain/calendar";
+import { resolveCandidates, selectAddress } from "../engines/geocoding/resolver";
+import { GeocodeError, type Candidate, type Fetcher } from "../engines/geocoding/types";
+import { geocodeErrorResponse } from "./address-api";
 import {
   calculateCivilPrayerDay,
   CivilTimeZone,
@@ -50,7 +53,8 @@ type Operation =
 async function prayerResponse(
   request: Request,
   operation: Operation,
-  mode: "coordinates" | "city",
+  mode: "coordinates" | "city" | "address",
+  fetcher?: Fetcher,
 ) {
   try {
     if (request.url.length > 2048)
@@ -94,6 +98,7 @@ async function prayerResponse(
     const { rules, boundaries, cities } = await loadApiGeography();
     let input: LocationInput;
     let cityMetadata;
+    let addressMetadata: Candidate | undefined;
     if (query.mode === "city") {
       const matches = (await cities.search(query.city, query.country)).filter(
         (city) => query.cityId === undefined || city.id === query.cityId,
@@ -127,6 +132,9 @@ async function prayerResponse(
         sha256: cities.sha256,
         timeZone: city.timeZone,
       };
+    } else if (query.mode === "address") {
+      addressMetadata = selectAddress(await resolveCandidates(query.address, request.headers, fetcher));
+      input = { coordinates: addressMetadata.coordinates };
     } else {
       input = query.input;
     }
@@ -163,6 +171,7 @@ async function prayerResponse(
     const metadata = {
       location,
       ...(cityMetadata ? { city: cityMetadata } : {}),
+      ...(addressMetadata ? { address: addressMetadata, providerAttribution: { name: "Geoapify", url: "https://www.geoapify.com/" } } : {}),
       prayerEngine: PRAYER_VERSION,
       astronomyEngine: ASTRONOMY_VERSION,
       geographyEngine: GEOGRAPHY_VERSION,
@@ -257,6 +266,7 @@ async function prayerResponse(
       200,
     );
   } catch (error) {
+    if (error instanceof GeocodeError) return geocodeErrorResponse(error);
     if (error instanceof CalendarUnavailable) return unavailable(error.message);
     if (error instanceof ApiInputError)
       return json({ status: "invalid-input", reason: error.message }, 400);
@@ -267,28 +277,32 @@ async function prayerResponse(
 export function dailyPrayerResponse(
   request: Request,
   date: string,
-  mode: "coordinates" | "city",
+  mode: "coordinates" | "city" | "address",
+  fetcher?: Fetcher,
 ) {
-  return prayerResponse(request, { kind: "daily", date }, mode);
+  return prayerResponse(request, { kind: "daily", date }, mode, fetcher);
 }
 
 export function calendarPrayerResponse(
   request: Request,
   period: string[],
-  mode: "coordinates" | "city",
+  mode: "coordinates" | "city" | "address",
   hijri = false,
+  fetcher?: Fetcher,
 ) {
-  return prayerResponse(request, { kind: "calendar", period, hijri }, mode);
+  return prayerResponse(request, { kind: "calendar", period, hijri }, mode, fetcher);
 }
 
 export function nextPrayerResponse(
   request: Request,
   date?: string,
-  mode: "coordinates" | "city" = "coordinates",
+  mode: "coordinates" | "city" | "address" = "coordinates",
+  fetcher?: Fetcher,
 ) {
   return prayerResponse(
     request,
     { kind: "next", ...(date === undefined ? {} : { date }) },
     mode,
+    fetcher,
   );
 }

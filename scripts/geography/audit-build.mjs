@@ -48,9 +48,14 @@ const prayerRoutes = [
   "calendarByCity/[...period]",
   "hijriCalendar/[...period]",
   "hijriCalendarByCity/[...period]",
+  "timingsByAddress/[date]",
+  "calendarByAddress/[...period]",
+  "hijriCalendarByAddress/[...period]",
+  "nextPrayerByAddress",
+  "nextPrayerByAddress/[date]",
 ];
 const prayerTraces = [];
-// Phase 06 production has no v1 routes. Phase 07 candidates must have all ten.
+// Phase 06 production has no v1 routes. Phase 07 candidates must have every listed calculation route.
 if (
   allTraces.some((file) =>
     relative(root, file).startsWith(".next/server/app/v1/"),

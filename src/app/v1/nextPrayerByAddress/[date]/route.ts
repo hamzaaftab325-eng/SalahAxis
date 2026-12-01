@@ -1,8 +1,12 @@
-import { addressUnavailable } from "../../../../server/address-api";
+import { nextPrayerResponse } from "../../../../server/prayer-api";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-export function GET(request: Request) {
-  return addressUnavailable(request);
+export async function GET(
+  request: Request,
+  context: { params: Promise<{ date: string }> },
+) {
+  const { date } = await context.params;
+  return nextPrayerResponse(request, date, "address");
 }

@@ -6,6 +6,7 @@ import {
   type TuneField,
 } from "../engines/prayer";
 import type { CustomMethod, Twilight } from "../engines/prayer/methods";
+import { normalizeAddress } from "../engines/geocoding/types";
 
 export class ApiInputError extends Error {}
 
@@ -40,7 +41,7 @@ function integer(value: string | null, name: string, min: number, max: number) {
 
 export function parseDailyRequest(
   url: string,
-  mode: "coordinates" | "city",
+  mode: "coordinates" | "city" | "address",
   deriveRamadan = false,
 ) {
   if (url.length > 2048) throw new ApiInputError("Request URL too long");
@@ -62,7 +63,9 @@ export function parseDailyRequest(
     "maghribMinutes",
     ...(mode === "coordinates"
       ? ["latitude", "longitude", "timezonestring"]
-      : ["city", "country", "cityId"]),
+      : mode === "city"
+        ? ["city", "country", "cityId"]
+        : ["address"]),
   ]);
   for (const key of p.keys()) {
     if (!allowed.has(key) || p.getAll(key).length !== 1)
@@ -170,6 +173,8 @@ export function parseDailyRequest(
       input: { coordinates, ...(timeZone !== null ? { timeZone } : {}) },
     };
   }
+  if (mode === "address")
+    return { mode: "address" as const, options, address: normalizeAddress(p.get("address")) };
   const city = p.get("city");
   const country = p.get("country");
   if (

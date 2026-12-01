@@ -16,6 +16,8 @@
 
 ## Quality and release
 
+- Owner-approved Phase 07 hybrid address scope (2026-12-01): no shared external key or mandatory geocoding dependency for coordinate/city requests. Optional developer-owned provider credentials are server-side only; no secrets in URLs sent to SalahAxis, logs, responses or caches. Geoapify outbound credential transport follows its documented API. Offline street datasets require source-specific rights, pinned evidence and measured limits; no extra infrastructure without separate approval. Live provider validation and exact scope acceptance remain required before release.
+
 - Owner-approved Phase 06 Option 2 (2026-12-01): release independent Qibla and names-engine engineering, with fixed runtime probes and pinned historical content research evidence. Names and Adhan candidates are not shipped, served or treated as approved until qualified religious, source-specific translation provenance and recording rights review pass. Exact reference API compatibility is deferred to Phase 07. No public calculation/content endpoints or physical compass certification. Production only from validated main to the existing Vercel project.
 
 - Owner-approved Phase 05 Option 2 (2026-12-01): Mathematical Hijri and the checksum-pinned ICU-derived Umm al-Qura table constitute the internal calendar engineering release scope. HJCoSA and Diyanet are explicitly deferred until licensed verified sources are available. Authority review, public prayer/calendar services and full four-method parity remain gated. Phase 05 status reflects fixed internal engineering probes only; no claim of confirmed moon sighting or full parity.
