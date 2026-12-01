@@ -19,8 +19,12 @@ test("status dashboard renders the actual API response and raw JSON link", async
   await expect(
     page.getByText(health.geographyEngine, { exact: true }),
   ).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Calendar data & methods" })).toBeVisible();
-  await expect(page.getByText(health.calendarEngine, { exact: true })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Calendar data & methods" }),
+  ).toBeVisible();
+  await expect(
+    page.getByText(health.calendarEngine, { exact: true }),
+  ).toBeVisible();
   await expect(page.getByText("HJCoSA", { exact: true })).toBeVisible();
   await expect(page.getByText("Diyanet", { exact: true })).toBeVisible();
   await expect(page.getByRole("link", { name: /Raw JSON/ })).toHaveAttribute(

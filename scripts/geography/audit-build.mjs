@@ -13,7 +13,10 @@ async function walk(dir) {
   return result;
 }
 const root = resolve(".");
-const data = [...(await walk("generated/geography")), ...(await walk("generated/calendar"))];
+const data = [
+  ...(await walk("generated/geography")),
+  ...(await walk("generated/calendar")),
+];
 const healthTrace = resolve(".next/server/app/api/health/route.js.nft.json");
 const trace = JSON.parse(await readFile(healthTrace, "utf8"));
 const traced = new Set(

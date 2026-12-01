@@ -13,7 +13,12 @@ type Health = {
   calendarEngine: string;
   calendar: {
     data: string;
-    methods: { MATHEMATICAL: string; UAQ: string; HJCoSA: string; DIYANET: string };
+    methods: {
+      MATHEMATICAL: string;
+      UAQ: string;
+      HJCoSA: string;
+      DIYANET: string;
+    };
     uaqSource: string;
     uaqSha256: string;
     uaqFirstDate: string;
@@ -72,8 +77,18 @@ function parseHealth(value: unknown): Health {
       "ruleSha256",
       "cuba2026fProbe",
     ].every((key) => typeof geo[key] === "string") ||
-    !["data","uaqSource","uaqSha256","uaqFirstDate","uaqLastDate","ramadanProbe","authorityReview"].every(key=>typeof calendar[key]==="string") ||
-    !["MATHEMATICAL","UAQ","HJCoSA","DIYANET"].every(key=>typeof methods[key]==="string")
+    ![
+      "data",
+      "uaqSource",
+      "uaqSha256",
+      "uaqFirstDate",
+      "uaqLastDate",
+      "ramadanProbe",
+      "authorityReview",
+    ].every((key) => typeof calendar[key] === "string") ||
+    !["MATHEMATICAL", "UAQ", "HJCoSA", "DIYANET"].every(
+      (key) => typeof methods[key] === "string",
+    )
   )
     throw new Error("Invalid health response");
   return value as Health;
@@ -187,8 +202,8 @@ export function HealthDashboard() {
           <p className="status-kicker">Developer portal / Service health</p>
           <h1 id="status-title">API status</h1>
           <p>
-            Live engineering checks, engine versions and geographic and calendar data
-            provenance.
+            Live engineering checks, engine versions and geographic and calendar
+            data provenance.
           </p>
         </div>
         <div className="status-actions">
@@ -298,7 +313,11 @@ export function HealthDashboard() {
                 version={health.geographyEngine}
                 description="City, boundary and civil-time integration."
               />
-              <Engine name="Calendar" version={health.calendarEngine} description="Hijri conversion and Ramadan integration." />
+              <Engine
+                name="Calendar"
+                version={health.calendarEngine}
+                description="Hijri conversion and Ramadan integration."
+              />
             </div>
           </section>
           <section className="status-section" aria-labelledby="data-heading">
@@ -325,7 +344,10 @@ export function HealthDashboard() {
               </dl>
             </div>
           </section>
-          <section className="status-section" aria-labelledby="calendar-heading">
+          <section
+            className="status-section"
+            aria-labelledby="calendar-heading"
+          >
             <div className="status-section-heading">
               <h2 id="calendar-heading">Calendar data &amp; methods</h2>
               <a href="/data-notices">Calendar source notices ↗</a>
@@ -333,17 +355,37 @@ export function HealthDashboard() {
             <div className="status-data">
               <dl>
                 <Field name="Calendar dataset probe" value={calendar.data} />
-                <Field name="Mathematical Hijri" value={calendar.methods.MATHEMATICAL} />
+                <Field
+                  name="Mathematical Hijri"
+                  value={calendar.methods.MATHEMATICAL}
+                />
                 <Field name="Umm al-Qura" value={calendar.methods.UAQ} />
                 <Field name="HJCoSA" value={calendar.methods.HJCoSA} />
                 <Field name="Diyanet" value={calendar.methods.DIYANET} />
                 <Field name="Umm al-Qura source" value={calendar.uaqSource} />
-                <Field name="Conversion coverage starts" value={calendar.uaqFirstDate} />
-                <Field name="Conversion coverage ends" value={calendar.uaqLastDate} />
-                <Field name="Ramadan integration probe" value={calendar.ramadanProbe} />
-                <Field name="Religious authority review" value={calendar.authorityReview} />
+                <Field
+                  name="Conversion coverage starts"
+                  value={calendar.uaqFirstDate}
+                />
+                <Field
+                  name="Conversion coverage ends"
+                  value={calendar.uaqLastDate}
+                />
+                <Field
+                  name="Ramadan integration probe"
+                  value={calendar.ramadanProbe}
+                />
+                <Field
+                  name="Religious authority review"
+                  value={calendar.authorityReview}
+                />
               </dl>
-              <p className="status-note">The approved engineering scope includes Mathematical Hijri and ICU-derived Umm al-Qura. HJCoSA and Diyanet are deferred pending licensed sources. Calculated dates are not confirmed moon sightings; public calculations remain gated.</p>
+              <p className="status-note">
+                The approved engineering scope includes Mathematical Hijri and
+                ICU-derived Umm al-Qura. HJCoSA and Diyanet are deferred pending
+                licensed sources. Calculated dates are not confirmed moon
+                sightings; public calculations remain gated.
+              </p>
               <dl className="status-hash">
                 <Field name="Umm al-Qura SHA-256" value={calendar.uaqSha256} />
               </dl>

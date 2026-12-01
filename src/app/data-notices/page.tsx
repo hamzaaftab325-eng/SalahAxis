@@ -37,16 +37,21 @@ export default function DataNotices() {
         <h2>Civil time</h2>
         <p>
           <a href="https://www.iana.org/time-zones">IANA timezone data</a> is
-          provided by the pinned 2026f rules and the runtime. Geographic data is provided without warranty.
+          provided by the pinned 2026f rules and the runtime. Geographic data is
+          provided without warranty.
         </p>
         <h2>Calendar data</h2>
         <p>
           The Umm al-Qura candidate is derived from{" "}
-          <a href="https://github.com/unicode-org/icu/tree/release-78.3">Unicode ICU 78.3</a>
-          {" "}under the{" "}
-          <a href="https://github.com/unicode-org/icu/blob/release-78.3/LICENSE">Unicode-3.0 license and applicable notices</a>.
-          Copyright © 2016–2025 Unicode, Inc.; historical IBM/ICU notices apply.
-          The internal static snapshot covers 1300–1600 AH. This does not
+          <a href="https://github.com/unicode-org/icu/tree/release-78.3">
+            Unicode ICU 78.3
+          </a>{" "}
+          under the{" "}
+          <a href="https://github.com/unicode-org/icu/blob/release-78.3/LICENSE">
+            Unicode-3.0 license and applicable notices
+          </a>
+          . Copyright © 2016–2025 Unicode, Inc.; historical IBM/ICU notices
+          apply. The internal static snapshot covers 1300–1600 AH. This does not
           constitute Saudi authority certification. HJCoSA and Diyanet are
           deferred; no data for those methods is distributed.
         </p>
