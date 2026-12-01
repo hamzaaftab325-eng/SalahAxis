@@ -40,10 +40,13 @@ describe("Phase 04 civil time", () => {
       expect(result.durationMs).toBe(hours * hour);
   });
   it("rejects skipped days and distinguishes ambiguous local times", () => {
-    expect(new CivilTimeZone("Pacific/Apia").civilDay(parseCivilDate("2011-12-30")))
-      .toEqual({ status: "unavailable", reason: "skipped-civil-date" });
+    expect(
+      new CivilTimeZone("Pacific/Apia").civilDay(parseCivilDate("2011-12-30")),
+    ).toEqual({ status: "unavailable", reason: "skipped-civil-date" });
     const ny = new CivilTimeZone("America/New_York");
-    expect(ny.resolveWallTime(wall("2024-03-10", 2, 30)).status).toBe("unavailable");
+    expect(ny.resolveWallTime(wall("2024-03-10", 2, 30)).status).toBe(
+      "unavailable",
+    );
     const repeated = ny.resolveWallTime(wall("2024-11-03", 1, 30));
     expect(repeated.status).toBe("ambiguous");
     if (repeated.status === "ambiguous")
@@ -53,7 +56,9 @@ describe("Phase 04 civil time", () => {
       ]);
   });
   it("preserves second-level historical offsets", () => {
-    const result = new CivilTimeZone("Europe/Paris").localize(Date.UTC(1900, 0, 1));
+    const result = new CivilTimeZone("Europe/Paris").localize(
+      Date.UTC(1900, 0, 1),
+    );
     expect(result.offsetSeconds).toBe(561);
     expect(result.wall.second).toBe(21);
   });
@@ -62,36 +67,62 @@ describe("Phase 04 civil time", () => {
       status: "unavailable",
       reason: "timezone-dataset-unavailable",
     });
-    expect(resolveLocation({ coordinates: point, timeZone: "Asia/Karachi" })).toMatchObject({
+    expect(
+      resolveLocation({ coordinates: point, timeZone: "Asia/Karachi" }),
+    ).toMatchObject({
       status: "resolved",
       provenance: { kind: "caller-supplied" },
     });
-    expect(() => resolveLocation({ coordinates: { latitude: 91, longitude: 0 } })).toThrow(RangeError);
+    expect(() =>
+      resolveLocation({ coordinates: { latitude: 91, longitude: 0 } }),
+    ).toThrow(RangeError);
   });
   it("preserves all eleven original event instants and their unavailability", () => {
     const date = parseCivilDate("2026-12-01");
     const options = { method: 1, school: 1, rounding: "none" } as const;
     const native = calculatePrayerDay(date, point, options);
-    const result = calculateCivilPrayerDay(date, { coordinates: point, timeZone: "Asia/Karachi" }, options);
+    const result = calculateCivilPrayerDay(
+      date,
+      { coordinates: point, timeZone: "Asia/Karachi" },
+      options,
+    );
     expect(result.status).toBe("calculated");
     if (result.status !== "calculated") throw new Error("Missing schedule");
     expect(result.native).toEqual(native);
     for (const field of FIELDS) {
       const event = result.timings[field];
       expect(event).toMatchObject(native.timings[field]);
-      if (event.status === "calculated") expect(event.local.offsetSeconds).toBe(18000);
+      if (event.status === "calculated")
+        expect(event.local.offsetSeconds).toBe(18000);
     }
   });
   it("selects the correct solar date across the International Date Line", () => {
     const date = parseCivilDate("2026-12-01");
-    const result = calculateCivilPrayerDay(date, { coordinates: { latitude: 1.87, longitude: -157.4 }, timeZone: "Pacific/Kiritimati" }, { method: 3 });
+    const result = calculateCivilPrayerDay(
+      date,
+      {
+        coordinates: { latitude: 1.87, longitude: -157.4 },
+        timeZone: "Pacific/Kiritimati",
+      },
+      { method: 3 },
+    );
     expect(result.status).toBe("calculated");
     if (result.status !== "calculated") throw new Error("Missing schedule");
     expect(result.solarDate).toEqual(parseCivilDate("2026-11-30"));
     expect(result.raw.Dhuhr).toMatchObject({ local: { wall: date } });
   });
   it("returns unavailable for a repeated date with two transits", () => {
-    const result = calculateCivilPrayerDay(parseCivilDate("1969-09-30"), { coordinates: { latitude: 8.72, longitude: 167.73 }, timeZone: "Pacific/Kwajalein" }, { method: 3 });
-    expect(result).toMatchObject({ status: "unavailable", reason: "multiple-local-solar-transits" });
+    const result = calculateCivilPrayerDay(
+      parseCivilDate("1969-09-30"),
+      {
+        coordinates: { latitude: 8.72, longitude: 167.73 },
+        timeZone: "Pacific/Kwajalein",
+      },
+      { method: 3 },
+    );
+    expect(result).toMatchObject({
+      status: "unavailable",
+      reason: "multiple-local-solar-transits",
+    });
   });
 });

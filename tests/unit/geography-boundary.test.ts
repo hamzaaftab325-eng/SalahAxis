@@ -1,6 +1,9 @@
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import { buildBoundaryIndex, resolveLocation } from "../../src/engines/geography";
+import {
+  buildBoundaryIndex,
+  resolveLocation,
+} from "../../src/engines/geography";
 
 const square = (west: number, east: number) => [
   [west, 0],
@@ -35,14 +38,18 @@ const manifest = {
 describe("Phase 04 offline boundary lookup", () => {
   it("resolves interior points and exposes shared-boundary ambiguity", async () => {
     const index = await buildBoundaryIndex(manifest, bytes);
-    expect(index.lookup({ longitude: 5, latitude: 5 })).toEqual(["Asia/Karachi"]);
+    expect(index.lookup({ longitude: 5, latitude: 5 })).toEqual([
+      "Asia/Karachi",
+    ]);
     expect(index.lookup({ longitude: 10, latitude: 5 })).toHaveLength(2);
-    expect(resolveLocation({ coordinates: { longitude: 10, latitude: 5 } }, index))
-      .toMatchObject({ status: "unavailable", reason: "timezone-ambiguous" });
+    expect(
+      resolveLocation({ coordinates: { longitude: 10, latitude: 5 } }, index),
+    ).toMatchObject({ status: "unavailable", reason: "timezone-ambiguous" });
     expect(index.lookup({ longitude: 30, latitude: 5 })).toEqual([]);
   });
   it("rejects unverified data", async () => {
-    await expect(buildBoundaryIndex({ ...manifest, sha256: "0".repeat(64) }, bytes))
-      .rejects.toThrow("checksum mismatch");
+    await expect(
+      buildBoundaryIndex({ ...manifest, sha256: "0".repeat(64) }, bytes),
+    ).rejects.toThrow("checksum mismatch");
   });
 });

@@ -265,7 +265,9 @@ export function selectSolarDate(
     if (!Number.isSafeInteger(transit))
       throw new RangeError("Invalid solar transit");
     if (
-      civilDay.intervals.some(({ start, end }) => transit >= start && transit < end)
+      civilDay.intervals.some(
+        ({ start, end }) => transit >= start && transit < end,
+      )
     )
       matches.push({ solarDate, transit });
   }

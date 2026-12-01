@@ -122,8 +122,7 @@ function ringHit(points: Ring, x: number, y: number): RingHit {
       )
         return "boundary";
     }
-    if ((ay > y) !== (by > y) && x < ax + ((y - ay) * dx) / dy)
-      inside = !inside;
+    if (ay > y !== by > y && x < ax + ((y - ay) * dx) / dy) inside = !inside;
   }
   return inside ? "inside" : "outside";
 }
@@ -196,11 +195,16 @@ export async function buildBoundaryIndex(
         : geometry.type === "MultiPolygon"
           ? array(geometry.coordinates)
           : null;
-    if (!polygons?.length) throw new RangeError("Unsupported timezone geometry");
+    if (!polygons?.length)
+      throw new RangeError("Unsupported timezone geometry");
     for (const rawPolygon of polygons) {
       const p = polygon(zone, rawPolygon);
       for (let x = cellX(p.west - EPSILON); x <= cellX(p.east + EPSILON); x++)
-        for (let y = cellY(p.south - EPSILON); y <= cellY(p.north + EPSILON); y++) {
+        for (
+          let y = cellY(p.south - EPSILON);
+          y <= cellY(p.north + EPSILON);
+          y++
+        ) {
           const index = key(x, y);
           const bucket = grid.get(index);
           if (bucket) bucket.push(p);
@@ -216,7 +220,8 @@ export async function buildBoundaryIndex(
       const { longitude, latitude } = point;
       // At either exact pole all meridians coincide. Require explicit selection.
       if (Math.abs(latitude) === 90) return [];
-      const longitudes = Math.abs(longitude) === 180 ? [-180, 180] : [longitude];
+      const longitudes =
+        Math.abs(longitude) === 180 ? [-180, 180] : [longitude];
       const result = new Set<string>();
       for (const x of longitudes)
         for (const p of grid.get(key(cellX(x), cellY(latitude))) ?? [])

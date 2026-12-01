@@ -39,7 +39,7 @@ export function cityBucket(key: string): string {
   for (let i = 0; i < key.length; i++) {
     hash = Math.imul(hash ^ key.charCodeAt(i), 16777619);
   }
-  return (hash >>> 0 & 255).toString(16).padStart(2, "0");
+  return ((hash >>> 0) & 255).toString(16).padStart(2, "0");
 }
 
 export function boundaryCell(point: Coordinates): string {
@@ -71,7 +71,9 @@ export async function sha256(bytes: Uint8Array): Promise<string> {
   const copy = new Uint8Array(bytes.length);
   copy.set(bytes);
   const digest = await crypto.subtle.digest("SHA-256", copy);
-  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
+  return Array.from(new Uint8Array(digest), (b) =>
+    b.toString(16).padStart(2, "0"),
+  ).join("");
 }
 
 function json(bytes: Uint8Array): unknown {
@@ -94,7 +96,12 @@ function shards(value: unknown, pattern: RegExp): Map<string, Shard> {
   for (const [id, item] of Object.entries(record(value))) {
     if (!pattern.test(id)) throw new Error("Invalid shard identifier");
     const v = record(item);
-    if (typeof v.bytes !== "number" || !Number.isSafeInteger(v.bytes) || v.bytes < 1 || v.bytes > MAX_SHARD_BYTES)
+    if (
+      typeof v.bytes !== "number" ||
+      !Number.isSafeInteger(v.bytes) ||
+      v.bytes < 1 ||
+      v.bytes > MAX_SHARD_BYTES
+    )
       throw new Error("Invalid shard size");
     result.set(id, { bytes: v.bytes, sha256: hash(v.sha256) });
   }
@@ -102,9 +109,18 @@ function shards(value: unknown, pattern: RegExp): Map<string, Shard> {
   return result;
 }
 
-async function readVerified(read: ByteReader, path: string, expected: string, size?: number): Promise<Uint8Array> {
+async function readVerified(
+  read: ByteReader,
+  path: string,
+  expected: string,
+  size?: number,
+): Promise<Uint8Array> {
   const bytes = await read(path);
-  if (bytes.length > MAX_SHARD_BYTES || (size !== undefined && size !== bytes.length) || await sha256(bytes) !== expected)
+  if (
+    bytes.length > MAX_SHARD_BYTES ||
+    (size !== undefined && size !== bytes.length) ||
+    (await sha256(bytes)) !== expected
+  )
     throw new Error("Dataset integrity failure");
   return bytes;
 }
@@ -112,14 +128,23 @@ async function readVerified(read: ByteReader, path: string, expected: string, si
 /** `read` returns uncompressed local bytes; it must enforce decompression limits.
  * Both root manifests are pinned by a separately reviewed release lock. */
 export async function openBoundaryDataset(read: ByteReader, rootHash: string) {
-  const manifest = record(json(await readVerified(read, "boundaries/manifest.json", hash(rootHash))));
+  const manifest = record(
+    json(await readVerified(read, "boundaries/manifest.json", hash(rootHash))),
+  );
   if (manifest.format !== DATA_FORMAT || manifest.kind !== "boundaries")
     throw new Error("Invalid boundary dataset format");
   const provenance = source(manifest.source, "ODbL-1.0");
   const parts = shards(manifest.shards, /^[0-9]{6}$/);
   const cells = new Map<string, string[]>();
   for (const [cell, ids] of Object.entries(record(manifest.cells))) {
-    if (!/^(0|[1-9][0-9]{0,3})$/.test(cell) || Number(cell) >= 2592 || !Array.isArray(ids) || !ids.length || ids.some((id) => typeof id !== "string" || !parts.has(id)) || new Set(ids).size !== ids.length)
+    if (
+      !/^(0|[1-9][0-9]{0,3})$/.test(cell) ||
+      Number(cell) >= 2592 ||
+      !Array.isArray(ids) ||
+      !ids.length ||
+      ids.some((id) => typeof id !== "string" || !parts.has(id)) ||
+      new Set(ids).size !== ids.length
+    )
       throw new Error("Invalid boundary cell index");
     cells.set(cell, ids as string[]);
   }
@@ -132,14 +157,25 @@ export async function openBoundaryDataset(read: ByteReader, rootHash: string) {
       if (!isCoordinates(point)) throw new RangeError("Invalid coordinates");
       const candidates = new Set<string>();
       if (Math.abs(point.latitude) !== 90) {
-        const keys = Math.abs(point.longitude) === 180
-          ? [-180, 180].map((longitude) => boundaryCell({ ...point, longitude }))
-          : [boundaryCell(point)];
+        const keys =
+          Math.abs(point.longitude) === 180
+            ? [-180, 180].map((longitude) =>
+                boundaryCell({ ...point, longitude }),
+              )
+            : [boundaryCell(point)];
         const ids = new Set(keys.flatMap((key) => cells.get(key) ?? []));
         for (const id of ids) {
           const part = parts.get(id)!;
-          const bytes = await readVerified(read, `boundaries/${id}.json.gz`, part.sha256, part.bytes);
-          const index = await buildBoundaryIndex({ ...provenance, sha256: part.sha256 }, bytes);
+          const bytes = await readVerified(
+            read,
+            `boundaries/${id}.json.gz`,
+            part.sha256,
+            part.bytes,
+          );
+          const index = await buildBoundaryIndex(
+            { ...provenance, sha256: part.sha256 },
+            bytes,
+          );
           for (const zone of index.lookup(point)) candidates.add(zone);
         }
       }
@@ -156,7 +192,12 @@ export async function openBoundaryDataset(read: ByteReader, rootHash: string) {
       });
     },
     async resolve(input: LocationInput) {
-      return resolveLocation(input, input.timeZone === undefined ? await this.indexFor(input.coordinates) : undefined);
+      return resolveLocation(
+        input,
+        input.timeZone === undefined
+          ? await this.indexFor(input.coordinates)
+          : undefined,
+      );
     },
   });
 }
@@ -164,44 +205,87 @@ export async function openBoundaryDataset(read: ByteReader, rootHash: string) {
 function parseCity(value: unknown): NamedCity {
   const v = record(value);
   const coordinates = { latitude: v.latitude, longitude: v.longitude };
-  if (typeof v.id !== "number" || !Number.isSafeInteger(v.id) || v.id < 1 || typeof v.population !== "number" || !Number.isSafeInteger(v.population) || v.population < 0 || !isCoordinates(coordinates) || typeof v.admin1 !== "string" || typeof v.ascii !== "string" || !Array.isArray(v.keys) || !v.keys.length || v.keys.some((key) => typeof key !== "string" || !key || cityKey(key) !== key))
+  if (
+    typeof v.id !== "number" ||
+    !Number.isSafeInteger(v.id) ||
+    v.id < 1 ||
+    typeof v.population !== "number" ||
+    !Number.isSafeInteger(v.population) ||
+    v.population < 0 ||
+    !isCoordinates(coordinates) ||
+    typeof v.admin1 !== "string" ||
+    typeof v.ascii !== "string" ||
+    !Array.isArray(v.keys) ||
+    !v.keys.length ||
+    v.keys.some(
+      (key) => typeof key !== "string" || !key || cityKey(key) !== key,
+    )
+  )
     throw new Error("Invalid city record");
   const country = string(v.country);
   if (!/^[A-Z]{2}$/.test(country)) throw new Error("Invalid country code");
   return {
-    id: v.id, name: string(v.name), ascii: v.ascii, country,
-    admin1: v.admin1, latitude: coordinates.latitude, longitude: coordinates.longitude,
-    population: v.population, timeZone: new CivilTimeZone(string(v.timeZone)).timeZone,
+    id: v.id,
+    name: string(v.name),
+    ascii: v.ascii,
+    country,
+    admin1: v.admin1,
+    latitude: coordinates.latitude,
+    longitude: coordinates.longitude,
+    population: v.population,
+    timeZone: new CivilTimeZone(string(v.timeZone)).timeZone,
     keys: v.keys as string[],
   };
 }
 
 export async function openCityDataset(read: ByteReader, rootHash: string) {
-  const manifest = record(json(await readVerified(read, "cities/manifest.json", hash(rootHash))));
-  if (manifest.format !== DATA_FORMAT || manifest.kind !== "cities") throw new Error("Invalid city dataset format");
+  const manifest = record(
+    json(await readVerified(read, "cities/manifest.json", hash(rootHash))),
+  );
+  if (manifest.format !== DATA_FORMAT || manifest.kind !== "cities")
+    throw new Error("Invalid city dataset format");
   const provenance = source(manifest.source, "CC-BY-4.0");
   const parts = shards(manifest.shards, /^[a-f0-9]{2}$/);
   return Object.freeze({
     ...provenance,
     sha256: rootHash,
     async search(name: string, country?: string) {
-      if (typeof name !== "string" || name.length > 200 || !cityKey(name) || (country !== undefined && !/^[A-Z]{2}$/.test(country))) throw new RangeError("Invalid city query");
+      if (
+        typeof name !== "string" ||
+        name.length > 200 ||
+        !cityKey(name) ||
+        (country !== undefined && !/^[A-Z]{2}$/.test(country))
+      )
+        throw new RangeError("Invalid city query");
       const key = cityKey(name);
       const id = cityBucket(key);
       const part = parts.get(id);
       if (!part) return [] as City[];
-      const data = json(await readVerified(read, `cities/${id}.json.gz`, part.sha256, part.bytes));
+      const data = json(
+        await readVerified(
+          read,
+          `cities/${id}.json.gz`,
+          part.sha256,
+          part.bytes,
+        ),
+      );
       if (!Array.isArray(data)) throw new Error("Invalid city shard");
       const results = new Map<number, City>();
       for (const raw of data) {
         const { keys, ...city } = parseCity(raw);
-        if (keys.some((k) => cityBucket(k) !== id)) throw new Error("City stored in wrong shard");
-        if (keys.includes(key) && (country === undefined || city.country === country)) {
+        if (keys.some((k) => cityBucket(k) !== id))
+          throw new Error("City stored in wrong shard");
+        if (
+          keys.includes(key) &&
+          (country === undefined || city.country === country)
+        ) {
           if (results.has(city.id)) throw new Error("Duplicate city ID");
           results.set(city.id, city);
         }
       }
-      return [...results.values()].sort((a, b) => b.population - a.population || a.id - b.id);
+      return [...results.values()].sort(
+        (a, b) => b.population - a.population || a.id - b.id,
+      );
     },
   });
 }
