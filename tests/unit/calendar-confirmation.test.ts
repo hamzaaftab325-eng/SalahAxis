@@ -20,7 +20,9 @@ describe("local confirmation evidence shape", () => {
       "2026-01-01T00:00:60Z",
       "2026-01-01T00:00:00+05:00",
     ])
-      expect(localConfirmationEvidence({ ...fixture, announcedAt })).toBe(false);
+      expect(localConfirmationEvidence({ ...fixture, announcedAt })).toBe(
+        false,
+      );
     expect(localConfirmationEvidence(fixture)).toBe(true);
     expect(
       localConfirmationEvidence({

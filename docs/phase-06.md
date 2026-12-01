@@ -6,16 +6,16 @@ Original scope: AlAdhan Alternative Master Development Plan v1.0 (30 November
 ## Execution checklist
 
 - [ ] 6.01: Independent initial great-circle bearing; validate documented
-  Kaaba coordinate and numerical tolerance.
+      Kaaba coordinate and numerical tolerance.
 - [ ] 6.02: Coincident/antipodal/polar cases, true vs magnetic north,
-  device compass limitations and numerical reference checks.
+      device compass limitations and numerical reference checks.
 - [ ] 6.03: Capture Qibla and Asma al-Husna reference routes and schemas.
 - [ ] 6.04: Approve Arabic names, numbering, translations and content rights;
-  implement all/single-name retrieval and test RTL rendering.
+      implement all/single-name retrieval and test RTL rendering.
 - [ ] 6.05: Approve recordings and redistribution rights; metadata,
-  attribution, integrity and browser playback.
+      attribution, integrity and browser playback.
 - [ ] Exit: All distributed content licensed, numerical/content checks pass,
-  qualified review of disputed content, owner release approval.
+      qualified review of disputed content, owner release approval.
 
 ## Qibla engineering candidate (6.01–6.02)
 

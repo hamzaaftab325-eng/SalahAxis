@@ -3,12 +3,16 @@ import { calculateQibla, KAABA } from "../../src/engines/qibla";
 
 describe("Qibla initial bearing", () => {
   it("uses true north and cardinal directions on the Kaaba meridian", () => {
-    expect(calculateQibla({ latitude: 0, longitude: KAABA.longitude })).toMatchObject({
+    expect(
+      calculateQibla({ latitude: 0, longitude: KAABA.longitude }),
+    ).toMatchObject({
       status: "calculated",
       direction: 0,
       northReference: "true",
     });
-    expect(calculateQibla({ latitude: 50, longitude: KAABA.longitude })).toMatchObject({
+    expect(
+      calculateQibla({ latitude: 50, longitude: KAABA.longitude }),
+    ).toMatchObject({
       status: "calculated",
       direction: 180,
     });
@@ -19,7 +23,12 @@ describe("Qibla initial bearing", () => {
       status: "unavailable",
       reason: "coincident",
     });
-    expect(calculateQibla({ latitude: -KAABA.latitude, longitude: KAABA.longitude - 180 })).toEqual({
+    expect(
+      calculateQibla({
+        latitude: -KAABA.latitude,
+        longitude: KAABA.longitude - 180,
+      }),
+    ).toEqual({
       status: "unavailable",
       reason: "antipodal",
     });
@@ -27,7 +36,11 @@ describe("Qibla initial bearing", () => {
       status: "unavailable",
       reason: "geographic-pole",
     });
-    expect(() => calculateQibla({ latitude: NaN, longitude: 0 })).toThrow(RangeError);
-    expect(() => calculateQibla({ latitude: 0, longitude: 181 })).toThrow(RangeError);
+    expect(() => calculateQibla({ latitude: NaN, longitude: 0 })).toThrow(
+      RangeError,
+    );
+    expect(() => calculateQibla({ latitude: 0, longitude: 181 })).toThrow(
+      RangeError,
+    );
   });
 });

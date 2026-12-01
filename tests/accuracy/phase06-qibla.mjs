@@ -30,7 +30,7 @@ function reference(latitude, longitude) {
   const meridian = cross(origin, pole);
   const sine = dot(origin, cross(route, meridian));
   const cosine = dot(route, meridian);
-  return ((Math.atan2(sine, cosine) / rad) + 360) % 360;
+  return (Math.atan2(sine, cosine) / rad + 360) % 360;
 }
 function error(a, b) {
   return Math.abs(((a - b + 540) % 360) - 180);
@@ -44,7 +44,10 @@ function compare(latitude, longitude) {
   assert.ok(r.direction >= 0 && r.direction < 360);
   const expected = reference(latitude, longitude);
   const difference = error(r.direction, expected);
-  assert.ok(difference <= tolerance, JSON.stringify({ latitude, longitude, difference }));
+  assert.ok(
+    difference <= tolerance,
+    JSON.stringify({ latitude, longitude, difference }),
+  );
   maxError = Math.max(maxError, difference);
   checks++;
   return { latitude, longitude, direction: r.direction, reference: expected };
@@ -61,7 +64,10 @@ const fixtures = [
   ["Jakarta", -6.2088, 106.8456],
   ["Auckland", -36.8485, 174.7633],
   ["Tromso", 69.6492, 18.9553],
-].map(([city, latitude, longitude]) => ({ city, ...compare(latitude, longitude) }));
+].map(([city, latitude, longitude]) => ({
+  city,
+  ...compare(latitude, longitude),
+}));
 
 for (const latitude of [-89.999, -60, 0, 60, 89.999]) {
   const a = compare(latitude, -180);
@@ -96,7 +102,8 @@ const evidence = {
   maxErrorDegrees: maxError,
   fixtures,
   edgeCases: "coincident, antipodal, poles, date line, malformed inputs",
-  scope: "same spherical model only; no device sensor or religious authority certification",
+  scope:
+    "same spherical model only; no device sensor or religious authority certification",
 };
 console.log(JSON.stringify(evidence, null, 2));
 await writeFile(process.argv[3], JSON.stringify(evidence, null, 2) + "\n");
