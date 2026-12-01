@@ -23,9 +23,7 @@ function dateFields(date: CalendarDate) {
 
 function gregorianMonthLength(year: number, month: number): number {
   if (month === 2)
-    return year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0)
-      ? 29
-      : 28;
+    return year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0) ? 29 : 28;
   return [4, 6, 9, 11].includes(month) ? 30 : 31;
 }
 
@@ -47,7 +45,10 @@ export function isMathematicalHijriLeapYear(year: number): boolean {
   return LEAP_YEARS.has(((year - 1) % 30) + 1);
 }
 
-export function mathematicalHijriMonthLength(year: number, month: number): number {
+export function mathematicalHijriMonthLength(
+  year: number,
+  month: number,
+): number {
   checkHijriYear(year);
   if (!Number.isSafeInteger(month) || month < 1 || month > 12)
     throw new RangeError("Invalid Hijri month");
@@ -98,13 +99,17 @@ const unavailable = (): CalendarResult => ({
 });
 
 /** Gregorian civil dates, never local system clock or sunset instants. */
-export function gregorianToMathematicalHijri(date: CalendarDate): CalendarResult {
+export function gregorianToMathematicalHijri(
+  date: CalendarDate,
+): CalendarResult {
   const day = gregorianDay(date);
   if (day === undefined) return unavailable();
   return result(fromDay(day));
 }
 
-export function mathematicalHijriToGregorian(date: CalendarDate): CalendarResult {
+export function mathematicalHijriToGregorian(
+  date: CalendarDate,
+): CalendarResult {
   dateFields(date);
   // Check the leap rule for any positive safe year without unbounded arithmetic.
   const monthLength =

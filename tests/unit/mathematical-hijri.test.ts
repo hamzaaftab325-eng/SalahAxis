@@ -31,12 +31,25 @@ describe("mathematical Hijri calendar", () => {
 
   it("matches fixed civil-tabular reference dates", () => {
     for (const [gregorian, hijri] of [
-      [{ year: 2024, month: 3, day: 11 }, { year: 1445, month: 9, day: 1 }],
-      [{ year: 2024, month: 4, day: 10 }, { year: 1445, month: 10, day: 1 }],
-      [{ year: 2025, month: 3, day: 1 }, { year: 1446, month: 9, day: 1 }],
+      [
+        { year: 2024, month: 3, day: 11 },
+        { year: 1445, month: 9, day: 1 },
+      ],
+      [
+        { year: 2024, month: 4, day: 10 },
+        { year: 1445, month: 10, day: 1 },
+      ],
+      [
+        { year: 2025, month: 3, day: 1 },
+        { year: 1446, month: 9, day: 1 },
+      ],
     ] as const) {
-      expect(calculated(gregorianToMathematicalHijri(gregorian))).toEqual(hijri);
-      expect(calculated(mathematicalHijriToGregorian(hijri))).toEqual(gregorian);
+      expect(calculated(gregorianToMathematicalHijri(gregorian))).toEqual(
+        hijri,
+      );
+      expect(calculated(mathematicalHijriToGregorian(hijri))).toEqual(
+        gregorian,
+      );
     }
   });
 
@@ -56,22 +69,37 @@ describe("mathematical Hijri calendar", () => {
     expect(() =>
       mathematicalHijriToGregorian({ year: 1445, month: 2, day: 30 }),
     ).toThrow(RangeError);
-    expect(gregorianToMathematicalHijri({ year: 1799, month: 12, day: 31 })).toEqual({
+    expect(
+      gregorianToMathematicalHijri({ year: 1799, month: 12, day: 31 }),
+    ).toEqual({
       status: "unavailable",
       reason: "unsupported-range",
     });
-    expect(mathematicalHijriToGregorian({ year: 1, month: 1, day: 1 })).toEqual({
-      status: "unavailable",
-      reason: "unsupported-range",
-    });
-    expect(calculated(mathematicalHijriToGregorian(mathematicalHijriCoverage.hijriStart))).toEqual(mathematicalHijriCoverage.gregorianStart);
-    expect(calculated(mathematicalHijriToGregorian(mathematicalHijriCoverage.hijriEnd))).toEqual(mathematicalHijriCoverage.gregorianEnd);
+    expect(mathematicalHijriToGregorian({ year: 1, month: 1, day: 1 })).toEqual(
+      {
+        status: "unavailable",
+        reason: "unsupported-range",
+      },
+    );
+    expect(
+      calculated(
+        mathematicalHijriToGregorian(mathematicalHijriCoverage.hijriStart),
+      ),
+    ).toEqual(mathematicalHijriCoverage.gregorianStart);
+    expect(
+      calculated(
+        mathematicalHijriToGregorian(mathematicalHijriCoverage.hijriEnd),
+      ),
+    ).toEqual(mathematicalHijriCoverage.gregorianEnd);
   });
 
   it("round trips deterministic sampled Gregorian days", () => {
     fc.assert(
       fc.property(
-        fc.integer({ min: Date.UTC(1800, 0, 1) / 86400000, max: Date.UTC(2100, 11, 31) / 86400000 }),
+        fc.integer({
+          min: Date.UTC(1800, 0, 1) / 86400000,
+          max: Date.UTC(2100, 11, 31) / 86400000,
+        }),
         (day) => {
           const instant = new Date(day * 86400000);
           const gregorian = {
@@ -80,7 +108,9 @@ describe("mathematical Hijri calendar", () => {
             day: instant.getUTCDate(),
           };
           const hijri = calculated(gregorianToMathematicalHijri(gregorian));
-          expect(calculated(mathematicalHijriToGregorian(hijri))).toEqual(gregorian);
+          expect(calculated(mathematicalHijriToGregorian(hijri))).toEqual(
+            gregorian,
+          );
         },
       ),
       { seed: 20261201, numRuns: 3000 },

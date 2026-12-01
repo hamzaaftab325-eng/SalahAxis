@@ -27,9 +27,14 @@ let leapTransitions = 0;
 let previous;
 for (let ms = start; ms <= end; ms += dayMs) {
   const date = new Date(ms);
-  const gregorian = { year: date.getUTCFullYear(), month: date.getUTCMonth() + 1, day: date.getUTCDate() };
+  const gregorian = {
+    year: date.getUTCFullYear(),
+    month: date.getUTCMonth() + 1,
+    day: date.getUTCDate(),
+  };
   const expected = Object.fromEntries(
-    reference.formatToParts(date)
+    reference
+      .formatToParts(date)
       .filter(({ type }) => ["year", "month", "day"].includes(type))
       .map(({ type, value }) => [type, Number(value)]),
   );
@@ -40,11 +45,17 @@ for (let ms = start; ms <= end; ms += dayMs) {
   assert.equal(reverse.status, "calculated");
   assert.deepEqual(reverse.date, gregorian);
   if (previous && expected.day === 1) {
-    assert.equal(previous.day, mathematicalHijriMonthLength(previous.year, previous.month));
+    assert.equal(
+      previous.day,
+      mathematicalHijriMonthLength(previous.year, previous.month),
+    );
     if (previous.month === 12) {
       assert.equal(expected.year, previous.year + 1);
       assert.equal(expected.month, 1);
-      assert.equal(previous.day === 30, isMathematicalHijriLeapYear(previous.year));
+      assert.equal(
+        previous.day === 30,
+        isMathematicalHijriLeapYear(previous.year),
+      );
       if (previous.day === 30) leapTransitions++;
     } else {
       assert.equal(expected.year, previous.year);
@@ -56,7 +67,8 @@ for (let ms = start; ms <= end; ms += dayMs) {
   days++;
 }
 const report = {
-  scope: "every supported Gregorian civil date; independent ICU islamic-civil reference, not moon-sighting validation",
+  scope:
+    "every supported Gregorian civil date; independent ICU islamic-civil reference, not moon-sighting validation",
   node: process.version,
   icu: process.versions.icu,
   coverage: mathematicalHijriCoverage,
