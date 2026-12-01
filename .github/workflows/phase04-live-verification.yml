@@ -1,4 +1,4 @@
-name: Verify Phase 04 live production (read only)
+name: Verify Phase 05 live production (read only)
 on:
   push:
     branches: [phase-4-testing]
@@ -22,14 +22,20 @@ jobs:
           d=json.loads(Path('/tmp/health.json').read_text())
           print(json.dumps(d,indent=2))
           assert d['service']=='SalahAxis'
-          assert d['status']=='ok' and d['phase']==4
+          assert d['status']=='ok' and d['phase']==5
           assert d['geographyEngine']=='0.4.0'
           assert d['calculationServices']=='not-available'
           g=d['geography']
           assert g['data']=='verified' and g['timezoneRules']=='2026f'
           assert g['cuba2026fProbe']=='passed'
           assert g['ruleSha256']=='3d20907fe5c81b52d019f8e8ca6a03f8e630d49473cc757b69504640dd1dc068'
-          assert 'Phase 04' in Path('/tmp/home.html').read_text()
+          assert d['calendarEngine']=='0.5.0'
+          c=d['calendar']
+          assert c['data']=='verified' and c['ramadanProbe']=='passed'
+          assert c['methods']=={'MATHEMATICAL':'verified','UAQ':'verified','HJCoSA':'deferred','DIYANET':'deferred'}
+          assert c['authorityReview']=='pending'
+          assert c['uaqSha256']=='a808426dc7377c9bdd559c912d2aba773a80353f11cb4dac2373d708e8c0d18f'
+          assert 'Phase 05' in Path('/tmp/home.html').read_text()
           home=Path('/tmp/home.html').read_text()
           status=Path('/tmp/status.html').read_text()
           assert 'href="/status"' in home
@@ -37,5 +43,5 @@ jobs:
           assert 'Refresh status' in status
           assert 'Raw JSON' in status
           assert 'href="/api/health"' in status
-          print('Live Phase 04 health, homepage and API dashboard verified')
+          print('Live Phase 05 health, homepage and API dashboard verified')
           PY
