@@ -6,7 +6,7 @@ Independent Islamic calculation infrastructure, under development. Original Type
 
 ## Development
 
-Use Node.js 24.x and pnpm 10.34.6. On the initial bootstrap only, run pnpm install --lockfile-only, then pnpm install --frozen-lockfile. Install the browser with pnpm exec playwright install chromium. Run pnpm dev for local development, and pnpm check for all quality gates after pnpm format. Run pnpm audit --audit-level high for security review.
+Use Node.js 24.x and pnpm 10.34.6. On the initial bootstrap only, run pnpm install --lockfile-only, then pnpm install --frozen-lockfile. Install the browser with pnpm exec playwright install chromium. Run pnpm dev for local development. For a full Phase 04 production-equivalent quality gate, run node scripts/geography/stage-release.mjs, node scripts/geography/stage-rules.mjs, then pnpm check after pnpm format. The build stages pinned data and requires tar, unzip, make and a C compiler; no runtime network dependency is added. Run pnpm audit --audit-level high for security review.
 
 The lockfile is committed. Quality checks include independent offline numerical validation of the native prayer engine; no live AlAdhan requests are required.
 

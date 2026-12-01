@@ -1,4 +1,5 @@
 import { CivilTimeZone } from "./timezone";
+import type { PinnedCivilRules } from "./pinned-rules";
 import { isCoordinates, type Coordinates } from "../../domain/coordinates";
 
 /** Only a reviewed, pinned offline dataset may implement this interface. */
@@ -40,6 +41,7 @@ export type LocationResolution =
 export function resolveLocation(
   input: LocationInput,
   index?: TimezoneBoundaryIndex,
+  rules?: PinnedCivilRules,
 ): LocationResolution {
   if (!isCoordinates(input.coordinates))
     throw new RangeError("Invalid coordinates");
@@ -49,7 +51,7 @@ export function resolveLocation(
     return {
       status: "resolved",
       coordinates,
-      timeZone: new CivilTimeZone(input.timeZone).timeZone,
+      timeZone: new CivilTimeZone(input.timeZone, rules).timeZone,
       provenance: { kind: "caller-supplied" },
     };
   if (!index)
@@ -68,7 +70,7 @@ export function resolveLocation(
     throw new Error("Invalid timezone dataset checksum");
   const candidates = [
     ...new Set(
-      index.lookup(coordinates).map((zone) => new CivilTimeZone(zone).timeZone),
+      index.lookup(coordinates).map((zone) => new CivilTimeZone(zone, rules).timeZone),
     ),
   ].sort();
   const first = candidates[0];

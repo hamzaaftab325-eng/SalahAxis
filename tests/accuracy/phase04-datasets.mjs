@@ -14,6 +14,7 @@ const {
   buildBoundaryIndex,
   calculateCivilPrayerDay,
   cityKey,
+  resolveCityLocation,
 } = require(join(compiled, "engines/geography/index.js"));
 const sha = (bytes) => createHash("sha256").update(bytes).digest("hex");
 const encode = (value) => Buffer.from(JSON.stringify(value));
@@ -219,6 +220,20 @@ try {
     [3],
   );
   eq(await city.search("unknown"), []);
+  const conflictingCity = (await city.search("Springfield", "US"))[0];
+  eq(
+    (await resolveCityLocation(conflictingCity, boundary)).reason,
+    "timezone-source-disagreement",
+  );
+  eq(
+    (
+      await resolveCityLocation(
+        { ...conflictingCity, timeZone: "Asia/Karachi" },
+        boundary,
+      )
+    ).status,
+    "resolved",
+  );
   await rejects(() => city.search("Springfield", "us"));
   await rejects(() => openCityDataset(read, "0".repeat(64)));
   await rejects(() => local("../secret"));

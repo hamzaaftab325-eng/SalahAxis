@@ -32,7 +32,9 @@ jobs:
         if: steps.install.outputs.bootstrap == 'true'
         run: pnpm format
       - name: Stage immutable geographic release
-        run: node scripts/geography/stage-release.mjs
+        run: |
+          node scripts/geography/stage-release.mjs
+          node scripts/geography/stage-rules.mjs
       - name: Run quality gate
         run: pnpm check
       - name: Inspect production build traces

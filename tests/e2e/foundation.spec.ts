@@ -42,11 +42,16 @@ test("geographic release is readable in the production build", async ({
   const response = await request.get("/api/health");
   expect(response.ok()).toBeTruthy();
   expect(await response.json()).toMatchObject({
+    status: "ok",
+    phase: 4,
+    geographyEngine: "0.4.0",
     geography: {
       data: "verified",
       boundaryVersion: "2026f",
       citySnapshot: "2026-12-01",
       ruleReference: "2026f",
+      timezoneRules: "2026f",
+      cuba2026fProbe: "passed",
     },
     calculationServices: "not-available",
   });

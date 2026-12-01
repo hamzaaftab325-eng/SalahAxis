@@ -111,3 +111,15 @@ The exact URLs and digests are recorded in [the release record](phase-04-release
 Production bundle review, expanded geographic acceptance, runtime tzdb
 compatibility and target platform deployment validation remain release gates.
 Neither main nor the production phase marker is advanced by the data release.
+
+## Vercel-only deployment review
+
+The owner removed Cloudflare from scope. The actual Next.js build trace review
+in run 46577374519 found no flagged LGPL/MPL package paths or named public
+native/flagged assets. The server trace contains the separately licensed data
+and notices, including the IANA LICENSE copied from the checksum-verified
+2026f source archive. Public data archive downloads remain separate from
+application code and the public calculation interface remains disabled.
+This review covers the observed build artifacts, not a formal legal opinion
+or an exhaustive audit of minified client code. Any future redistribution of
+native binaries or public calculation output requires a scope-specific review.

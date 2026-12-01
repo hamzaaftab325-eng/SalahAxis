@@ -16,6 +16,9 @@ import { tmpdir } from "node:os";
 import { join, resolve, relative } from "node:path";
 
 const version = "2026f";
+const reviewed = JSON.parse(
+  await readFile("docs/phase-04-rule-release.json", "utf8"),
+);
 const sources = {
   tzcode:
     "eefcea60c37857214e1eba768d1bbd096de2a8f5afc9a776555552922cc174b32892d7442097b699b77efcba4d85649ed7d13e752ffdbcaad1050749c6c7b5aa",
@@ -142,7 +145,7 @@ try {
     (await readFile(join(source, "version"), "utf8")).trim(),
     version,
   );
-  execFileSync("make", ["zic"], { cwd: source, stdio: "inherit" });
+  execFileSync("make", ["CC=cc", "zic"], { cwd: source, stdio: "inherit" });
   const zic = join(source, "zic");
   execFileSync(
     zic,
@@ -186,14 +189,17 @@ try {
   };
   const bytes = Buffer.from(JSON.stringify(data) + "\n");
   assert.ok(bytes.length <= 8 * 1024 * 1024);
+  const digest = createHash("sha256").update(bytes).digest("hex");
+  assert.equal(reviewed.version, version);
+  assert.equal(reviewed.sha256, digest);
+  assert.equal(reviewed.bytes, bytes.length);
   await mkdir(output, { recursive: true });
   await writeFile(join(output, "civil-rules.json"), bytes, { flag: "wx" });
   await copyFile(join(source, "LICENSE"), join(output, "IANA-LICENSE.txt"));
-  const digest = createHash("sha256").update(bytes).digest("hex");
   console.log(
     JSON.stringify(
       {
-        status: "candidate-rule-data",
+        status: "verified-rule-data",
         version,
         sha256: digest,
         bytes: bytes.length,

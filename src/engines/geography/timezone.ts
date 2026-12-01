@@ -1,7 +1,7 @@
 import type { PinnedCivilRules } from "./pinned-rules";
 
 /** Civil time is independent of the solar model. Pinned rules avoid runtime version drift. */
-export const GEOGRAPHY_VERSION = "0.4.0-candidate.1";
+export const GEOGRAPHY_VERSION = "0.4.0";
 const DAY = 86_400_000;
 const HOUR = 3_600_000;
 

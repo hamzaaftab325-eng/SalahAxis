@@ -2,13 +2,17 @@ import { readFile, stat } from "node:fs/promises";
 import { join } from "node:path";
 import { gunzipSync } from "node:zlib";
 import {
+  calculateCivilPrayerDay,
   CivilTimeZone,
   MAX_SHARD_BYTES,
   openBoundaryDataset,
   openCityDataset,
+  PinnedCivilRules,
+  resolveCityLocation,
 } from "../engines/geography";
+import ruleRelease from "../../docs/phase-04-rule-release.json";
 
-// Only build-staged immutable data can be read; no runtime network or database.
+// Immutable build data only; no runtime network or database.
 const roots = {
   boundaries:
     "5e8316d403df83a6869291d53d59163c5ea7b07baffa85e7beb3ca74f97e5776",
@@ -17,7 +21,7 @@ const roots = {
 
 async function read(path: string): Promise<Uint8Array> {
   if (
-    !/^(boundaries\/(manifest\.json|[0-9]{6}\.json\.gz)|cities\/(manifest\.json|[a-f0-9]{2}\.json\.gz))$/.test(
+    !/^(boundaries\/(manifest\.json|[0-9]{6}\.json\.gz)|cities\/(manifest\.json|[a-f0-9]{2}\.json\.gz)|civil-rules\.json)$/.test(
       path,
     )
   )
@@ -34,18 +38,35 @@ async function read(path: string): Promise<Uint8Array> {
 
 async function verify() {
   try {
+    const rules = await PinnedCivilRules.open(
+      await read("civil-rules.json"),
+      ruleRelease.sha256,
+    );
+    if (rules.version !== ruleRelease.version)
+      throw new Error("Unexpected civil rule release");
     const boundaries = await openBoundaryDataset(read, roots.boundaries);
     const cities = await openCityDataset(read, roots.cities);
-    const location = await boundaries.resolve({
-      coordinates: { latitude: 24.86, longitude: 67.01 },
-    });
-    const city = await cities.search("Karachi", "PK");
+    const coordinates = { latitude: 24.86, longitude: 67.01 };
+    const index = await boundaries.indexFor(coordinates);
+    const city = (await cities.search("Karachi", "PK"))[0];
+    if (!city || (await resolveCityLocation(city, boundaries)).status !== "resolved")
+      throw new Error("City and boundary runtime probe failed");
+    const result = calculateCivilPrayerDay(
+      { year: 2026, month: 12, day: 1 },
+      { coordinates },
+      { method: 1 },
+      index,
+      rules,
+    );
     if (
-      location.status !== "resolved" ||
-      location.timeZone !== new CivilTimeZone("Asia/Karachi").timeZone ||
-      !city.some((item) => item.timeZone === location.timeZone)
+      result.status !== "calculated" ||
+      result.location.timeZone !== "Asia/Karachi" ||
+      result.timeZoneRuleVersion !== ruleRelease.version ||
+      new CivilTimeZone("America/Havana", rules).localize(
+        Date.UTC(2026, 11, 1, 12),
+      ).offsetSeconds !== -14_400
     )
-      throw new Error("Geographic runtime probe failed");
+      throw new Error("Civil rule runtime probe failed");
     return "verified" as const;
   } catch (error) {
     if (
@@ -59,19 +80,18 @@ async function verify() {
   }
 }
 
-// Fixed, bounded probe once per server instance; never accepts user coordinates.
+// Fixed bounded probe once per server instance; no user-supplied coordinates.
 let verified: ReturnType<typeof verify> | undefined;
 export async function geographyRuntimeStatus() {
   const data = await (verified ??= verify());
-  const cubaOffset = new CivilTimeZone("America/Havana").localize(
-    Date.UTC(2026, 11, 1, 12),
-  ).offsetSeconds;
   return {
     data,
     boundaryVersion: "2026f",
     citySnapshot: "2026-12-01",
-    timezoneRules: process.versions.tz ?? "unknown",
-    ruleReference: "2026f",
-    cuba2026fProbe: cubaOffset === -14_400 ? "passed" : "failed",
+    timezoneRules: ruleRelease.version,
+    runtimeTzdb: process.versions.tz ?? "unknown",
+    ruleReference: ruleRelease.version,
+    ruleSha256: ruleRelease.sha256,
+    cuba2026fProbe: data === "verified" ? "passed" : "not-verified",
   };
 }

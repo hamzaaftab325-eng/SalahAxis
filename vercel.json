@@ -1,7 +1,7 @@
 {
   "framework": "nextjs",
   "installCommand": "if [ -f pnpm-lock.yaml ]; then npx --yes pnpm@10.34.6 install --frozen-lockfile --prod=false; else npx --yes pnpm@10.34.6 install --no-frozen-lockfile --prod=false; fi",
-  "buildCommand": "node scripts/geography/stage-release.mjs && npm run lint && npm run typecheck && npm test && npm run build && node scripts/geography/audit-build.mjs",
+  "buildCommand": "node scripts/geography/stage-release.mjs && node scripts/geography/stage-rules.mjs && npm run lint && npm run typecheck && npm test && npm run build && node scripts/geography/audit-build.mjs",
   "git": {
     "deploymentEnabled": {
       "phase-4-testing": false

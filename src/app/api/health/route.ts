@@ -11,8 +11,8 @@ export async function GET() {
   return Response.json(
     {
       service: "SalahAxis",
-      status: "ok",
-      phase: 3,
+      status: geography.data === "verified" ? "ok" : "degraded",
+      phase: geography.data === "verified" ? 4 : 3,
       prayerEngine: PRAYER_VERSION,
       astronomyEngine: ASTRONOMY_VERSION,
       geographyEngine: GEOGRAPHY_VERSION,

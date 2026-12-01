@@ -358,3 +358,22 @@ export async function openCityDataset(read: ByteReader, rootHash: string) {
     },
   });
 }
+
+/** A source-reported city zone cannot override conflicting boundary geometry. */
+export async function resolveCityLocation(
+  city: Pick<City, "latitude" | "longitude" | "timeZone">,
+  boundaries: Awaited<ReturnType<typeof openBoundaryDataset>>,
+) {
+  const location = await boundaries.resolve({
+    coordinates: { latitude: city.latitude, longitude: city.longitude },
+  });
+  if (location.status === "unavailable") return location;
+  const cityZone = new CivilTimeZone(city.timeZone).timeZone;
+  if (cityZone !== location.timeZone)
+    return {
+      status: "unavailable" as const,
+      reason: "timezone-source-disagreement" as const,
+      candidates: [cityZone, location.timeZone].sort(),
+    };
+  return location;
+}

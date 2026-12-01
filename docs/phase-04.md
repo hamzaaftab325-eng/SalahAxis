@@ -1,9 +1,10 @@
-# Phase 04 — Geography, timezone and civil-date engine (candidate)
+# Phase 04 — Geography, timezone and civil-date engine
 
 Base commit: `c591441589e330b332b80c8033f3507218325621`.
-Candidate version: `0.4.0-candidate.1`. The public phase and availability endpoint
-are deliberately unchanged. The original owner-approved Phase 04 roadmap was not
-available, so this is a proposed implementation of the Phase 03 civil-date handover.
+Engine version: `0.4.0`. The health endpoint reports Phase 04 only when its fixed
+geographic and civil-rule runtime probe passes. Public calculation services remain
+unavailable. The original roadmap was not available; the implementation follows
+the Phase 03 handover and subsequent owner-approved open-data and hosting scope.
 
 ## Contract
 
@@ -141,3 +142,22 @@ rule provider, avoiding hourly-probe assumptions for this data source. The
 runtime fallback remains for research compatibility; the new rule root must
 be reviewed and pinned before production. No hardcoded offset corrections,
 additional hosting platform or runtime dependency is introduced.
+
+## Release acceptance evidence
+
+The validated IANA rule table is pinned in phase-04-rule-release.json. Run
+46577374519 generated 598 identifiers, 343 distinct transition tables and
+36,303 stored offset changes, and passed 2,351,820 Python reference comparisons
+and 128,272 TypeScript rule checks. The production build trace contained
+65,760,554 bytes and 1,479 geographic/rule files; no flagged LGPL/MPL path or
+named native public asset was identified in that trace. This is a bounded
+engineering review, not a legal opinion about every minified dependency.
+
+The production engine uses the reviewed IANA table for its internal civil-time
+probe, independent of the installed ICU timezone version. The city/boundary
+cross-check returns an explicit unavailable result on conflicts (including the
+Mongolian disagreement observed during sampling). Independent geometry checks
+passed all 1,043 sampled points; all 1,217 polygons and 7,757,906 original
+coordinate positions were preserved. No claim of perfect upstream geographic
+coverage is made. The known coverage limits and religious authority requirements
+remain in force for future public calculation services.

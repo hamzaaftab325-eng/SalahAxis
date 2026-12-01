@@ -1,0 +1,14 @@
+{
+  "version": "2026f",
+  "sha256": "3d20907fe5c81b52d019f8e8ca6a03f8e630d49473cc757b69504640dd1dc068",
+  "bytes": 628935,
+  "zones": 598,
+  "tables": 343,
+  "transitions": 36303,
+  "source": "https://data.iana.org/time-zones/releases/tzdata2026f.tar.gz",
+  "license": "https://data.iana.org/time-zones/tzdb-2026f/LICENSE",
+  "sourceSha512": "26189803c8b3e903dcc467404e2feefb7d190cb1870249a23577ce31e9dcbf187e4704e0b45c8d1366d1c501bb5b53a2e80f8e2828b2163be15e532f6acab52d",
+  "referenceChecks": 2351820,
+  "engineChecks": 128272,
+  "validationRun": "https://github.com/hamzaaftab325-eng/SalahAxis/actions/runs/46577374519"
+}

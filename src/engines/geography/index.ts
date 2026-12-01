@@ -1,4 +1,5 @@
 import { solarTransit } from "../astronomy";
+import type { PinnedCivilRules } from "./pinned-rules";
 import {
   calculatePrayerDay,
   FIELDS,
@@ -51,11 +52,12 @@ export function calculateCivilPrayerDay(
   input: LocationInput,
   options: Options,
   index?: TimezoneBoundaryIndex,
+  rules?: PinnedCivilRules,
 ) {
-  const location = resolveLocation(input, index);
+  const location = resolveLocation(input, index, rules);
   if (location.status === "unavailable")
     return { ...location, version: GEOGRAPHY_VERSION };
-  const zone = new CivilTimeZone(location.timeZone);
+  const zone = new CivilTimeZone(location.timeZone, rules);
   const selection = selectSolarDate(date, zone, (solarDate) =>
     solarTransit(solarDate, location.coordinates),
   );
@@ -71,6 +73,7 @@ export function calculateCivilPrayerDay(
     version: GEOGRAPHY_VERSION,
     date,
     location,
+    timeZoneRuleVersion: rules?.version ?? "runtime",
     solarDate: selection.solarDate,
     transit: selection.transit,
     civilDay: selection.civilDay,

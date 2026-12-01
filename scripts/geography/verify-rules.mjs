@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
 import { join, resolve } from "node:path";
 const require = createRequire(import.meta.url);
-const { PinnedCivilRules, CivilTimeZone } = require(
+const { PinnedCivilRules, CivilTimeZone, calculateCivilPrayerDay } = require(
   join(resolve(process.argv[2]), "engines/geography/index.js"),
 );
 const bytes = await readFile("generated/geography/civil-rules.json");
@@ -72,6 +72,25 @@ assert.equal(
   "unavailable",
 );
 checks += 6;
+const schedule = calculateCivilPrayerDay(
+  { year: 2026, month: 12, day: 1 },
+  {
+    coordinates: { latitude: 23.1136, longitude: -82.3666 },
+    timeZone: "America/Havana",
+  },
+  { method: 1 },
+  undefined,
+  rules,
+);
+assert.equal(schedule.status, "calculated");
+assert.equal(schedule.timeZoneRuleVersion, "2026f");
+for (const event of Object.values(schedule.timings)) {
+  if (event.status === "calculated") {
+    assert.equal(event.local.offsetSeconds, -14400);
+    checks++;
+  }
+}
+checks += 2;
 console.log(
   JSON.stringify(
     {
