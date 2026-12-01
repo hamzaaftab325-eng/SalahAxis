@@ -104,6 +104,10 @@ jobs:
           python3 scripts/geography/verify-rules.py generated/geography/civil-rules.json /tmp/iana-reference | tee /tmp/civil-rule-reference.json
           pnpm exec tsc --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --skipLibCheck --target es2022 --module commonjs --rootDir src --outDir /tmp/civil-rule-js src/engines/geography/index.ts
           node scripts/geography/verify-rules.mjs /tmp/civil-rule-js | tee /tmp/civil-rule-engine.json
+      - name: Validate mathematical Hijri candidate
+        run: |
+          pnpm exec tsc --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --skipLibCheck --target es2022 --module commonjs --rootDir src --outDir /tmp/hijri-js src/engines/calendar/mathematical.ts
+          node tests/accuracy/phase05-mathematical.mjs /tmp/hijri-js /tmp/hijri-evidence.json
       - run: pnpm check
       - name: Inspect production build traces
         run: |
@@ -119,6 +123,7 @@ jobs:
           path: |
             /tmp/geography-format.patch
             /tmp/native-accuracy.json
+            /tmp/hijri-evidence.json
             /tmp/geography-build-audit.json
             /tmp/civil-rule-build.json
             /tmp/civil-rule-reference.json
