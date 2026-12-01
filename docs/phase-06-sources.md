@@ -1,0 +1,99 @@
+# Phase 06 — API contract and Islamic content source review
+
+Reviewed 2026-12-01. Research only: no reference calculation or content API
+requests, copied implementation, unapproved text, or audio distribution.
+
+## Part 6.03 — reference inventory
+
+The official Qibla documentation at https://aladhan.com/qibla-api describes
+two GET routes relative to /v1:
+
+- /qibla/{latitude}/{longitude}: numeric coordinates and direction in a JSON
+  response containing code, status and data.
+- /qibla/{latitude}/{longitude}/compass: image/png response marking the Qibla.
+- The documentation mentions gzip and zstd response compression negotiation.
+
+The official Asma al-Husna documentation page
+https://aladhan.com/asma-al-husna-api was reachable, but its embedded
+documentation did not expose operation details in the retrieved page.
+The OpenAPI YAML documentation URLs could not be retrieved during this review.
+Previously identified collection and single-name routes /asmaAlHusna and
+/asmaAlHusna/{number} remain provisional until the exact official schema
+is retrieved. Secondary corroboration:
+https://documenter.getpostman.com/view/9793048/2sB3BEoqSD.
+
+### Native contract proposal (Phase 07 decision, not public endpoints)
+
+Preserve the coordinate and direction fields for successful Qibla results.
+Report true-north reference, spherical model and engine provenance in our
+native contract. Validate finite coordinates; reject malformed parameters
+with a client error. Undefined bearings must be explicit unavailable
+results, not a numeric zero. A compass image is a static representation
+of the numeric true bearing, not a device orientation reading; generate
+it independently with bounded dimensions and no remote images or fonts.
+The reference uses PNG; an SVG alternative would be a separate contract
+decision, not silently equivalent.
+
+Asma records: integer number 1–99, Arabic name, transliteration, and an
+approved English meaning. Include the source/version in native metadata.
+Collection and single-name retrieval use identical immutable records.
+Reject malformed numbers and do not silently substitute missing content.
+Exact reference JSON envelope, translation nesting and error responses
+remain to be confirmed. Public API routing belongs to Phase 07.
+
+## Part 6.04 — content sources
+
+1. NumroQ: https://numroq.com/reference/99-names-of-allah
+   Search-index evidence advertises its table as CC BY 4.0, including Arabic,
+   transliteration and English meanings. Direct retrieval failed. Verify
+   the complete original table, license scope, attribution and translation
+   provenance before importing. Do not import its numerology fields.
+2. Muslim Data for Flutter:
+   https://github.com/my-prayers/muslim-data-flutter
+   README explicitly advertises the 99 names with translations; repository
+   LICENSE is Apache-2.0 (blob ee03e3ba6fcf2aa9f93e3271546b94dc204a0c72).
+   Database asset assets/db/muslim_db_v2.7.0.db, blob
+   19fd1e4a407a2820d946d45a8fce9336e92326ed, 28,770,304 bytes.
+   Do not ship or depend on this database. A downstream attribution document
+   https://github.com/UmmahLibrary/ummah-library/blob/main/packages/data/ATTRIBUTION.md
+   describes extracting name and name_translation records from it, but notes
+   English wording review remains pending. Verify primary translation source
+   and data-specific rights before extracting. A repository software license
+   alone does not prove permission for inherited translations.
+3. House of Islam: https://developers.thehouseofislam.com/downloads and
+   https://developers.thehouseofislam.com/terms advertise free datasets and
+   personal/commercial use with attribution. Direct terms retrieval failed.
+   Verify redistribution (including serving via our own API) and upstream
+   translation rights before using.
+4. Islamic Relief: https://islamic-relief.org/99-names-of-allah-al-asma-ul-husna/
+   is a useful independent comparison reference; not an approved source for
+   bulk redistribution.
+5. Exclude https://github.com/uthumany/asma-al-husna-api because its README
+   identifies AlAdhan API extraction as the data source.
+
+Traditional lists and translations may differ. Numbering identifies the
+chosen reviewed edition, not a universal canonical ordering. Review all
+entries with qualified religious/language expertise; do not describe a
+structural validation as religious certification.
+
+A content loader is introduced independently of any dataset. It accepts
+only bytes matching a caller-supplied SHA-256 and explicit approved-source
+metadata. A missing approved snapshot reports unavailable. Checks validate
+99 sequential numbers, NFC Arabic, absence of control/bidi override
+characters, nonblank translations and transliterations, and duplicate
+Arabic labels after removing combining marks. The synthetic fixtures
+are test-only and are not religious content. A hash and approval flag
+are integrity/configuration controls, not proof of rights or expert review.
+No actual religious names are shipped by this candidate.
+
+## Part 6.05 — preliminary audio candidates
+
+Wikimedia Commons describes Beautiful adhan.ogg as own work, CC0:
+https://commons.wikimedia.org/wiki/File:Beautiful_adhan.ogg
+and AzaanMaahur.ogg as own work, CC BY-SA 4.0:
+https://commons.wikimedia.org/wiki/File:AzaanMaahur.ogg.
+These are leads only, not approved assets. Inspect original file pages,
+performer/recordist authority, actual recording content, license and
+attribution, media integrity, browser compatibility and hosting limits.
+Do not use recordings merely copied from YouTube or assume the traditional
+Adhan wording makes modern recordings public domain.

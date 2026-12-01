@@ -5,9 +5,9 @@ Original scope: AlAdhan Alternative Master Development Plan v1.0 (30 November
 
 ## Execution checklist
 
-- [ ] 6.01: Independent initial great-circle bearing; validate documented
+- [x] 6.01: Independent initial great-circle bearing; validate documented
       Kaaba coordinate and numerical tolerance.
-- [ ] 6.02: Coincident/antipodal/polar cases, true vs magnetic north,
+- [x] 6.02: Coincident/antipodal/polar cases, true vs magnetic north,
       device compass limitations and numerical reference checks.
 - [ ] 6.03: Capture Qibla and Asma al-Husna reference routes and schemas.
 - [ ] 6.04: Approve Arabic names, numbering, translations and content rights;
@@ -90,3 +90,13 @@ days and currently pass the Ramadan flag for each such day. Do not infer
 confirmed evening dates or change that policy without qualified review.
 
 No new dependencies, hosting, database or production push.
+
+## Validated geometry and source review
+
+Candidate df54564 passed all three validation jobs in run 46625168096:
+64,637 independent spherical comparisons, maximum angular difference
+4.547473508864641e-13 degrees, 51 unit tests and 10 browser tests passed.
+The timestamp regression also passed. See [source review and API contract
+inventory](phase-06-sources.md) for Parts 6.03–6.05. Names retrieval and
+integrity validation are implemented with synthetic tests only; approved
+religious data and audio remain unavailable. No production release.
