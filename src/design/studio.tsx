@@ -78,7 +78,11 @@ export function Studio({ showcase = false }: { showcase?: boolean }) {
         <Link className="sa-brand" href="/" aria-label="SalahAxis home">
           <Image
             className="sa-brand-logo"
-            src={dark ? "/brand/logo-compact-dark.svg" : "/brand/logo-compact-light.svg"}
+            src={
+              dark
+                ? "/brand/logo-compact-dark.svg"
+                : "/brand/logo-compact-light.svg"
+            }
             alt="SalahAxis"
             width={224}
             height={43}

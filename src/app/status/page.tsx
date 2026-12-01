@@ -14,7 +14,13 @@ export default function StatusPage() {
     <main className="status-shell">
       <header className="status-nav">
         <Link className="status-brand" href="/">
-          <Image src="/brand/logo-compact-light.svg" alt="SalahAxis" width={184} height={35} unoptimized />
+          <Image
+            src="/brand/logo-compact-light.svg"
+            alt="SalahAxis"
+            width={184}
+            height={35}
+            unoptimized
+          />
         </Link>
         <nav aria-label="Status navigation">
           <Link href="/">Home</Link>

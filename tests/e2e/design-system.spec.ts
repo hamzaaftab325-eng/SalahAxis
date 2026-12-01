@@ -59,13 +59,23 @@ test("original SVG brand assets are served", async ({ request }) => {
   }
 });
 
-test("header uses the approved light and dark brand variants", async ({ page }) => {
+test("header uses the approved light and dark brand variants", async ({
+  page,
+}) => {
   await page.goto("/design-system");
-  const logo = page.getByRole("link", { name: "SalahAxis home" }).locator("img");
+  const logo = page
+    .getByRole("link", { name: "SalahAxis home" })
+    .locator("img");
   await expect(logo).toHaveAttribute("src", "/brand/logo-compact-light.svg");
   await page.getByRole("button", { name: "Dark mode" }).click();
   await expect(logo).toHaveAttribute("src", "/brand/logo-compact-dark.svg");
-  for (const name of ["mark-dark-3d.svg", "app-icon.svg", "app-icon-3d.svg", "logo-light-3d.svg", "logo-dark-3d.svg"]) {
+  for (const name of [
+    "mark-dark-3d.svg",
+    "app-icon.svg",
+    "app-icon-3d.svg",
+    "logo-light-3d.svg",
+    "logo-dark-3d.svg",
+  ]) {
     const response = await page.request.get("/brand/" + name);
     expect(response.ok()).toBeTruthy();
     expect(await response.text()).toContain("<svg");
