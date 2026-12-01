@@ -108,6 +108,8 @@ jobs:
         run: |
           pnpm exec tsc --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --skipLibCheck --target es2022 --module commonjs --rootDir src --outDir /tmp/hijri-js src/engines/calendar/mathematical.ts
           node tests/accuracy/phase05-mathematical.mjs /tmp/hijri-js /tmp/hijri-evidence.json
+      - name: Audit pinned ICU Umm al-Qura research candidate
+        run: node scripts/calendar/audit-uaq.mjs /tmp/uaq-evidence.json
       - run: pnpm check
       - name: Inspect production build traces
         run: |
@@ -124,6 +126,7 @@ jobs:
             /tmp/geography-format.patch
             /tmp/native-accuracy.json
             /tmp/hijri-evidence.json
+            /tmp/uaq-evidence.json
             /tmp/geography-build-audit.json
             /tmp/civil-rule-build.json
             /tmp/civil-rule-reference.json

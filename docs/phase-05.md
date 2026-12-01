@@ -8,8 +8,8 @@ decisions remain in effect.
 
 | Part | Scope                                                                 | Status      |
 | ---- | --------------------------------------------------------------------- | ----------- |
-| 5.01 | Mathematical Hijri conversion, month lengths, leap years, round trips | Candidate   |
-| 5.02 | Umm al-Qura, HJCoSA, Diyanet source and license review                | Not started |
+| 5.01 | Mathematical Hijri conversion, month lengths, leap years, round trips | Validated |
+| 5.02 | Umm al-Qura, HJCoSA, Diyanet source and license review                | Source review; approvals pending |
 | 5.03 | Dataset conversion, adjustment, formatting and range handling         | Not started |
 | 5.04 | Gregorian/Hijri calendars, holidays and Ramadan timetable             | Not started |
 | 5.05 | Separate calculated, predicted and locally confirmed dates            | Not started |
@@ -52,3 +52,6 @@ and pass counts. Unit/property tests exercise invalid inputs, leap years,
 range edges and round trips.
 
 No public phase change or production push is authorized by this part.
+
+Part 5.01 validation evidence and Part 5.02 source decisions are recorded in
+[the calendar source review](phase-05-sources.md).
