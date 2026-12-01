@@ -1,0 +1,33 @@
+name: Verify Phase 04 live production (read only)
+on:
+  push:
+    branches: [phase-4-testing]
+    paths: [".github/workflows/phase04-live-verification.yml"]
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify public production endpoints
+        run: |
+          set -eu
+          curl --fail --silent --show-error --location --retry 3 --connect-timeout 10 --max-time 30 -H 'Cache-Control: no-cache' https://salahaxis.vercel.app/api/health -o /tmp/health.json
+          curl --fail --silent --show-error --location --retry 3 --connect-timeout 10 --max-time 30 https://salahaxis.vercel.app/ -o /tmp/home.html
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path('/tmp/health.json').read_text())
+          print(json.dumps(d,indent=2))
+          assert d['service']=='SalahAxis'
+          assert d['status']=='ok' and d['phase']==4
+          assert d['geographyEngine']=='0.4.0'
+          assert d['calculationServices']=='not-available'
+          g=d['geography']
+          assert g['data']=='verified' and g['timezoneRules']=='2026f'
+          assert g['cuba2026fProbe']=='passed'
+          assert g['ruleSha256']=='3d20907fe5c81b52d019f8e8ca6a03f8e630d49473cc757b69504640dd1dc068'
+          assert 'Phase 04' in Path('/tmp/home.html').read_text()
+          print('Live Phase 04 health and homepage verified')
+          PY
