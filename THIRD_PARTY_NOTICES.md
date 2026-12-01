@@ -49,6 +49,5 @@ See [data licensing and release policy](docs/phase-04-licensing.md).
 Before enabling any public geographic output, the exact adapted boundary database
 must be offered free of charge in machine-readable form, with an unrestricted,
 version-specific download link and these notices. The [verified data-only prerelease](https://github.com/hamzaaftab325-eng/SalahAxis/releases/tag/geography-data-2026f-20261201) offers both adapted archives and the original GeoNames snapshot at no charge.
-The release was anonymously downloaded and checksum-verified in workflow
-46564059136. No additional restrictions may override recipients' data license rights.
+The release was anonymously downloaded and checksum-verified in workflow 46564059136. No additional restrictions may override recipients' data license rights.
 Public geographic services remain gated.

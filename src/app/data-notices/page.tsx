@@ -40,9 +40,9 @@ export default function DataNotices() {
           provided by the runtime. Geographic data is provided without warranty.
         </p>
         <p>
-          <a href={dataRelease}>Download licensed geographic datasets</a>.
-          The separate boundary and city archives include attribution and
-          SHA-256 checksums. This is not a production calculation release.
+          <a href={dataRelease}>Download licensed geographic datasets</a>. The
+          separate boundary and city archives include attribution and SHA-256
+          checksums. This is not a production calculation release.
           <br />
           <Link href="/">Return to SalahAxis</Link>
         </p>
