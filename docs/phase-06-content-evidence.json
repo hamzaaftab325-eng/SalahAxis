@@ -37,12 +37,7 @@
       "records": 99,
       "structuralIssues": 0,
       "review": "pending-qualified-content-and-provenance-review",
-      "fields": [
-        "number",
-        "arabic",
-        "transliteration",
-        "meaningEn"
-      ]
+      "fields": ["number", "arabic", "transliteration", "meaningEn"]
     }
   }
 }

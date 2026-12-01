@@ -73,7 +73,8 @@ const report = {
   runtimeSchemaRecords: records.length,
   runtimeUnavailableUntilApproval: true,
   rendering: checks,
-  scope: "research-only Chromium DOM and layout checks; not qualified religious or typography review",
+  scope:
+    "research-only Chromium DOM and layout checks; not qualified religious or typography review",
 };
 console.log(JSON.stringify(report, null, 2));
 await writeFile(process.argv[3], JSON.stringify(report, null, 2) + "\n");
