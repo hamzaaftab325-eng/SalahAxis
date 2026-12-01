@@ -4,11 +4,19 @@ import {
   type calculateCivilPrayerDay,
   type CivilDate,
 } from "../engines/geography";
-import { ApiInputError } from "./prayer-api-input";
+import { ApiInputError, requestDate } from "./prayer-api-input";
 
 const DAY = 86_400_000;
 
 export function calendarDates(period: string[]): CivilDate[] {
+  if (period.length === 4 && period[0] === "from" && period[2] === "to") {
+    const start = civilDateEpoch(requestDate(period[1]!));
+    const end = civilDateEpoch(requestDate(period[3]!));
+    const count = (end - start) / DAY + 1;
+    if (count < 1 || count > 366)
+      throw new ApiInputError("Date range must cover 1–366 inclusive days");
+    return Array.from({ length: count }, (_, i) => civilDateAtUtc(start + i * DAY));
+  }
   const [yearText, monthText] = period;
   if (
     period.length < 1 ||

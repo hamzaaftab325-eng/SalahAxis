@@ -25,7 +25,7 @@ export async function geocodeResponse(request: Request) {
       )
     )
       throw new GeocodeError(400, "expected-json-address");
-    const body = await boundedJson(request.body, 2048, 400);
+    const body = await boundedJson(request.body, 2048, 400, AbortSignal.any([request.signal, AbortSignal.timeout(5000)]));
     if (
       !body ||
       typeof body !== "object" ||

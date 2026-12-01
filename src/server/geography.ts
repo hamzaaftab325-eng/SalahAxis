@@ -13,7 +13,7 @@ import {
 import ruleRelease from "../../docs/phase-04-rule-release.json";
 
 // Immutable build data only; no runtime network or database.
-const roots = {
+export const GEOGRAPHY_DATA_ROOTS = {
   boundaries:
     "5e8316d403df83a6869291d53d59163c5ea7b07baffa85e7beb3ca74f97e5776",
   cities: "e00d461e39b8f8cfbc64c115731b35c0fae8bb7ab3a4dd91bb65a8e259739686",
@@ -45,8 +45,8 @@ async function openApiGeography() {
   if (rules.version !== ruleRelease.version)
     throw new Error("Unexpected civil rule release");
   const [boundaries, cities] = await Promise.all([
-    openBoundaryDataset(read, roots.boundaries),
-    openCityDataset(read, roots.cities),
+    openBoundaryDataset(read, GEOGRAPHY_DATA_ROOTS.boundaries),
+    openCityDataset(read, GEOGRAPHY_DATA_ROOTS.cities),
   ]);
   return { rules, boundaries, cities };
 }
@@ -67,8 +67,8 @@ async function verify() {
     );
     if (rules.version !== ruleRelease.version)
       throw new Error("Unexpected civil rule release");
-    const boundaries = await openBoundaryDataset(read, roots.boundaries);
-    const cities = await openCityDataset(read, roots.cities);
+    const boundaries = await openBoundaryDataset(read, GEOGRAPHY_DATA_ROOTS.boundaries);
+    const cities = await openCityDataset(read, GEOGRAPHY_DATA_ROOTS.cities);
     const coordinates = { latitude: 24.86, longitude: 67.01 };
     const index = await boundaries.indexFor(coordinates);
     const city = (await cities.search("Karachi", "PK"))[0];

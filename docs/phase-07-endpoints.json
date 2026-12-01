@@ -1,0 +1,269 @@
+{
+  "version": "1.0.0-candidate.1",
+  "inventory": [
+    {
+      "path": "/timings/{date}",
+      "source": "src/app/v1/timings/[date]/route.ts",
+      "group": "timings",
+      "method": "get"
+    },
+    {
+      "path": "/nextPrayer",
+      "source": "src/app/v1/nextPrayer/route.ts",
+      "group": "nextPrayer",
+      "method": "get"
+    },
+    {
+      "path": "/nextPrayer/{date}",
+      "source": "src/app/v1/nextPrayer/[date]/route.ts",
+      "group": "nextPrayer",
+      "method": "get"
+    },
+    {
+      "path": "/calendar/{year}",
+      "source": "src/app/v1/calendar/[...period]/route.ts",
+      "group": "calendar",
+      "method": "get"
+    },
+    {
+      "path": "/calendar/{year}/{month}",
+      "source": "src/app/v1/calendar/[...period]/route.ts",
+      "group": "calendar",
+      "method": "get"
+    },
+    {
+      "path": "/calendar/from/{start}/to/{end}",
+      "source": "src/app/v1/calendar/[...period]/route.ts",
+      "group": "calendar",
+      "method": "get"
+    },
+    {
+      "path": "/hijriCalendar/{year}",
+      "source": "src/app/v1/hijriCalendar/[...period]/route.ts",
+      "group": "hijriCalendar",
+      "method": "get"
+    },
+    {
+      "path": "/hijriCalendar/{year}/{month}",
+      "source": "src/app/v1/hijriCalendar/[...period]/route.ts",
+      "group": "hijriCalendar",
+      "method": "get"
+    },
+    {
+      "path": "/timingsByCity/{date}",
+      "source": "src/app/v1/timingsByCity/[date]/route.ts",
+      "group": "timingsByCity",
+      "method": "get"
+    },
+    {
+      "path": "/nextPrayerByCity",
+      "source": "src/app/v1/nextPrayerByCity/route.ts",
+      "group": "nextPrayerByCity",
+      "method": "get"
+    },
+    {
+      "path": "/nextPrayerByCity/{date}",
+      "source": "src/app/v1/nextPrayerByCity/[date]/route.ts",
+      "group": "nextPrayerByCity",
+      "method": "get"
+    },
+    {
+      "path": "/calendarByCity/{year}",
+      "source": "src/app/v1/calendarByCity/[...period]/route.ts",
+      "group": "calendarByCity",
+      "method": "get"
+    },
+    {
+      "path": "/calendarByCity/{year}/{month}",
+      "source": "src/app/v1/calendarByCity/[...period]/route.ts",
+      "group": "calendarByCity",
+      "method": "get"
+    },
+    {
+      "path": "/calendarByCity/from/{start}/to/{end}",
+      "source": "src/app/v1/calendarByCity/[...period]/route.ts",
+      "group": "calendarByCity",
+      "method": "get"
+    },
+    {
+      "path": "/hijriCalendarByCity/{year}",
+      "source": "src/app/v1/hijriCalendarByCity/[...period]/route.ts",
+      "group": "hijriCalendarByCity",
+      "method": "get"
+    },
+    {
+      "path": "/hijriCalendarByCity/{year}/{month}",
+      "source": "src/app/v1/hijriCalendarByCity/[...period]/route.ts",
+      "group": "hijriCalendarByCity",
+      "method": "get"
+    },
+    {
+      "path": "/timingsByAddress/{date}",
+      "source": "src/app/v1/timingsByAddress/[date]/route.ts",
+      "group": "timingsByAddress",
+      "method": "get"
+    },
+    {
+      "path": "/nextPrayerByAddress",
+      "source": "src/app/v1/nextPrayerByAddress/route.ts",
+      "group": "nextPrayerByAddress",
+      "method": "get"
+    },
+    {
+      "path": "/nextPrayerByAddress/{date}",
+      "source": "src/app/v1/nextPrayerByAddress/[date]/route.ts",
+      "group": "nextPrayerByAddress",
+      "method": "get"
+    },
+    {
+      "path": "/calendarByAddress/{year}",
+      "source": "src/app/v1/calendarByAddress/[...period]/route.ts",
+      "group": "calendarByAddress",
+      "method": "get"
+    },
+    {
+      "path": "/calendarByAddress/{year}/{month}",
+      "source": "src/app/v1/calendarByAddress/[...period]/route.ts",
+      "group": "calendarByAddress",
+      "method": "get"
+    },
+    {
+      "path": "/calendarByAddress/from/{start}/to/{end}",
+      "source": "src/app/v1/calendarByAddress/[...period]/route.ts",
+      "group": "calendarByAddress",
+      "method": "get"
+    },
+    {
+      "path": "/hijriCalendarByAddress/{year}",
+      "source": "src/app/v1/hijriCalendarByAddress/[...period]/route.ts",
+      "group": "hijriCalendarByAddress",
+      "method": "get"
+    },
+    {
+      "path": "/hijriCalendarByAddress/{year}/{month}",
+      "source": "src/app/v1/hijriCalendarByAddress/[...period]/route.ts",
+      "group": "hijriCalendarByAddress",
+      "method": "get"
+    },
+    {
+      "path": "/geocode",
+      "source": "src/app/v1/geocode/route.ts",
+      "group": "geocode",
+      "method": "post"
+    },
+    {
+      "path": "/methods",
+      "source": "src/app/v1/methods/route.ts",
+      "group": "methods",
+      "method": "get"
+    },
+    {
+      "path": "/islamicCalendar/methods",
+      "source": "src/app/v1/islamicCalendar/methods/route.ts",
+      "group": "islamicCalendar",
+      "method": "get"
+    },
+    {
+      "path": "/gToH/{date}",
+      "source": "src/app/v1/gToH/[date]/route.ts",
+      "group": "gToH",
+      "method": "get"
+    },
+    {
+      "path": "/hToG/{date}",
+      "source": "src/app/v1/hToG/[date]/route.ts",
+      "group": "hToG",
+      "method": "get"
+    },
+    {
+      "path": "/gToHCalendar/{month}/{year}",
+      "source": "src/app/v1/gToHCalendar/[month]/[year]/route.ts",
+      "group": "gToHCalendar",
+      "method": "get"
+    },
+    {
+      "path": "/hToGCalendar/{month}/{year}",
+      "source": "src/app/v1/hToGCalendar/[month]/[year]/route.ts",
+      "group": "hToGCalendar",
+      "method": "get"
+    },
+    {
+      "path": "/currentIslamicMonth",
+      "source": "src/app/v1/currentIslamicMonth/route.ts",
+      "group": "currentIslamicMonth",
+      "method": "get"
+    },
+    {
+      "path": "/currentIslamicYear",
+      "source": "src/app/v1/currentIslamicYear/route.ts",
+      "group": "currentIslamicYear",
+      "method": "get"
+    },
+    {
+      "path": "/nextHijriHoliday",
+      "source": "src/app/v1/nextHijriHoliday/route.ts",
+      "group": "nextHijriHoliday",
+      "method": "get"
+    },
+    {
+      "path": "/specialDays",
+      "source": "src/app/v1/specialDays/route.ts",
+      "group": "specialDays",
+      "method": "get"
+    },
+    {
+      "path": "/islamicMonths",
+      "source": "src/app/v1/islamicMonths/route.ts",
+      "group": "islamicMonths",
+      "method": "get"
+    },
+    {
+      "path": "/islamicHolidaysByHijriYear/{year}",
+      "source": "src/app/v1/islamicHolidaysByHijriYear/[year]/route.ts",
+      "group": "islamicHolidaysByHijriYear",
+      "method": "get"
+    },
+    {
+      "path": "/islamicYearFromGregorianForRamadan/{year}",
+      "source": "src/app/v1/islamicYearFromGregorianForRamadan/[year]/route.ts",
+      "group": "islamicYearFromGregorianForRamadan",
+      "method": "get"
+    },
+    {
+      "path": "/hijriHolidays/{day}/{month}",
+      "source": "src/app/v1/hijriHolidays/[day]/[month]/route.ts",
+      "group": "hijriHolidays",
+      "method": "get"
+    },
+    {
+      "path": "/qibla/{latitude}/{longitude}",
+      "source": "src/app/v1/qibla/[latitude]/[longitude]/route.ts",
+      "group": "qibla",
+      "method": "get"
+    },
+    {
+      "path": "/qibla/{latitude}/{longitude}/compass",
+      "source": "src/app/v1/qibla/[latitude]/[longitude]/compass/route.ts",
+      "group": "qibla",
+      "method": "get"
+    },
+    {
+      "path": "/qibla/{latitude}/{longitude}/compass/{size}",
+      "source": "src/app/v1/qibla/[latitude]/[longitude]/compass/[size]/route.ts",
+      "group": "qibla",
+      "method": "get"
+    },
+    {
+      "path": "/asmaAlHusna",
+      "source": "src/app/v1/asmaAlHusna/route.ts",
+      "group": "asmaAlHusna",
+      "method": "get"
+    },
+    {
+      "path": "/asmaAlHusna/{number}",
+      "source": "src/app/v1/asmaAlHusna/[number]/route.ts",
+      "group": "asmaAlHusna",
+      "method": "get"
+    }
+  ]
+}

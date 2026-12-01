@@ -214,3 +214,43 @@ https://aladhan.com/islamic-calendar-api and https://aladhan.com/qibla-api.
 This is not a full reference schema/variant audit; Part 7.03 must record
 and approve differences. No runtime reference calculation calls.
 New candidate requires CI validation; production remains unchanged.
+
+## Consolidated Parts 7.02–7.05 engineering candidate
+
+Baseline 3685469 passed workflow 46651653994 (96 unit tests, 28 browser/API
+tests, three jobs). Documentation-only audit of the reference prayer and
+calendar lists identified Gregorian range paths and four calendar utilities.
+Implement inclusive Gregorian date ranges (maximum 366 days), specialDays,
+islamicMonths, islamicHolidaysByHijriYear, and islamicYearFromGregorianForRamadan.
+Ambiguous Gregorian years with zero or multiple Ramadan starts return 409.
+Sources: https://aladhan.com/prayer-times-api and https://aladhan.com/islamic-calendar-api.
+
+7.03: Native response remains default. For daily and period prayer routes,
+format=compat projects string timings, full native timingDetails, and a
+versioned code/status/data envelope. iso8601=true selects ISO local timestamps
+with UTC fallback for historical second-resolution offsets. Unavailable events
+are null; never invented. Not exact reference parity. Documented differences
+include explicit method, alpha-2 country, UAQ default, UTC utility dates,
+native SVG, developer headers, gated names and unavailable calendar methods.
+
+7.04: Every v1 handler has noncredentialed public CORS or server-only address
+policy, request limits, admission controls and version headers. Per-module
+instance-local 16 concurrent requests and 600 weighted units/minute, not
+a distributed quota. Five-second body and provider timeouts, ten-second
+calendar loop budget, 30-second route configuration, 366 rows, 3 MiB payload.
+Bounded process-local cache for successful deterministic daily coordinate/city,
+methods, conversions and numeric Qibla: 64 entries, 2 MiB, 128 KiB per entry,
+60 seconds. Keys include all query values, path, engine versions and pinned
+data roots. No credential/address/current-time/error/annual cache.
+External Cache-Control remains no-store. Distributed abuse mitigation and
+Vercel runtime measurements remain release gates.
+
+7.05: docs/openapi.json and docs/phase-07-endpoints.json document native
+operations; structural audit verifies route files, unique IDs, path parameters
+and common wrappers. New unit and browser tests cover policies and utilities.
+Local production benchmark measures first/repeated daily and annual requests,
+payload sizes and process RSS. Not a Vercel cold-start benchmark or total worker
+peak. No CI or live pass claimed until evidence exists. OpenAPI response schemas
+are preliminary and require full field-level and reference-contract acceptance.
+Existing provider, content, authority and data rights gates remain.
+No production promotion or new infrastructure. Phase 08 and later remain separate.

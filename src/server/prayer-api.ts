@@ -234,7 +234,7 @@ async function prayerResponse(
       const started = performance.now();
       const rows = [];
       for (const date of dates) {
-        if (performance.now() - started > 10_000)
+        if (request.signal.aborted || performance.now() - started > 10_000)
           return unavailable("calculation-budget-exceeded", 503);
         const schedule = calculate(date);
         rows.push(

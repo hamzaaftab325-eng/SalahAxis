@@ -121,6 +121,11 @@ jobs:
           pnpm exec tsc --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --skipLibCheck --target es2022 --module commonjs --rootDir src --outDir /tmp/qibla-js src/engines/qibla/index.ts
           node tests/accuracy/phase06-qibla.mjs /tmp/qibla-js /tmp/qibla-evidence.json
       - run: pnpm check
+      - name: Audit API contract and measure local production requests
+        run: |
+          set -o pipefail
+          node scripts/api/audit-contract.mjs | tee /tmp/api-contract-audit.json
+          node scripts/api/benchmark.mjs | tee /tmp/api-benchmark.json
       - name: Inspect production build traces
         run: |
           set -o pipefail
@@ -140,6 +145,8 @@ jobs:
             /tmp/calendar-evidence.json
             /tmp/qibla-evidence.json
             /tmp/geography-build-audit.json
+            /tmp/api-contract-audit.json
+            /tmp/api-benchmark.json
             /tmp/civil-rule-build.json
             /tmp/civil-rule-reference.json
             /tmp/civil-rule-engine.json
