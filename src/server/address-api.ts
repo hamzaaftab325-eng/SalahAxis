@@ -1,6 +1,6 @@
 import { boundedJson } from "../engines/geocoding/bounded-json";
 import { resolveCandidates } from "../engines/geocoding/resolver";
-import { GeocodeError } from "../engines/geocoding/types";
+import { GeocodeError, providerAttribution } from "../engines/geocoding/types";
 
 export function geocodeErrorResponse(error: GeocodeError) {
   return Response.json(
@@ -42,10 +42,7 @@ export async function geocodeResponse(request: Request) {
       {
         status: "candidates",
         candidates,
-        providerAttribution: {
-          name: "Geoapify",
-          url: "https://www.geoapify.com/",
-        },
+        providerAttribution: providerAttribution[candidates[0]!.provider],
       },
       { headers: { "Cache-Control": "no-store" } },
     );

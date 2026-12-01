@@ -5,6 +5,7 @@ import {
 } from "../engines/geocoding/resolver";
 import {
   GeocodeError,
+  providerAttribution,
   type Candidate,
   type Fetcher,
 } from "../engines/geocoding/types";
@@ -183,10 +184,7 @@ async function prayerResponse(
       ...(addressMetadata
         ? {
             address: addressMetadata,
-            providerAttribution: {
-              name: "Geoapify",
-              url: "https://www.geoapify.com/",
-            },
+            providerAttribution: providerAttribution[addressMetadata.provider],
           }
         : {}),
       prayerEngine: PRAYER_VERSION,

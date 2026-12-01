@@ -145,3 +145,46 @@ Fixtures are synthetic and tests do not contact the provider. Actual provider
 schema, coverage, attribution compliance, privacy and key restrictions require
 a live test with authorized credentials. No new paid infrastructure or
 production push. Earlier 501 gate is superseded by optional address resolution.
+
+## Additional provider adapters and activation gates
+
+Run 46648002169 passed all jobs at f73897b (87 Vitest cases, 16 files).
+This candidate adds HERE v7 and Google Geocoding v3 response adapters,
+shared bounded HTTPS transport, provider-specific attribution and synthetic
+tests. Google confidence is null, not a fabricated score; HERE queryScore
+is preserved as provider-specific. Both optional providers return candidates
+for explicit selection, never automatic address calculation. Geoapify
+automatic selection now also requires exactly one returned candidate.
+No shared keys, caching, retries or redirects.
+
+HERE and Google live calls fail closed unless their provider is listed
+in SALAHAXIS_APPROVED_GEOCODERS on the server after documented contract,
+privacy and attribution review. This candidate does not set that variable.
+Google restricts storage, redistribution and derived uses; do not assume
+BYOK permits a public geocoding proxy or geographic polygon processing.
+HERE terms also require provider-specific data-use and supplier notices.
+Sources: https://docs.here.com/geocoding-and-search/docs/geocode,
+https://docs.here.com/geocoding-and-search/docs/code-geocode-scoring,
+https://legal.here.com/us-en/terms/here-platform-terms,
+https://developers.google.com/maps/documentation/geocoding/guides-v3/requests-geocoding,
+https://developers.google.com/maps/documentation/geocoding/policies,
+https://cloud.google.com/maps-platform/terms. Geoapify public API use
+also requires applicable contract and attribution review before release.
+
+Live smoke procedure: run the candidate locally on port 3000 with staged
+data; securely inject SA_GEOCODE_TEST_KEY and SA_GEOCODE_TEST_PROVIDER into
+the shell environment without echoing or committing keys. For HERE/Google,
+only after rights approval set the server activation variable. Execute
+node scripts/geocoding/live-smoke.mjs. The script calls only loopback, asks
+for a public landmark and prints provider, HTTP status and pass/fail only.
+It is a schema/transport smoke check, not independent geographic accuracy
+or proof of permitted redistribution. No live tests run in ordinary CI.
+No live credentials provided; real-world coverage remains unverified.
+
+Offline source research remains separate: OpenAddresses source manifests
+must be reviewed individually; do not combine restricted commercial
+provider results into an offline index. Begin with a licensed regional
+source, establish a checksum and attribution manifest and geographic
+coverage, test exact address matching, ambiguous variants and bounded
+shard sizes, then independently validate before enabling in runtime.
+No worldwide dataset or new hosting resources approved or acquired.

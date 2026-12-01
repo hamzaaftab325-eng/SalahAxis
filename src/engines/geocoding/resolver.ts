@@ -1,4 +1,6 @@
 import { geoapify } from "./geoapify";
+import { here } from "./here";
+import { google } from "./google";
 import {
   GeocodeError,
   normalizeAddress,
@@ -18,7 +20,7 @@ export async function resolveCandidates(
   const address = normalizeAddress(addressValue);
   const provider = headers.get("x-geocoding-provider");
   const key = headers.get("x-geocoding-key");
-  if (provider !== null && provider !== "geoapify")
+  if (provider !== null && provider !== "geoapify" && provider !== "here" && provider !== "google")
     throw new GeocodeError(400, "unsupported-geocoding-provider");
   if (key !== null && (!/^[A-Za-z0-9_-]{16,128}$/.test(key) || !provider))
     throw new GeocodeError(400, "invalid-geocoding-credentials");
@@ -26,7 +28,14 @@ export async function resolveCandidates(
   if (local.length) return local;
   if (provider === null || key === null)
     throw new GeocodeError(428, "developer-geocoding-credentials-required");
-  const candidates = await geoapify(address, key, fetcher);
+  // Public activation requires separate provider-contract approval.
+  if (
+    provider !== "geoapify" &&
+    !(process.env.SALAHAXIS_APPROVED_GEOCODERS ?? "").split(",").includes(provider)
+  )
+    throw new GeocodeError(503, "geocoding-provider-not-approved");
+  const adapter = { geoapify, here, google }[provider];
+  const candidates = await adapter(address, key, fetcher);
   if (!candidates.length) throw new GeocodeError(404, "address-not-found");
   return candidates;
 }
@@ -35,11 +44,13 @@ export async function resolveCandidates(
 export function selectAddress(candidates: readonly Candidate[]): Candidate {
   const precise = candidates.filter(
     (candidate) =>
+      candidate.provider === "geoapify" &&
+      candidate.confidence !== null &&
       candidate.confidence >= 0.9 &&
       candidate.matchType === "full_match" &&
       ["building", "street", "amenity"].includes(candidate.precision),
   );
-  if (precise.length !== 1)
+  if (candidates.length !== 1 || precise.length !== 1)
     throw new GeocodeError(409, "address-selection-required", candidates);
   return precise[0]!;
 }

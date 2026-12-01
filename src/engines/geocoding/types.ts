@@ -1,15 +1,24 @@
 import type { Coordinates } from "../../domain/coordinates";
 
+export type Provider = "geoapify" | "here" | "google" | "offline";
+
+export const providerAttribution = {
+  geoapify: { name: "Geoapify", url: "https://www.geoapify.com/" },
+  here: { name: "HERE", url: "https://legal.here.com/" },
+  google: { name: "Google Maps", url: "https://developers.google.com/maps/documentation/geocoding/policies" },
+  offline: { name: "Offline dataset", url: null },
+} as const;
+
 export type Candidate = Readonly<{
   coordinates: Coordinates;
   formatted: string;
   precision: string;
-  confidence: number;
+  confidence: number | null;
   matchType: string;
   attribution: string;
   source: string;
   license?: string;
-  provider: "geoapify" | "offline";
+  provider: Provider;
 }>;
 
 export class GeocodeError extends Error {
