@@ -250,11 +250,17 @@ export class CalendarEngine {
     return table.toHijri(day + adjustment);
   }
 
-  monthLength(year: number, month: number, method: CalendarMethod): number | undefined {
+  monthLength(
+    year: number,
+    month: number,
+    method: CalendarMethod,
+  ): number | undefined {
     checkMethod(method);
     validateFields({ year, month, day: 1 });
     if (method === "MATHEMATICAL")
-      return year <= 1600 ? mathematicalHijriMonthLength(year, month) : undefined;
+      return year <= 1600
+        ? mathematicalHijriMonthLength(year, month)
+        : undefined;
     return this.table(method)?.monthLength(year, month);
   }
 

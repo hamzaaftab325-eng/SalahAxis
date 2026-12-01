@@ -6,13 +6,13 @@ decisions remain in effect.
 
 ## Part map
 
-| Part | Scope                                                                 | Status                           |
-| ---- | --------------------------------------------------------------------- | -------------------------------- |
-| 5.01 | Mathematical Hijri conversion, month lengths, leap years, round trips | Validated                        |
-| 5.02 | Umm al-Qura, HJCoSA, Diyanet source and license review | UAQ pinned; other two blocked |
-| 5.03 | Dataset conversion, adjustment, formatting and range handling | Two available methods validated |
-| 5.04 | Gregorian/Hijri calendars, holidays and Ramadan timetable | Candidate validated |
-| 5.05 | Separate calculated, predicted and locally confirmed dates | Implemented; authority review remains |
+| Part | Scope                                                                 | Status                                |
+| ---- | --------------------------------------------------------------------- | ------------------------------------- |
+| 5.01 | Mathematical Hijri conversion, month lengths, leap years, round trips | Validated                             |
+| 5.02 | Umm al-Qura, HJCoSA, Diyanet source and license review                | UAQ pinned; other two blocked         |
+| 5.03 | Dataset conversion, adjustment, formatting and range handling         | Two available methods validated       |
+| 5.04 | Gregorian/Hijri calendars, holidays and Ramadan timetable             | Candidate validated                   |
+| 5.05 | Separate calculated, predicted and locally confirmed dates            | Implemented; authority review remains |
 
 ## Part 5.01 convention
 
