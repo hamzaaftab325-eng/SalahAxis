@@ -136,6 +136,10 @@ export function Home() {
   const searchDialog = useRef<HTMLDialogElement>(null);
   const searchOpener = useRef<HTMLButtonElement>(null);
   const [search, setSearch] = useState("");
+  function closeSearch() {
+    searchDialog.current?.close();
+    searchOpener.current?.focus({ preventScroll: true });
+  }
   const [location, setLocation] = useState<Location>(initial),
     [method, setMethod] = useState("3"),
     [school, setSchool] = useState("1");
@@ -288,7 +292,10 @@ export function Home() {
               type="button"
               className="home-icon-button home-search-toggle"
               aria-label="Search SalahAxis"
-              onClick={() => searchDialog.current?.showModal()}
+              onClick={() => {
+                searchOpener.current?.focus({ preventScroll: true });
+                searchDialog.current?.showModal();
+              }}
             >
               <Icon name="search" />
             </button>
@@ -310,14 +317,25 @@ export function Home() {
           className="home-search-dialog"
           ref={searchDialog}
           aria-labelledby="home-search-title"
-          onClose={() => searchOpener.current?.focus()}
+          onKeyDownCapture={(event) => {
+            if (event.key === "Escape") {
+              event.preventDefault();
+              event.stopPropagation();
+              closeSearch();
+            }
+          }}
+          onCancel={(event) => {
+            event.preventDefault();
+            closeSearch();
+          }}
+          onClose={() => searchOpener.current?.focus({ preventScroll: true })}
         >
           <div className="home-search-heading">
             <h2 id="home-search-title">Find a tool</h2>
             <button
               type="button"
               className="home-button home-outline"
-              onClick={() => searchDialog.current?.close()}
+              onClick={closeSearch}
             >
               Close
             </button>
@@ -348,7 +366,7 @@ export function Home() {
                 <Link
                   key={tool.name}
                   href={tool.href}
-                  onClick={() => searchDialog.current?.close()}
+                  onClick={closeSearch}
                 >
                   <Icon name={tool.icon} /> {tool.name} <Icon name="arrow" />
                 </Link>

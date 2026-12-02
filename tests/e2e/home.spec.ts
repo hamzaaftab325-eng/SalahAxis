@@ -99,6 +99,14 @@ test("premium homepage search, location picker and mobile navigation remain usab
     page.getByRole("dialog").getByRole("link", { name: "Qibla Finder" }),
   ).toBeVisible();
   await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toBeHidden();
+  await expect(
+    page.getByRole("button", { name: "Search SalahAxis" }),
+  ).toBeFocused();
+  await page.getByRole("button", { name: "Search SalahAxis" }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.getByRole("dialog").getByRole("button", { name: "Close" }).click();
+  await expect(page.getByRole("dialog")).toBeHidden();
   await expect(
     page.getByRole("button", { name: "Search SalahAxis" }),
   ).toBeFocused();
