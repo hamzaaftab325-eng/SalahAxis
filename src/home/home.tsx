@@ -382,7 +382,10 @@ export function Home() {
               <a className="home-button home-gold" href="#tools">
                 <Icon name="play" /> Explore Tools
               </a>
-              <Link className="home-button home-hero-outline" href="/api-viewer">
+              <Link
+                className="home-button home-hero-outline"
+                href="/api-viewer"
+              >
                 View API
               </Link>
             </div>
@@ -428,9 +431,7 @@ export function Home() {
           <div className="home-feature-copy">
             <p className="home-eyebrow">Direction</p>
             <h2>Qibla Finder</h2>
-            <p>
-              Find the direction to the Kaaba from your current location.
-            </p>
+            <p>Find the direction to the Kaaba from your current location.</p>
             {bearingPath ? (
               <Link
                 className="home-button home-gold"
