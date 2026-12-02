@@ -1,17 +1,37 @@
 import { existsSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 
-test("root displays the approved homepage structure and preserves the design system", async ({ page }) => {
+test("root displays the approved homepage structure and preserves the design system", async ({
+  page,
+}) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1, name: /The rhythm of your day/ })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Today’s Prayer Times" })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { level: 1, name: /The rhythm of your day/ }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Today’s Prayer Times" }),
+  ).toBeVisible();
   await expect(page.locator(".lp-prayer-tile")).toHaveCount(6);
-  await expect(page.getByRole("heading", { name: "Independent by design." })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Design System", exact: true })).toHaveAttribute("href", "/design-system");
+  await expect(
+    page.getByRole("heading", { name: "Independent by design." }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Design System", exact: true }),
+  ).toHaveAttribute("href", "/design-system");
   await page.goto("/design-system");
-  await expect(page.getByRole("heading", { name: "Designed with intention." })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Why your masjid’s date may differ by a day" })).toBeVisible();
-  await expect(page.locator(".calendar-notice").getByText("follow the masjid you pray at", { exact: false })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Designed with intention." }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", {
+      name: "Why your masjid’s date may differ by a day",
+    }),
+  ).toBeVisible();
+  await expect(
+    page
+      .locator(".calendar-notice")
+      .getByText("follow the masjid you pray at", { exact: false }),
+  ).toBeVisible();
 });
 
 test("health reports service status", async ({ request }) => {
