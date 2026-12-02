@@ -97,17 +97,14 @@ test("reference-led homepage renders native data and all responsive sections", a
 test("homepage has no automatically detectable WCAG A or AA violations in either theme", async ({
   page,
 }) => {
-  await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
-  await page.goto("/");
-  await expect(
-    page.locator(".lp-prayer-tile").first().locator("strong"),
-  ).toHaveText(/\d{2}:\d{2} (AM|PM)/, { timeout: 20000 });
-  await page.addScriptTag({ path: "node_modules/axe-core/axe.min.js" });
-  for (const theme of ["light", "dark"]) {
-    if (theme === "dark")
-      await page
-        .getByRole("button", { name: "Dark mode", exact: true })
-        .click();
+  for (const theme of ["light", "dark"] as const) {
+    await page.emulateMedia({ colorScheme: theme, reducedMotion: "reduce" });
+    await page.goto("/");
+    await expect(page.locator(".lp-shell")).toHaveAttribute("data-theme", theme);
+    await expect(page.locator(".lp-shell")).toHaveCSS("color", theme === "dark" ? "rgb(247, 246, 240)" : "rgb(20, 36, 33)");
+    await expect(page.locator(".lp-prayer")).toHaveCSS("background-color", theme === "dark" ? "rgb(21, 47, 43)" : "rgb(251, 249, 244)");
+    await expect(page.locator(".lp-prayer-tile").first().locator("strong")).toHaveText(/\d{2}:\d{2} (AM|PM)/, { timeout: 20000 });
+    await page.addScriptTag({ path: "node_modules/axe-core/axe.min.js" });
     const violations = await page.evaluate(async () => {
       const axe = (
         window as unknown as {
@@ -116,7 +113,7 @@ test("homepage has no automatically detectable WCAG A or AA violations in either
               root: Document,
               options: { runOnly: { type: string; values: string[] } },
             ) => Promise<{
-              violations: { id: string; nodes: { target: string[] }[] }[];
+              violations: { id: string; nodes: { target: string[]; failureSummary?: string }[] }[];
             }>;
           };
         }
@@ -130,9 +127,9 @@ test("homepage has no automatically detectable WCAG A or AA violations in either
         })
       ).violations.map((item) => ({
         id: item.id,
-        targets: item.nodes.map((node) => node.target),
+        targets: item.nodes.map((node) => ({ target: node.target, reason: node.failureSummary })),
       }));
     });
-    expect(violations).toEqual([]);
+    expect(violations, "WCAG scan: " + theme).toEqual([]);
   }
 });

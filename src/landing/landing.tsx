@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useId, useRef, useState, useSyncExternalStore } from "react";
 import { Button, ButtonLink, Select, TextInput } from "@/design/components";
-import { Icon, type IconName } from "@/design/icons";
+import { Icon, type IconName } from "./icons";
 import { Countdown, SolarJourney } from "@/design/product";
 import { Reveal } from "@/design/reveal";
 import { calendarNotice } from "@/domain/calendar";
@@ -48,10 +48,10 @@ const schedule: readonly {
   name: "Fajr" | "Sunrise" | "Dhuhr" | "Asr" | "Maghrib" | "Isha";
   icon: IconName;
 }[] = [
-  { name: "Fajr", icon: "sunrise" },
+  { name: "Fajr", icon: "dawn" },
   { name: "Sunrise", icon: "sunrise" },
   { name: "Dhuhr", icon: "sun" },
-  { name: "Asr", icon: "sun" },
+  { name: "Asr", icon: "afternoon" },
   { name: "Maghrib", icon: "sunset" },
   { name: "Isha", icon: "moon" },
 ];
@@ -466,7 +466,7 @@ function PrayerPanel({
           </Select>
         </label>
         <Button className="lp-outline" disabled={locating} onClick={locate}>
-          <Icon name="location" />
+          <Icon name="locate" />
           {locating ? "Locating…" : "Detect my location"}
         </Button>
       </div>
@@ -656,7 +656,7 @@ function Tools({ data }: { data: Dashboard | null }) {
               : "/design-system#converter-preview"
           }
         >
-          <Icon name="layers" />
+          <Icon name="convert" />
           <span>
             <strong>Hijri Converter</strong>
             <span>Convert between Hijri and Gregorian dates.</span>
@@ -955,6 +955,9 @@ function Footer({
               <Icon name="settings" />
               Motion {motion ? "on" : "off"}
             </Button>
+          </div>
+          <div className="lp-footer-art">
+            <Image src="/landing/footer-arch.svg" fill sizes="180px" alt="" unoptimized />
           </div>
         </div>
         <div className="lp-footer-bottom">

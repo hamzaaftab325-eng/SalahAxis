@@ -93,3 +93,16 @@ art assets, not proof of native 4K or pixel-perfect fidelity to the reference.
 The new generated photographic assets need a binary upload to replace them.
 Desktop/mobile light and dark screenshots, actual browser tests, visual
 inspection and owner approval remain mandatory before production release.
+
+### Render-led refinement
+
+Inspected actual desktop light and dark screenshots from workflow 46912481341.
+Tightened desktop geometry and replaced decorative instruments with new
+scalable brass compass, astrolabe and solar artwork plus a footer arch.
+Four dedicated 24-unit outline glyphs complement the shared icon set.
+The newly generated Kaaba hero is available separately as a 3840 pixel-wide
+upscaled WebP; the archival mosque hero remains an interim fallback until
+binary upload. Visual acceptance is not yet achieved. The dark-theme audit
+runs both independently loaded system themes with explicit computed color
+and background assertions before the full WCAG scan. Manual theme toggle
+coverage is retained. No server or API changes.
