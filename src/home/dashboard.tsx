@@ -166,70 +166,70 @@ export function DashboardPanel({
       data-home-reveal
     >
       <div className="home-dash-header">
-      <details className="home-location-picker">
-        <summary className="home-location" aria-label="Change location">
-          <Icon name="pin" />
-          <div>
-            <strong>{title}</strong>
+        <details className="home-location-picker">
+          <summary className="home-location" aria-label="Change location">
+            <Icon name="pin" />
+            <div>
+              <strong>{title}</strong>
+              <p>
+                {data
+                  ? iso(data.date) + " · " + hijriLabel(data.hijri)
+                  : "Local calculation"}{" "}
+              </p>
+            </div>
+            <Icon name="chevron" className="home-location-chevron" />
+          </summary>
+          <div className="home-location-popover">
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                setLocationError("");
+                setLocation({
+                  kind: "city",
+                  city: city.trim(),
+                  country: country.toUpperCase(),
+                });
+              }}
+            >
+              <label>
+                City
+                <input
+                  required
+                  maxLength={200}
+                  value={city}
+                  onChange={(e) => setCity(e.target.value)}
+                />
+              </label>
+              <label>
+                Country code
+                <input
+                  required
+                  pattern="[A-Za-z]{2}"
+                  maxLength={2}
+                  value={country}
+                  onChange={(e) => setCountry(e.target.value)}
+                />
+              </label>
+              <button type="submit" className="home-button home-primary">
+                Calculate
+              </button>
+              <button
+                type="button"
+                className="home-button home-outline"
+                disabled={locating}
+                onClick={locate}
+              >
+                <Icon name="locate" />
+                {locating ? "Locating…" : "Use my location"}
+              </button>
+            </form>
+            {locationError && <p role="status">{locationError}</p>}
             <p>
-              {data
-                ? iso(data.date) + " · " + hijriLabel(data.hijri)
-                : "Local calculation"}{" "}
+              City lookup uses our offline dataset. Coordinates are requested
+              only with your permission.
             </p>
           </div>
-          <Icon name="chevron" className="home-location-chevron" />
-        </summary>
-        <div className="home-location-popover">
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            setLocationError("");
-            setLocation({
-              kind: "city",
-              city: city.trim(),
-              country: country.toUpperCase(),
-            });
-          }}
-        >
-          <label>
-            City
-            <input
-              required
-              maxLength={200}
-              value={city}
-              onChange={(e) => setCity(e.target.value)}
-            />
-          </label>
-          <label>
-            Country code
-            <input
-              required
-              pattern="[A-Za-z]{2}"
-              maxLength={2}
-              value={country}
-              onChange={(e) => setCountry(e.target.value)}
-            />
-          </label>
-          <button type="submit" className="home-button home-primary">
-            Calculate
-          </button>
-          <button
-            type="button"
-            className="home-button home-outline"
-            disabled={locating}
-            onClick={locate}
-          >
-            <Icon name="locate" />
-            {locating ? "Locating…" : "Use my location"}
-          </button>
-        </form>
-        {locationError && <p role="status">{locationError}</p>}
-        <p>
-          City lookup uses our offline dataset. Coordinates are requested only
-          with your permission.
-        </p>
-        </div>
-      </details>
+        </details>
         <div className="home-preferences">
           <label>
             <Icon name="settings" />
@@ -283,7 +283,14 @@ export function DashboardPanel({
                 stroke="url(#countdown-rim)"
                 strokeWidth="10"
               />
-              <circle cx="110" cy="110" r="97" fill="none" stroke="#b6d7c1" strokeOpacity=".5" />
+              <circle
+                cx="110"
+                cy="110"
+                r="97"
+                fill="none"
+                stroke="#b6d7c1"
+                strokeOpacity=".5"
+              />
               <circle
                 className="home-dial-progress"
                 cx="110"
@@ -355,11 +362,23 @@ export function DashboardPanel({
               aria-hidden="true"
             >
               <defs>
-                <linearGradient id="home-mountain-back" x1="0" y1="0" x2="0" y2="1">
+                <linearGradient
+                  id="home-mountain-back"
+                  x1="0"
+                  y1="0"
+                  x2="0"
+                  y2="1"
+                >
                   <stop stopColor="#b7ac8d" stopOpacity=".72" />
                   <stop offset="1" stopColor="#b7ac8d" stopOpacity="0" />
                 </linearGradient>
-                <linearGradient id="home-mountain-front" x1="0" y1="0" x2="0" y2="1">
+                <linearGradient
+                  id="home-mountain-front"
+                  x1="0"
+                  y1="0"
+                  x2="0"
+                  y2="1"
+                >
                   <stop stopColor="#648475" stopOpacity=".65" />
                   <stop offset="1" stopColor="#648475" stopOpacity="0" />
                 </linearGradient>
@@ -368,8 +387,14 @@ export function DashboardPanel({
                   <stop offset="1" stopColor="#f2ba51" stopOpacity="0" />
                 </radialGradient>
               </defs>
-              <path d="M0 78 44 68 81 46 107 53 147 72 200 67 242 82 290 75 334 69 386 79 434 69 480 76 530 51 557 62 600 77V100H0Z" fill="url(#home-mountain-back)" />
-              <path d="M0 86 48 78 91 57 106 64 155 82 216 80 259 91 317 83 372 88 429 83 488 87 541 62 562 74 600 84V100H0Z" fill="url(#home-mountain-front)" />
+              <path
+                d="M0 78 44 68 81 46 107 53 147 72 200 67 242 82 290 75 334 69 386 79 434 69 480 76 530 51 557 62 600 77V100H0Z"
+                fill="url(#home-mountain-back)"
+              />
+              <path
+                d="M0 86 48 78 91 57 106 64 155 82 216 80 259 91 317 83 372 88 429 83 488 87 541 62 562 74 600 84V100H0Z"
+                fill="url(#home-mountain-front)"
+              />
               <path
                 d="M10 85 Q300 -50 590 85"
                 fill="none"
@@ -380,8 +405,20 @@ export function DashboardPanel({
               <path d="M10 85H590" stroke="#b48b45" strokeOpacity=".3" />
               {daylight !== null && (
                 <g>
-                  <circle cx={10 + 580 * daylight} cy={85 - 270 * daylight * (1 - daylight)} r="25" fill="url(#home-sun-glow)" />
-                  <circle cx={10 + 580 * daylight} cy={85 - 270 * daylight * (1 - daylight)} r="7" fill="#e5b547" stroke="#fff0c8" strokeWidth="3" />
+                  <circle
+                    cx={10 + 580 * daylight}
+                    cy={85 - 270 * daylight * (1 - daylight)}
+                    r="25"
+                    fill="url(#home-sun-glow)"
+                  />
+                  <circle
+                    cx={10 + 580 * daylight}
+                    cy={85 - 270 * daylight * (1 - daylight)}
+                    r="7"
+                    fill="#e5b547"
+                    stroke="#fff0c8"
+                    strokeWidth="3"
+                  />
                 </g>
               )}
             </svg>

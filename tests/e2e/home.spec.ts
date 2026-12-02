@@ -6,7 +6,7 @@ test("homepage renders the selected responsive layout and actual native prayer t
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await expect(
-    page.getByRole("heading", { name: /The rhythm\s*of your day\./ }),
+    page.getByRole("heading", { name: /Faith\. Time\.\s*Precision\./ }),
   ).toBeVisible();
   await expect(page.locator(".home-hero-art img")).toHaveJSProperty(
     "complete",
@@ -16,7 +16,7 @@ test("homepage renders the selected responsive layout and actual native prayer t
     "naturalWidth",
     1648,
   );
-  await expect(page.locator(".home-essential .home-tool")).toHaveCount(5);
+  await expect(page.locator(".home-essential .home-tool")).toHaveCount(6);
   await expect(page.locator(".home-time").first().locator("strong")).toHaveText(
     /\d{2}:\d{2} (AM|PM)/,
     { timeout: 20000 },
@@ -27,12 +27,18 @@ test("homepage renders the selected responsive layout and actual native prayer t
   await expect(
     page.getByRole("link", { name: "View formatted calculation" }),
   ).toBeVisible();
-  await page.getByLabel("Calculation", { exact: true }).selectOption("3");
+  await page.getByLabel("Calculation", { exact: true }).selectOption("1");
   await expect(
     page.getByRole("link", { name: "View formatted calculation" }),
-  ).toHaveAttribute("href", /method%3D3/);
+  ).toHaveAttribute("href", /method%3D1/);
   await page.screenshot({
     path: testInfo.outputPath("homepage-light.png"),
+    fullPage: true,
+    animations: "disabled",
+  });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.screenshot({
+    path: testInfo.outputPath("homepage-mobile-light.png"),
     fullPage: true,
     animations: "disabled",
   });
@@ -80,21 +86,31 @@ test("API viewer preserves native JSON and rejects external or credential-bearin
   ).toBeDisabled();
 });
 
-test("premium homepage search, location picker and mobile navigation remain usable", async ({ page }) => {
+test("premium homepage search, location picker and mobile navigation remain usable", async ({
+  page,
+}) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width: 1440, height: 960 });
   await page.goto("/");
   await page.getByRole("button", { name: "Search SalahAxis" }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await page.getByLabel("Search tools and resources").fill("Qibla");
-  await expect(page.getByRole("dialog").getByRole("link", { name: "Qibla Finder" })).toBeVisible();
+  await expect(
+    page.getByRole("dialog").getByRole("link", { name: "Qibla Finder" }),
+  ).toBeVisible();
   await page.keyboard.press("Escape");
-  await expect(page.getByRole("button", { name: "Search SalahAxis" })).toBeFocused();
+  await expect(
+    page.getByRole("button", { name: "Search SalahAxis" }),
+  ).toBeFocused();
   await page.getByLabel("Change location").click();
   await expect(page.getByLabel("Country code")).toBeVisible();
   await page.getByLabel("Change location").click();
   await page.setViewportSize({ width: 390, height: 844 });
-  await expect(page.getByRole("navigation", { name: "Mobile shortcuts" })).toBeVisible();
-  await page.getByRole("navigation", { name: "Mobile shortcuts" }).getByRole("link", { name: "Tools" }).click();
+  await page.getByRole("button", { name: "Open navigation" }).click();
+  await expect(
+    page.getByRole("navigation", { name: "Main navigation" }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Close navigation" }).click();
+  await page.getByRole("link", { name: "Explore Tools" }).click();
   await expect(page).toHaveURL(/#tools$/);
 });
