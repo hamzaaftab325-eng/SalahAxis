@@ -154,3 +154,31 @@ The footer uses the same landscape framed in CSS. Interface icons and
 approved brand marks remain SVG. Compact header actions, rebalanced
 headings, integrated imagery and a next-day prayer label preserve the
 approved reference. Actual visual and engineering acceptance is required.
+
+### Editorial section redesign and tactile FAQ
+
+The owner requested the four marked Tools, Methodology, Developers and FAQ
+sections be redesigned and the previous layout changes implemented. This
+revision moves the native countdown into the prayer panel, uses an inline
+location disclosure and inline search, removes the decorative footer image,
+adds a lightly translucent prayer surface and increases responsive section
+spacing. The tools now have two large editorial cards and three secondary
+tiles; methodology has an image-led introduction and three separate pillars;
+the developer workspace exposes the real request and response with copy
+controls. Existing data and links are preserved.
+
+The supplied tactile FAQ drawer concept is adapted as a typed React
+component in src/components/ui/faq-drawer.tsx with a scoped stylesheet.
+It uses the existing FAQ content shared with JSON-LD, native named details,
+unique React IDs, CSS theme tokens, staggered paper tabs and motion gating.
+No fictional Lode data, embedded fonts, imperative HTML insertion, new
+packages, or unapproved support claims. TypeScript and Tailwind 4 already
+exist; the alias @/ resolves to src/. The conventional components/ui folder
+supports reuse and future shadcn source components without replacing the
+existing design system. If a future shadcn component requires registry
+configuration, initialize with pnpm dlx shadcn@latest init in a reviewed
+change and preserve existing tokens and styles. Not required by this drawer.
+
+The closing photo remains the existing generated source, not native 4K.
+A taller composition exposes more of the scene; native higher-resolution
+artwork and visual acceptance remain separate from engineering validation.

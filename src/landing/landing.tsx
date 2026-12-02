@@ -16,6 +16,7 @@ import { LocationPicker } from "./location-picker";
 import { Countdown, SolarJourney } from "@/design/product";
 import { Reveal } from "@/design/reveal";
 import { faq } from "./content";
+import { FaqDrawer } from "@/components/ui/faq-drawer";
 import {
   countdown,
   hijriLabel,
@@ -78,69 +79,51 @@ function prefersDark() {
   return window.matchMedia("(prefers-color-scheme: dark)").matches;
 }
 
-function Search({ closeNav }: { closeNav: () => void }) {
-  const dialog = useRef<HTMLDialogElement>(null);
-  const trigger = useRef<HTMLButtonElement>(null);
+function Search({ closeSearch }: { closeSearch: () => void }) {
   const [query, setQuery] = useState("");
   const id = useId();
+  const results = resources.filter((item) =>
+    item.label.toLowerCase().includes(query.trim().toLowerCase()),
+  );
   return (
-    <>
-      <Button
-        ref={trigger}
-        variant="ghost"
-        className="lp-icon-button"
-        aria-label="Search SalahAxis"
-        onClick={() => {
-          closeNav();
-          dialog.current?.showModal();
-        }}
-      >
-        <Icon name="search" />
-      </Button>
-      <dialog
-        ref={dialog}
-        className="lp-search"
-        aria-labelledby={id}
-        onClose={() => trigger.current?.focus()}
-      >
-        <div className="lp-search-heading">
-          <h2 id={id}>Search SalahAxis</h2>
-          <Button
-            variant="ghost"
-            className="lp-icon-button"
-            aria-label="Close search"
-            onClick={() => dialog.current?.close()}
-          >
-            <Icon name="close" />
-          </Button>
-        </div>
-        <label htmlFor="lp-search-input">Search tools and resources</label>
-        <TextInput
-          id="lp-search-input"
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-        />
-        <div className="lp-search-links">
-          {resources
-            .filter((item) =>
-              item.label.toLowerCase().includes(query.trim().toLowerCase()),
-            )
-            .map((item) => (
-              <Link
-                key={item.label}
-                href={item.href}
-                onClick={() => dialog.current?.close()}
-              >
-                {item.label}
-                <Icon name="arrow" />
-              </Link>
-            ))}
-          {!resources.some((item) =>
-            item.label.toLowerCase().includes(query.trim().toLowerCase()),
-          ) && <p>No matching resources.</p>}
-        </div>
-      </dialog>
-    </>
+    <section
+      id="lp-search-panel"
+      className="lp-search-inline lp-wrap"
+      aria-labelledby={id}
+      onKeyDownCapture={(event) => {
+        if (event.key === "Escape" && !event.nativeEvent.isComposing) {
+          event.preventDefault();
+          closeSearch();
+        }
+      }}
+    >
+      <div className="lp-search-heading">
+        <h2 id={id}>Search SalahAxis</h2>
+        <Button
+          variant="ghost"
+          className="lp-icon-button"
+          aria-label="Close search"
+          onClick={closeSearch}
+        >
+          <Icon name="close" />
+        </Button>
+      </div>
+      <label htmlFor="lp-search-input">Search tools and resources</label>
+      <TextInput
+        id="lp-search-input"
+        value={query}
+        onChange={(event) => setQuery(event.target.value)}
+      />
+      <div className="lp-search-links">
+        {results.map((item) => (
+          <Link key={item.label} href={item.href} onClick={closeSearch}>
+            {item.label}
+            <Icon name="arrow" />
+          </Link>
+        ))}
+        {!results.length && <p>No matching resources.</p>}
+      </div>
+    </section>
   );
 }
 
@@ -184,6 +167,12 @@ function Header({
   toggleTheme: () => void;
 }) {
   const [open, setOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const searchTrigger = useRef<HTMLButtonElement>(null);
+  function closeSearch() {
+    setSearchOpen(false);
+    searchTrigger.current?.focus({ preventScroll: true });
+  }
   return (
     <header className="lp-header" id="top">
       <div className="lp-wrap lp-nav">
@@ -244,7 +233,20 @@ function Header({
           })}
         </nav>
         <div className="lp-header-actions">
-          <Search closeNav={() => setOpen(false)} />
+          <Button
+            ref={searchTrigger}
+            variant="ghost"
+            className="lp-icon-button"
+            aria-label="Search SalahAxis"
+            aria-expanded={searchOpen}
+            aria-controls={searchOpen ? "lp-search-panel" : undefined}
+            onClick={() => {
+              setOpen(false);
+              setSearchOpen((value) => !value);
+            }}
+          >
+            <Icon name="search" />
+          </Button>
           <Button
             variant="ghost"
             className="lp-icon-button"
@@ -267,7 +269,10 @@ function Header({
             aria-controls="lp-navigation"
             aria-expanded={open}
             aria-label={open ? "Close navigation" : "Open navigation"}
-            onClick={() => setOpen((value) => !value)}
+            onClick={() => {
+              setSearchOpen(false);
+              setOpen((value) => !value);
+            }}
           >
             <Icon name={open ? "close" : "menu"} />
           </Button>
@@ -277,11 +282,12 @@ function Header({
           <Icon name="arrow" />
         </ButtonLink>
       </div>
+      {searchOpen && <Search closeSearch={closeSearch} />}
     </header>
   );
 }
 
-function Hero({ data, now }: { data: Dashboard | null; now: number }) {
+function Hero() {
   return (
     <section className="lp-hero" aria-labelledby="lp-title">
       <div className="lp-hero-image">
@@ -335,13 +341,6 @@ function Hero({ data, now }: { data: Dashboard | null; now: number }) {
               design
             </span>
           </div>
-        </div>
-        <div className="lp-hero-instrument">
-          <Countdown
-            prayer={data?.next?.prayer ?? null}
-            remainingSeconds={remainingSeconds(data, now)}
-            intervalSeconds={intervalSeconds(data, now)}
-          />
         </div>
       </div>
     </section>
@@ -495,6 +494,15 @@ function PrayerPanel({
           Calculating local prayer times…
         </p>
       ) : null}
+      <div className="lp-prayer-body">
+        <div className="lp-prayer-instrument">
+          <Countdown
+            prayer={data?.next?.prayer ?? null}
+            remainingSeconds={remainingSeconds(data, now)}
+            intervalSeconds={intervalSeconds(data, now)}
+          />
+        </div>
+        <div className="lp-prayer-schedule">
       <div
         className="lp-prayer-row"
         aria-label="Daily prayer schedule"
@@ -561,6 +569,8 @@ function PrayerPanel({
           <span>Timetable available after calculation</span>
         )}
       </div>
+        </div>
+      </div>
     </section>
   );
 }
@@ -587,11 +597,7 @@ function Tools({ data }: { data: Dashboard | null }) {
     >
       <div className="lp-tools-intro">
         <p className="lp-eyebrow">Essential Islamic tools</p>
-        <h2 id="lp-tools-title">
-          Time, direction
-          <br />
-          and daily practice.
-        </h2>
+        <h2 id="lp-tools-title">Time, direction and daily practice.</h2>
         <p>
           A collection of practical tools to help you stay connected with your
           prayers, Qibla, dates and Islamic knowledge.
@@ -605,6 +611,7 @@ function Tools({ data }: { data: Dashboard | null }) {
           alt=""
         />
         <div className="lp-feature-copy">
+          <span className="lp-feature-category">01 / Direction</span>
           <h3>Qibla Finder</h3>
           <p>Find the calculated direction of the Kaaba from your location.</p>
           {bearing ? (
@@ -628,6 +635,7 @@ function Tools({ data }: { data: Dashboard | null }) {
           alt=""
         />
         <div className="lp-feature-copy">
+          <span className="lp-feature-category">02 / Astronomy</span>
           <h3>The Solar Journey</h3>
           <p>Explore sunrise, sunset and daylight duration.</p>
           <details className="lp-solar-details">
@@ -711,6 +719,7 @@ function Methodology() {
             design.
           </p>
         </div>
+        <div className="lp-pillar-grid">
         {(
           [
             [
@@ -733,7 +742,7 @@ function Methodology() {
             ],
           ] as const
         ).map(([icon, title, copy, href]) => (
-          <div className="lp-pillar" key={title}>
+          <article className="lp-pillar" key={title}>
             <Icon name={icon} />
             <h3>{title}</h3>
             <p>{copy}</p>
@@ -741,8 +750,9 @@ function Methodology() {
               Learn more
               <Icon name="arrow" />
             </Link>
-          </div>
+          </article>
         ))}
+        </div>
       </div>
     </section>
   );
@@ -788,16 +798,35 @@ function Developers({ data }: { data: Dashboard | null }) {
           Integrate Islamic calculation services into your websites, mobile apps
           and digital experiences.
         </p>
-        <ButtonLink href="/api-viewer" className="lp-outline">
+        <div className="lp-developer-meta">
+          <span><Icon name="code" /> REST API</span>
+          <span><Icon name="layers" /> JSON responses</span>
+          <span><Icon name="settings" /> Configurable methods</span>
+        </div>
+        <ButtonLink href="/api-viewer" className="lp-gold">
           Open API Explorer
           <Icon name="arrow" />
         </ButtonLink>
       </div>
+      <div className="lp-developer-console">
+        <div className="lp-console-top"><span><Icon name="code" /> Native API workspace</span><span>{body ? "Calculated response" : "Awaiting calculation"}</span></div>
       <div className="lp-code-panels">
         <div className="lp-code-window">
           <div className="lp-code-head">
-            <span>● ● ●</span>
+            <span aria-hidden="true">01</span>
             <strong>Request</strong>
+            <Button
+              className="lp-copy"
+              disabled={!data}
+              onClick={() => {
+                void navigator.clipboard
+                  .writeText("GET " + data?.path)
+                  .then(() => setMessage("Request copied"))
+                  .catch(() => setMessage("Copy unavailable"));
+              }}
+            >
+              Copy request
+            </Button>
           </div>
           <pre aria-label="API request" tabIndex={0}>
             <code>
@@ -813,7 +842,7 @@ function Developers({ data }: { data: Dashboard | null }) {
         </div>
         <div className="lp-code-window">
           <div className="lp-code-head">
-            <span>● ● ●</span>
+            <span aria-hidden="true">02</span>
             <strong>Response (JSON)</strong>
             <Button
               className="lp-copy"
@@ -839,41 +868,26 @@ function Developers({ data }: { data: Dashboard | null }) {
           </span>
         </div>
       </div>
+      </div>
     </section>
   );
 }
 
 function Faq() {
   return (
-    <section
-      className="lp-wrap lp-faq lp-section"
-      id="faq"
-      aria-labelledby="lp-faq-title"
-    >
-      <div>
-        <p className="lp-eyebrow">Your questions, answered</p>
-        <h2 id="lp-faq-title">
-          Frequently
-          <br />
-          Asked Questions
-        </h2>
-        <p>
-          Clear answers to common questions about prayer times, calculations,
-          Qibla and the Islamic calendar.
-        </p>
-      </div>
-      <div className="lp-faq-list">
-        {faq.map((item, index) => (
-          <details key={item.q} name="lp-faq" open={index === 0}>
-            <summary>
-              {item.q}
-              <span aria-hidden="true" />
-            </summary>
-            <p>{item.a}</p>
-          </details>
-        ))}
-      </div>
-    </section>
+    <FaqDrawer
+      items={faq.map((item, index) => ({
+        ...item,
+        tab: ["Prayer times", "Methods", "Qibla", "Calendar", "API"][index] ?? "Help",
+      }))}
+      label="Your questions, answered"
+      title="Frequently Asked Questions"
+      lead="Clear answers to common questions about prayer times, calculations, Qibla and the Islamic calendar."
+      drawer="SalahAxis · Knowledge index"
+      askNote="Explore our calculation methods and documented limitations."
+      askLabel="Calculation methodology"
+      askHref="#about"
+    />
   );
 }
 
@@ -960,14 +974,6 @@ function Footer({
               Motion {motion ? "on" : "off"}
             </Button>
           </div>
-          <div className="lp-footer-art">
-            <Image
-              src="/landing/closing-landscape.webp"
-              fill
-              sizes="180px"
-              alt=""
-            />
-          </div>
         </div>
         <div className="lp-footer-bottom">
           <span>© {year} SalahAxis. All rights reserved.</span>
@@ -1015,7 +1021,7 @@ export function Landing({ year }: { year: number }) {
       </a>
       <StableHeader dark={dark} toggleTheme={toggleTheme} />
       <main>
-        <Hero data={dashboard.data} now={dashboard.now} />
+        <Hero />
         <PrayerPanel
           {...dashboard}
           location={location}

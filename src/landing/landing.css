@@ -2,6 +2,7 @@
 @import "../design/primitives.css";
 @import "../design/system.css";
 @import "../design/completion.css";
+@import "../components/ui/faq-drawer.css";
 
 /* Reference-led layout. All presentation stays scoped to the landing page. */
 .lp-shell {
@@ -14,7 +15,7 @@
   --lp-gold-text: #805213;
   --lp-hero-ink: #fffaf0;
   --lp-shadow: 0 8px 24px #102d2914;
-  --lp-section: clamp(32px, 3.2vw, 48px);
+  --lp-section: clamp(64px, 7vw, 112px);
   min-height: 100vh;
   background: var(--lp-cream);
   color: var(--lp-ink);
@@ -346,7 +347,7 @@
   display: grid;
   justify-items: center;
 }
-.lp-hero .sa-countdown {
+.lp-prayer-instrument .sa-countdown {
   max-width: 275px;
   border: 1px solid #a9c3b1;
   box-shadow:
@@ -354,22 +355,22 @@
     0 14px 32px #00160f66;
   background: radial-gradient(circle at 48% 5%, #244d40, #062b24 68%);
 }
-.lp-hero .sa-countdown > svg {
+.lp-prayer-instrument .sa-countdown > svg {
   padding: 5px;
   stroke-width: 7;
 }
-.lp-hero .sa-countdown-content {
+.lp-prayer-instrument .sa-countdown-content {
   gap: 4px;
 }
-.lp-hero .sa-countdown-content strong {
+.lp-prayer-instrument .sa-countdown-content strong {
   font-family: Georgia, serif;
   font-size: clamp(22px, 2.4vw, 34px);
 }
-.lp-hero .sa-countdown-content time {
+.lp-prayer-instrument .sa-countdown-content time {
   font-family: Georgia, serif;
   font-size: clamp(23px, 2.7vw, 40px);
 }
-.lp-hero .sa-countdown-content span {
+.lp-prayer-instrument .sa-countdown-content span {
   color: #f3d59b;
   font-weight: 750;
   font-size: 12px;
@@ -1153,7 +1154,7 @@
   .lp-hero h1 {
     font-size: clamp(44px, 12vw, 60px);
   }
-  .lp-hero .sa-countdown {
+  .lp-prayer-instrument .sa-countdown {
     width: 206px;
   }
   .lp-values {
@@ -1590,5 +1591,479 @@
   .lp-next-day {
     grid-column: 2;
     grid-row: 2;
+  }
+}
+
+/* Phase 09: spacious, reference-led editorial composition. */
+.lp-hero-grid {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+  min-height: clamp(460px, 38vw, 620px);
+  padding-block: 64px 112px;
+}
+.lp-hero-copy {
+  max-width: 540px;
+}
+.lp-hero-description {
+  font-size: 17px;
+  max-width: 45ch;
+}
+.lp-values {
+  margin-top: 28px;
+  gap: 20px;
+}
+.lp-prayer {
+  margin-top: -64px;
+  padding: clamp(24px, 3vw, 40px);
+  background-color: rgb(251 249 244 / 0.95);
+  background-image: linear-gradient(180deg, transparent 0, var(--lp-panel) 124px);
+  backdrop-filter: blur(14px);
+}
+.lp-shell[data-theme="dark"] .lp-prayer {
+  background-color: rgb(21 47 43 / 0.95);
+}
+.lp-prayer-body {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.95fr) minmax(0, 3.5fr);
+  align-items: center;
+  gap: clamp(20px, 2.8vw, 40px);
+}
+.lp-prayer-instrument {
+  display: grid;
+  justify-items: center;
+  min-width: 0;
+  padding-inline-end: 20px;
+  border-inline-end: 1px solid var(--lp-border);
+}
+.lp-prayer-instrument .sa-countdown {
+  width: min(100%, 232px);
+  color: #fffaf0;
+}
+.lp-prayer-instrument .sa-countdown-content time {
+  font-size: clamp(23px, 2.4vw, 32px);
+  font-variant-numeric: tabular-nums;
+}
+.lp-prayer-schedule {
+  min-width: 0;
+}
+.lp-prayer-row {
+  gap: 10px;
+}
+.lp-prayer-tile {
+  min-height: 152px;
+}
+.lp-prayer-tile strong {
+  font-size: clamp(15px, 1.5vw, 22px);
+}
+.lp-prayer-foot {
+  gap: 16px;
+}
+.lp-location-picker:has(.lp-location-inline:not([hidden])) {
+  grid-column: 1 / -1;
+}
+.lp-location-inline[hidden] {
+  display: none;
+}
+.lp-location-inline:not([hidden]) {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  max-height: none;
+  margin-top: 12px;
+  padding: 24px;
+  box-shadow: none;
+}
+.lp-location-inline .lp-city-results {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.lp-search-inline {
+  padding-block: 24px;
+  border-top: 1px solid var(--lp-border);
+}
+.lp-search-inline input {
+  display: block;
+  min-height: 44px;
+  width: 100%;
+  padding: 12px;
+}
+.lp-search-inline .lp-search-links {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px;
+}
+.lp-tools {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 24px;
+}
+.lp-tools-intro {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+  align-items: end;
+  gap: 8px 48px;
+  padding: 0 0 16px;
+}
+.lp-tools-intro .lp-eyebrow {
+  grid-column: 1 / -1;
+}
+.lp-tools-intro h2 {
+  font-size: clamp(36px, 4vw, 56px);
+  max-width: 16ch;
+}
+.lp-tools-intro p:not(.lp-eyebrow) {
+  font-size: 17px;
+  max-width: 48ch;
+}
+.lp-feature {
+  grid-column: span 3;
+  min-height: 360px;
+  border-radius: 20px;
+}
+.lp-feature-copy {
+  padding: clamp(24px, 3vw, 40px);
+}
+.lp-feature h3 {
+  font-size: clamp(28px, 3vw, 42px);
+}
+.lp-feature p {
+  font-size: 16px;
+  max-width: 42ch;
+}
+.lp-feature-category {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #f3d59b;
+  margin-bottom: 12px;
+}
+.lp-mini-tools {
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.lp-mini-tool {
+  padding: 24px;
+  min-height: 132px;
+  border-radius: 16px;
+}
+.lp-mini-tool strong {
+  font-size: 22px;
+}
+.lp-trust {
+  background: radial-gradient(ellipse at 15% 10%, #1a5345, #082f28 65%);
+}
+.lp-trust-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 40px 64px;
+  padding-block: var(--lp-section);
+}
+.lp-trust-art {
+  min-height: 300px;
+  height: auto;
+  border-radius: 20px;
+  grid-column: auto;
+}
+.lp-trust-art::after {
+  background: none;
+}
+.lp-trust-copy {
+  grid-column: auto;
+  align-self: center;
+}
+.lp-trust h2 {
+  font-size: clamp(36px, 4.5vw, 62px);
+  max-width: 17ch;
+}
+.lp-trust-copy p:not(.lp-eyebrow) {
+  font-size: 17px;
+  line-height: 1.75;
+  max-width: 53ch;
+  margin-top: 20px;
+}
+.lp-pillar-grid {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.lp-pillar {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  padding: 28px;
+  border: 1px solid #71978a;
+  border-radius: 16px;
+  background: #123e34;
+}
+.lp-pillar .sa-icon {
+  width: 32px;
+  height: 32px;
+  margin-bottom: 12px;
+}
+.lp-pillar h3 {
+  font-size: 25px;
+}
+.lp-pillar p {
+  font-size: 16px;
+  margin-bottom: 16px;
+}
+.lp-pillar a {
+  margin-top: auto;
+  font-size: 14px;
+}
+.lp-pillar a .sa-icon {
+  margin: 0;
+}
+.lp-developers {
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.65fr);
+  gap: 40px;
+  align-items: center;
+}
+.lp-developers h2 {
+  font-size: clamp(36px, 4vw, 54px);
+}
+.lp-developer-meta {
+  display: grid;
+  gap: 12px;
+  margin-block: 24px;
+}
+.lp-developer-meta span {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.lp-developer-meta .sa-icon {
+  color: var(--sa-action);
+  width: 20px;
+  height: 20px;
+}
+.lp-developer-console {
+  min-width: 0;
+  background: #14222b;
+  color: #f7f6f0;
+  border: 1px solid #506b69;
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow: 0 16px 40px #102d2926;
+}
+.lp-console-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 8px 16px;
+  font-size: 14px;
+}
+.lp-console-top span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 750;
+}
+.lp-console-top span:last-child {
+  color: #c4e1cc;
+  font-size: 12px;
+}
+.lp-code-panels {
+  background: #0e191f;
+  padding: 0;
+  gap: 2px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.lp-code-window {
+  border-radius: 0;
+  background: #11232b;
+  border: 1px solid #345151;
+}
+.lp-code-head {
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+.lp-code-window pre {
+  height: 272px;
+  font-size: 14px;
+  padding: 20px;
+}
+.lp-closing {
+  min-height: 340px;
+  display: grid;
+  align-items: center;
+  padding-block: 64px;
+}
+.lp-closing > img {
+  object-position: center 55%;
+}
+.lp-closing::after {
+  background: linear-gradient(90deg, #fff4df33, #fff4dff5 32%, #fff4dff5 68%, #fff4df33);
+}
+.lp-closing .lp-wrap {
+  max-width: 760px;
+}
+.lp-footer {
+  padding-block: 48px 20px;
+}
+.lp-footer-grid {
+  grid-template-columns: minmax(0, 1.3fr) repeat(4, minmax(0, 1fr));
+  gap: 32px;
+}
+@media (max-width: 1150px) {
+  .lp-prayer-body {
+    grid-template-columns: minmax(160px, 0.8fr) minmax(0, 2fr);
+  }
+  .lp-prayer-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .lp-nav {
+    flex-wrap: wrap;
+  }
+  .lp-nav nav[data-open="true"] {
+    position: static;
+    order: 3;
+    flex-basis: 100%;
+    max-height: none;
+  }
+  .lp-developers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lp-trust-grid {
+    gap: 32px;
+  }
+}
+@media (max-width: 900px) {
+  .lp-hero-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.65fr);
+  }
+  .lp-prayer-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lp-prayer-instrument {
+    border: 0;
+    padding: 0;
+  }
+  .lp-tools-intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lp-mini-tools,
+  .lp-pillar-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lp-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .lp-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: auto;
+    padding-block: 48px 270px;
+  }
+  .lp-hero-image {
+    inset: auto 0 0;
+    height: 320px;
+  }
+  .lp-hero-image img {
+    object-position: right center;
+  }
+  .lp-hero::after {
+    background: linear-gradient(180deg, #082f28 0%, #082f28 48%, #082f2822 76%, #082f2800 100%);
+  }
+  .lp-hero h1 {
+    font-size: clamp(40px, 11vw, 60px);
+  }
+  .lp-hero .lp-actions {
+    gap: 12px;
+  }
+  .lp-values {
+    gap: 12px;
+  }
+  .lp-prayer {
+    margin-top: -32px;
+    padding: 24px 16px;
+  }
+  .lp-prayer-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lp-prayer-tile {
+    min-height: 70px;
+    grid-template-columns: 28px minmax(0, 1fr) auto;
+    justify-items: start;
+    text-align: start;
+  }
+  .lp-prayer-tile strong {
+    justify-self: end;
+    font-size: 18px;
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .lp-prayer-tile h3 {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .lp-prayer-tile .sa-icon {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+  .lp-prayer-tile .lp-next,
+  .lp-prayer-tile .lp-next-day {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .lp-prayer-status {
+    grid-column: 3;
+    grid-row: 2;
+    justify-self: end;
+  }
+  .lp-prayer-tile[data-state="next"] {
+    order: -1;
+  }
+  .lp-location-inline:not([hidden]) {
+    padding: 16px;
+  }
+  .lp-location-inline .lp-city-results,
+  .lp-search-inline .lp-search-links {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lp-tools {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .lp-feature {
+    grid-column: 1;
+    min-height: 310px;
+  }
+  .lp-mini-tool {
+    min-height: 112px;
+    padding: 20px;
+  }
+  .lp-trust-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .lp-trust-art {
+    min-height: 230px;
+  }
+  .lp-pillar {
+    padding: 24px;
+  }
+  .lp-code-panels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lp-code-window pre {
+    height: 220px;
+    padding: 16px;
+  }
+  .lp-closing {
+    min-height: 380px;
+    padding-block: 56px;
+  }
+  .lp-closing::after {
+    background: #fff4dfe8;
+  }
+  .lp-footer-grid {
+    gap: 32px 20px;
   }
 }

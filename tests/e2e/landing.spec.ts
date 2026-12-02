@@ -9,10 +9,13 @@ test("reference-led homepage renders native data and all responsive sections", a
   await expect(
     page.locator(".lp-prayer-tile").first().locator("strong"),
   ).toHaveText(/\d{2}:\d{2} (AM|PM)/, { timeout: 20000 });
-  await expect(page.locator(".lp-hero .sa-countdown-content time")).toHaveText(
+  await expect(page.locator(".lp-prayer .sa-countdown-content time")).toHaveText(
     /\d{2}:\d{2}:\d{2}/,
   );
   await expect(page.locator(".lp-prayer-tile")).toHaveCount(6);
+  await expect(page.locator(".lp-hero .sa-countdown")).toHaveCount(0);
+  await expect(page.locator(".lp-footer-art")).toHaveCount(0);
+  await expect(page.locator("#faq .fq-card")).toHaveCount(5);
   await expect(
     page.getByRole("link", { name: "View Full Prayer Timetable" }),
   ).toHaveAttribute("href", /calendarByCity/);
@@ -97,24 +100,24 @@ test("reference-led homepage renders native data and all responsive sections", a
   ).toBeVisible();
   await page.getByRole("button", { name: "Close navigation" }).click();
   await page.getByRole("button", { name: "Search SalahAxis" }).click();
-  await expect(page.getByRole("dialog")).toBeVisible();
+  await expect(page.getByRole("region", { name: "Search SalahAxis" })).toBeVisible();
   await page.getByLabel("Search tools and resources").fill("Qibla");
   await expect(
-    page.getByRole("dialog").getByRole("link", { name: "Qibla Finder" }),
+    page.getByRole("region", { name: "Search SalahAxis" }).getByRole("link", { name: "Qibla Finder" }),
   ).toBeVisible();
   await page.keyboard.press("Escape");
-  await expect(page.getByRole("dialog")).toBeHidden();
+  await expect(page.getByRole("region", { name: "Search SalahAxis" })).toBeHidden();
   await expect(
     page.getByRole("button", { name: "Search SalahAxis" }),
   ).toBeFocused();
   await page.getByLabel(/Change location:/).click();
   await expect(
-    page.getByRole("dialog", { name: "Choose your location" }),
+    page.getByRole("region", { name: "Choose your location" }),
   ).toBeVisible();
   await expect(page.getByLabel("Country or territory")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(
-    page.getByRole("dialog", { name: "Choose your location" }),
+    page.getByRole("region", { name: "Choose your location" }),
   ).toBeHidden();
 });
 
@@ -134,7 +137,7 @@ test("homepage has no automatically detectable WCAG A or AA violations in either
     );
     await expect(page.locator(".lp-prayer")).toHaveCSS(
       "background-color",
-      theme === "dark" ? "rgb(21, 47, 43)" : "rgb(251, 249, 244)",
+      theme === "dark" ? "rgba(21, 47, 43, 0.95)" : "rgba(251, 249, 244, 0.95)",
     );
     await expect(
       page.locator(".lp-prayer-tile").first().locator("strong"),
@@ -191,10 +194,12 @@ test("country directory searches actual cities and recalculates the selected coo
     expect.arrayContaining(["PK", "GB", "SA", "US"]),
   );
   await page.getByLabel(/Change location:/).click();
-  const picker = page.getByRole("dialog", { name: "Choose your location" });
+  const picker = page.getByRole("region", { name: "Choose your location" });
   await expect(picker.getByLabel("Country or territory")).toBeEnabled({
     timeout: 20000,
   });
+  await expect(page.locator("dialog[open]")).toHaveCount(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
   await picker.getByLabel("Country or territory").selectOption("GB");
   await expect(picker.getByLabel("Search city")).toBeEnabled({
     timeout: 20000,

@@ -78,7 +78,6 @@ export function LocationPicker({
   location: Location;
   onChoose: (location: Location) => void;
 }) {
-  const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
   const [country, setCountry] = useState(location.country ?? "PK");
@@ -137,7 +136,10 @@ export function LocationPicker({
     setQuery("");
     setChosen(null);
     setOpen(true);
-    dialog.current?.showModal();
+  }
+  function close() {
+    setOpen(false);
+    opener.current?.focus({ preventScroll: true });
   }
   return (
     <div className="lp-location-picker">
@@ -145,16 +147,18 @@ export function LocationPicker({
         ref={opener}
         className="lp-location-trigger"
         aria-label={"Change location: " + label}
-        aria-haspopup="dialog"
-        onClick={show}
+        aria-expanded={open}
+        aria-controls="lp-location-panel"
+        onClick={open ? close : show}
       >
         <Icon name="location" />
         <span>{label}</span>
         <Icon name="chevron" />
       </Button>
-      <dialog
-        ref={dialog}
-        className="lp-location-dialog"
+      <section
+        id="lp-location-panel"
+        className="lp-location-dialog lp-location-inline"
+        hidden={!open}
         aria-labelledby="lp-location-title"
         onKeyDownCapture={(event) => {
           // Search inputs can consume Escape to clear their value.
@@ -162,12 +166,8 @@ export function LocationPicker({
           if (event.key === "Escape" && !event.nativeEvent.isComposing) {
             event.preventDefault();
             event.stopPropagation();
-            event.currentTarget.close();
+            close();
           }
-        }}
-        onClose={() => {
-          setOpen(false);
-          opener.current?.focus({ preventScroll: true });
         }}
       >
         <div className="lp-location-dialog-head">
@@ -179,7 +179,7 @@ export function LocationPicker({
             className="lp-icon-button"
             variant="ghost"
             aria-label="Close location picker"
-            onClick={() => dialog.current?.close()}
+            onClick={() => close()}
           >
             <Icon name="close" />
           </Button>
@@ -282,7 +282,7 @@ export function LocationPicker({
               city: chosen.name,
               country,
             });
-            dialog.current?.close();
+            close();
           }}
         >
           Apply location
@@ -294,7 +294,7 @@ export function LocationPicker({
           <a href="/data-notices">Data notices</a>. Coverage is limited to the
           reviewed snapshot.
         </small>
-      </dialog>
+      </section>
     </div>
   );
 }
