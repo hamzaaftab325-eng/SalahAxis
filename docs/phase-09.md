@@ -197,3 +197,30 @@ supplied 640 × 427 reference is not a native high-resolution replacement.
 StageShow craft and bento guidance inform restraint and proportions; no faux
 UI runtime is installed. Require actual screenshots and complete CI before
 owner-authorized production promotion.
+
+## Milestone B — dedicated Prayer Times candidate
+
+The owner selected the full-bleed sunset mosque courtyard reference and
+authorized implementation. Introduce /prayer-times with independent sections,
+a typographic next-prayer instrument and vertical daily schedule, location
+selection, native period timetable, Gregorian/Hijri month and year selection,
+custom ranges, CSV export and browser print/PDF, configurable native method,
+Asr, high-latitude, calendar, Ramadan, custom angles and minute offsets,
+explicit local preference save/load, an illustrative daylight journey,
+additional native events, educational material, linked API and FAQ. Location
+coordinates are not persisted. No mock times, no external geocoding, no new
+backend endpoints, dependencies or infrastructure. Keep the homepage intact
+apart from a dedicated planner navigation link.
+
+Artwork: crop the right-hand image region of the owner-selected 1024 x 1536
+mockup (not UI text) and encode a 438 x 220 WebP for the initial candidate.
+Git blob 0b5d4b072ad99d92414c66effb3ccd9ca93b0b26, SHA-256
+65fe38b416da3c66d4ffe778685fef159d4e1278b1d62bb6822f4d12a796ae6e.
+This is low-resolution concept artwork, not a native high-resolution final
+asset; a dedicated high-resolution source is required for visual closure.
+Qur'anic excerpts use original English paraphrases, not an approved external
+translation dataset. Religious authority and calendar confirmation gates
+remain. Shareable URL settings and further visual polish remain deferred.
+Require exact CI, actual screenshots at desktop/mobile, accessibility review,
+owner visual approval and separate production authorization. No completion
+claim is made for this unvalidated candidate.

@@ -143,6 +143,7 @@ function BrandLockup({ dark }: { dark: boolean }) {
 
 const menuLinks: Record<string, readonly { label: string; href: string }[]> = {
   "Prayer Times": [
+    { label: "Prayer Times planner", href: "/prayer-times" },
     { label: "Today's prayer times", href: "#prayer-times" },
     { label: "Solar Journey", href: "#solar" },
   ],
