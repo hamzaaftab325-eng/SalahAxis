@@ -395,10 +395,21 @@ test("remaining control and section families work independently", async ({
     "December 2026",
   );
   const patterns = page.locator("#pattern-library");
-  await patterns.getByText("Navigation links", { exact: true }).click();
+  const navigation = patterns.getByRole("navigation", {
+    name: "Navigation specimen",
+  });
+  const productLink = navigation.getByRole("link", {
+    name: "Product components",
+  });
+  await expect(productLink).toBeHidden();
+  await navigation.getByText("Navigation links", { exact: true }).click();
+  await expect(productLink).toBeVisible();
+  await expect(productLink).toHaveAttribute("href", "#product-specimens");
   await expect(
-    patterns.getByRole("link", { name: "Product components" }),
-  ).toBeVisible();
+    patterns.locator("#footer-pattern").getByRole("link", {
+      name: "Product components",
+    }),
+  ).toHaveAttribute("href", "#product-specimens");
   await patterns.getByText("What is calculated guidance?").click();
   await expect(
     patterns.getByText("It is not an authority-confirmed religious date."),
