@@ -142,7 +142,16 @@ export function LocationPicker({
     opener.current?.focus({ preventScroll: true });
   }
   return (
-    <div className="lp-location-picker">
+    <div
+      className="lp-location-picker"
+      onKeyDownCapture={(event) => {
+        if (open && event.key === "Escape" && !event.nativeEvent.isComposing) {
+          event.preventDefault();
+          event.stopPropagation();
+          close();
+        }
+      }}
+    >
       <Button
         ref={opener}
         className="lp-location-trigger"
@@ -160,15 +169,6 @@ export function LocationPicker({
         className="lp-location-dialog lp-location-inline"
         hidden={!open}
         aria-labelledby="lp-location-title"
-        onKeyDownCapture={(event) => {
-          // Search inputs can consume Escape to clear their value.
-          // The modal must consistently close and restore its opener instead.
-          if (event.key === "Escape" && !event.nativeEvent.isComposing) {
-            event.preventDefault();
-            event.stopPropagation();
-            close();
-          }
-        }}
       >
         <div className="lp-location-dialog-head">
           <div>

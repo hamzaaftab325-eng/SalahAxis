@@ -121,10 +121,16 @@ test("reference-led homepage renders native data and all responsive sections", a
     page.getByRole("region", { name: "Choose your location" }),
   ).toBeVisible();
   await expect(page.getByLabel("Country or territory")).toBeVisible();
+  await expect(page.getByLabel(/Change location:/)).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(
     page.getByRole("region", { name: "Choose your location" }),
   ).toBeHidden();
+  await expect(page.getByLabel(/Change location:/)).toHaveAttribute(
+    "aria-expanded",
+    "false",
+  );
+  await expect(page.getByLabel(/Change location:/)).toBeFocused();
 });
 
 test("homepage has no automatically detectable WCAG A or AA violations in either theme", async ({

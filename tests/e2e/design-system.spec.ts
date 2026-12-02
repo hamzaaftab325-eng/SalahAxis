@@ -189,6 +189,14 @@ test("automated accessibility scan in both themes", async ({ page }) => {
       "background-color",
       theme === "dark" ? "rgb(16, 30, 36)" : "rgb(247, 246, 240)",
     );
+    await expect(page.locator(".sa-shell")).toHaveCSS(
+      "transition-property",
+      "none",
+    );
+    await expect(page.locator(".sa-trust-pattern strong").first()).toHaveCSS(
+      "color",
+      theme === "dark" ? "rgb(247, 246, 240)" : "rgb(16, 45, 41)",
+    );
     await page.evaluate(async () => {
       await document.fonts.ready;
       await new Promise<void>((resolve) => {

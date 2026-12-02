@@ -305,11 +305,7 @@
 .sa-shell[data-motion="on"] .sa-button:not(:disabled):active {
   transform: scale(0.985);
 }
-.sa-shell[data-motion="on"] {
-  transition:
-    background-color var(--sa-duration) var(--sa-ease),
-    color var(--sa-duration) var(--sa-ease);
-}
+/* Apply semantic foreground and surface colors atomically on theme changes. */
 @keyframes sa-arrive {
   from {
     opacity: 0.8;

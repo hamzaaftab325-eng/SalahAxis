@@ -415,11 +415,12 @@ body:has(.sa-shell[data-theme="dark"]) {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .sa-shell,
   .sa-shell *,
   .sa-shell *::before,
   .sa-shell *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+    animation: none !important;
+    transition: none !important;
     scroll-behavior: auto !important;
   }
 }
@@ -575,7 +576,10 @@ body:has(.sa-shell[data-theme="dark"]) {
     filter: brightness(0.97);
   }
 }
-.sa-shell[data-motion="off"] * {
+.sa-shell[data-motion="off"],
+.sa-shell[data-motion="off"] *,
+.sa-shell[data-motion="off"] *::before,
+.sa-shell[data-motion="off"] *::after {
   transition: none !important;
   animation: none !important;
 }
