@@ -513,11 +513,7 @@ export function Home() {
                 strokeWidth="1.5"
                 strokeDasharray="3 5"
               />
-              <path
-                d="M12 75H308"
-                stroke="currentColor"
-                strokeOpacity=".35"
-              />
+              <path d="M12 75H308" stroke="currentColor" strokeOpacity=".35" />
               <circle cx="160" cy="15" r="10" fill="#c59a4e" />
             </svg>
             <small>Sunrise to sunset · schematic</small>
@@ -744,10 +740,10 @@ export function Home() {
             <span className="home-guide-number">02</span>
             <h3>Find the Qibla and explore Islamic dates</h3>
             <p>
-              The Qibla tool calculates the direction toward the Kaaba from
-              your selected coordinates. The Islamic calendar connects Hijri
-              and Gregorian dates using a specified calendar method.
-              Calculated dates are not local moon-sighting confirmations.
+              The Qibla tool calculates the direction toward the Kaaba from your
+              selected coordinates. The Islamic calendar connects Hijri and
+              Gregorian dates using a specified calendar method. Calculated
+              dates are not local moon-sighting confirmations.
             </p>
             <a href="#qibla">
               Explore Qibla direction <Icon name="arrow" />
@@ -768,8 +764,8 @@ export function Home() {
           <p>
             SalahAxis is an independent Islamic technology platform. Its native
             calculation services use documented astronomical and geographic
-            methods, with explicit settings and unavailable states rather
-            than invented results.
+            methods, with explicit settings and unavailable states rather than
+            invented results.
           </p>
         </div>
         <div className="home-methodology-items">
@@ -811,13 +807,15 @@ export function Home() {
           <details>
             <summary>Why can prayer times differ between websites?</summary>
             <p>
-              Location, timezone, calculation convention and rounding can
-              affect published times. Fajr and Isha may differ when twilight
-              angles differ, and Asr depends on the chosen convention.
+              Location, timezone, calculation convention and rounding can affect
+              published times. Fajr and Isha may differ when twilight angles
+              differ, and Asr depends on the chosen convention.
             </p>
           </details>
           <details>
-            <summary>How do I change my prayer time calculation method?</summary>
+            <summary>
+              How do I change my prayer time calculation method?
+            </summary>
             <p>
               Use the Calculation and Asr selectors in the prayer dashboard.
               Choose the convention used by your local community.
@@ -826,9 +824,9 @@ export function Home() {
           <details>
             <summary>Does SalahAxis confirm local moon sightings?</summary>
             <p>
-              No. The displayed calendar dates are calculated guidance.
-              Some communities use local sightings and others use
-              calculations. Follow the masjid you pray at if unsure.
+              No. The displayed calendar dates are calculated guidance. Some
+              communities use local sightings and others use calculations.
+              Follow the masjid you pray at if unsure.
             </p>
           </details>
           <details>
