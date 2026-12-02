@@ -214,7 +214,7 @@ test("country directory searches actual cities and recalculates the selected coo
   await expect(picker).toBeHidden();
   await expect(
     page.getByLabel("Change location: London, United Kingdom"),
-  ).toBeVisible();
+  ).toBeFocused();
   await expect(page.getByLabel("API request")).toContainText("latitude=", {
     timeout: 20000,
   });
@@ -234,7 +234,16 @@ test("country directory searches actual cities and recalculates the selected coo
   await expect(
     picker.getByRole("button", { name: "Apply location" }),
   ).toBeDisabled();
+  await expect(picker.getByLabel("Search city")).toBeFocused();
   await page.keyboard.press("Escape");
+  await expect(picker).toBeHidden();
+  await expect(
+    page.getByLabel("Change location: London, United Kingdom"),
+  ).toBeFocused();
+  await page.getByLabel(/Change location:/).click();
+  await expect(picker).toBeVisible();
+  await picker.getByRole("button", { name: "Close location picker" }).click();
+  await expect(picker).toBeHidden();
   await expect(
     page.getByLabel("Change location: London, United Kingdom"),
   ).toBeFocused();

@@ -92,7 +92,16 @@ for (const { code } of countries) {
     .get(code)
     .sort((a, b) => b.population - a.population || a.id - b.id);
   const json =
-    JSON.stringify(cities.map(({ population, ...city }) => city)) + "\n";
+    JSON.stringify(
+      cities.map(({ id, name, ascii, admin1, latitude, longitude }) => ({
+        id,
+        name,
+        ascii,
+        admin1,
+        latitude,
+        longitude,
+      })),
+    ) + "\n";
   const bytes = Buffer.byteLength(json);
   assert.ok(bytes <= 8 * 1024 * 1024, "Country index exceeds 8 MiB");
   totalBytes += bytes;

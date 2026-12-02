@@ -156,6 +156,15 @@ export function LocationPicker({
         ref={dialog}
         className="lp-location-dialog"
         aria-labelledby="lp-location-title"
+        onKeyDownCapture={(event) => {
+          // Search inputs can consume Escape to clear their value.
+          // The modal must consistently close and restore its opener instead.
+          if (event.key === "Escape" && !event.nativeEvent.isComposing) {
+            event.preventDefault();
+            event.stopPropagation();
+            event.currentTarget.close();
+          }
+        }}
         onClose={() => {
           setOpen(false);
           opener.current?.focus({ preventScroll: true });
