@@ -69,3 +69,19 @@ informed the composition; its simulated stage kit is not used for live controls.
 
 Remaining acceptance: exact CI pass, manual review of captured component
 screenshots, owner approval, then separate page composition authorization.
+
+## Third foundation pass
+
+Replaced the dialog render callback with native form submission and explicit
+confirmation handling; refs are read only in event handlers. Added native
+radio, range and multiline input controls, loading states, contextual help,
+a compact countdown, schematic daylight arc, reusable Gregorian month
+table and code panel. The existing location selection and native request
+links remain available. Added separate navigation, hero, bento, trust, FAQ
+and grouped footer specimens. Reusable intersection-based reveal and stagger
+patterns, entry transitions, press feedback and loading animation respect
+the existing motion setting and reduced-motion preference.
+
+These are independently reviewable design-system components, not a new
+homepage or completed product integration. The quality gates and manual
+visual acceptance remain mandatory. No public data or calculation changes.

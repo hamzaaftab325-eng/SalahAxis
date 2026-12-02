@@ -11,6 +11,7 @@ import {
   Countdown,
   DateDisplay,
   PrayerTimetable,
+  SolarJourney,
 } from "./product";
 import { EditorialBlock, FeatureDirectory, SectionFooter } from "./sections";
 
@@ -58,22 +59,12 @@ export function SystemCatalog() {
         <Grid>
           <PreviewCard id="dialog-specimen" title="Dialog">
             <p>Native modal with focus return and Escape dismissal.</p>
-            <Dialog title="Confirm specimen" trigger="Open specimen dialog">
-              {(close) => (
-                <Stack>
-                  <p>This action changes local specimen state only.</p>
-                  <Button
-                    variant="primary"
-                    onClick={() => {
-                      setConfirmed(true);
-                      close();
-                    }}
-                  >
-                    Confirm specimen
-                  </Button>
-                  <Button onClick={close}>Cancel specimen</Button>
-                </Stack>
-              )}
+            <Dialog
+              title="Confirm specimen"
+              trigger="Open specimen dialog"
+              onConfirm={() => setConfirmed(true)}
+            >
+              <p>This action changes local specimen state only.</p>
             </Dialog>
             <Badge tone={confirmed ? "success" : "neutral"}>
               {confirmed ? "Confirmed locally" : "Not confirmed"}
@@ -147,6 +138,12 @@ export function SystemCatalog() {
               remainingSeconds={null}
               intervalSeconds={null}
             />
+          </PreviewCard>
+          <PreviewCard id="compact-countdown-specimen" title="Compact countdown">
+            <Countdown prayer={null} remainingSeconds={null} intervalSeconds={null} variant="compact" />
+          </PreviewCard>
+          <PreviewCard id="solar-specimen" title="Solar Journey">
+            <SolarJourney sunrise={null} sunset={null} solarNoon={null} daylightMinutes={null} progress={null} />
           </PreviewCard>
           <PreviewCard id="timetable-specimen" title="Prayer rows">
             <PrayerTimetable times={{}} />

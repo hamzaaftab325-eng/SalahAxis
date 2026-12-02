@@ -10,6 +10,8 @@ import { CalendarNotice } from "@/components/calendar-notice";
 import { Badge, Button, ButtonLink } from "./components";
 import { PrimitiveCatalog } from "./primitive-catalog";
 import { SystemCatalog } from "./system-catalog";
+import { ControlCatalog } from "./control-catalog";
+import { PatternCatalog } from "./patterns";
 
 const tools = [
   {
@@ -312,7 +314,9 @@ export function Studio({ showcase = false }: { showcase?: boolean }) {
         </div>
       </section>
       <PrimitiveCatalog />
+      <ControlCatalog />
       <SystemCatalog />
+      <PatternCatalog />
       <ContentPreviews />
       <FeaturePreviews />
       <section className="sa-wrap sa-section" aria-labelledby="identity-title">

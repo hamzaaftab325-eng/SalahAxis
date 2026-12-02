@@ -167,3 +167,52 @@ export function Checkbox({
     </label>
   );
 }
+
+export function Textarea(props: ComponentPropsWithRef<"textarea">) {
+  return <textarea {...props} className={["sa-input", props.className].filter(Boolean).join(" ")} />;
+}
+
+export function Radio({
+  children,
+  ...props
+}: Omit<ComponentPropsWithRef<"input">, "type" | "children"> & {
+  children: ReactNode;
+}) {
+  return (
+    <label className="sa-check">
+      <input {...props} type="radio" />
+      {children}
+    </label>
+  );
+}
+
+export function Slider(props: Omit<ComponentPropsWithRef<"input">, "type">) {
+  return <input {...props} type="range" className={["sa-slider", props.className].filter(Boolean).join(" ")} />;
+}
+
+export function LoadingButton({
+  busy,
+  children,
+  disabled,
+  ...props
+}: ComponentPropsWithRef<"button"> & { busy: boolean }) {
+  return (
+    <Button {...props} variant="primary" disabled={busy || disabled} aria-busy={busy}>
+      {busy && <span className="sa-spinner" aria-hidden="true" />}
+      {children}
+    </Button>
+  );
+}
+
+export function Skeleton({ label }: { label: string }) {
+  return (
+    <div className="sa-loading-pattern" aria-busy="true">
+      <span>{label}</span>
+      <div aria-hidden="true" className="sa-skeleton-lines">
+        <span />
+        <span />
+        <span />
+      </div>
+    </div>
+  );
+}

@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
+import { CodePanel, MonthCalendar } from "./product";
 import {
   Button,
   Field,
@@ -39,8 +40,6 @@ export function FeaturePreviews() {
   const validMonth = Boolean(
     y && m && y >= 1801 && y <= 2099 && m >= 1 && m <= 12,
   );
-  const dayCount = validMonth ? new Date(Date.UTC(y!, m!, 0)).getUTCDate() : 0;
-  const start = validMonth ? new Date(Date.UTC(y!, m! - 1, 1)).getUTCDay() : 0;
   const query = new URLSearchParams({
     city,
     country: "PK",
@@ -148,21 +147,7 @@ export function FeaturePreviews() {
               onChange={(e) => setMonth(e.target.value)}
             />
           </Field>
-          <div className="sa-month-grid" aria-label="Gregorian month layout">
-            {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((d) => (
-              <span key={d} className="sa-small">
-                {d}
-              </span>
-            ))}
-            {Array.from({ length: start }, (_, i) => (
-              <span key={"blank" + i} aria-hidden="true" />
-            ))}
-            {Array.from({ length: dayCount }, (_, i) => (
-              <span className="sa-day" key={i}>
-                {i + 1}
-              </span>
-            ))}
-          </div>
+          <MonthCalendar year={y ?? 0} month={m ?? 0} />
           <p className="sa-small">
             Calendar grid specimen, no fabricated prayer times.
           </p>
@@ -297,9 +282,11 @@ export function FeaturePreviews() {
           <Switch checked={pretty} onChange={setPretty}>
             Formatted JSON
           </Switch>
-          <pre className="sa-code" aria-label="Example request JSON">
-            <code>{JSON.stringify(code, null, pretty ? 2 : 0)}</code>
-          </pre>
+          <CodePanel
+            path={routes[endpoint] ?? "/v1/methods"}
+            value={JSON.stringify(code, null, pretty ? 2 : 0)}
+            label="Example request JSON"
+          />
           <p className="sa-small">
             Readable code styling and request specimen. The native API response
             schema is unchanged.

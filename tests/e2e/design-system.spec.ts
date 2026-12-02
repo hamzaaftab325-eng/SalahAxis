@@ -363,3 +363,43 @@ test("advanced components and product specimens preserve keyboard and responsive
     animations: "disabled",
   });
 });
+
+test("remaining control and section families work independently", async ({ page }, testInfo) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/design-system");
+  const controls = page.locator("#control-library");
+  await controls.getByRole("radio", { name: "Compact" }).check();
+  await expect(controls.getByText("Selected density: compact")).toBeVisible();
+  await controls.getByRole("slider").focus();
+  await page.keyboard.press("End");
+  await expect(controls.getByLabel("Intensity: 100%")).toHaveValue("100");
+  await controls.getByLabel("Local notes").fill("A local note");
+  await controls.getByRole("button", { name: "Start specimen" }).click();
+  await expect(controls.getByRole("button", { name: "Processing specimen" })).toBeDisabled();
+  await expect(controls.getByText("Loading local specimen")).toBeVisible();
+  await controls.getByRole("button", { name: "Finish specimen" }).click();
+  await expect(controls.getByRole("button", { name: "Start specimen" })).toBeEnabled();
+  const tooltip = controls.getByRole("button", { name: "About this control" });
+  await tooltip.focus();
+  await expect(controls.getByRole("tooltip")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(controls.getByRole("tooltip")).toBeHidden();
+  await expect(page.locator("#solar-specimen .sa-solar-value")).toHaveText("—");
+  await expect(page.locator(".sa-calendar-table caption")).toHaveText("December 2026");
+  const patterns = page.locator("#pattern-library");
+  await patterns.getByText("Navigation links", { exact: true }).click();
+  await expect(patterns.getByRole("link", { name: "Product components" })).toBeVisible();
+  await patterns.getByText("What is calculated guidance?").click();
+  await expect(patterns.getByText("It is not an authority-confirmed religious date.")).toBeVisible();
+  for (const width of [1440, 390, 320]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
+    if (width !== 320) {
+      await controls.screenshot({ path: testInfo.outputPath("controls-" + width + ".png"), animations: "disabled" });
+      await patterns.screenshot({ path: testInfo.outputPath("patterns-" + width + ".png"), animations: "disabled" });
+    }
+  }
+  await page.getByRole("button", { name: "Dark mode" }).click();
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await patterns.screenshot({ path: testInfo.outputPath("patterns-dark.png"), animations: "disabled" });
+});

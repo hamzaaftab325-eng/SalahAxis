@@ -21,10 +21,12 @@ export function Countdown({
   prayer,
   remainingSeconds,
   intervalSeconds,
+  variant = "circle",
 }: {
   prayer: PrayerName | null;
   remainingSeconds: number | null;
   intervalSeconds: number | null;
+  variant?: "circle" | "compact";
 }) {
   const ready =
     prayer !== null &&
@@ -38,6 +40,17 @@ export function Countdown({
     intervalSeconds > 0
       ? Math.max(0, Math.min(1, 1 - remainingSeconds / intervalSeconds))
       : 0;
+  if (variant === "compact") {
+    return (
+      <div className="sa-countdown-compact" data-state={ready ? "ready" : "unavailable"}>
+        <Icon name="clock" />
+        <div>
+          <span>Next prayer · {ready ? prayer : "Unavailable"}</span>
+          <strong>{ready ? duration(remainingSeconds) : "—:—:—"}</strong>
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="sa-countdown" data-state={ready ? "ready" : "unavailable"}>
       <svg viewBox="0 0 240 240" aria-hidden="true">
@@ -160,6 +173,74 @@ export function DateDisplay({
         </span>
       </div>
       <p>{caption}</p>
+    </div>
+  );
+}
+
+export function SolarJourney({
+  sunrise,
+  sunset,
+  solarNoon,
+  daylightMinutes,
+  progress,
+}: {
+  sunrise: string | null;
+  sunset: string | null;
+  solarNoon: string | null;
+  daylightMinutes: number | null;
+  progress: number | null;
+}) {
+  const minutes = daylightMinutes !== null && Number.isFinite(daylightMinutes) && daylightMinutes >= 0 && daylightMinutes <= 1440 ? Math.floor(daylightMinutes) : null;
+  const position = progress !== null && Number.isFinite(progress) && progress >= 0 && progress <= 1 ? progress : null;
+  return (
+    <div className="sa-solar">
+      <span className="sa-small">Daylight duration</span>
+      <strong className="sa-solar-value">{minutes === null ? "—" : Math.floor(minutes / 60) + "h " + String(minutes % 60).padStart(2, "0") + "m"}</strong>
+      <svg viewBox="0 0 320 100" aria-hidden="true">
+        <path d="M12 86Q160 -58 308 86" className="sa-solar-arc" />
+        <path d="M12 86H308" className="sa-solar-baseline" />
+        {position !== null && <circle cx={12 + 296 * position} cy={86 - 288 * position * (1 - position)} r="6" className="sa-solar-dot" />}
+      </svg>
+      <div className="sa-solar-times">
+        {[["Sunrise", sunrise], ["Solar noon", solarNoon], ["Sunset", sunset]].map(([label, value]) => (
+          <div key={label}><span>{label}</span><strong>{value ?? "—"}</strong></div>
+        ))}
+      </div>
+      <small className="sa-small">Schematic daylight arc; not measured solar altitude.</small>
+    </div>
+  );
+}
+
+export function MonthCalendar({ year, month }: { year: number; month: number }) {
+  if (!Number.isInteger(year) || !Number.isInteger(month) || year < 1801 || year > 2099 || month < 1 || month > 12) {
+    return <p className="sa-small">Calendar month unavailable.</p>;
+  }
+  const start = new Date(Date.UTC(year, month - 1, 1)).getUTCDay();
+  const count = new Date(Date.UTC(year, month, 0)).getUTCDate();
+  const label = new Intl.DateTimeFormat("en", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(Date.UTC(year, month - 1, 1)));
+  return (
+    <table className="sa-calendar-table">
+      <caption>{label}</caption>
+      <thead><tr>{["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((day) => <th scope="col" key={day}>{day}</th>)}</tr></thead>
+      <tbody>
+        {Array.from({ length: Math.ceil((start + count) / 7) }, (_, week) => (
+          <tr key={week}>
+            {Array.from({ length: 7 }, (_, index) => {
+              const day = week * 7 + index - start + 1;
+              return <td key={index}>{day >= 1 && day <= count ? day : ""}</td>;
+            })}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+export function CodePanel({ path, value, label }: { path: string; value: string; label: string }) {
+  return (
+    <div className="sa-code-panel">
+      <div><strong>GET</strong><code>{path}</code></div>
+      <pre className="sa-code" aria-label={label}><code>{value}</code></pre>
     </div>
   );
 }

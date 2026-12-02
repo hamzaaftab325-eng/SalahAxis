@@ -9,10 +9,12 @@ export function Dialog({
   title,
   trigger,
   children,
+  onConfirm,
 }: {
   title: string;
   trigger: string;
-  children: (close: () => void) => ReactNode;
+  children: ReactNode;
+  onConfirm: () => void;
 }) {
   const id = useId();
   const dialog = useRef<HTMLDialogElement>(null);
@@ -20,14 +22,24 @@ export function Dialog({
   const close = () => dialog.current?.close();
   return (
     <>
-      <Button ref={opener} onClick={() => dialog.current?.showModal()}>
+      <Button
+        ref={opener}
+        onClick={() => {
+          if (!dialog.current) return;
+          dialog.current.returnValue = "";
+          dialog.current.showModal();
+        }}
+      >
         {trigger}
       </Button>
       <dialog
         ref={dialog}
         className="sa-dialog"
         aria-labelledby={id}
-        onClose={() => opener.current?.focus({ preventScroll: true })}
+        onClose={(event) => {
+          if (event.currentTarget.returnValue === "confirm") onConfirm();
+          opener.current?.focus({ preventScroll: true });
+        }}
       >
         <div className="sa-card-heading">
           <h3 id={id}>{title}</h3>
@@ -39,7 +51,15 @@ export function Dialog({
             <Icon name="close" />
           </Button>
         </div>
-        {children(close)}
+        <form method="dialog" className="sa-stack sa-gap-normal">
+          {children}
+          <Button type="submit" value="confirm" variant="primary">
+            Confirm specimen
+          </Button>
+          <Button type="submit" value="cancel">
+            Cancel specimen
+          </Button>
+        </form>
       </dialog>
     </>
   );
