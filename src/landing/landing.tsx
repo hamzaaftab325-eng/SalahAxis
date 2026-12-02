@@ -242,7 +242,7 @@ function Hero({ data, now }: { data: Dashboard | null; now: number }) {
           fill
           priority
           sizes="100vw"
-          alt="Illustrated view of the Kaaba framed by a carved Islamic arch"
+          alt="Illustrated mosque courtyard framed by a carved Islamic arch"
         />
       </div>
       <div className="lp-wrap lp-hero-grid">
@@ -404,7 +404,7 @@ function PrayerPanel({
       </div>
       <div className="lp-selectors">
         <details ref={picker} className="lp-location">
-          <summary aria-label="Change location">
+          <summary aria-label={"Change location: " + label}>
             <Icon name="location" />
             <span>{label}</span>
             <Icon name="chevron" />
@@ -789,7 +789,7 @@ function Developers({ data }: { data: Dashboard | null }) {
             <span>● ● ●</span>
             <strong>Request</strong>
           </div>
-          <pre aria-label="API request">
+          <pre aria-label="API request" tabIndex={0}>
             <code>{request}</code>
           </pre>
         </div>
@@ -810,7 +810,7 @@ function Developers({ data }: { data: Dashboard | null }) {
               Copy
             </Button>
           </div>
-          <pre aria-label="API response preview">
+          <pre aria-label="API response preview" tabIndex={0}>
             <JsonCode value={body || "Waiting for a native response…"} />
           </pre>
           <span className="lp-code-status" role="status">

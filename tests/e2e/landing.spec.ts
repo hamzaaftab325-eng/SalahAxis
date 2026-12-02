@@ -28,10 +28,11 @@ test("reference-led homepage renders native data and all responsive sections", a
     "complete",
     true,
   );
-  await expect(page.locator(".lp-hero-image img")).toHaveJSProperty(
-    "naturalWidth",
-    expect.any(Number),
-  );
+  expect(
+    await page.locator(".lp-hero-image img").evaluate((image) => {
+      return (image as HTMLImageElement).naturalWidth;
+    }),
+  ).toBeGreaterThan(0);
   await expect(page.locator("#faq details").first()).toHaveAttribute(
     "open",
     "",
@@ -88,9 +89,9 @@ test("reference-led homepage renders native data and all responsive sections", a
   await expect(
     page.getByRole("button", { name: "Search SalahAxis" }),
   ).toBeFocused();
-  await page.getByLabel("Change location").click();
+  await page.getByLabel(/Change location:/).click();
   await expect(page.getByLabel("Country code")).toBeVisible();
-  await page.getByLabel("Change location").click();
+  await page.getByLabel(/Change location:/).click();
 });
 
 test("homepage has no automatically detectable WCAG A or AA violations in either theme", async ({
