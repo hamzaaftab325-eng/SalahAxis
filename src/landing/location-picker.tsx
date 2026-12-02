@@ -224,8 +224,9 @@ export function LocationPicker({
               disabled={!shown.length || !!current?.error || countryError}
               onChange={(event) => {
                 setChosen(
-                  shown.find((city) => String(city.id) === event.target.value) ??
-                    null,
+                  shown.find(
+                    (city) => String(city.id) === event.target.value,
+                  ) ?? null,
                 );
               }}
             >

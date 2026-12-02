@@ -242,7 +242,9 @@ test("country directory searches actual cities and recalculates the selected coo
   for (const width of [1440, 390, 320]) {
     await page.setViewportSize({ width, height: 900 });
     expect(
-      await picker.evaluate((element) => element.scrollWidth <= element.clientWidth),
+      await picker.evaluate(
+        (element) => element.scrollWidth <= element.clientWidth,
+      ),
     ).toBeTruthy();
     expect(
       await page.evaluate(
