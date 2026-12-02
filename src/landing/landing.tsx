@@ -503,72 +503,76 @@ function PrayerPanel({
           />
         </div>
         <div className="lp-prayer-schedule">
-      <div
-        className="lp-prayer-row"
-        aria-label="Daily prayer schedule"
-        aria-busy={!data && !error}
-      >
-        {schedule.map(({ name, icon }) => {
-          const event = data?.timings[name] ?? null;
-          const next =
-            data?.next?.prayer === name &&
-            data.next.event.epochMs === event?.epochMs;
-          const nextDay =
-            data?.next?.prayer === name &&
-            !!event &&
-            data.next.event.epochMs > event.epochMs;
-          const past = !!event && now > 0 && event.epochMs < now;
-          const state = next
-            ? "next"
-            : past
-              ? "past"
-              : event
-                ? "upcoming"
-                : "unavailable";
-          return (
-            <article key={name} className="lp-prayer-tile" data-state={state}>
-              <Icon name={icon} />
-              {next && <span className="lp-next">Next</span>}
-              {nextDay && <span className="lp-next-day">Next day</span>}
-              <h3>{name}</h3>
-              <strong
-                className={!data && !error ? "lp-skeleton-time" : undefined}
-              >
-                {localTime(event)}
-              </strong>
-              <span className="lp-prayer-status">
-                {next && now && data?.next
-                  ? "in " + countdown(data.next.event.epochMs - now)
-                  : nextDay && data?.next
-                    ? "Next: " + localTime(data.next.event)
-                    : past
-                      ? "Time passed"
-                      : event
-                        ? "Upcoming"
-                        : "Unavailable"}
+          <div
+            className="lp-prayer-row"
+            aria-label="Daily prayer schedule"
+            aria-busy={!data && !error}
+          >
+            {schedule.map(({ name, icon }) => {
+              const event = data?.timings[name] ?? null;
+              const next =
+                data?.next?.prayer === name &&
+                data.next.event.epochMs === event?.epochMs;
+              const nextDay =
+                data?.next?.prayer === name &&
+                !!event &&
+                data.next.event.epochMs > event.epochMs;
+              const past = !!event && now > 0 && event.epochMs < now;
+              const state = next
+                ? "next"
+                : past
+                  ? "past"
+                  : event
+                    ? "upcoming"
+                    : "unavailable";
+              return (
+                <article
+                  key={name}
+                  className="lp-prayer-tile"
+                  data-state={state}
+                >
+                  <Icon name={icon} />
+                  {next && <span className="lp-next">Next</span>}
+                  {nextDay && <span className="lp-next-day">Next day</span>}
+                  <h3>{name}</h3>
+                  <strong
+                    className={!data && !error ? "lp-skeleton-time" : undefined}
+                  >
+                    {localTime(event)}
+                  </strong>
+                  <span className="lp-prayer-status">
+                    {next && now && data?.next
+                      ? "in " + countdown(data.next.event.epochMs - now)
+                      : nextDay && data?.next
+                        ? "Next: " + localTime(data.next.event)
+                        : past
+                          ? "Time passed"
+                          : event
+                            ? "Upcoming"
+                            : "Unavailable"}
+                  </span>
+                </article>
+              );
+            })}
+          </div>
+          <div className="lp-prayer-foot">
+            <p>
+              <Icon name="info" />
+              <span>
+                Prayer times are calculated using your selected location,
+                timezone and calculation method. Follow your local masjid’s
+                timetable when appropriate.
               </span>
-            </article>
-          );
-        })}
-      </div>
-      <div className="lp-prayer-foot">
-        <p>
-          <Icon name="info" />
-          <span>
-            Prayer times are calculated using your selected location, timezone
-            and calculation method. Follow your local masjid’s timetable when
-            appropriate.
-          </span>
-        </p>
-        {monthly ? (
-          <Link href={viewer(monthly)}>
-            View Full Prayer Timetable
-            <Icon name="arrow" />
-          </Link>
-        ) : (
-          <span>Timetable available after calculation</span>
-        )}
-      </div>
+            </p>
+            {monthly ? (
+              <Link href={viewer(monthly)}>
+                View Full Prayer Timetable
+                <Icon name="arrow" />
+              </Link>
+            ) : (
+              <span>Timetable available after calculation</span>
+            )}
+          </div>
         </div>
       </div>
     </section>
@@ -720,38 +724,38 @@ function Methodology() {
           </p>
         </div>
         <div className="lp-pillar-grid">
-        {(
-          [
+          {(
             [
-              "layers",
-              "Native Engine",
-              "Independent prayer, astronomy and calendar calculations.",
-              "/status",
-            ],
-            [
-              "settings",
-              "Clear Settings",
-              "Understand the methods and conventions you use.",
-              viewer("/v1/methods"),
-            ],
-            [
-              "shield",
-              "Respect for Practice",
-              "Calculated results with transparency and respect for diverse practices.",
-              "/data-notices",
-            ],
-          ] as const
-        ).map(([icon, title, copy, href]) => (
-          <article className="lp-pillar" key={title}>
-            <Icon name={icon} />
-            <h3>{title}</h3>
-            <p>{copy}</p>
-            <Link href={href}>
-              Learn more
-              <Icon name="arrow" />
-            </Link>
-          </article>
-        ))}
+              [
+                "layers",
+                "Native Engine",
+                "Independent prayer, astronomy and calendar calculations.",
+                "/status",
+              ],
+              [
+                "settings",
+                "Clear Settings",
+                "Understand the methods and conventions you use.",
+                viewer("/v1/methods"),
+              ],
+              [
+                "shield",
+                "Respect for Practice",
+                "Calculated results with transparency and respect for diverse practices.",
+                "/data-notices",
+              ],
+            ] as const
+          ).map(([icon, title, copy, href]) => (
+            <article className="lp-pillar" key={title}>
+              <Icon name={icon} />
+              <h3>{title}</h3>
+              <p>{copy}</p>
+              <Link href={href}>
+                Learn more
+                <Icon name="arrow" />
+              </Link>
+            </article>
+          ))}
         </div>
       </div>
     </section>
@@ -799,9 +803,15 @@ function Developers({ data }: { data: Dashboard | null }) {
           and digital experiences.
         </p>
         <div className="lp-developer-meta">
-          <span><Icon name="code" /> REST API</span>
-          <span><Icon name="layers" /> JSON responses</span>
-          <span><Icon name="settings" /> Configurable methods</span>
+          <span>
+            <Icon name="code" /> REST API
+          </span>
+          <span>
+            <Icon name="layers" /> JSON responses
+          </span>
+          <span>
+            <Icon name="settings" /> Configurable methods
+          </span>
         </div>
         <ButtonLink href="/api-viewer" className="lp-gold">
           Open API Explorer
@@ -809,65 +819,70 @@ function Developers({ data }: { data: Dashboard | null }) {
         </ButtonLink>
       </div>
       <div className="lp-developer-console">
-        <div className="lp-console-top"><span><Icon name="code" /> Native API workspace</span><span>{body ? "Calculated response" : "Awaiting calculation"}</span></div>
-      <div className="lp-code-panels">
-        <div className="lp-code-window">
-          <div className="lp-code-head">
-            <span aria-hidden="true">01</span>
-            <strong>Request</strong>
-            <Button
-              className="lp-copy"
-              disabled={!data}
-              onClick={() => {
-                void navigator.clipboard
-                  .writeText("GET " + data?.path)
-                  .then(() => setMessage("Request copied"))
-                  .catch(() => setMessage("Copy unavailable"));
-              }}
-            >
-              Copy request
-            </Button>
-          </div>
-          <pre aria-label="API request" tabIndex={0}>
-            <code>
-              <span className="lp-code-literal">GET </span>
-              {endpoint}
-              {query?.split("&").map((parameter, index) => (
-                <span className="lp-request-parameter" key={parameter}>
-                  {"\n  " + (index === 0 ? "?" : "&") + parameter}
-                </span>
-              ))}
-            </code>
-          </pre>
-        </div>
-        <div className="lp-code-window">
-          <div className="lp-code-head">
-            <span aria-hidden="true">02</span>
-            <strong>Response (JSON)</strong>
-            <Button
-              className="lp-copy"
-              disabled={!body}
-              onClick={() => {
-                void navigator.clipboard
-                  .writeText(body)
-                  .then(() => setMessage("Copied"))
-                  .catch(() => setMessage("Copy unavailable"));
-              }}
-            >
-              Copy
-            </Button>
-          </div>
-          <pre aria-label="API response preview" tabIndex={0}>
-            <JsonCode value={body || "Waiting for a native response…"} />
-          </pre>
-          <span className="lp-code-status" role="status">
-            {message ||
-              (body
-                ? "Actual native response · scroll to inspect"
-                : "No fabricated response")}
+        <div className="lp-console-top">
+          <span>
+            <Icon name="code" /> Native API workspace
           </span>
+          <span>{body ? "Calculated response" : "Awaiting calculation"}</span>
         </div>
-      </div>
+        <div className="lp-code-panels">
+          <div className="lp-code-window">
+            <div className="lp-code-head">
+              <span aria-hidden="true">01</span>
+              <strong>Request</strong>
+              <Button
+                className="lp-copy"
+                disabled={!data}
+                onClick={() => {
+                  void navigator.clipboard
+                    .writeText("GET " + data?.path)
+                    .then(() => setMessage("Request copied"))
+                    .catch(() => setMessage("Copy unavailable"));
+                }}
+              >
+                Copy request
+              </Button>
+            </div>
+            <pre aria-label="API request" tabIndex={0}>
+              <code>
+                <span className="lp-code-literal">GET </span>
+                {endpoint}
+                {query?.split("&").map((parameter, index) => (
+                  <span className="lp-request-parameter" key={parameter}>
+                    {"\n  " + (index === 0 ? "?" : "&") + parameter}
+                  </span>
+                ))}
+              </code>
+            </pre>
+          </div>
+          <div className="lp-code-window">
+            <div className="lp-code-head">
+              <span aria-hidden="true">02</span>
+              <strong>Response (JSON)</strong>
+              <Button
+                className="lp-copy"
+                disabled={!body}
+                onClick={() => {
+                  void navigator.clipboard
+                    .writeText(body)
+                    .then(() => setMessage("Copied"))
+                    .catch(() => setMessage("Copy unavailable"));
+                }}
+              >
+                Copy
+              </Button>
+            </div>
+            <pre aria-label="API response preview" tabIndex={0}>
+              <JsonCode value={body || "Waiting for a native response…"} />
+            </pre>
+            <span className="lp-code-status" role="status">
+              {message ||
+                (body
+                  ? "Actual native response · scroll to inspect"
+                  : "No fabricated response")}
+            </span>
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -878,7 +893,9 @@ function Faq() {
     <FaqDrawer
       items={faq.map((item, index) => ({
         ...item,
-        tab: ["Prayer times", "Methods", "Qibla", "Calendar", "API"][index] ?? "Help",
+        tab:
+          ["Prayer times", "Methods", "Qibla", "Calendar", "API"][index] ??
+          "Help",
       }))}
       label="Your questions, answered"
       title="Frequently Asked Questions"

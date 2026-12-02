@@ -37,7 +37,9 @@
   border: 1px solid var(--lp-border);
   border-radius: 18px;
   background: var(--fq-metal);
-  box-shadow: 0 16px 36px #102d2926, inset 0 1px 1px #ffffff80;
+  box-shadow:
+    0 16px 36px #102d2926,
+    inset 0 1px 1px #ffffff80;
 }
 .fq-tray {
   display: grid;
@@ -52,11 +54,15 @@
   border-radius: 6px 6px 2px 2px;
   color: var(--fq-type);
   background: var(--fq-paper);
-  box-shadow: inset 0 1px 0 #fff, 0 -3px 8px #102d2926;
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 -3px 8px #102d2926;
 }
 .fq-card[open] {
   transform: translateY(-8px);
-  box-shadow: 0 10px 16px #102d2938, inset 0 1px 0 #fff;
+  box-shadow:
+    0 10px 16px #102d2938,
+    inset 0 1px 0 #fff;
 }
 .fq-edge {
   position: relative;
@@ -96,7 +102,9 @@
   padding: 4px 12px 2px;
   border-radius: 5px 5px 0 0;
   background: var(--fq-paper);
-  box-shadow: inset 0 1px 0 #fff, 0 -2px 4px #102d291a;
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 -2px 4px #102d291a;
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
@@ -131,7 +139,10 @@
   margin-inline: 20px;
   padding: 16px 0 24px;
   border-top: 3px double #a0ad9f;
-  background: repeating-linear-gradient(transparent 0 27px, #26342d12 27px 28px);
+  background: repeating-linear-gradient(
+    transparent 0 27px,
+    #26342d12 27px 28px
+  );
   font-size: 16px;
   line-height: 28px;
 }
@@ -151,7 +162,9 @@
   padding: 20px 12px;
   background: var(--fq-front);
   border-radius: 0 0 17px 17px;
-  box-shadow: inset 0 1px 0 #ffffff60, 0 -1px 0 #102d2933;
+  box-shadow:
+    inset 0 1px 0 #ffffff60,
+    0 -1px 0 #102d2933;
 }
 .fq-holder {
   padding: 6px 20px;
@@ -197,12 +210,16 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .lp-shell[data-motion="on"] .fq-card {
-    transition: transform 220ms ease, box-shadow 220ms ease;
+    transition:
+      transform 220ms ease,
+      box-shadow 220ms ease;
   }
   .lp-shell[data-motion="on"] .fq-card::details-content {
     block-size: 0;
     overflow: clip;
-    transition: block-size 300ms ease, content-visibility 300ms allow-discrete;
+    transition:
+      block-size 300ms ease,
+      content-visibility 300ms allow-discrete;
   }
   .lp-shell[data-motion="on"] .fq-card[open]::details-content {
     block-size: auto;

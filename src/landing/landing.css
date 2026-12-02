@@ -1615,7 +1615,11 @@
   margin-top: -64px;
   padding: clamp(24px, 3vw, 40px);
   background-color: rgb(251 249 244 / 0.95);
-  background-image: linear-gradient(180deg, transparent 0, var(--lp-panel) 124px);
+  background-image: linear-gradient(
+    180deg,
+    transparent 0,
+    var(--lp-panel) 124px
+  );
   backdrop-filter: blur(14px);
 }
 .lp-shell[data-theme="dark"] .lp-prayer {
@@ -1898,7 +1902,13 @@
   object-position: center 55%;
 }
 .lp-closing::after {
-  background: linear-gradient(90deg, #fff4df33, #fff4dff5 32%, #fff4dff5 68%, #fff4df33);
+  background: linear-gradient(
+    90deg,
+    #fff4df33,
+    #fff4dff5 32%,
+    #fff4dff5 68%,
+    #fff4df33
+  );
 }
 .lp-closing .lp-wrap {
   max-width: 760px;
@@ -1969,7 +1979,13 @@
     object-position: right center;
   }
   .lp-hero::after {
-    background: linear-gradient(180deg, #082f28 0%, #082f28 48%, #082f2822 76%, #082f2800 100%);
+    background: linear-gradient(
+      180deg,
+      #082f28 0%,
+      #082f28 48%,
+      #082f2822 76%,
+      #082f2800 100%
+    );
   }
   .lp-hero h1 {
     font-size: clamp(40px, 11vw, 60px);

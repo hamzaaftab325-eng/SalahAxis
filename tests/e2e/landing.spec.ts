@@ -9,9 +9,9 @@ test("reference-led homepage renders native data and all responsive sections", a
   await expect(
     page.locator(".lp-prayer-tile").first().locator("strong"),
   ).toHaveText(/\d{2}:\d{2} (AM|PM)/, { timeout: 20000 });
-  await expect(page.locator(".lp-prayer .sa-countdown-content time")).toHaveText(
-    /\d{2}:\d{2}:\d{2}/,
-  );
+  await expect(
+    page.locator(".lp-prayer .sa-countdown-content time"),
+  ).toHaveText(/\d{2}:\d{2}:\d{2}/);
   await expect(page.locator(".lp-prayer-tile")).toHaveCount(6);
   await expect(page.locator(".lp-hero .sa-countdown")).toHaveCount(0);
   await expect(page.locator(".lp-footer-art")).toHaveCount(0);
@@ -100,13 +100,19 @@ test("reference-led homepage renders native data and all responsive sections", a
   ).toBeVisible();
   await page.getByRole("button", { name: "Close navigation" }).click();
   await page.getByRole("button", { name: "Search SalahAxis" }).click();
-  await expect(page.getByRole("region", { name: "Search SalahAxis" })).toBeVisible();
+  await expect(
+    page.getByRole("region", { name: "Search SalahAxis" }),
+  ).toBeVisible();
   await page.getByLabel("Search tools and resources").fill("Qibla");
   await expect(
-    page.getByRole("region", { name: "Search SalahAxis" }).getByRole("link", { name: "Qibla Finder" }),
+    page
+      .getByRole("region", { name: "Search SalahAxis" })
+      .getByRole("link", { name: "Qibla Finder" }),
   ).toBeVisible();
   await page.keyboard.press("Escape");
-  await expect(page.getByRole("region", { name: "Search SalahAxis" })).toBeHidden();
+  await expect(
+    page.getByRole("region", { name: "Search SalahAxis" }),
+  ).toBeHidden();
   await expect(
     page.getByRole("button", { name: "Search SalahAxis" }),
   ).toBeFocused();
@@ -199,7 +205,11 @@ test("country directory searches actual cities and recalculates the selected coo
     timeout: 20000,
   });
   await expect(page.locator("dialog[open]")).toHaveCount(0);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBeTruthy();
   await picker.getByLabel("Country or territory").selectOption("GB");
   await expect(picker.getByLabel("Search city")).toBeEnabled({
     timeout: 20000,

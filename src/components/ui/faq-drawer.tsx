@@ -42,11 +42,7 @@ export function FaqDrawer({
 }: FaqDrawerProps) {
   const id = useId();
   return (
-    <section
-      id="faq"
-      className="lp-wrap lp-section fq"
-      aria-labelledby={id}
-    >
+    <section id="faq" className="lp-wrap lp-section fq" aria-labelledby={id}>
       <header className="fq-head">
         <p className="lp-eyebrow">{label}</p>
         <h2 id={id}>{title}</h2>
@@ -63,7 +59,9 @@ export function FaqDrawer({
                 open={open === index + 1}
               >
                 <summary className="fq-edge">
-                  <span className="fq-tab" aria-hidden="true">{item.tab}</span>
+                  <span className="fq-tab" aria-hidden="true">
+                    {item.tab}
+                  </span>
                   <span className="fq-no" aria-hidden="true">
                     Q.{String(index + 1).padStart(2, "0")}
                   </span>
@@ -72,7 +70,9 @@ export function FaqDrawer({
                 </summary>
                 <div className="fq-face">
                   <p>{item.a}</p>
-                  <p className="fq-filed" aria-hidden="true">Filed under {item.tab}</p>
+                  <p className="fq-filed" aria-hidden="true">
+                    Filed under {item.tab}
+                  </p>
                 </div>
               </details>
             ))}
@@ -84,7 +84,9 @@ export function FaqDrawer({
         </div>
         <div className="fq-ask">
           <p>{askNote}</p>
-          <a className="fq-key" href={safeHref(askHref)}>{askLabel}</a>
+          <a className="fq-key" href={safeHref(askHref)}>
+            {askLabel}
+          </a>
         </div>
       </div>
     </section>
