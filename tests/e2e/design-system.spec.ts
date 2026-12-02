@@ -284,3 +284,61 @@ test("shared primitives expose honest validation and interactive states", async 
     animations: "disabled",
   });
 });
+
+test("advanced components and product specimens preserve keyboard and responsive contracts", async ({
+  page,
+}, testInfo) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/design-system");
+  await expect(page.locator("#icons .sa-icon-specimen")).toHaveCount(24);
+  const advanced = page.locator("#advanced");
+  const opener = advanced.getByRole("button", { name: "Open specimen dialog" });
+  await opener.click();
+  const dialog = page.getByRole("dialog", { name: "Confirm specimen" });
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(opener).toBeFocused();
+  await opener.click();
+  await dialog.getByRole("button", { name: "Confirm specimen" }).click();
+  await expect(advanced.getByText("Confirmed locally")).toBeVisible();
+  const summary = advanced.getByRole("tab", { name: "Summary" });
+  await summary.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(advanced.getByRole("tab", { name: "Details" })).toBeFocused();
+  await expect(advanced.getByRole("tab", { name: "Details" })).toHaveAttribute("aria-selected", "true");
+  await expect(advanced.getByRole("tabpanel")).toContainText("Keyboard navigation");
+  await advanced.getByText("Spacing guidance").click();
+  await expect(advanced.getByText("Use the shared spacing scale.")).toBeVisible();
+  const products = page.locator("#product-specimens");
+  await expect(products.locator(".sa-countdown")).toHaveAttribute("data-state", "unavailable");
+  await expect(products.locator(".sa-prayer-table tbody tr")).toHaveCount(5);
+  await expect(products.locator(".sa-bearing strong")).toHaveText(/\d{1,3}\.\d°/);
+  await expect(page.locator("#section-specimens .sa-feature-tile")).toHaveCount(3);
+  await page.getByRole("button", { name: "Toggle sample surface" }).click();
+  await expect(page.locator(".sa-motion-specimen")).toHaveAttribute("data-inverted", "true");
+  for (const width of [1440, 768, 390, 320]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
+    if (width === 1440 || width === 390) {
+      await products.screenshot({
+        path: testInfo.outputPath("products-light-" + width + ".png"),
+        animations: "disabled",
+      });
+      await page.locator("#section-specimens").screenshot({
+        path: testInfo.outputPath("sections-light-" + width + ".png"),
+        animations: "disabled",
+      });
+    }
+  }
+  await page.getByRole("button", { name: "Dark mode" }).click();
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.locator("#advanced").screenshot({
+    path: testInfo.outputPath("advanced-dark-1440.png"),
+    animations: "disabled",
+  });
+  await products.screenshot({
+    path: testInfo.outputPath("products-dark-1440.png"),
+    animations: "disabled",
+  });
+});

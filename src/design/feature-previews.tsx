@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
-import { Button, Field, PreviewCard, PreviewLink, Switch } from "./components";
+import { Button, Field, PreviewCard, PreviewLink, Select, Switch, TextInput } from "./components";
 
 const cities = ["Islamabad", "Karachi", "Lahore"] as const;
 const methods = [
@@ -97,7 +97,7 @@ export function FeaturePreviews() {
               </Button>
             </div>
             <Field id="sa-location-search" label="Search cities">
-              <input
+              <TextInput
                 id="sa-location-search"
                 type="search"
                 value={search}
@@ -131,7 +131,7 @@ export function FeaturePreviews() {
         </PreviewCard>
         <PreviewCard id="calendar-preview" title="Prayer and Ramadan calendars">
           <Field id="sa-month" label="Gregorian month">
-            <input
+            <TextInput
               id="sa-month"
               type="month"
               min="1801-01"
@@ -175,7 +175,7 @@ export function FeaturePreviews() {
           </Switch>
           {hijri ? (
             <Field id="sa-h-date" label="Hijri date (YYYY-MM-DD)">
-              <input
+              <TextInput
                 id="sa-h-date"
                 value={hDate}
                 onChange={(e) => setHDate(e.target.value)}
@@ -183,7 +183,7 @@ export function FeaturePreviews() {
             </Field>
           ) : (
             <Field id="sa-g-date" label="Gregorian date">
-              <input
+              <TextInput
                 id="sa-g-date"
                 type="date"
                 value={date}
@@ -192,14 +192,14 @@ export function FeaturePreviews() {
             </Field>
           )}
           <Field id="sa-calendar-method" label="Calendar method">
-            <select
+            <Select
               id="sa-calendar-method"
               value={calendar}
               onChange={(e) => setCalendar(e.target.value)}
             >
               <option value="UAQ">Umm al-Qura</option>
               <option value="MATHEMATICAL">Mathematical</option>
-            </select>
+            </Select>
           </Field>
           <div className="sa-feedback">
             Calculated result will appear in the integrated converter.
@@ -241,7 +241,7 @@ export function FeaturePreviews() {
         </PreviewCard>
         <PreviewCard id="preferences-preview" title="Calculation preferences">
           <Field id="sa-method" label="Sample prayer methods">
-            <select
+            <Select
               id="sa-method"
               value={method}
               onChange={(e) => setMethod(e.target.value)}
@@ -251,17 +251,17 @@ export function FeaturePreviews() {
                   {v.label}
                 </option>
               ))}
-            </select>
+            </Select>
           </Field>
           <Field id="sa-preview-school" label="Asr school">
-            <select
+            <Select
               id="sa-preview-school"
               value={school}
               onChange={(e) => setSchool(e.target.value)}
             >
               <option value="1">Hanafi</option>
               <option value="0">Standard</option>
-            </select>
+            </Select>
           </Field>
           <Switch checked={seconds} onChange={setSeconds}>
             Show seconds in time display
@@ -276,7 +276,7 @@ export function FeaturePreviews() {
         </PreviewCard>
         <PreviewCard id="developer-preview" title="Developer response viewer">
           <Field id="sa-endpoint" label="Example endpoint">
-            <select
+            <Select
               id="sa-endpoint"
               value={endpoint}
               onChange={(e) => setEndpoint(e.target.value)}
@@ -284,7 +284,7 @@ export function FeaturePreviews() {
               <option value="timings">Daily timings</option>
               <option value="methods">Methods</option>
               <option value="qibla">Qibla</option>
-            </select>
+            </Select>
           </Field>
           <Switch checked={pretty} onChange={setPretty}>
             Formatted JSON

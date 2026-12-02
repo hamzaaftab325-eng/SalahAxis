@@ -50,3 +50,22 @@ and API regression gates. New browser tests cover primitive interaction,
 validation, reduced motion and responsive screenshots. Visual inspection
 and owner acceptance remain required. Future work proceeds one component
 family at a time; no assembled homepage or production promotion in this pass.
+
+## Second foundation pass — independent component families
+
+Added a 24-icon vector vocabulary, typed text/select/checkbox controls,
+layout utilities, native modal and keyboard tabs, disclosure and notices.
+Added reusable circular countdown, prayer rows, true-north bearing and
+date display components with explicit unavailable states. The Qibla specimen
+uses the unchanged native engine for fixed sample coordinates. No fake prayer
+times, device heading or religious content are supplied.
+
+The independent feature directory, feature tile, editorial block and footer
+patterns demonstrate composition without assembling a homepage. Motion uses
+the existing preference gates and shared transition tokens. The catalog adds
+responsive screenshots and interaction tests, retaining existing API tests.
+No dependencies or server files changed. StageShow craft and bento guidance
+informed the composition; its simulated stage kit is not used for live controls.
+
+Remaining acceptance: exact CI pass, manual review of captured component
+screenshots, owner approval, then separate page composition authorization.

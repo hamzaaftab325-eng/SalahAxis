@@ -9,6 +9,7 @@ import { FeaturePreviews } from "./feature-previews";
 import { CalendarNotice } from "@/components/calendar-notice";
 import { Badge, Button, ButtonLink } from "./components";
 import { PrimitiveCatalog } from "./primitive-catalog";
+import { SystemCatalog } from "./system-catalog";
 
 const tools = [
   {
@@ -99,7 +100,9 @@ export function Studio({ showcase = false }: { showcase?: boolean }) {
           />
         </Link>
         <nav className="sa-nav" aria-label="Main navigation">
-          <a href="#tools">Explore</a>
+          <a href="#primitives">Primitives</a>
+          <a href="#icons">Icons</a>
+          <a href="#product-specimens">Products</a>
           <Link href="/design-system">Design system</Link>
           <Link href="/status">API status</Link>
         </nav>
@@ -309,6 +312,7 @@ export function Studio({ showcase = false }: { showcase?: boolean }) {
         </div>
       </section>
       <PrimitiveCatalog />
+      <SystemCatalog />
       <ContentPreviews />
       <FeaturePreviews />
       <section className="sa-wrap sa-section" aria-labelledby="identity-title">

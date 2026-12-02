@@ -129,3 +129,41 @@ export function Switch({
     </button>
   );
 }
+
+export function TextInput({
+  className,
+  ...props
+}: ComponentPropsWithRef<"input">) {
+  return (
+    <input
+      {...props}
+      className={["sa-input", className].filter(Boolean).join(" ")}
+    />
+  );
+}
+
+export function Select({
+  className,
+  ...props
+}: ComponentPropsWithRef<"select">) {
+  return (
+    <select
+      {...props}
+      className={["sa-input", className].filter(Boolean).join(" ")}
+    />
+  );
+}
+
+export function Checkbox({
+  children,
+  ...props
+}: Omit<ComponentPropsWithRef<"input">, "type" | "children"> & {
+  children: ReactNode;
+}) {
+  return (
+    <label className="sa-check">
+      <input {...props} type="checkbox" />
+      {children}
+    </label>
+  );
+}

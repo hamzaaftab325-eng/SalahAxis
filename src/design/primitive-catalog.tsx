@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Badge, Button, Field, PreviewCard, Switch } from "./components";
+import { Badge, Button, Checkbox, Field, PreviewCard, Switch, TextInput } from "./components";
 
 export function PrimitiveCatalog() {
   const [label, setLabel] = useState("");
@@ -43,7 +43,7 @@ export function PrimitiveCatalog() {
             }}
           >
             <Field id="specimen-label" label="Specimen label">
-              <input
+              <TextInput
                 id="specimen-label"
                 value={label}
                 onChange={(event) => {
@@ -83,14 +83,12 @@ export function PrimitiveCatalog() {
           </p>
         </PreviewCard>
         <PreviewCard id="control-specimens" title="Selection and disclosure">
-          <label className="sa-check">
-            <input
-              type="checkbox"
-              checked={selected}
-              onChange={(event) => setSelected(event.target.checked)}
-            />
+          <Checkbox
+            checked={selected}
+            onChange={(event) => setSelected(event.target.checked)}
+          >
             Select specimen
-          </label>
+          </Checkbox>
           <Switch checked={enabled} onChange={setEnabled}>
             Enable specimen preference
           </Switch>
