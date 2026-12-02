@@ -2,12 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useId, useRef, useState, useSyncExternalStore } from "react";
+import { memo, useCallback, useId, useRef, useState, useSyncExternalStore } from "react";
 import { Button, ButtonLink, Select, TextInput } from "@/design/components";
 import { Icon, type IconName } from "./icons";
 import { Countdown, SolarJourney } from "@/design/product";
 import { Reveal } from "@/design/reveal";
-import { calendarNotice } from "@/domain/calendar";
+import { faq } from "./content";
 import {
   countdown,
   hijriLabel,
@@ -54,29 +54,6 @@ const schedule: readonly {
   { name: "Asr", icon: "afternoon" },
   { name: "Maghrib", icon: "sunset" },
   { name: "Isha", icon: "moon" },
-];
-
-const faq = [
-  {
-    q: "How does SalahAxis calculate prayer times?",
-    a: "SalahAxis uses its independent astronomical calculation engine, your selected location, timezone and calculation conventions to determine daily prayer times.",
-  },
-  {
-    q: "Why are prayer times different on different websites?",
-    a: "Differences can result from coordinates, timezone rules, twilight angles, Asr conventions and rounding methods. Follow the calculation settings and timetable appropriate to your local masjid.",
-  },
-  {
-    q: "How can I find the Qibla direction?",
-    a: "Choose your location and open the calculated Qibla bearing. It is measured clockwise from true north, not a reading from your device's magnetic compass.",
-  },
-  {
-    q: "Does SalahAxis confirm the beginning of Ramadan or Eid?",
-    a: calendarNotice.body,
-  },
-  {
-    q: "Can I use SalahAxis for my own application?",
-    a: "Explore the native REST operations and structured JSON through the API explorer. Services remain within their documented engineering release scope and limits.",
-  },
 ];
 
 function viewer(path: string) {
@@ -159,6 +136,38 @@ function Search({ closeNav }: { closeNav: () => void }) {
   );
 }
 
+function BrandLockup({ dark }: { dark: boolean }) {
+  return (
+    <Link href="/" className="lp-logo" aria-label="SalahAxis home">
+      <Image
+        src={dark ? "/brand/mark-dark.svg" : "/brand/mark-light.svg"}
+        alt=""
+        width={40}
+        height={40}
+        unoptimized
+      />
+      <span>SalahAxis</span>
+    </Link>
+  );
+}
+
+const menuLinks: Record<string, readonly { label: string; href: string }[]> = {
+  "Prayer Times": [
+    { label: "Today's prayer times", href: "#prayer-times" },
+    { label: "Solar Journey", href: "#solar" },
+  ],
+  "Islamic Calendar": [
+    { label: "Islamic Calendar", href: "#calendar" },
+    { label: "Hijri Converter", href: "#converter" },
+  ],
+  Developers: [
+    { label: "Developer platform", href: "#developers" },
+    { label: "API Explorer", href: "/api-viewer" },
+    { label: "Service Status", href: "/status" },
+    { label: "Data and Licensing Notices", href: "/data-notices" },
+  ],
+};
+
 function Header({
   dark,
   toggleTheme,
@@ -170,34 +179,53 @@ function Header({
   return (
     <header className="lp-header" id="top">
       <div className="lp-wrap lp-nav">
-        <Link href="/" className="lp-logo" aria-label="SalahAxis home">
-          <Image
-            src={
-              dark
-                ? "/brand/logo-compact-dark.svg"
-                : "/brand/logo-compact-light.svg"
-            }
-            width={224}
-            height={43}
-            alt="SalahAxis"
-            unoptimized
-            priority
-          />
-        </Link>
+        <BrandLockup dark={dark} />
         <span className="lp-brand-description">
           Independent Islamic Technology
         </span>
         <nav id="lp-navigation" aria-label="Main navigation" data-open={open}>
-          {navigation.map((item, index) => (
-            <a
-              key={item.href}
-              href={item.href}
-              onClick={() => setOpen(false)}
-              aria-current={index === 0 ? "page" : undefined}
-            >
-              {item.label}
-            </a>
-          ))}
+          {navigation.map((item, index) => {
+            const children = menuLinks[item.label];
+            return children ? (
+              <details
+                className="lp-nav-dropdown"
+                name="lp-nav-dropdown"
+                key={item.href}
+                onBlur={(event) => {
+                  if (!event.currentTarget.contains(event.relatedTarget)) {
+                    event.currentTarget.open = false;
+                  }
+                }}
+                onKeyDown={(event) => {
+                  if (event.key === "Escape") {
+                    event.currentTarget.open = false;
+                    event.currentTarget.querySelector("summary")?.focus();
+                  }
+                }}
+              >
+                <summary>{item.label}<Icon name="chevron" /></summary>
+                <div className="lp-dropdown-links">
+                  {children.map((child) => (
+                    <Link
+                      key={child.href}
+                      href={child.href}
+                      onClick={(event) => {
+                        const parent = event.currentTarget.closest("details");
+                        if (parent) parent.open = false;
+                        setOpen(false);
+                      }}
+                    >
+                      {child.label}
+                    </Link>
+                  ))}
+                </div>
+              </details>
+            ) : (
+              <a key={item.href} href={item.href} onClick={() => setOpen(false)} aria-current={index === 0 ? "page" : undefined}>
+                {item.label}
+              </a>
+            );
+          })}
         </nav>
         <div className="lp-header-actions">
           <Search closeNav={() => setOpen(false)} />
@@ -228,6 +256,10 @@ function Header({
             <Icon name={open ? "close" : "menu"} />
           </Button>
         </div>
+        <ButtonLink href="#prayer-times" className="lp-gold lp-mobile-cta">
+          View Prayer Times
+          <Icon name="arrow" />
+        </ButtonLink>
       </div>
     </header>
   );
@@ -764,7 +796,7 @@ function JsonCode({ value }: { value: string }) {
 function Developers({ data }: { data: Dashboard | null }) {
   const [message, setMessage] = useState("");
   const body = data ? JSON.stringify(data.raw, null, 2) : "";
-  const request = data ? "GET " + data.path : "GET /v1/methods";
+  const [endpoint, query] = (data?.path ?? "/v1/methods").split("?");
   return (
     <section
       className="lp-wrap lp-developers lp-section"
@@ -790,7 +822,14 @@ function Developers({ data }: { data: Dashboard | null }) {
             <strong>Request</strong>
           </div>
           <pre aria-label="API request" tabIndex={0}>
-            <code>{request}</code>
+            <code>
+              <span className="lp-code-literal">GET </span>{endpoint}
+              {query?.split("&").map((parameter, index) => (
+                <span className="lp-request-parameter" key={parameter}>
+                  {"\n  " + (index === 0 ? "?" : "&") + parameter}
+                </span>
+              ))}
+            </code>
           </pre>
         </div>
         <div className="lp-code-window">
@@ -846,7 +885,7 @@ function Faq() {
       </div>
       <div className="lp-faq-list">
         {faq.map((item, index) => (
-          <details key={item.q} open={index === 0}>
+          <details key={item.q} name="lp-faq" open={index === 0}>
             <summary>
               {item.q}
               <span aria-hidden="true" />
@@ -909,15 +948,7 @@ function Footer({
       <div className="lp-wrap">
         <div className="lp-footer-grid">
           <div className="lp-footer-brand">
-            <Link href="/" aria-label="SalahAxis home">
-              <Image
-                src="/brand/logo-compact-dark.svg"
-                width={224}
-                height={43}
-                alt="SalahAxis"
-                unoptimized
-              />
-            </Link>
+            <BrandLockup dark />
             <strong>Faith. Time. Precision.</strong>
             <p>Independent Islamic technology for everyday life.</p>
           </div>
@@ -978,6 +1009,14 @@ function Footer({
   );
 }
 
+const StableHeader = memo(Header);
+const StableTools = memo(Tools);
+const StableMethodology = memo(Methodology);
+const StableDevelopers = memo(Developers);
+const StableFaq = memo(Faq);
+const StableClosing = memo(Closing);
+const StableFooter = memo(Footer);
+
 export function Landing({ year }: { year: number }) {
   const systemDark = useSyncExternalStore(
     subscribeTheme,
@@ -991,7 +1030,8 @@ export function Landing({ year }: { year: number }) {
   const [method, setMethod] = useState("3");
   const [school, setSchool] = useState("0");
   const dashboard = usePrayerDashboard(location, method, school);
-  const toggleTheme = () => setTheme(!dark);
+  const toggleTheme = useCallback(() => setTheme(!dark), [dark]);
+  const toggleMotion = useCallback(() => setMotion((value) => !value), []);
   return (
     <div
       className="sa-shell lp-shell"
@@ -1001,7 +1041,7 @@ export function Landing({ year }: { year: number }) {
       <a className="lp-skip" href="#lp-title">
         Skip to content
       </a>
-      <Header dark={dark} toggleTheme={toggleTheme} />
+      <StableHeader dark={dark} toggleTheme={toggleTheme} />
       <main>
         <Hero data={dashboard.data} now={dashboard.now} />
         <PrayerPanel
@@ -1014,21 +1054,21 @@ export function Landing({ year }: { year: number }) {
           setSchool={setSchool}
         />
         <Reveal>
-          <Tools data={dashboard.data} />
+          <StableTools data={dashboard.data} />
         </Reveal>
-        <Methodology />
+        <StableMethodology />
         <Reveal>
-          <Developers data={dashboard.data} />
+          <StableDevelopers data={dashboard.data} />
         </Reveal>
-        <Faq />
-        <Closing />
+        <StableFaq />
+        <StableClosing />
       </main>
-      <Footer
+      <StableFooter
         year={dashboard.now ? new Date(dashboard.now).getUTCFullYear() : year}
         dark={dark}
         toggleTheme={toggleTheme}
         motion={motion}
-        toggleMotion={() => setMotion((value) => !value)}
+        toggleMotion={toggleMotion}
       />
     </div>
   );

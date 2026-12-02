@@ -44,6 +44,14 @@ test("reference-led homepage renders native data and all responsive sections", a
   await expect(
     page.getByText("Differences can result from coordinates", { exact: false }),
   ).toBeVisible();
+  await page.locator("#faq").getByText("How does SalahAxis calculate prayer times?").click();
+  await expect(page.locator("#faq details").first()).toHaveAttribute("open", "");
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const navigation = page.getByRole("navigation", { name: "Main navigation" });
+  await navigation.getByText("Developers", { exact: true }).click();
+  await expect(navigation.getByRole("link", { name: "API Explorer" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(navigation.getByRole("link", { name: "API Explorer" })).toBeHidden();
   for (const width of [1920, 1440, 1024, 768, 390, 360, 320]) {
     await page.setViewportSize({ width, height: 900 });
     expect(

@@ -118,3 +118,16 @@ This is an upscaled original illustration, not native 4K photography.
 Next.js serves responsive optimized derivatives; no remote image host.
 Previous temporary archival hero is superseded. Visual and engineering
 acceptance must be re-established against the new exact revision.
+
+### Approved reference and navigation acceptance
+
+Preserved the owner-approved source image under docs/design-reference as
+an exact binary Git blob (1024 × 1536, SHA-256
+cf3d4604053b7c8bcfa8d2760cbf4803ddd8d6bc86d4ec1e6deda75b59b1f354).
+It is not a rendered page asset. Reused the approved brand mark with
+reference-led serif wordmark presentation. Added native keyboard navigation
+dropdowns, visible mobile prayer CTA, grouped FAQ, readable actual request
+parameters, canonical and Open Graph metadata, and JSON-LD derived from the
+same visible FAQ content. Static sections do not rerender every clock tick.
+The global noindex/nofollow gate stays active. No ranking guarantee, no
+Lighthouse score, and no visual completion claim without evidence.
