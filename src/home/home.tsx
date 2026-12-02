@@ -5,7 +5,8 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { CalendarNotice } from "@/components/calendar-notice";
 import { DashboardPanel, useDashboard } from "./dashboard";
-import { hijriLabel, iso, queryFor, record, type Location } from "./data";
+import { type Location } from "./data";
+import { FeatureGrid } from "./feature-grid";
 import { Icon } from "./icons";
 
 const initial: Location = { kind: "city", city: "Islamabad", country: "PK" };
@@ -145,48 +146,6 @@ export function Home() {
     [school, setSchool] = useState("1");
   const dash = useDashboard(location, method, school);
   useHomeMotion(root, motion);
-  const coords = dash.data?.coordinates;
-  const bearingPath = coords
-    ? "/v1/qibla/" + coords.latitude + "/" + coords.longitude
-    : null;
-  const daily = dash.data;
-  const sunrise = daily?.timings.Sunrise;
-  const sunset = daily?.timings.Sunset;
-  const daylightMinutes =
-    sunrise && sunset && sunset.epochMs > sunrise.epochMs
-      ? Math.floor((sunset.epochMs - sunrise.epochMs) / 60000)
-      : null;
-  const calendarPath = daily
-    ? "/v1/calendar" +
-      (location.kind === "city" ? "ByCity" : "") +
-      "/" +
-      daily.date.year +
-      "/" +
-      daily.date.month +
-      "?" +
-      queryFor(location, method, school)
-    : null;
-  const raw = daily ? record(daily.raw) : null;
-  const preview = raw
-    ? JSON.stringify(
-        {
-          status: raw.status,
-          date: iso(daily!.date),
-          timings: Object.fromEntries(
-            Object.entries(daily!.timings).map(([k, e]) => [
-              k,
-              e
-                ? String(e.hour).padStart(2, "0") +
-                  ":" +
-                  String(e.minute).padStart(2, "0")
-                : null,
-            ]),
-          ),
-        },
-        null,
-        2,
-      )
-    : "Waiting for the live calculation…";
   return (
     <main
       ref={root}
@@ -453,173 +412,12 @@ export function Home() {
         </h2>
         <p>Explore the tools that connect your day to Islamic time.</p>
       </section>
-      <div className="home-wrap home-feature-grid" data-home-reveal>
-        <section
-          className="home-feature home-feature-dark home-qibla"
-          id="qibla"
-        >
-          <div className="home-feature-copy">
-            <p className="home-eyebrow">Direction</p>
-            <h2>Qibla Finder</h2>
-            <p>Find the direction to the Kaaba from your current location.</p>
-            {bearingPath ? (
-              <Link
-                className="home-button home-gold"
-                href={"/api-viewer?request=" + encodeURIComponent(bearingPath)}
-              >
-                Open Qibla <Icon name="arrow" />
-              </Link>
-            ) : (
-              <Link
-                className="home-button home-gold"
-                href="/design-system#qibla-preview"
-              >
-                Open Qibla <Icon name="arrow" />
-              </Link>
-            )}
-          </div>
-          <Image
-            src="/home/qibla-art.svg"
-            alt=""
-            width={208}
-            height={136}
-            unoptimized
-          />
-        </section>
-        <section className="home-feature home-solar-feature">
-          <div className="home-feature-copy">
-            <p className="home-eyebrow">Daylight</p>
-            <h2>The Solar Journey</h2>
-            <p>Track the sun’s position, prayer windows and key times.</p>
-            <a href="#prayer-times" className="home-button home-outline">
-              View today <Icon name="arrow" />
-            </a>
-          </div>
-          <div className="home-daylight-stat">
-            <span>Daylight duration</span>
-            <strong>
-              {daylightMinutes === null
-                ? "—"
-                : Math.floor(daylightMinutes / 60) +
-                  "h " +
-                  String(daylightMinutes % 60).padStart(2, "0") +
-                  "m"}
-            </strong>
-            <svg viewBox="0 0 320 90" aria-hidden="true">
-              <path
-                d="M12 75Q160 -45 308 75"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeDasharray="3 5"
-              />
-              <path d="M12 75H308" stroke="currentColor" strokeOpacity=".35" />
-              <circle cx="160" cy="15" r="10" fill="#c59a4e" />
-            </svg>
-            <small>Sunrise to sunset · schematic</small>
-          </div>
-        </section>
-        <section className="home-feature home-calendar" id="calendar">
-          <div className="home-feature-copy">
-            <p className="home-eyebrow">Time &amp; dates</p>
-            <h2>Islamic Calendar</h2>
-            <p>
-              Explore Hijri and Gregorian dates, prayer schedules and Ramadan.
-            </p>
-            <p className="home-hijri-date">
-              {daily ? hijriLabel(daily.hijri) : "Hijri date unavailable"}
-            </p>
-            {calendarPath ? (
-              <Link
-                className="home-button home-outline"
-                href={"/api-viewer?request=" + encodeURIComponent(calendarPath)}
-              >
-                Open calendar <Icon name="arrow" />
-              </Link>
-            ) : (
-              <Link
-                className="home-button home-outline"
-                href="/design-system#calendar-preview"
-              >
-                Explore calendar <Icon name="arrow" />
-              </Link>
-            )}
-          </div>
-          <div className="home-mini-calendar">
-            <strong>
-              {daily
-                ? new Intl.DateTimeFormat("en", {
-                    month: "long",
-                    year: "numeric",
-                    timeZone: "UTC",
-                  }).format(
-                    new Date(
-                      Date.UTC(daily.date.year, daily.date.month - 1, 1),
-                    ),
-                  )
-                : "Calendar"}
-            </strong>
-            <div>
-              {["S", "M", "T", "W", "T", "F", "S"].map((d, i) => (
-                <span key={i}>{d}</span>
-              ))}
-              {daily &&
-                Array.from(
-                  {
-                    length: new Date(
-                      Date.UTC(daily.date.year, daily.date.month - 1, 1),
-                    ).getUTCDay(),
-                  },
-                  (_, i) => <span key={"blank" + i} />,
-                )}
-              {daily &&
-                Array.from(
-                  {
-                    length: new Date(
-                      Date.UTC(daily.date.year, daily.date.month, 0),
-                    ).getUTCDate(),
-                  },
-                  (_, i) => (
-                    <span key={i + 7} data-today={daily.date.day === i + 1}>
-                      {i + 1}
-                    </span>
-                  ),
-                )}
-            </div>
-          </div>
-        </section>
-        <section
-          className="home-feature home-feature-dark home-api"
-          id="developers"
-        >
-          <div className="home-feature-copy">
-            <p className="home-eyebrow">For developers</p>
-            <h2>The SalahAxis API</h2>
-            <p>
-              Independent prayer calculations, calendars and direction through
-              our REST API.
-            </p>
-            <Link className="home-button home-gold" href="/api-viewer">
-              Explore Documentation <Icon name="arrow" />
-            </Link>
-            <Link className="home-status-link" href="/status">
-              View API health
-            </Link>
-          </div>
-          <div className="home-code-preview">
-            <div>
-              <i />
-              <i />
-              <i />
-              <span>GET /v1/timings</span>
-            </div>
-            <pre>
-              <code>{preview}</code>
-            </pre>
-            <small>Live compact display · native response preserved</small>
-          </div>
-        </section>
-      </div>
+      <FeatureGrid
+        daily={dash.data}
+        location={location}
+        method={method}
+        school={school}
+      />
       <section
         className="home-wrap home-tool-section home-essential"
         id="tools"
@@ -652,17 +450,13 @@ export function Home() {
                     الله
                   </span>
                 ) : (
-                  <Image
-                    src={"/home/icon-" + tool.icon + ".svg"}
-                    alt=""
-                    width={52}
-                    height={52}
-                    unoptimized
-                  />
+                  <Icon name={tool.icon} />
                 )}
               </div>
-              <h3>{tool.name}</h3>
-              <p>{tool.text}</p>
+              <div className="home-tool-copy">
+                <h3>{tool.name}</h3>
+                <p>{tool.text}</p>
+              </div>
               <span className="home-tool-arrow">
                 <Icon name="arrow" />
               </span>
@@ -676,13 +470,6 @@ export function Home() {
         data-home-reveal
       >
         <div className="home-trust">
-          <Image
-            src="/home/trust-art.svg"
-            alt=""
-            fill
-            unoptimized
-            sizes="600px"
-          />
           <div className="home-trust-copy">
             <p className="home-eyebrow">Built on trust</p>
             <h2>Independent. Transparent. Reliable.</h2>

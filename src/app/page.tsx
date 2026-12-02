@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Home } from "@/home/home";
 import "@/home/home.css";
+import "@/home/product.css";
 
 export const metadata: Metadata = {
   title: "SalahAxis | Prayer Times, Qibla Finder & Islamic Calendar",
