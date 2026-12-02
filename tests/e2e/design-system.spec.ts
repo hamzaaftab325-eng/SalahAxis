@@ -241,14 +241,18 @@ test("shared primitives expose honest validation and interactive states", async 
   await catalog.getByRole("button", { name: "Apply specimen" }).click();
   const field = catalog.getByLabel("Specimen label");
   await expect(field).toHaveAttribute("aria-invalid", "true");
-  await expect(catalog.getByText("Enter a label before applying.")).toBeVisible();
+  await expect(
+    catalog.getByText("Enter a label before applying."),
+  ).toBeVisible();
   await field.fill("Daily practice");
   await catalog.getByRole("button", { name: "Apply specimen" }).click();
   await expect(field).toHaveAttribute("aria-invalid", "false");
   await expect(catalog.getByText("Applied: Daily practice")).toBeVisible();
   await catalog.getByRole("checkbox", { name: "Select specimen" }).check();
   await expect(catalog.getByText("Selected", { exact: true })).toBeVisible();
-  await catalog.getByRole("switch", { name: "Enable specimen preference" }).click();
+  await catalog
+    .getByRole("switch", { name: "Enable specimen preference" })
+    .click();
   await expect(catalog.getByText("Enabled", { exact: true })).toBeVisible();
   await catalog.getByText("Component usage notes").click();
   await expect(catalog.getByText(/Use a checkbox for selection/)).toBeVisible();
@@ -261,7 +265,11 @@ test("shared primitives expose honest validation and interactive states", async 
   await expect(page.getByRole("button", { name: "Play orbit" })).toBeDisabled();
   for (const width of [1440, 768, 390, 320]) {
     await page.setViewportSize({ width, height: 900 });
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBeTruthy();
     if (width === 1440 || width === 390) {
       await catalog.screenshot({
         path: testInfo.outputPath("primitives-light-" + width + ".png"),

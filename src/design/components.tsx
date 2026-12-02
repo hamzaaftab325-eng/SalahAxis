@@ -44,9 +44,7 @@ export function ButtonLink({
   variant?: ButtonVariant;
   size?: ButtonSize;
 }) {
-  return (
-    <a {...props} className={buttonClass(variant, size, className)} />
-  );
+  return <a {...props} className={buttonClass(variant, size, className)} />;
 }
 
 export function Badge({
@@ -87,9 +85,7 @@ export function PreviewLink({
   href: string;
   children: ReactNode;
 }) {
-  return (
-    <ButtonLink href={href}>{children}</ButtonLink>
-  );
+  return <ButtonLink href={href}>{children}</ButtonLink>;
 }
 
 export function Field({

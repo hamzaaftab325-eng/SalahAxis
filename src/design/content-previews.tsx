@@ -82,11 +82,7 @@ export function ContentPreviews() {
             <p className="sa-small">
               Decorative waveform · No recording loaded
             </p>
-            <Button
-              type="button"
-              variant="subtle"
-              disabled
-            >
+            <Button type="button" variant="subtle" disabled>
               Play Adhan
             </Button>
           </div>

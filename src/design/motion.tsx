@@ -77,7 +77,11 @@ function reducedMotion() {
 export function Orbit({ motion }: { motion: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const [playing, setPlaying] = useState(false);
-  const reduced = useSyncExternalStore(subscribeMotion, reducedMotion, () => true);
+  const reduced = useSyncExternalStore(
+    subscribeMotion,
+    reducedMotion,
+    () => true,
+  );
   const allowed = motion && !reduced;
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
