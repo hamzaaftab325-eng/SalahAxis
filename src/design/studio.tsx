@@ -7,6 +7,8 @@ import { Orbit, useDesignMotion } from "./motion";
 import { ContentPreviews } from "./content-previews";
 import { FeaturePreviews } from "./feature-previews";
 import { CalendarNotice } from "@/components/calendar-notice";
+import { Badge, Button, ButtonLink } from "./components";
+import { PrimitiveCatalog } from "./primitive-catalog";
 
 const tools = [
   {
@@ -101,14 +103,14 @@ export function Studio({ showcase = false }: { showcase?: boolean }) {
           <Link href="/design-system">Design system</Link>
           <Link href="/status">API status</Link>
         </nav>
-        <button
+        <Button
           type="button"
-          className="sa-button sa-button-subtle"
+          variant="subtle"
           aria-pressed={dark}
           onClick={() => setDark(!dark)}
         >
           {dark ? "Light mode" : "Dark mode"}
-        </button>
+        </Button>
       </header>
       <section className="sa-hero sa-wrap" aria-labelledby="main-title">
         <div data-sa-reveal>
@@ -119,13 +121,14 @@ export function Studio({ showcase = false }: { showcase?: boolean }) {
             {showcase ? "Designed with intention." : "Faith. Time. Precision."}
           </h1>
           <p className="sa-lead">
-            A clearer connection to prayer, time and direction. Built on an
-            independent calculation engine, with transparency at every step.
+            The SalahAxis component library. Explore the foundations, controls,
+            interaction states and Islamic product specimens before composing
+            production pages.
           </p>
           <div className="sa-actions">
-            <a className="sa-button sa-button-primary" href="#tools">
-              Explore tools <span aria-hidden="true">↗</span>
-            </a>
+            <ButtonLink href="#components">
+              Explore components <span aria-hidden="true">↗</span>
+            </ButtonLink>
             <Link
               className="sa-button sa-button-subtle"
               href="/status"
@@ -170,7 +173,7 @@ export function Studio({ showcase = false }: { showcase?: boolean }) {
               <h3>{tool.title}</h3>
               <p>{tool.detail}</p>
               <div className="sa-card-footer">
-                <span className="sa-chip">{tool.label}</span>
+                <Badge>{tool.label}</Badge>
                 {tool.href && (
                   <a
                     href={tool.href}
@@ -204,14 +207,14 @@ export function Studio({ showcase = false }: { showcase?: boolean }) {
           <article className="sa-card" dir={rtl ? "rtl" : "ltr"}>
             <div className="sa-card-heading">
               <h3>{rtl ? "إعدادات الصلاة" : "Prayer settings"}</h3>
-              <button
+              <Button
                 type="button"
-                className="sa-button sa-button-subtle"
+                variant="subtle"
                 aria-pressed={rtl}
                 onClick={() => setRtl(!rtl)}
               >
                 {rtl ? "English LTR" : "Arabic RTL"}
-              </button>
+              </Button>
             </div>
             <label className="sa-label" htmlFor="sa-city">
               {rtl ? "المدينة" : "City"}
@@ -305,6 +308,7 @@ export function Studio({ showcase = false }: { showcase?: boolean }) {
           </article>
         </div>
       </section>
+      <PrimitiveCatalog />
       <ContentPreviews />
       <FeaturePreviews />
       <section className="sa-wrap sa-section" aria-labelledby="identity-title">
@@ -365,14 +369,14 @@ export function Studio({ showcase = false }: { showcase?: boolean }) {
               GSAP entrance transitions, Lenis smooth scrolling, and an original
               Lottie orbit. System reduced-motion preferences take priority.
             </p>
-            <button
+            <Button
               type="button"
-              className="sa-button sa-button-subtle"
+              variant="subtle"
               aria-pressed={motion}
               onClick={() => setMotion(!motion)}
             >
               {motion ? "Disable motion" : "Enable motion"}
-            </button>
+            </Button>
             <p lang="ar" dir="rtl" className="sa-arabic">
               الوقت والاتجاه
             </p>

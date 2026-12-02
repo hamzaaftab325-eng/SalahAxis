@@ -1,0 +1,52 @@
+# SalahAxis design-system audit — foundation pass
+
+Scope: existing design-system workspace only. The owner has retired the
+assembled homepage. No API, engine, data, contract, licensing, deployment or
+indexing policy changes are included.
+
+## Findings and decisions
+
+- Brand colors, vector identity, local fonts and existing component previews
+  are retained. Hardcoded control sizes, duplicated button markup and
+  inconsistent component geometry are replaced with shared tokens and
+  typed primitives.
+- CSS tokens define spacing, type, control heights, radii, semantic states
+  and motion. Use semantic surface and text roles in both themes.
+- Use native buttons for actions and anchors for destinations. Shared
+  components preserve their native attributes, refs and disabled semantics.
+  No simulated controls or new dependency is needed.
+- Primitive specimens expose actual form validation, selection, disclosure,
+  disabled, reset and status states. They are local UI examples, not data
+  from the calculation services.
+- Reduced-motion preference disables the orbit control as well as playback.
+- Existing product specimens retain their limitations and native API links.
+
+## Component rules
+
+Use the shared Button, ButtonLink, Badge, Field, Switch and PreviewCard.
+Use primitives.css for common primitive rules, tokens.css for values,
+and studio.css for the catalog layout and existing product-specific styles.
+Keep a single token scale; do not create arbitrary values per page.
+Use 44px minimum height for normal action controls, 52px for prominent
+actions, consistent focus outlines, and text labels for status.
+Use native semantics and document every supported state before composing
+larger product components.
+
+## Review sources
+
+Actual uploaded StageShow v1.1.1 craft and looks instructions informed
+consistent geometry, purposeful spacing, restraint and token reuse.
+Its faux-product stage and animation kit are not production UI primitives
+and were not imported. Vercel React Best Practices and full-story
+verification informed the shared API and verification plan.
+WCAG 2.2 is the accessibility reference (https://www.w3.org/TR/WCAG22/).
+Automated checks are not a claim of complete conformance.
+
+## Acceptance
+
+The reset revision passed all three jobs. This audit revision must pass
+the existing exact formatting, typecheck, lint, unit, browser, security
+and API regression gates. New browser tests cover primitive interaction,
+validation, reduced motion and responsive screenshots. Visual inspection
+and owner acceptance remain required. Future work proceeds one component
+family at a time; no assembled homepage or production promotion in this pass.

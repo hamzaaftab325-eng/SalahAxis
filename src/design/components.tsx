@@ -1,6 +1,63 @@
 "use client";
 
-import type { ReactNode } from "react";
+import type { ComponentPropsWithRef, ReactNode } from "react";
+
+type ButtonVariant = "primary" | "subtle" | "ghost" | "danger";
+type ButtonSize = "default" | "large";
+
+function buttonClass(variant: ButtonVariant, size: ButtonSize, extra?: string) {
+  return [
+    "sa-button",
+    "sa-button-" + variant,
+    size === "large" ? "sa-button-large" : "",
+    extra,
+  ]
+    .filter(Boolean)
+    .join(" ");
+}
+
+export function Button({
+  variant = "subtle",
+  size = "default",
+  className,
+  type = "button",
+  ...props
+}: ComponentPropsWithRef<"button"> & {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+}) {
+  return (
+    <button
+      {...props}
+      type={type}
+      className={buttonClass(variant, size, className)}
+    />
+  );
+}
+
+export function ButtonLink({
+  variant = "primary",
+  size = "default",
+  className,
+  ...props
+}: ComponentPropsWithRef<"a"> & {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+}) {
+  return (
+    <a {...props} className={buttonClass(variant, size, className)} />
+  );
+}
+
+export function Badge({
+  tone = "neutral",
+  children,
+}: {
+  tone?: "neutral" | "success" | "warning" | "danger";
+  children: ReactNode;
+}) {
+  return <span className={"sa-chip sa-chip-" + tone}>{children}</span>;
+}
 
 export function PreviewCard({
   title,
@@ -31,9 +88,7 @@ export function PreviewLink({
   children: ReactNode;
 }) {
   return (
-    <a className="sa-button sa-button-primary" href={href}>
-      {children}
-    </a>
+    <ButtonLink href={href}>{children}</ButtonLink>
   );
 }
 

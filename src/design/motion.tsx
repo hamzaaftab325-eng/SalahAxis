@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { Button } from "./components";
 import { BrandMark } from "./brand";
 import orbit from "./orbit.json";
 
@@ -63,9 +64,21 @@ export function useDesignMotion(
   }, [root, enabled]);
 }
 
+const motionQuery = "(prefers-reduced-motion: reduce)";
+function subscribeMotion(callback: () => void) {
+  const media = window.matchMedia(motionQuery);
+  media.addEventListener("change", callback);
+  return () => media.removeEventListener("change", callback);
+}
+function reducedMotion() {
+  return window.matchMedia(motionQuery).matches;
+}
+
 export function Orbit({ motion }: { motion: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const [playing, setPlaying] = useState(false);
+  const reduced = useSyncExternalStore(subscribeMotion, reducedMotion, () => true);
+  const allowed = motion && !reduced;
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     let active = true;
@@ -107,15 +120,15 @@ export function Orbit({ motion }: { motion: boolean }) {
         <div ref={ref} className="sa-lottie" />
         <BrandMark className="sa-orbit-mark" />
       </div>
-      <button
+      <Button
         type="button"
-        className="sa-button sa-button-subtle"
-        aria-pressed={playing && motion}
-        disabled={!motion}
+        variant="subtle"
+        aria-pressed={playing && allowed}
+        disabled={!allowed}
         onClick={() => setPlaying((value) => !value)}
       >
-        {playing && motion ? "Pause orbit" : "Play orbit"}
-      </button>
+        {playing && allowed ? "Pause orbit" : "Play orbit"}
+      </Button>
     </div>
   );
 }

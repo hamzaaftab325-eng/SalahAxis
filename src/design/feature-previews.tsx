@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
-import { Field, PreviewCard, PreviewLink, Switch } from "./components";
+import { Button, Field, PreviewCard, PreviewLink, Switch } from "./components";
 
 const cities = ["Islamabad", "Karachi", "Lahore"] as const;
 const methods = [
@@ -72,14 +72,14 @@ export function FeaturePreviews() {
             geographic search.
           </p>
           <div className="sa-feedback">Selected location: {city}, Pakistan</div>
-          <button
+          <Button
             ref={opener}
-            className="sa-button sa-button-primary"
+            variant="primary"
             type="button"
             onClick={() => dialog.current?.showModal()}
           >
             Choose location
-          </button>
+          </Button>
           <dialog
             ref={dialog}
             className="sa-dialog"
@@ -88,13 +88,13 @@ export function FeaturePreviews() {
           >
             <div className="sa-card-heading">
               <h3 id="sa-location-title">Choose your city</h3>
-              <button
+              <Button
                 type="button"
-                className="sa-button sa-button-subtle"
+                variant="subtle"
                 onClick={() => dialog.current?.close()}
               >
                 Close
-              </button>
+              </Button>
             </div>
             <Field id="sa-location-search" label="Search cities">
               <input
@@ -108,9 +108,9 @@ export function FeaturePreviews() {
               {cities
                 .filter((c) => c.toLowerCase().includes(search.toLowerCase()))
                 .map((c) => (
-                  <button
+                  <Button
                     key={c}
-                    className="sa-button sa-button-subtle"
+                    variant="subtle"
                     type="button"
                     onClick={() => {
                       setCity(c);
@@ -118,7 +118,7 @@ export function FeaturePreviews() {
                     }}
                   >
                     {c}, Pakistan
-                  </button>
+                  </Button>
                 ))}
               {!cities.some((c) =>
                 c.toLowerCase().includes(search.toLowerCase()),

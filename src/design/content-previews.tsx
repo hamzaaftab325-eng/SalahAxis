@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Button, PreviewCard } from "./components";
 
 export function ContentPreviews() {
   const [number, setNumber] = useState(1);
@@ -21,8 +22,7 @@ export function ContentPreviews() {
         </p>
       </div>
       <div className="sa-lab-grid">
-        <article className="sa-card sa-content-preview" id="names-preview">
-          <h3>Asma al-Husna preview</h3>
+        <PreviewCard id="names-preview" title="Asma al-Husna preview">
           <div className="sa-content-specimen">
             <p className="sa-kicker">Entry {number} of 99</p>
             <p lang="ar" dir="rtl" className="sa-arabic">
@@ -32,38 +32,37 @@ export function ContentPreviews() {
             {meaning && <p>Transliteration and English meaning</p>}
           </div>
           <div className="sa-actions">
-            <button
+            <Button
               type="button"
-              className="sa-button sa-button-subtle"
+              variant="subtle"
               disabled={number === 1}
               onClick={() => setNumber((n) => Math.max(1, n - 1))}
             >
               Previous entry
-            </button>
-            <button
+            </Button>
+            <Button
               type="button"
-              className="sa-button sa-button-subtle"
+              variant="subtle"
               disabled={number === 99}
               onClick={() => setNumber((n) => Math.min(99, n + 1))}
             >
               Next entry
-            </button>
+            </Button>
           </div>
-          <button
+          <Button
             type="button"
-            className="sa-button sa-button-subtle"
+            variant="subtle"
             aria-pressed={meaning}
             onClick={() => setMeaning((v) => !v)}
           >
             {meaning ? "Hide meaning field" : "Show meaning field"}
-          </button>
+          </Button>
           <p className="sa-small">
             The owner-approved dataset is not yet published. This preview
             contains no religious translations.
           </p>
-        </article>
-        <article className="sa-card sa-content-preview" id="adhan-preview">
-          <h3>Adhan player preview</h3>
+        </PreviewCard>
+        <PreviewCard id="adhan-preview" title="Adhan player preview">
           <div className="sa-content-specimen">
             <p className="sa-kicker">Listening experience</p>
             <svg
@@ -83,13 +82,13 @@ export function ContentPreviews() {
             <p className="sa-small">
               Decorative waveform · No recording loaded
             </p>
-            <button
+            <Button
               type="button"
-              className="sa-button sa-button-subtle"
+              variant="subtle"
               disabled
             >
               Play Adhan
-            </button>
+            </Button>
           </div>
           <label className="sa-label" htmlFor="sa-volume">
             Preview volume: {muted ? 0 : volume}%
@@ -103,19 +102,19 @@ export function ContentPreviews() {
             disabled={muted}
             onChange={(event) => setVolume(Number(event.target.value))}
           />
-          <button
+          <Button
             type="button"
-            className="sa-button sa-button-subtle"
+            variant="subtle"
             aria-pressed={muted}
             onClick={() => setMuted((v) => !v)}
           >
             {muted ? "Unmute preview" : "Mute preview"}
-          </button>
+          </Button>
           <p className="sa-small">
             Recording rights and qualified review are required before playback.
             Volume controls demonstrate local UI state.
           </p>
-        </article>
+        </PreviewCard>
       </div>
     </section>
   );

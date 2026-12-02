@@ -1,0 +1,161 @@
+/* Shared production primitives. Showcase layout stays in studio.css. */
+.sa-shell .sa-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--sa-space-2);
+  border: 1px solid transparent;
+  padding: 10px var(--sa-space-4);
+  min-height: var(--sa-control-height);
+  border-radius: var(--sa-radius-md);
+  font-size: var(--sa-text-sm);
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  max-width: 100%;
+}
+.sa-shell .sa-button-large {
+  min-height: var(--sa-control-height-lg);
+  padding-inline: var(--sa-space-6);
+  font-size: var(--sa-text-base);
+}
+.sa-shell .sa-button-primary {
+  background: var(--sa-action);
+  color: var(--sa-action-text);
+  border-color: var(--sa-action);
+}
+.sa-shell .sa-button-primary:not(:disabled):hover {
+  background: var(--sa-action-hover);
+  color: var(--sa-action-hover-text);
+  border-color: var(--sa-action-hover);
+}
+.sa-shell .sa-button-subtle {
+  color: var(--sa-text);
+  background: var(--sa-panel);
+  border-color: var(--sa-control-border);
+}
+.sa-shell .sa-button-ghost {
+  color: var(--sa-text);
+  background: transparent;
+}
+.sa-shell .sa-button-danger {
+  color: var(--sa-danger-text);
+  background: var(--sa-danger-bg);
+  border-color: var(--sa-danger-text);
+}
+.sa-shell .sa-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+.sa-chip {
+  display: inline-flex;
+  align-items: center;
+  align-self: start;
+  gap: var(--sa-space-1);
+  background: var(--sa-bg);
+  border: 1px solid var(--sa-line);
+  border-radius: var(--sa-radius-pill);
+  padding: 4px 10px;
+  color: var(--sa-text);
+  font-size: var(--sa-text-xs);
+  font-weight: 650;
+  line-height: 1.4;
+}
+.sa-chip-success {
+  color: var(--sa-success-text);
+  background: var(--sa-success-bg);
+}
+.sa-chip-warning {
+  color: var(--sa-warning-text);
+  background: var(--sa-warning-bg);
+}
+.sa-chip-danger {
+  color: var(--sa-danger-text);
+  background: var(--sa-danger-bg);
+}
+.sa-shell input[aria-invalid="true"] {
+  border-color: var(--sa-danger-text);
+}
+.sa-field-error {
+  color: var(--sa-danger-text);
+  font-size: var(--sa-text-sm);
+  margin: 0;
+}
+.sa-field-hint {
+  color: var(--sa-secondary);
+  font-size: var(--sa-text-sm);
+  margin: 0;
+}
+.sa-shell .sa-check {
+  display: flex;
+  align-items: center;
+  gap: var(--sa-space-3);
+  min-height: var(--sa-control-height);
+  cursor: pointer;
+}
+.sa-shell .sa-check input {
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  flex-shrink: 0;
+  accent-color: var(--sa-action);
+}
+.sa-disclosure {
+  border-block-start: 1px solid var(--sa-line);
+}
+.sa-disclosure summary {
+  cursor: pointer;
+  min-height: var(--sa-control-height);
+  padding-block: var(--sa-space-3);
+  font-weight: 650;
+}
+.sa-disclosure p {
+  margin: 0 0 var(--sa-space-4);
+  color: var(--sa-secondary);
+}
+.sa-specimen-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sa-space-3);
+}
+.sa-specimen-output {
+  color: var(--sa-secondary);
+  font-size: var(--sa-text-sm);
+}
+.sa-spacing-scale {
+  display: grid;
+  gap: var(--sa-space-2);
+}
+.sa-spacing-sample {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--sa-space-3);
+  font-size: var(--sa-text-sm);
+}
+.sa-spacing-sample span:last-child {
+  background: var(--sa-action);
+  border-radius: var(--sa-radius-sm);
+  height: 12px;
+  width: var(--sa-space-2);
+}
+.sa-spacing-sample[data-step="16"] span:last-child {
+  width: var(--sa-space-4);
+}
+.sa-spacing-sample[data-step="24"] span:last-child {
+  width: var(--sa-space-6);
+}
+.sa-spacing-sample[data-step="32"] span:last-child {
+  width: var(--sa-space-8);
+}
+.sa-spacing-sample[data-step="48"] span:last-child {
+  width: var(--sa-space-12);
+}
+.sa-spacing-sample[data-step="64"] span:last-child {
+  width: var(--sa-space-16);
+}

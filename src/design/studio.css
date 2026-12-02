@@ -1,4 +1,5 @@
 @import "./tokens.css";
+@import "./primitives.css";
 @import "lenis/dist/lenis.css";
 body:has(.sa-shell[data-theme="dark"]) {
   background-color: #101e24;
@@ -14,7 +15,7 @@ body:has(.sa-shell[data-theme="dark"]) {
   background-color: var(--sa-bg);
   min-height: 100vh;
   color: var(--sa-text);
-  font-family: "Manrope Variable", system-ui, sans-serif;
+  font-family: var(--sa-font);
   line-height: 1.6;
 }
 .sa-shell * {
@@ -34,7 +35,7 @@ body:has(.sa-shell[data-theme="dark"]) {
 }
 .sa-shell [dir="rtl"],
 .sa-arabic {
-  font-family: "Noto Sans Arabic Variable", sans-serif;
+  font-family: var(--sa-font-arabic);
 }
 .sa-wrap {
   width: min(100% - 2 * clamp(16px, 4vw, 48px), 1200px);
@@ -117,7 +118,7 @@ body:has(.sa-shell[data-theme="dark"]) {
 }
 .sa-shell h1 {
   font-family: inherit;
-  font-size: clamp(3.2rem, 7vw, 6.5rem);
+  font-size: var(--sa-text-display);
   font-weight: 750;
   letter-spacing: -0.085em;
   line-height: 1.02;
@@ -125,15 +126,15 @@ body:has(.sa-shell[data-theme="dark"]) {
   overflow-wrap: anywhere;
 }
 .sa-shell h2 {
-  font-size: clamp(1.8rem, 4vw, 3.3rem);
+  font-size: var(--sa-text-heading);
   letter-spacing: -0.055em;
   line-height: 1.14;
   margin: 0;
   font-weight: 720;
 }
 .sa-shell h3 {
-  font-size: 1.25rem;
-  letter-spacing: -0.035em;
+  font-size: var(--sa-text-xl);
+  letter-spacing: -0.025em;
   margin: 0 0 10px;
 }
 .sa-lead {
@@ -148,36 +149,9 @@ body:has(.sa-shell[data-theme="dark"]) {
   align-items: center;
   margin-block: 24px;
 }
-.sa-button {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  gap: 12px;
-  border: 1px solid var(--sa-line);
-  padding: 12px 18px;
-  min-height: 44px;
-  border-radius: 999px;
-  font-weight: 750;
-  font-size: 0.85rem;
-  text-decoration: none;
-  cursor: pointer;
-}
-.sa-shell .sa-button-primary {
-  background: var(--sa-action);
-  color: var(--sa-action-text);
-  border-color: var(--sa-action);
-}
-.sa-button-subtle {
-  color: var(--sa-text);
-  background: var(--sa-panel);
-}
-.sa-button:disabled {
-  cursor: not-allowed;
-  opacity: 0.7;
-}
 .sa-small {
   color: var(--sa-secondary);
-  font-size: 0.8rem;
+  font-size: var(--sa-text-xs);
 }
 .sa-hero-panel {
   border: 1px solid #4b6860;
@@ -253,17 +227,17 @@ body:has(.sa-shell[data-theme="dark"]) {
 }
 .sa-tools {
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  gap: var(--sa-space-4);
 }
 .sa-card {
   background: var(--sa-panel);
   border: 1px solid var(--sa-line);
   border-radius: var(--sa-radius);
-  padding: clamp(18px, 3vw, 28px);
+  padding: clamp(20px, 3vw, 32px);
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--sa-space-3);
   box-shadow: var(--sa-shadow);
 }
 .sa-card > p {
@@ -284,16 +258,6 @@ body:has(.sa-shell[data-theme="dark"]) {
   gap: 10px;
   margin-top: auto;
 }
-.sa-chip {
-  display: inline-block;
-  background: var(--sa-bg);
-  border: 1px solid var(--sa-line);
-  border-radius: 999px;
-  padding: 4px 10px;
-  color: var(--sa-text);
-  font-size: 0.7rem;
-  font-weight: 700;
-}
 .sa-link {
   font-weight: 700;
   font-size: 0.85rem;
@@ -312,10 +276,10 @@ body:has(.sa-shell[data-theme="dark"]) {
 .sa-shell select {
   width: 100%;
   min-width: 0;
-  min-height: 44px;
-  border: 1px solid var(--sa-line);
-  border-radius: 12px;
-  padding: 10px 12px;
+  min-height: var(--sa-control-height);
+  border: 1px solid var(--sa-control-border);
+  border-radius: var(--sa-radius-md);
+  padding: 10px var(--sa-space-3);
   background: var(--sa-bg);
   color: var(--sa-text);
 }
@@ -515,8 +479,8 @@ body:has(.sa-shell[data-theme="dark"]) {
   background: var(--sa-panel);
   color: var(--sa-text);
   border: 1px solid var(--sa-control-border);
-  border-radius: 14px;
-  padding: 8px 12px;
+  border-radius: var(--sa-radius-md);
+  padding: var(--sa-space-2) var(--sa-space-3);
   cursor: pointer;
   text-align: start;
 }
@@ -601,13 +565,12 @@ body:has(.sa-shell[data-theme="dark"]) {
 .sa-shell[data-motion="on"] .sa-button:not(:disabled),
 .sa-shell[data-motion="on"] .sa-switch {
   transition:
-    transform 0.18s ease,
-    box-shadow 0.18s ease;
+    background-color var(--sa-duration) var(--sa-ease),
+    border-color var(--sa-duration) var(--sa-ease);
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .sa-shell[data-motion="on"] .sa-button:not(:disabled):hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px #102d2926;
+    filter: brightness(0.97);
   }
 }
 .sa-shell[data-motion="off"] * {
