@@ -306,20 +306,41 @@ test("advanced components and product specimens preserve keyboard and responsive
   await summary.focus();
   await page.keyboard.press("ArrowRight");
   await expect(advanced.getByRole("tab", { name: "Details" })).toBeFocused();
-  await expect(advanced.getByRole("tab", { name: "Details" })).toHaveAttribute("aria-selected", "true");
-  await expect(advanced.getByRole("tabpanel")).toContainText("Keyboard navigation");
+  await expect(advanced.getByRole("tab", { name: "Details" })).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
+  await expect(advanced.getByRole("tabpanel")).toContainText(
+    "Keyboard navigation",
+  );
   await advanced.getByText("Spacing guidance").click();
-  await expect(advanced.getByText("Use the shared spacing scale.")).toBeVisible();
+  await expect(
+    advanced.getByText("Use the shared spacing scale."),
+  ).toBeVisible();
   const products = page.locator("#product-specimens");
-  await expect(products.locator(".sa-countdown")).toHaveAttribute("data-state", "unavailable");
+  await expect(products.locator(".sa-countdown")).toHaveAttribute(
+    "data-state",
+    "unavailable",
+  );
   await expect(products.locator(".sa-prayer-table tbody tr")).toHaveCount(5);
-  await expect(products.locator(".sa-bearing strong")).toHaveText(/\d{1,3}\.\d°/);
-  await expect(page.locator("#section-specimens .sa-feature-tile")).toHaveCount(3);
+  await expect(products.locator(".sa-bearing strong")).toHaveText(
+    /\d{1,3}\.\d°/,
+  );
+  await expect(page.locator("#section-specimens .sa-feature-tile")).toHaveCount(
+    3,
+  );
   await page.getByRole("button", { name: "Toggle sample surface" }).click();
-  await expect(page.locator(".sa-motion-specimen")).toHaveAttribute("data-inverted", "true");
+  await expect(page.locator(".sa-motion-specimen")).toHaveAttribute(
+    "data-inverted",
+    "true",
+  );
   for (const width of [1440, 768, 390, 320]) {
     await page.setViewportSize({ width, height: 900 });
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBeTruthy();
     if (width === 1440 || width === 390) {
       await products.screenshot({
         path: testInfo.outputPath("products-light-" + width + ".png"),

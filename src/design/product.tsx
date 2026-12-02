@@ -57,7 +57,9 @@ export function Countdown({
         <span>Next prayer</span>
         <strong>{ready ? prayer : "Unavailable"}</strong>
         <time>{ready ? duration(remainingSeconds) : "—:—:—"}</time>
-        <small>{ready ? "Hours · minutes · seconds" : "Awaiting a calculation"}</small>
+        <small>
+          {ready ? "Hours · minutes · seconds" : "Awaiting a calculation"}
+        </small>
       </div>
     </div>
   );

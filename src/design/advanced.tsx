@@ -31,7 +31,11 @@ export function Dialog({
       >
         <div className="sa-card-heading">
           <h3 id={id}>{title}</h3>
-          <Button className="sa-icon-button" aria-label="Close dialog" onClick={close}>
+          <Button
+            className="sa-icon-button"
+            aria-label="Close dialog"
+            onClick={close}
+          >
             <Icon name="close" />
           </Button>
         </div>
@@ -68,7 +72,8 @@ export function Tabs({
             tabIndex={selected === item.id ? 0 : -1}
             onClick={() => setSelected(item.id)}
             onKeyDown={(event) => {
-              const rtl = getComputedStyle(event.currentTarget).direction === "rtl";
+              const rtl =
+                getComputedStyle(event.currentTarget).direction === "rtl";
               const direction = rtl ? -1 : 1;
               const next =
                 event.key === "Home"

@@ -2,7 +2,15 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
-import { Button, Field, PreviewCard, PreviewLink, Select, Switch, TextInput } from "./components";
+import {
+  Button,
+  Field,
+  PreviewCard,
+  PreviewLink,
+  Select,
+  Switch,
+  TextInput,
+} from "./components";
 
 const cities = ["Islamabad", "Karachi", "Lahore"] as const;
 const methods = [

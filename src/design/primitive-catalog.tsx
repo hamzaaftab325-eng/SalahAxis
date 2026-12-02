@@ -1,7 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { Badge, Button, Checkbox, Field, PreviewCard, Switch, TextInput } from "./components";
+import {
+  Badge,
+  Button,
+  Checkbox,
+  Field,
+  PreviewCard,
+  Switch,
+  TextInput,
+} from "./components";
 
 export function PrimitiveCatalog() {
   const [label, setLabel] = useState("");
