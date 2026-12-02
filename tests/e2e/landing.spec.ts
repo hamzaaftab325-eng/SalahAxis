@@ -230,6 +230,13 @@ test("country directory searches actual cities and recalculates the selected coo
   await picker.getByLabel("Search city").fill("London");
   const citySelect = picker.getByLabel("City", { exact: true });
   await expect(citySelect).toBeEnabled();
+  await expect(citySelect).toHaveAccessibleName("City");
+  await expect(picker.getByLabel("Country or territory")).toHaveAccessibleName(
+    "Country or territory",
+  );
+  await expect(picker.getByLabel("Search city")).toHaveAccessibleName(
+    "Search city",
+  );
   const london = citySelect.getByRole("option", { name: /^London\b/ }).first();
   const londonValue = await london.getAttribute("value");
   if (!londonValue) throw Error("London is missing from the city dropdown");
@@ -282,6 +289,7 @@ test("country directory searches actual cities and recalculates the selected coo
   await expect(
     picker.getByRole("button", { name: "Apply location" }),
   ).toBeDisabled();
+  await expect(citySelect).toBeDisabled();
   await expect(picker.getByLabel("Search city")).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(picker).toBeHidden();

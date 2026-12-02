@@ -183,8 +183,9 @@ export function LocationPicker({
         </div>
         <div className="lp-location-fields">
           <label>
-            <span>Country or territory</span>
+            <span id="lp-country-label">Country or territory</span>
             <Select
+              aria-labelledby="lp-country-label"
               value={country}
               disabled={!countries}
               onChange={(event) => {
@@ -204,8 +205,9 @@ export function LocationPicker({
             </Select>
           </label>
           <label>
-            <span>Search city</span>
+            <span id="lp-city-search-label">Search city</span>
             <TextInput
+              aria-labelledby="lp-city-search-label"
               type="search"
               placeholder="e.g. Islamabad"
               maxLength={200}
@@ -218,8 +220,9 @@ export function LocationPicker({
             />
           </label>
           <label>
-            <span>City</span>
+            <span id="lp-city-label">City</span>
             <Select
+              aria-labelledby="lp-city-label"
               value={chosen ? String(chosen.id) : ""}
               disabled={!shown.length || !!current?.error || countryError}
               onChange={(event) => {
