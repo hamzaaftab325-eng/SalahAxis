@@ -166,61 +166,106 @@ export function LocationPicker({
       </Button>
       <section
         id="lp-location-panel"
-        className="lp-location-dialog lp-location-inline"
+        className="lp-location-inline"
         hidden={!open}
         aria-labelledby="lp-location-title"
       >
-        <div className="lp-location-dialog-head">
-          <div>
-            <p className="lp-eyebrow">Your prayer schedule</p>
-            <h2 id="lp-location-title">Choose your location</h2>
-          </div>
+        <div className="lp-location-heading">
+          <h2 id="lp-location-title">Choose your location</h2>
           <Button
             className="lp-icon-button"
             variant="ghost"
             aria-label="Close location picker"
-            onClick={() => close()}
+            onClick={close}
           >
             <Icon name="close" />
           </Button>
         </div>
-        <p>
-          Choose a country and search its cities. Calculations use the selected
-          city’s actual coordinates.
-        </p>
-        <label htmlFor="lp-country">Country or territory</label>
-        <Select
-          id="lp-country"
-          value={country}
-          disabled={!countries}
-          onChange={(event) => {
-            setCountry(event.target.value);
-            setQuery("");
-            setChosen(null);
-          }}
-        >
-          {!countries && (
-            <option value={country}>{countryName(country)}</option>
-          )}
-          {countries?.map((item) => (
-            <option key={item.code} value={item.code}>
-              {item.name}
-            </option>
-          ))}
-        </Select>
-        <label htmlFor="lp-city-search">Search city</label>
-        <TextInput
-          id="lp-city-search"
-          type="search"
-          placeholder="Type a city name"
-          maxLength={200}
-          value={query}
-          onChange={(event) => {
-            setQuery(event.target.value);
-            setChosen(null);
-          }}
-          disabled={!current || current.error}
-        />
+        <div className="lp-location-fields">
+          <label>
+            <span>Country or territory</span>
+            <Select
+              value={country}
+              disabled={!countries}
+              onChange={(event) => {
+                setCountry(event.target.value);
+                setQuery("");
+                setChosen(null);
+              }}
+            >
+              {!countries && (
+                <option value={country}>{countryName(country)}</option>
+              )}
+              {countries?.map((item) => (
+                <option key={item.code} value={item.code}>
+                  {item.name}
+                </option>
+              ))}
+            </Select>
+          </label>
+          <label>
+            <span>Search city</span>
+            <TextInput
+              type="search"
+              placeholder="e.g. Islamabad"
+              maxLength={200}
+              value={query}
+              onChange={(event) => {
+                setQuery(event.target.value);
+                setChosen(null);
+              }}
+              disabled={!current || current.error}
+            />
+          </label>
+          <label>
+            <span>City</span>
+            <Select
+              value={chosen ? String(chosen.id) : ""}
+              disabled={!shown.length || !!current?.error || countryError}
+              onChange={(event) => {
+                setChosen(
+                  shown.find((city) => String(city.id) === event.target.value) ??
+                    null,
+                );
+              }}
+            >
+              <option value="">Select a city</option>
+              {shown.map((city) => (
+                <option key={city.id} value={city.id}>
+                  {city.name}
+                  {shown.some(
+                    (other) => other.id !== city.id && other.name === city.name,
+                  )
+                    ? " · " +
+                      (city.admin1 ? city.admin1 + " · " : "") +
+                      city.latitude.toFixed(2) +
+                      "°, " +
+                      city.longitude.toFixed(2) +
+                      "°"
+                    : ""}
+                </option>
+              ))}
+            </Select>
+          </label>
+          <Button
+            className="lp-gold lp-apply-location"
+            disabled={!chosen}
+            onClick={() => {
+              if (!chosen) return;
+              onChoose({
+                kind: "coordinates",
+                latitude: chosen.latitude,
+                longitude: chosen.longitude,
+                city: chosen.name,
+                country,
+              });
+              close();
+            }}
+          >
+            Apply location
+            <Icon name="arrow" />
+          </Button>
+        </div>
         <div className="lp-city-status" role="status">
           {countryError || current?.error
             ? "Location directory unavailable."
@@ -234,60 +279,20 @@ export function LocationPicker({
                     " of " +
                     matches.length +
                     " matching places."
-                  : "Popular places · search to find more."}
+                  : "Search for a city or choose from popular places."}
         </div>
         {(countryError || current?.error) && (
           <Button
             onClick={() => {
               setCountryError(false);
               setResult(null);
+              setChosen(null);
               setRetry((value) => value + 1);
             }}
           >
             Retry location directory
           </Button>
         )}
-        <div
-          className="lp-city-results"
-          role="group"
-          aria-label="Matching cities"
-        >
-          {shown.map((city) => (
-            <label className="lp-city-choice" key={city.id}>
-              <input
-                type="radio"
-                name="lp-selected-city"
-                checked={chosen?.id === city.id}
-                onChange={() => setChosen(city)}
-              />
-              <span>
-                <strong>{city.name}</strong>
-                <small>
-                  {city.admin1 ? "Region code " + city.admin1 + " · " : ""}
-                  {city.latitude.toFixed(3)}°, {city.longitude.toFixed(3)}°
-                </small>
-              </span>
-            </label>
-          ))}
-        </div>
-        <Button
-          className="lp-gold lp-apply-location"
-          disabled={!chosen}
-          onClick={() => {
-            if (!chosen) return;
-            onChoose({
-              kind: "coordinates",
-              latitude: chosen.latitude,
-              longitude: chosen.longitude,
-              city: chosen.name,
-              country,
-            });
-            close();
-          }}
-        >
-          Apply location
-          <Icon name="arrow" />
-        </Button>
         <small className="lp-location-attribution">
           City data: <a href="https://www.geonames.org/">GeoNames</a> ·{" "}
           <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ·{" "}

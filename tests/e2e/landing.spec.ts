@@ -228,16 +228,34 @@ test("country directory searches actual cities and recalculates the selected coo
     timeout: 20000,
   });
   await picker.getByLabel("Search city").fill("London");
-  const london = picker.getByRole("radio", { name: /^London\s/ }).first();
-  await expect(london).toBeVisible();
-  await london.check();
+  const citySelect = picker.getByLabel("City", { exact: true });
+  await expect(citySelect).toBeEnabled();
+  const london = citySelect.getByRole("option", { name: /^London\b/ }).first();
+  const londonValue = await london.getAttribute("value");
+  if (!londonValue) throw Error("London is missing from the city dropdown");
+  await citySelect.selectOption(londonValue);
+  await expect(picker.getByRole("radio")).toHaveCount(0);
+  await expect(citySelect).toHaveValue(londonValue);
   await expect(
     picker.getByRole("button", { name: "Apply location" }),
   ).toBeEnabled();
-  await picker.screenshot({
-    path: testInfo.outputPath("location-picker.png"),
-    animations: "disabled",
-  });
+  for (const width of [1440, 390, 320]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(
+      await picker.evaluate((element) => element.scrollWidth <= element.clientWidth),
+    ).toBeTruthy();
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBeTruthy();
+    const bounds = await picker.boundingBox();
+    expect(bounds?.height).toBeLessThan(width === 1440 ? 220 : 480);
+    await picker.screenshot({
+      path: testInfo.outputPath("location-picker-" + width + ".png"),
+      animations: "disabled",
+    });
+  }
   await picker.getByRole("button", { name: "Apply location" }).click();
   await expect(picker).toBeHidden();
   await expect(
