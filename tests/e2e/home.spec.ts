@@ -17,6 +17,16 @@ test("homepage renders the selected responsive layout and actual native prayer t
     1648,
   );
   await expect(page.locator(".home-essential .home-tool")).toHaveCount(6);
+  await expect(
+    page.getByRole("heading", { name: "Understanding Islamic time" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "How SalahAxis works" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Frequently asked questions" }),
+  ).toBeVisible();
+  await expect(page).toHaveTitle(/Prayer Times, Qibla Finder/);
   await expect(page.locator(".home-time").first().locator("strong")).toHaveText(
     /\d{2}:\d{2} (AM|PM)/,
     { timeout: 20000 },

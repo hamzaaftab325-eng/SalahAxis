@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { CalendarNotice } from "@/components/calendar-notice";
 import { DashboardPanel, useDashboard } from "./dashboard";
-import { iso, queryFor, record, type Location } from "./data";
+import { hijriLabel, iso, queryFor, record, type Location } from "./data";
 import { Icon } from "./icons";
 
 const initial: Location = { kind: "city", city: "Islamabad", country: "PK" };
@@ -150,6 +150,12 @@ export function Home() {
     ? "/v1/qibla/" + coords.latitude + "/" + coords.longitude
     : null;
   const daily = dash.data;
+  const sunrise = daily?.timings.Sunrise;
+  const sunset = daily?.timings.Sunset;
+  const daylightMinutes =
+    sunrise && sunset && sunset.epochMs > sunrise.epochMs
+      ? Math.floor((sunset.epochMs - sunrise.epochMs) / 60000)
+      : null;
   const calendarPath = daily
     ? "/v1/calendar" +
       (location.kind === "city" ? "ByCity" : "") +
@@ -437,6 +443,16 @@ export function Home() {
           setSchool={setSchool}
         />
       </div>
+      <section
+        className="home-wrap home-platform-heading"
+        aria-labelledby="platform-title"
+      >
+        <p className="home-eyebrow">The SalahAxis platform</p>
+        <h2 id="platform-title">
+          Time, direction &amp; <em>daily practice.</em>
+        </h2>
+        <p>Explore the tools that connect your day to Islamic time.</p>
+      </section>
       <div className="home-wrap home-feature-grid" data-home-reveal>
         <section
           className="home-feature home-feature-dark home-qibla"
@@ -470,22 +486,42 @@ export function Home() {
             unoptimized
           />
         </section>
-        <section className="home-feature home-feature-dark home-solar-feature">
+        <section className="home-feature home-solar-feature">
           <div className="home-feature-copy">
             <p className="home-eyebrow">Daylight</p>
             <h2>The Solar Journey</h2>
             <p>Track the sun’s position, prayer windows and key times.</p>
-            <a href="#prayer-times" className="home-button home-gold">
+            <a href="#prayer-times" className="home-button home-outline">
               View today <Icon name="arrow" />
             </a>
           </div>
-          <Image
-            src="/home/solar-art.svg"
-            alt=""
-            width={209}
-            height={136}
-            unoptimized
-          />
+          <div className="home-daylight-stat">
+            <span>Daylight duration</span>
+            <strong>
+              {daylightMinutes === null
+                ? "—"
+                : Math.floor(daylightMinutes / 60) +
+                  "h " +
+                  String(daylightMinutes % 60).padStart(2, "0") +
+                  "m"}
+            </strong>
+            <svg viewBox="0 0 320 90" aria-hidden="true">
+              <path
+                d="M12 75Q160 -45 308 75"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeDasharray="3 5"
+              />
+              <path
+                d="M12 75H308"
+                stroke="currentColor"
+                strokeOpacity=".35"
+              />
+              <circle cx="160" cy="15" r="10" fill="#c59a4e" />
+            </svg>
+            <small>Sunrise to sunset · schematic</small>
+          </div>
         </section>
         <section className="home-feature home-calendar" id="calendar">
           <div className="home-feature-copy">
@@ -493,6 +529,9 @@ export function Home() {
             <h2>Islamic Calendar</h2>
             <p>
               Explore Hijri and Gregorian dates, prayer schedules and Ramadan.
+            </p>
+            <p className="home-hijri-date">
+              {daily ? hijriLabel(daily.hijri) : "Hijri date unavailable"}
             </p>
             {calendarPath ? (
               <Link
@@ -673,6 +712,132 @@ export function Home() {
               Verifiable results
             </span>
           </div>
+        </div>
+      </section>
+      <section
+        className="home-wrap home-editorial"
+        aria-labelledby="guide-title"
+      >
+        <div className="home-editorial-heading">
+          <p className="home-eyebrow">Your daily guide</p>
+          <h2 id="guide-title">Understanding Islamic time</h2>
+          <p>
+            Learn how to use SalahAxis, interpret calculated prayer times and
+            choose settings that suit your local practice.
+          </p>
+        </div>
+        <div className="home-guide-grid">
+          <article>
+            <span className="home-guide-number">01</span>
+            <h3>Prayer times for your location</h3>
+            <p>
+              The daily timetable uses your selected location, local timezone,
+              calculation method and Asr convention to calculate Fajr, Dhuhr,
+              Asr, Maghrib and Isha. The next-prayer countdown updates as time
+              passes. Compare the settings with your local masjid timetable.
+            </p>
+            <a href="#prayer-times">
+              Check your prayer times <Icon name="arrow" />
+            </a>
+          </article>
+          <article>
+            <span className="home-guide-number">02</span>
+            <h3>Find the Qibla and explore Islamic dates</h3>
+            <p>
+              The Qibla tool calculates the direction toward the Kaaba from
+              your selected coordinates. The Islamic calendar connects Hijri
+              and Gregorian dates using a specified calendar method.
+              Calculated dates are not local moon-sighting confirmations.
+            </p>
+            <a href="#qibla">
+              Explore Qibla direction <Icon name="arrow" />
+            </a>
+            <a href="#calendar">
+              Explore the calendar <Icon name="arrow" />
+            </a>
+          </article>
+        </div>
+      </section>
+      <section
+        className="home-wrap home-editorial home-methodology"
+        aria-labelledby="methodology-title"
+      >
+        <div className="home-editorial-heading">
+          <p className="home-eyebrow">Our approach</p>
+          <h2 id="methodology-title">How SalahAxis works</h2>
+          <p>
+            SalahAxis is an independent Islamic technology platform. Its native
+            calculation services use documented astronomical and geographic
+            methods, with explicit settings and unavailable states rather
+            than invented results.
+          </p>
+        </div>
+        <div className="home-methodology-items">
+          <article>
+            <Icon name="layers" />
+            <h3>Independent calculations</h3>
+            <p>
+              Prayer times and direction are calculated using our own engine.
+            </p>
+          </article>
+          <article>
+            <Icon name="shield" />
+            <h3>Transparent limitations</h3>
+            <p>
+              Calculated guidance is distinguished from authority-confirmed
+              religious dates.
+            </p>
+          </article>
+          <article>
+            <Icon name="code" />
+            <h3>Developer access</h3>
+            <p>Explore native responses and supported API operations.</p>
+            <Link href="/api-viewer">Open the API viewer</Link>
+          </article>
+        </div>
+        <Link href="/data-notices" className="home-button home-outline">
+          Read our data and methodology notices <Icon name="arrow" />
+        </Link>
+      </section>
+      <section
+        className="home-wrap home-editorial home-faq"
+        aria-labelledby="faq-title"
+      >
+        <div className="home-editorial-heading">
+          <p className="home-eyebrow">Common questions</p>
+          <h2 id="faq-title">Frequently asked questions</h2>
+        </div>
+        <div className="home-faq-list">
+          <details>
+            <summary>Why can prayer times differ between websites?</summary>
+            <p>
+              Location, timezone, calculation convention and rounding can
+              affect published times. Fajr and Isha may differ when twilight
+              angles differ, and Asr depends on the chosen convention.
+            </p>
+          </details>
+          <details>
+            <summary>How do I change my prayer time calculation method?</summary>
+            <p>
+              Use the Calculation and Asr selectors in the prayer dashboard.
+              Choose the convention used by your local community.
+            </p>
+          </details>
+          <details>
+            <summary>Does SalahAxis confirm local moon sightings?</summary>
+            <p>
+              No. The displayed calendar dates are calculated guidance.
+              Some communities use local sightings and others use
+              calculations. Follow the masjid you pray at if unsure.
+            </p>
+          </details>
+          <details>
+            <summary>Can developers use the SalahAxis API?</summary>
+            <p>
+              The API viewer exposes supported native calculated operations.
+              Consult the data notices and service status for limitations.
+            </p>
+          </details>
         </div>
       </section>
       <div className="home-wrap home-calendar-note">

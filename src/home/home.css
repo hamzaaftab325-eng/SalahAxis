@@ -2378,3 +2378,462 @@
     padding-bottom: 20px;
   }
 }
+
+/* Phase 09: spacious editorial bento and readable live product surfaces. */
+.home-shell {
+  --paper: #f7f4ed;
+  --panel: #fffdf8;
+}
+.home-shell[data-theme="dark"] {
+  --paper: #101e24;
+  --panel: #1c3034;
+}
+.home-hero-inner {
+  padding-block: clamp(48px, 5.5vw, 96px) 90px;
+}
+.home-intro {
+  line-height: 1.6;
+  font-size: 1rem;
+}
+.home-actions {
+  margin-block: 26px;
+}
+.home-dashboard {
+  background: var(--panel);
+  padding: clamp(20px, 3vw, 44px);
+}
+.home-dash-header {
+  padding-bottom: 18px;
+  margin-bottom: 20px;
+}
+.home-prayer-grid {
+  grid-template-columns: minmax(230px, 1fr) minmax(0, 2.3fr);
+  gap: 28px;
+  align-items: center;
+}
+.home-dial {
+  width: min(100%, 290px);
+  border-width: 5px;
+  box-shadow: 0 12px 26px #102d2926;
+}
+.home-dial-content {
+  gap: 5px;
+}
+.home-dial-content strong {
+  font-size: clamp(1.65rem, 2.7vw, 2.5rem);
+}
+.home-dial-content time {
+  font-size: clamp(1.5rem, 2.7vw, 2.4rem);
+}
+.home-times {
+  gap: 12px;
+}
+.home-time {
+  min-height: 108px;
+}
+.home-dash-foot {
+  margin-top: 20px;
+  padding-top: 14px;
+}
+.home-platform-heading {
+  margin-top: clamp(48px, 6vw, 90px);
+  text-align: center;
+}
+.home-platform-heading .home-eyebrow,
+.home-editorial .home-eyebrow {
+  justify-content: center;
+  color: var(--muted);
+}
+.home-platform-heading h2 {
+  margin: 12px 0;
+}
+.home-platform-heading em {
+  color: #a2762e;
+}
+.home-shell[data-theme="dark"] .home-platform-heading em {
+  color: var(--gold);
+}
+.home-platform-heading > p:last-child {
+  color: var(--muted);
+}
+.home-feature-grid {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(20px, 2.3vw, 32px);
+  margin-top: 30px;
+}
+.home-feature {
+  min-height: 290px;
+  padding: clamp(24px, 3vw, 44px);
+  gap: 24px;
+  border-radius: 22px;
+  box-shadow: 0 6px 18px #102d290b;
+}
+.home-qibla,
+.home-api {
+  grid-column: span 7;
+}
+.home-solar-feature,
+.home-calendar {
+  grid-column: span 5;
+}
+.home-qibla {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.home-solar-feature {
+  grid-template-columns: 1fr;
+  align-content: start;
+  gap: 18px;
+}
+.home-calendar {
+  grid-template-columns: 1fr;
+}
+.home-api {
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+}
+.home-feature .home-eyebrow {
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+}
+.home-feature h2 {
+  font-size: clamp(1.8rem, 2.6vw, 2.8rem);
+  margin-bottom: 12px;
+}
+.home-feature-copy p:not(.home-eyebrow) {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+.home-feature > img {
+  width: 100%;
+  margin: 0;
+  mask-image: none;
+}
+.home-qibla > img {
+  max-width: 360px;
+  justify-self: center;
+}
+.home-feature .home-button {
+  min-height: 44px;
+  white-space: normal;
+}
+.home-daylight-stat {
+  display: grid;
+  justify-items: start;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+.home-daylight-stat > span {
+  font-size: 0.85rem;
+}
+.home-daylight-stat strong {
+  font-family: Georgia, serif;
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  color: var(--text);
+  line-height: 1.2;
+}
+.home-daylight-stat svg {
+  width: 100%;
+  max-height: 90px;
+  color: #aa8241;
+}
+.home-daylight-stat small {
+  font-size: 0.75rem;
+}
+.home-feature-copy .home-hijri-date {
+  color: var(--text);
+  font-weight: 800;
+}
+.home-mini-calendar {
+  padding: 16px;
+  box-shadow: none;
+}
+.home-mini-calendar > div {
+  font-size: 0.84rem;
+  gap: 3px;
+}
+.home-code-preview pre {
+  max-height: 240px;
+  font-size: 0.78rem;
+  padding: 16px;
+}
+.home-code-preview small {
+  font-size: 0.72rem;
+  padding: 12px;
+}
+.home-essential {
+  padding-block: clamp(60px, 7vw, 108px);
+  width: min(92%, 1440px);
+}
+.home-essential .home-section-heading {
+  margin-bottom: 32px;
+}
+.home-essential .home-tools {
+  gap: 16px;
+}
+.home-essential .home-tool {
+  padding: 24px 14px;
+  gap: 10px;
+  box-shadow: none;
+}
+.home-tool-icon {
+  background: transparent;
+  box-shadow: none;
+}
+.home-tool h3 {
+  font-size: 1rem;
+}
+.home-tool p {
+  font-size: 0.82rem;
+}
+.home-trust {
+  padding: clamp(28px, 4vw, 56px);
+  min-height: 210px;
+}
+.home-editorial {
+  padding-block: clamp(40px, 6vw, 80px);
+  border-bottom: 1px solid var(--line);
+}
+.home-editorial-heading {
+  max-width: 760px;
+  margin: 0 auto 32px;
+  text-align: center;
+}
+.home-editorial-heading h2 {
+  margin-block: 12px 16px;
+}
+.home-editorial-heading > p:last-child {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+.home-guide-grid,
+.home-methodology-items {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.home-guide-grid article,
+.home-methodology-items article {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 20px;
+  padding: clamp(24px, 3vw, 40px);
+}
+.home-guide-number {
+  display: block;
+  color: var(--green);
+  font-size: 0.85rem;
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+.home-guide-grid h3,
+.home-methodology-items h3 {
+  font-size: 1.2rem;
+  margin-bottom: 12px;
+}
+.home-guide-grid p,
+.home-methodology-items p,
+.home-faq-list p {
+  color: var(--muted);
+  line-height: 1.75;
+}
+.home-guide-grid a,
+.home-methodology-items a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  width: fit-content;
+  color: var(--green);
+  font-size: 0.9rem;
+  font-weight: 750;
+  margin-top: 10px;
+}
+.home-guide-grid a svg {
+  width: 18px;
+  flex-shrink: 0;
+}
+.home-methodology-items {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 24px;
+}
+.home-methodology-items article > svg {
+  color: var(--green);
+  width: 30px;
+  height: 30px;
+  margin-bottom: 18px;
+}
+.home-methodology > a {
+  margin-inline: auto;
+  display: flex;
+  width: fit-content;
+  white-space: normal;
+  text-align: center;
+}
+.home-faq-list {
+  max-width: 920px;
+  margin-inline: auto;
+  border-top: 1px solid var(--line);
+}
+.home-faq-list details {
+  border-bottom: 1px solid var(--line);
+  padding: 8px 0;
+}
+.home-faq-list summary {
+  cursor: pointer;
+  font-weight: 750;
+  padding: 14px 0;
+}
+.home-faq-list p {
+  padding: 0 0 16px;
+}
+.home-calendar-note {
+  margin-block: 30px 48px;
+}
+.home-footer {
+  padding-block: 48px 24px;
+}
+@media (max-width: 1050px) {
+  .home-feature {
+    padding: 24px;
+    gap: 20px;
+  }
+  .home-api {
+    grid-template-columns: 1fr;
+  }
+  .home-essential .home-tools {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 780px) {
+  .home-hero-inner {
+    padding-block: 30px clamp(220px, 58vw, 360px);
+  }
+  .home-hero-art {
+    inset: auto 0 0;
+    height: clamp(240px, 63vw, 380px);
+  }
+  .home-hero-art::after {
+    background: linear-gradient(180deg, #082d28, transparent 50%);
+  }
+  .home-intro {
+    font-size: 0.95rem;
+  }
+  .home-actions {
+    margin-block: 20px 0;
+  }
+  .home-dashboard-wrap {
+    margin-top: -12px;
+  }
+  .home-dashboard {
+    padding: 18px;
+  }
+  .home-prayer-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .home-countdown {
+    padding: 8px 0;
+  }
+  .home-dial {
+    width: min(100%, 248px);
+  }
+  .home-dial-content time {
+    font-size: 2rem;
+  }
+  .home-times {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .home-time {
+    min-height: 84px;
+    padding: 8px 3px;
+  }
+  .home-time span,
+  .home-time strong {
+    font-size: 0.76rem;
+  }
+  .home-feature-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .home-feature,
+  .home-qibla,
+  .home-calendar,
+  .home-api,
+  .home-solar-feature {
+    grid-column: auto;
+    grid-template-columns: 1fr;
+    min-height: 0;
+    padding: 24px;
+    gap: 18px;
+  }
+  .home-feature-copy,
+  .home-feature > img,
+  .home-mini-calendar,
+  .home-code-preview {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .home-feature .home-eyebrow {
+    display: flex;
+  }
+  .home-feature h2 {
+    font-family: Georgia, serif;
+    font-size: 1.75rem;
+    letter-spacing: -0.035em;
+  }
+  .home-feature-copy p:not(.home-eyebrow) {
+    font-size: 0.95rem;
+    margin-bottom: 14px;
+  }
+  .home-feature .home-button {
+    font-size: 0.85rem !important;
+    padding: 10px 16px;
+  }
+  .home-qibla > img {
+    max-width: 250px;
+  }
+  .home-code-preview pre {
+    max-height: 230px;
+    font-size: 0.76rem;
+    padding: 14px;
+  }
+  .home-code-preview small {
+    display: block;
+  }
+  .home-mini-calendar > strong {
+    font-size: 0.9rem;
+  }
+  .home-mini-calendar > div {
+    font-size: 0.82rem;
+  }
+  .home-essential {
+    padding-block: 56px;
+  }
+  .home-essential .home-tools {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .home-essential .home-tool {
+    padding: 20px 10px;
+  }
+  .home-tool h3 {
+    font-size: 0.9rem;
+  }
+  .home-guide-grid,
+  .home-methodology-items {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .home-editorial-heading {
+    text-align: start;
+  }
+  .home-editorial .home-eyebrow {
+    justify-content: start;
+  }
+  .home-footer {
+    padding: 32px 0 24px;
+  }
+}

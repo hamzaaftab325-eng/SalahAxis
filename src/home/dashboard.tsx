@@ -286,6 +286,17 @@ export function DashboardPanel({
               <circle
                 cx="110"
                 cy="110"
+                r="93"
+                fill="none"
+                stroke="#e5d3a5"
+                strokeOpacity=".55"
+                strokeWidth="3"
+                pathLength="120"
+                strokeDasharray=".35 1.65"
+              />
+              <circle
+                cx="110"
+                cy="110"
                 r="97"
                 fill="none"
                 stroke="#b6d7c1"
