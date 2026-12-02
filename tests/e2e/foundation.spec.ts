@@ -13,8 +13,9 @@ test("foundation displays calendar guidance without fake timings", async ({
       name: "Why your masjid’s date may differ by a day",
     }),
   ).toBeVisible();
+  const notice = page.locator(".calendar-notice");
   await expect(
-    page.getByText("follow the masjid you pray at", { exact: false }),
+    notice.getByText("follow the masjid you pray at", { exact: false }),
   ).toBeVisible();
   await expect(
     page.getByRole("link", { name: /View API health/ }),
