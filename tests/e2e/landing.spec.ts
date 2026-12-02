@@ -1,0 +1,60 @@
+import { expect, test } from "@playwright/test";
+
+test("reference-led homepage renders native data and all responsive sections", async ({ page }, testInfo) => {
+  await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
+  await page.goto("/");
+  await expect(page).toHaveTitle(/Prayer Times, Qibla Finder/);
+  await expect(page.locator(".lp-prayer-tile").first().locator("strong")).toHaveText(/\d{2}:\d{2} (AM|PM)/, { timeout: 20000 });
+  await expect(page.locator(".lp-hero .sa-countdown-content time")).toHaveText(/\d{2}:\d{2}:\d{2}/);
+  await expect(page.locator(".lp-prayer-tile")).toHaveCount(6);
+  await expect(page.getByRole("link", { name: "View Full Prayer Timetable" })).toHaveAttribute("href", /calendarByCity/);
+  await page.getByLabel("Calculation method").selectOption("1");
+  await expect(page.getByRole("link", { name: "View Full Prayer Timetable" })).toHaveAttribute("href", /method%3D1/);
+  await expect(page.getByLabel("API request")).toContainText("method=1");
+  await expect(page.getByLabel("API response preview")).toContainText("timings");
+  await expect(page.locator(".lp-hero-image img")).toHaveJSProperty("complete", true);
+  await expect(page.locator(".lp-hero-image img")).toHaveJSProperty("naturalWidth", expect.any(Number));
+  await expect(page.locator("#faq details").first()).toHaveAttribute("open", "");
+  await page.locator("#faq").getByText("Why are prayer times different on different websites?").click();
+  await expect(page.getByText("Differences can result from coordinates", { exact: false })).toBeVisible();
+  for (const width of [1920, 1440, 1024, 768, 390, 360, 320]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
+    if (width === 1440 || width === 390) await page.screenshot({ path: testInfo.outputPath("landing-light-" + width + ".png"), fullPage: true, animations: "disabled" });
+  }
+  await page.getByRole("button", { name: "Dark mode", exact: true }).click();
+  await expect(page.locator(".lp-shell")).toHaveAttribute("data-theme", "dark");
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
+    await page.screenshot({ path: testInfo.outputPath("landing-dark-" + width + ".png"), fullPage: true, animations: "disabled" });
+  }
+  await page.getByRole("button", { name: "Open navigation" }).click();
+  await expect(page.getByRole("navigation", { name: "Main navigation" })).toBeVisible();
+  await page.getByRole("button", { name: "Close navigation" }).click();
+  await page.getByRole("button", { name: "Search SalahAxis" }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.getByLabel("Search tools and resources").fill("Qibla");
+  await expect(page.getByRole("dialog").getByRole("link", { name: "Qibla Finder" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toBeHidden();
+  await expect(page.getByRole("button", { name: "Search SalahAxis" })).toBeFocused();
+  await page.getByLabel("Change location").click();
+  await expect(page.getByLabel("Country code")).toBeVisible();
+  await page.getByLabel("Change location").click();
+});
+
+test("homepage has no automatically detectable WCAG A or AA violations in either theme", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
+  await page.goto("/");
+  await expect(page.locator(".lp-prayer-tile").first().locator("strong")).toHaveText(/\d{2}:\d{2} (AM|PM)/, { timeout: 20000 });
+  await page.addScriptTag({ path: "node_modules/axe-core/axe.min.js" });
+  for (const theme of ["light", "dark"]) {
+    if (theme === "dark") await page.getByRole("button", { name: "Dark mode", exact: true }).click();
+    const violations = await page.evaluate(async () => {
+      const axe = (window as unknown as { axe: { run: (root: Document, options: { runOnly: { type: string; values: string[] } }) => Promise<{ violations: { id: string; nodes: { target: string[] }[] }[] }> } }).axe;
+      return (await axe.run(document, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] } })).violations.map((item) => ({ id: item.id, targets: item.nodes.map((node) => node.target) }));
+    });
+    expect(violations).toEqual([]);
+  }
+});

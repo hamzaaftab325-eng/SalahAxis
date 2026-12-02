@@ -72,3 +72,24 @@ acceptance, responsive and accessibility checks, screenshot inspection and
 explicit owner authorization before releasing a new assembled homepage.
 Historical Phase 09 evidence above describes retired implementations, not
 the current root route.
+
+## Milestone A — owner-selected second homepage reference
+
+Owner selected the compact emerald-and-ivory reference with an architectural
+Kaaba hero, separate live countdown, overlapping six-cell prayer row, unified
+Qibla/Solar/utility grid, integrated brand and methodology band, dual request
+and JSON response windows, single-column FAQ, closing landscape and footer.
+This candidate creates a new scoped landing directory, not the rejected old
+page. Reuses the previously authored native request parser, design tokens,
+button, input, icon, countdown, solar and reveal components. No API changes.
+No unverified trust statistics, frozen dates or fabricated prayer times.
+Existing viewer destinations bridge features until dedicated Phase 09 pages.
+Unapproved content remains hidden and indexing remains blocked.
+
+Art provenance: previous repository-owned generated hero WebP (1648 x 927)
+and original scalable Qibla, solar and trust SVGs are restored under the
+landing namespace. Closing landscape is original SVG. These are interim
+art assets, not proof of native 4K or pixel-perfect fidelity to the reference.
+The new generated photographic assets need a binary upload to replace them.
+Desktop/mobile light and dark screenshots, actual browser tests, visual
+inspection and owner approval remain mandatory before production release.
