@@ -4,7 +4,8 @@ import "@/landing/landing.css";
 import "@/prayer-times/prayer-times.css";
 
 const title = "Prayer Times Today & Islamic Salah Timetable | SalahAxis";
-const description = "Explore daily Islamic prayer times, the next Salah countdown, weekly and monthly timetables, and personalized calculation settings.";
+const description =
+  "Explore daily Islamic prayer times, the next Salah countdown, weekly and monthly timetables, and personalized calculation settings.";
 export const metadata: Metadata = {
   title,
   description,
@@ -13,7 +14,14 @@ export const metadata: Metadata = {
     title,
     description,
     url: "/prayer-times",
-    images: [{ url: "/prayer-times/courtyard.webp", width: 438, height: 220, alt: "Illustrated mosque courtyard at sunset" }],
+    images: [
+      {
+        url: "/prayer-times/courtyard.webp",
+        width: 438,
+        height: 220,
+        alt: "Illustrated mosque courtyard at sunset",
+      },
+    ],
   },
   robots: { index: false, follow: false },
 };
