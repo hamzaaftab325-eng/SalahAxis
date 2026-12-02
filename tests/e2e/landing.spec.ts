@@ -108,10 +108,14 @@ test("reference-led homepage renders native data and all responsive sections", a
     page.getByRole("button", { name: "Search SalahAxis" }),
   ).toBeFocused();
   await page.getByLabel(/Change location:/).click();
-  await expect(page.getByRole("dialog", { name: "Choose your location" })).toBeVisible();
+  await expect(
+    page.getByRole("dialog", { name: "Choose your location" }),
+  ).toBeVisible();
   await expect(page.getByLabel("Country or territory")).toBeVisible();
   await page.keyboard.press("Escape");
-  await expect(page.getByRole("dialog", { name: "Choose your location" })).toBeHidden();
+  await expect(
+    page.getByRole("dialog", { name: "Choose your location" }),
+  ).toBeHidden();
 });
 
 test("homepage has no automatically detectable WCAG A or AA violations in either theme", async ({
@@ -171,37 +175,67 @@ test("homepage has no automatically detectable WCAG A or AA violations in either
   }
 });
 
-test("country directory searches actual cities and recalculates the selected coordinates", async ({ page }, testInfo) => {
+test("country directory searches actual cities and recalculates the selected coordinates", async ({
+  page,
+}, testInfo) => {
   await page.goto("/");
   const directory = await page.request.get("/location-index/countries.json");
   expect(directory.ok()).toBeTruthy();
-  const manifest = await directory.json() as { cityCount: number; countries: { code: string }[] };
+  const manifest = (await directory.json()) as {
+    cityCount: number;
+    countries: { code: string }[];
+  };
   expect(manifest.cityCount).toBeGreaterThan(100000);
   expect(manifest.countries.length).toBeGreaterThan(150);
-  expect(manifest.countries.map((country) => country.code)).toEqual(expect.arrayContaining(["PK", "GB", "SA", "US"]));
+  expect(manifest.countries.map((country) => country.code)).toEqual(
+    expect.arrayContaining(["PK", "GB", "SA", "US"]),
+  );
   await page.getByLabel(/Change location:/).click();
   const picker = page.getByRole("dialog", { name: "Choose your location" });
-  await expect(picker.getByLabel("Country or territory")).toBeEnabled({ timeout: 20000 });
+  await expect(picker.getByLabel("Country or territory")).toBeEnabled({
+    timeout: 20000,
+  });
   await picker.getByLabel("Country or territory").selectOption("GB");
-  await expect(picker.getByLabel("Search city")).toBeEnabled({ timeout: 20000 });
+  await expect(picker.getByLabel("Search city")).toBeEnabled({
+    timeout: 20000,
+  });
   await picker.getByLabel("Search city").fill("London");
   const london = picker.getByRole("radio", { name: /^London\s/ }).first();
   await expect(london).toBeVisible();
   await london.check();
-  await expect(picker.getByRole("button", { name: "Apply location" })).toBeEnabled();
-  await picker.screenshot({ path: testInfo.outputPath("location-picker.png"), animations: "disabled" });
+  await expect(
+    picker.getByRole("button", { name: "Apply location" }),
+  ).toBeEnabled();
+  await picker.screenshot({
+    path: testInfo.outputPath("location-picker.png"),
+    animations: "disabled",
+  });
   await picker.getByRole("button", { name: "Apply location" }).click();
   await expect(picker).toBeHidden();
-  await expect(page.getByLabel("Change location: London, United Kingdom")).toBeVisible();
-  await expect(page.getByLabel("API request")).toContainText("latitude=", { timeout: 20000 });
-  await expect(page.getByLabel("API response preview")).toContainText("timings");
-  await expect(page.locator(".lp-prayer-tile").first().locator("strong")).toHaveText(/\d{2}:\d{2} (AM|PM)/);
+  await expect(
+    page.getByLabel("Change location: London, United Kingdom"),
+  ).toBeVisible();
+  await expect(page.getByLabel("API request")).toContainText("latitude=", {
+    timeout: 20000,
+  });
+  await expect(page.getByLabel("API response preview")).toContainText(
+    "timings",
+  );
+  await expect(
+    page.locator(".lp-prayer-tile").first().locator("strong"),
+  ).toHaveText(/\d{2}:\d{2} (AM|PM)/);
   await page.getByLabel(/Change location:/).click();
   await expect(picker.getByLabel("Country or territory")).toHaveValue("GB");
   await expect(picker.getByLabel("Search city")).toBeEnabled();
   await picker.getByLabel("Search city").fill("zzzz-no-such-location-zzzz");
-  await expect(picker.getByText("No matching cities.", { exact: false })).toBeVisible();
-  await expect(picker.getByRole("button", { name: "Apply location" })).toBeDisabled();
+  await expect(
+    picker.getByText("No matching cities.", { exact: false }),
+  ).toBeVisible();
+  await expect(
+    picker.getByRole("button", { name: "Apply location" }),
+  ).toBeDisabled();
   await page.keyboard.press("Escape");
-  await expect(page.getByLabel("Change location: London, United Kingdom")).toBeFocused();
+  await expect(
+    page.getByLabel("Change location: London, United Kingdom"),
+  ).toBeFocused();
 });

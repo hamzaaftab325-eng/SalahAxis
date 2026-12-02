@@ -442,7 +442,13 @@ function PrayerPanel({
         </div>
       </div>
       <div className="lp-selectors">
-        <LocationPicker location={location} onChoose={(value) => { setLocationError(""); setLocation(value); }} />
+        <LocationPicker
+          location={location}
+          onChoose={(value) => {
+            setLocationError("");
+            setLocation(value);
+          }}
+        />
         <label className="lp-select">
           <span className="lp-visually-hidden">Calculation method</span>
           <Select
@@ -499,7 +505,10 @@ function PrayerPanel({
           const next =
             data?.next?.prayer === name &&
             data.next.event.epochMs === event?.epochMs;
-          const nextDay = data?.next?.prayer === name && !!event && data.next.event.epochMs > event.epochMs;
+          const nextDay =
+            data?.next?.prayer === name &&
+            !!event &&
+            data.next.event.epochMs > event.epochMs;
           const past = !!event && now > 0 && event.epochMs < now;
           const state = next
             ? "next"
@@ -525,10 +534,10 @@ function PrayerPanel({
                   : nextDay && data?.next
                     ? "Next: " + localTime(data.next.event)
                     : past
-                    ? "Time passed"
-                    : event
-                      ? "Upcoming"
-                      : "Unavailable"}
+                      ? "Time passed"
+                      : event
+                        ? "Upcoming"
+                        : "Unavailable"}
               </span>
             </article>
           );
@@ -594,7 +603,7 @@ function Tools({ data }: { data: Dashboard | null }) {
           width={1536}
           height={1024}
           alt=""
-          />
+        />
         <div className="lp-feature-copy">
           <h3>Qibla Finder</h3>
           <p>Find the calculated direction of the Kaaba from your location.</p>
@@ -617,7 +626,7 @@ function Tools({ data }: { data: Dashboard | null }) {
           width={1536}
           height={1024}
           alt=""
-          />
+        />
         <div className="lp-feature-copy">
           <h3>The Solar Journey</h3>
           <p>Explore sunrise, sunset and daylight duration.</p>
@@ -688,7 +697,7 @@ function Methodology() {
             fill
             sizes="(max-width: 800px) 100vw, 25vw"
             alt=""
-            />
+          />
         </div>
         <div className="lp-trust-copy">
           <p className="lp-eyebrow">Built on transparency</p>
@@ -871,12 +880,7 @@ function Faq() {
 function Closing() {
   return (
     <section className="lp-closing" aria-labelledby="lp-closing-title">
-      <Image
-        src="/landing/closing-landscape.webp"
-        fill
-        sizes="100vw"
-        alt=""
-        />
+      <Image src="/landing/closing-landscape.webp" fill sizes="100vw" alt="" />
       <div className="lp-wrap">
         <h2 id="lp-closing-title">
           A clearer connection to your daily practice.

@@ -1439,7 +1439,8 @@
 .lp-location-dialog h2 {
   font-size: 30px;
 }
-.lp-location-dialog > p:not(.lp-eyebrow), .lp-city-status {
+.lp-location-dialog > p:not(.lp-eyebrow),
+.lp-city-status {
   color: var(--lp-muted);
   font-size: 14px;
 }
@@ -1489,7 +1490,8 @@
   min-width: 0;
   overflow-wrap: anywhere;
 }
-.lp-city-choice small, .lp-location-attribution {
+.lp-city-choice small,
+.lp-location-attribution {
   font-size: 12px;
   color: var(--lp-muted);
 }
@@ -1533,13 +1535,24 @@
   object-position: center 34%;
 }
 .lp-feature::after {
-  background: linear-gradient(180deg, transparent 20%, #062a2444 36%, #062a24f5 82%);
+  background: linear-gradient(
+    180deg,
+    transparent 20%,
+    #062a2444 36%,
+    #062a24f5 82%
+  );
 }
 .lp-closing > img {
   object-position: center 64%;
 }
 .lp-closing::after {
-  background: linear-gradient(90deg, #f7e9d21a 0%, #fff4dfe6 28%, #fff4dff5 72%, #f7e9d244 100%);
+  background: linear-gradient(
+    90deg,
+    #f7e9d21a 0%,
+    #fff4dfe6 28%,
+    #fff4dff5 72%,
+    #f7e9d244 100%
+  );
 }
 .lp-footer-grid .lp-footer-art {
   min-height: 148px;
@@ -1562,7 +1575,8 @@
   .lp-nav nav {
     gap: 0;
   }
-  .lp-nav nav a, .lp-nav-dropdown summary {
+  .lp-nav nav a,
+  .lp-nav-dropdown summary {
     padding-inline: 7px;
   }
 }
