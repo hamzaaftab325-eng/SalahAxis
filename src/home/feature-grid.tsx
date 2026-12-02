@@ -50,10 +50,18 @@ function CompassInstrument({ bearing }: { bearing: number | null }) {
         fontSize="15"
         fontFamily="system-ui, sans-serif"
       >
-        <text x="160" y="51">N</text>
-        <text x="275" y="165">E</text>
-        <text x="160" y="280">S</text>
-        <text x="45" y="165">W</text>
+        <text x="160" y="51">
+          N
+        </text>
+        <text x="275" y="165">
+          E
+        </text>
+        <text x="160" y="280">
+          S
+        </text>
+        <text x="45" y="165">
+          W
+        </text>
       </g>
       {bearing !== null && (
         <g transform={"rotate(" + bearing + " 160 160)"}>
@@ -101,7 +109,9 @@ export function FeatureGrid({ daily, location, method, school }: Props) {
         dateStyle: "full",
         timeZone: "UTC",
       }).format(
-        new Date(Date.UTC(daily.date.year, daily.date.month - 1, daily.date.day)),
+        new Date(
+          Date.UTC(daily.date.year, daily.date.month - 1, daily.date.day),
+        ),
       )
     : "Local date unavailable";
   const preview = daily
@@ -205,9 +215,7 @@ export function FeatureGrid({ daily, location, method, school }: Props) {
             <small>{hijri ? hijri.year + " AH" : "Unavailable"}</small>
           </div>
         </div>
-        <p className="home-date-caption">
-          {gregorian} · Calculated Hijri date
-        </p>
+        <p className="home-date-caption">{gregorian} · Calculated Hijri date</p>
         <Link
           className="home-product-link"
           href={

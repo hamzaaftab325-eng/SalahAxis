@@ -34,12 +34,8 @@ test("homepage renders the selected responsive layout and actual native prayer t
   await expect(page.locator(".home-dial-content time")).toHaveText(
     /\d{2}:\d{2}:\d{2}/,
   );
-  await expect(page.locator(".home-bearing-value")).toHaveText(
-    /\d{1,3}\.\d°/,
-  );
-  await expect(page.locator(".home-daylight-value")).toHaveText(
-    /\d+h \d{2}m/,
-  );
+  await expect(page.locator(".home-bearing-value")).toHaveText(/\d{1,3}\.\d°/);
+  await expect(page.locator(".home-daylight-value")).toHaveText(/\d+h \d{2}m/);
   await expect(page.locator(".home-api-excerpt code")).toContainText(
     '"timings"',
   );
