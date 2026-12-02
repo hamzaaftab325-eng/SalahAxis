@@ -12,3 +12,4 @@ next-env.d.ts
 research/captures/
 .DS_Store
 generated/
+public/location-index/

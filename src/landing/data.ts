@@ -12,7 +12,7 @@ export type Prayer = (typeof prayers)[number];
 export type Event = { epochMs: number; hour: number; minute: number };
 export type Location =
   | { kind: "city"; city: string; country: string }
-  | { kind: "coordinates"; latitude: number; longitude: number };
+  | { kind: "coordinates"; latitude: number; longitude: number; city?: string; country?: string };
 export type Civil = { year: number; month: number; day: number };
 export type Dashboard = {
   date: Civil;

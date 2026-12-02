@@ -12,6 +12,7 @@ import {
 } from "react";
 import { Button, ButtonLink, Select, TextInput } from "@/design/components";
 import { Icon, type IconName } from "./icons";
+import { LocationPicker } from "./location-picker";
 import { Countdown, SolarJourney } from "@/design/product";
 import { Reveal } from "@/design/reveal";
 import { faq } from "./content";
@@ -370,17 +371,8 @@ function PrayerPanel({
   school: string;
   setSchool: (value: string) => void;
 }) {
-  const [city, setCity] = useState("Islamabad");
-  const [country, setCountry] = useState("PK");
   const [locating, setLocating] = useState(false);
   const [locationError, setLocationError] = useState("");
-  const picker = useRef<HTMLDetailsElement>(null);
-  const label =
-    location.kind === "city"
-      ? location.city +
-        ", " +
-        (location.country === "PK" ? "Pakistan" : location.country)
-      : "Current coordinates";
   const monthly = data
     ? "/v1/calendar" +
       (location.kind === "city" ? "ByCity" : "") +
@@ -450,46 +442,7 @@ function PrayerPanel({
         </div>
       </div>
       <div className="lp-selectors">
-        <details ref={picker} className="lp-location">
-          <summary aria-label={"Change location: " + label}>
-            <Icon name="location" />
-            <span>{label}</span>
-            <Icon name="chevron" />
-          </summary>
-          <form
-            onSubmit={(event) => {
-              event.preventDefault();
-              setLocationError("");
-              setLocation({
-                kind: "city",
-                city: city.trim(),
-                country: country.toUpperCase(),
-              });
-              if (picker.current) picker.current.open = false;
-            }}
-          >
-            <label htmlFor="lp-city">City</label>
-            <TextInput
-              id="lp-city"
-              required
-              maxLength={200}
-              value={city}
-              onChange={(event) => setCity(event.target.value)}
-            />
-            <label htmlFor="lp-country">Country code</label>
-            <TextInput
-              id="lp-country"
-              required
-              pattern="[A-Za-z]{2}"
-              maxLength={2}
-              value={country}
-              onChange={(event) => setCountry(event.target.value)}
-            />
-            <Button type="submit" className="lp-gold">
-              Calculate
-            </Button>
-          </form>
-        </details>
+        <LocationPicker location={location} onChoose={(value) => { setLocationError(""); setLocation(value); }} />
         <label className="lp-select">
           <span className="lp-visually-hidden">Calculation method</span>
           <Select
@@ -546,6 +499,7 @@ function PrayerPanel({
           const next =
             data?.next?.prayer === name &&
             data.next.event.epochMs === event?.epochMs;
+          const nextDay = data?.next?.prayer === name && !!event && data.next.event.epochMs > event.epochMs;
           const past = !!event && now > 0 && event.epochMs < now;
           const state = next
             ? "next"
@@ -558,6 +512,7 @@ function PrayerPanel({
             <article key={name} className="lp-prayer-tile" data-state={state}>
               <Icon name={icon} />
               {next && <span className="lp-next">Next</span>}
+              {nextDay && <span className="lp-next-day">Next day</span>}
               <h3>{name}</h3>
               <strong
                 className={!data && !error ? "lp-skeleton-time" : undefined}
@@ -567,8 +522,10 @@ function PrayerPanel({
               <span className="lp-prayer-status">
                 {next && now && data?.next
                   ? "in " + countdown(data.next.event.epochMs - now)
-                  : past
-                    ? "Completed"
+                  : nextDay && data?.next
+                    ? "Next: " + localTime(data.next.event)
+                    : past
+                    ? "Time passed"
                     : event
                       ? "Upcoming"
                       : "Unavailable"}
@@ -633,12 +590,11 @@ function Tools({ data }: { data: Dashboard | null }) {
       </div>
       <article className="lp-feature lp-compass" id="qibla">
         <Image
-          src="/landing/qibla-art.svg"
-          width={640}
-          height={400}
+          src="/landing/qibla-art.webp"
+          width={1536}
+          height={1024}
           alt=""
-          unoptimized
-        />
+          />
         <div className="lp-feature-copy">
           <h3>Qibla Finder</h3>
           <p>Find the calculated direction of the Kaaba from your location.</p>
@@ -657,12 +613,11 @@ function Tools({ data }: { data: Dashboard | null }) {
       </article>
       <article className="lp-feature lp-solar" id="solar">
         <Image
-          src="/landing/solar-art.svg"
-          width={640}
-          height={400}
+          src="/landing/solar-art.webp"
+          width={1536}
+          height={1024}
           alt=""
-          unoptimized
-        />
+          />
         <div className="lp-feature-copy">
           <h3>The Solar Journey</h3>
           <p>Explore sunrise, sunset and daylight duration.</p>
@@ -729,12 +684,11 @@ function Methodology() {
       <div className="lp-wrap lp-trust-grid">
         <div className="lp-trust-art">
           <Image
-            src="/landing/trust-art.svg"
+            src="/landing/trust-art.webp"
             fill
             sizes="(max-width: 800px) 100vw, 25vw"
             alt=""
-            unoptimized
-          />
+            />
         </div>
         <div className="lp-trust-copy">
           <p className="lp-eyebrow">Built on transparency</p>
@@ -918,12 +872,11 @@ function Closing() {
   return (
     <section className="lp-closing" aria-labelledby="lp-closing-title">
       <Image
-        src="/landing/closing-landscape.svg"
+        src="/landing/closing-landscape.webp"
         fill
         sizes="100vw"
         alt=""
-        unoptimized
-      />
+        />
       <div className="lp-wrap">
         <h2 id="lp-closing-title">
           A clearer connection to your daily practice.
@@ -1005,11 +958,10 @@ function Footer({
           </div>
           <div className="lp-footer-art">
             <Image
-              src="/landing/footer-arch.svg"
+              src="/landing/closing-landscape.webp"
               fill
               sizes="180px"
               alt=""
-              unoptimized
             />
           </div>
         </div>

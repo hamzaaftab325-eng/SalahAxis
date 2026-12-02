@@ -131,3 +131,26 @@ parameters, canonical and Open Graph metadata, and JSON-LD derived from the
 same visible FAQ content. Static sections do not rerender every clock tick.
 The global noindex/nofollow gate stays active. No ranking guarantee, no
 Lighthouse score, and no visual completion claim without evidence.
+
+### Owner-requested location and artwork refinement
+
+The owner rated the released homepage 5/10 and requested a genuine city and
+country picker and replacement of decorative SVG illustrations. The new
+build-only country index derives from the existing checksum-pinned
+GeoNames CC-BY-4.0 city release, deduplicates aliases by source ID, validates
+country and coordinates, sorts by population, and ships one JSON file per
+represented country. No runtime third-party requests or new API routes.
+The dialog shows full country names, searchable cities, explicit regional
+codes and coordinates for duplicate names, and no-result/loading/error
+states. Selected coordinates use existing calculation endpoints; names are
+presentation only. GeoNames attribution is visible in the dialog and index.
+The directory is generated, ignored by Git/formatting, bounded by size,
+and does not change any pinned data or calculation logic.
+
+Four generated photographic-style WebP assets replace decorative SVGs:
+compass, sunrise, astrolabe, and mosque landscape. Original contact-sheet
+crop resolution 768 × 512; 1536 × 1024 upscaled exports, not native 4K.
+The footer uses the same landscape framed in CSS. Interface icons and
+approved brand marks remain SVG. Compact header actions, rebalanced
+headings, integrated imagery and a next-day prayer label preserve the
+approved reference. Actual visual and engineering acceptance is required.
