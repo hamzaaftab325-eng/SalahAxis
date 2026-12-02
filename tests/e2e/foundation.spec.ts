@@ -1,13 +1,18 @@
 import { existsSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 
-test("foundation displays calendar guidance without fake timings", async ({
+test("root displays only the design system and canonical calendar guidance", async ({
   page,
 }) => {
   await page.goto("/");
+  await expect(page).toHaveURL(/\/design-system$/);
   await expect(
-    page.getByRole("heading", { name: /Faith\. Time\.\s*Precision\./ }),
+    page.getByRole("heading", { name: "Designed with intention." }),
   ).toBeVisible();
+  await expect(page.locator(".sa-shell")).toHaveCount(1);
+  await expect(page.locator(".home-hero")).toHaveCount(0);
+  await expect(page.locator(".home-dashboard")).toHaveCount(0);
+  await expect(page.locator(".home-product-grid")).toHaveCount(0);
   await expect(
     page.getByRole("heading", {
       name: "Why your masjid’s date may differ by a day",

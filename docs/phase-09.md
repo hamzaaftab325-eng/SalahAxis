@@ -50,3 +50,25 @@ geocoder or data release. The mobile layout prioritizes legibility at 320
 pixels instead of forcing five narrow prayer tiles. The prior homepage
 screenshots are not acceptance evidence for this revision. Require new
 desktop/mobile screenshots and owner visual acceptance before promotion.
+
+## Owner-directed frontend reset
+
+The owner rejected the assembled Phase 09 homepage and requested a
+design-system-first rebuild. The root temporarily redirects to
+`/design-system`. Retire the homepage-only React components, styles,
+artwork and obsolete assembled-page browser tests. Keep the existing
+design tokens, brand assets, reusable components, component specimens,
+motion infrastructure and canonical religious notice.
+
+Retain the API viewer, API status, data and licensing notices, and their
+regression coverage as technical infrastructure. The API viewer retains
+its original implementation and a reduced stylesheet containing only its
+required presentation rules. Do not change native API routes, calculation
+engines, server contracts, datasets, release restrictions or dependencies.
+
+Future frontend work proceeds from tokens to reusable primitives, composed
+components, sections and only then complete pages. Require component
+acceptance, responsive and accessibility checks, screenshot inspection and
+explicit owner authorization before releasing a new assembled homepage.
+Historical Phase 09 evidence above describes retired implementations, not
+the current root route.
