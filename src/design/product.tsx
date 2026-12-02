@@ -42,7 +42,10 @@ export function Countdown({
       : 0;
   if (variant === "compact") {
     return (
-      <div className="sa-countdown-compact" data-state={ready ? "ready" : "unavailable"}>
+      <div
+        className="sa-countdown-compact"
+        data-state={ready ? "ready" : "unavailable"}
+      >
         <Icon name="clock" />
         <div>
           <span>Next prayer · {ready ? prayer : "Unavailable"}</span>
@@ -190,38 +193,98 @@ export function SolarJourney({
   daylightMinutes: number | null;
   progress: number | null;
 }) {
-  const minutes = daylightMinutes !== null && Number.isFinite(daylightMinutes) && daylightMinutes >= 0 && daylightMinutes <= 1440 ? Math.floor(daylightMinutes) : null;
-  const position = progress !== null && Number.isFinite(progress) && progress >= 0 && progress <= 1 ? progress : null;
+  const minutes =
+    daylightMinutes !== null &&
+    Number.isFinite(daylightMinutes) &&
+    daylightMinutes >= 0 &&
+    daylightMinutes <= 1440
+      ? Math.floor(daylightMinutes)
+      : null;
+  const position =
+    progress !== null &&
+    Number.isFinite(progress) &&
+    progress >= 0 &&
+    progress <= 1
+      ? progress
+      : null;
   return (
     <div className="sa-solar">
       <span className="sa-small">Daylight duration</span>
-      <strong className="sa-solar-value">{minutes === null ? "—" : Math.floor(minutes / 60) + "h " + String(minutes % 60).padStart(2, "0") + "m"}</strong>
+      <strong className="sa-solar-value">
+        {minutes === null
+          ? "—"
+          : Math.floor(minutes / 60) +
+            "h " +
+            String(minutes % 60).padStart(2, "0") +
+            "m"}
+      </strong>
       <svg viewBox="0 0 320 100" aria-hidden="true">
         <path d="M12 86Q160 -58 308 86" className="sa-solar-arc" />
         <path d="M12 86H308" className="sa-solar-baseline" />
-        {position !== null && <circle cx={12 + 296 * position} cy={86 - 288 * position * (1 - position)} r="6" className="sa-solar-dot" />}
+        {position !== null && (
+          <circle
+            cx={12 + 296 * position}
+            cy={86 - 288 * position * (1 - position)}
+            r="6"
+            className="sa-solar-dot"
+          />
+        )}
       </svg>
       <div className="sa-solar-times">
-        {[["Sunrise", sunrise], ["Solar noon", solarNoon], ["Sunset", sunset]].map(([label, value]) => (
-          <div key={label}><span>{label}</span><strong>{value ?? "—"}</strong></div>
+        {[
+          ["Sunrise", sunrise],
+          ["Solar noon", solarNoon],
+          ["Sunset", sunset],
+        ].map(([label, value]) => (
+          <div key={label}>
+            <span>{label}</span>
+            <strong>{value ?? "—"}</strong>
+          </div>
         ))}
       </div>
-      <small className="sa-small">Schematic daylight arc; not measured solar altitude.</small>
+      <small className="sa-small">
+        Schematic daylight arc; not measured solar altitude.
+      </small>
     </div>
   );
 }
 
-export function MonthCalendar({ year, month }: { year: number; month: number }) {
-  if (!Number.isInteger(year) || !Number.isInteger(month) || year < 1801 || year > 2099 || month < 1 || month > 12) {
+export function MonthCalendar({
+  year,
+  month,
+}: {
+  year: number;
+  month: number;
+}) {
+  if (
+    !Number.isInteger(year) ||
+    !Number.isInteger(month) ||
+    year < 1801 ||
+    year > 2099 ||
+    month < 1 ||
+    month > 12
+  ) {
     return <p className="sa-small">Calendar month unavailable.</p>;
   }
   const start = new Date(Date.UTC(year, month - 1, 1)).getUTCDay();
   const count = new Date(Date.UTC(year, month, 0)).getUTCDate();
-  const label = new Intl.DateTimeFormat("en", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(Date.UTC(year, month - 1, 1)));
+  const label = new Intl.DateTimeFormat("en", {
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(Date.UTC(year, month - 1, 1)));
   return (
     <table className="sa-calendar-table">
       <caption>{label}</caption>
-      <thead><tr>{["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((day) => <th scope="col" key={day}>{day}</th>)}</tr></thead>
+      <thead>
+        <tr>
+          {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((day) => (
+            <th scope="col" key={day}>
+              {day}
+            </th>
+          ))}
+        </tr>
+      </thead>
       <tbody>
         {Array.from({ length: Math.ceil((start + count) / 7) }, (_, week) => (
           <tr key={week}>
@@ -236,11 +299,24 @@ export function MonthCalendar({ year, month }: { year: number; month: number }) 
   );
 }
 
-export function CodePanel({ path, value, label }: { path: string; value: string; label: string }) {
+export function CodePanel({
+  path,
+  value,
+  label,
+}: {
+  path: string;
+  value: string;
+  label: string;
+}) {
   return (
     <div className="sa-code-panel">
-      <div><strong>GET</strong><code>{path}</code></div>
-      <pre className="sa-code" aria-label={label}><code>{value}</code></pre>
+      <div>
+        <strong>GET</strong>
+        <code>{path}</code>
+      </div>
+      <pre className="sa-code" aria-label={label}>
+        <code>{value}</code>
+      </pre>
     </div>
   );
 }

@@ -169,7 +169,12 @@ export function Checkbox({
 }
 
 export function Textarea(props: ComponentPropsWithRef<"textarea">) {
-  return <textarea {...props} className={["sa-input", props.className].filter(Boolean).join(" ")} />;
+  return (
+    <textarea
+      {...props}
+      className={["sa-input", props.className].filter(Boolean).join(" ")}
+    />
+  );
 }
 
 export function Radio({
@@ -187,7 +192,13 @@ export function Radio({
 }
 
 export function Slider(props: Omit<ComponentPropsWithRef<"input">, "type">) {
-  return <input {...props} type="range" className={["sa-slider", props.className].filter(Boolean).join(" ")} />;
+  return (
+    <input
+      {...props}
+      type="range"
+      className={["sa-slider", props.className].filter(Boolean).join(" ")}
+    />
+  );
 }
 
 export function LoadingButton({
@@ -197,7 +208,12 @@ export function LoadingButton({
   ...props
 }: ComponentPropsWithRef<"button"> & { busy: boolean }) {
   return (
-    <Button {...props} variant="primary" disabled={busy || disabled} aria-busy={busy}>
+    <Button
+      {...props}
+      variant="primary"
+      disabled={busy || disabled}
+      aria-busy={busy}
+    >
       {busy && <span className="sa-spinner" aria-hidden="true" />}
       {children}
     </Button>

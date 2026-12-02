@@ -139,11 +139,25 @@ export function SystemCatalog() {
               intervalSeconds={null}
             />
           </PreviewCard>
-          <PreviewCard id="compact-countdown-specimen" title="Compact countdown">
-            <Countdown prayer={null} remainingSeconds={null} intervalSeconds={null} variant="compact" />
+          <PreviewCard
+            id="compact-countdown-specimen"
+            title="Compact countdown"
+          >
+            <Countdown
+              prayer={null}
+              remainingSeconds={null}
+              intervalSeconds={null}
+              variant="compact"
+            />
           </PreviewCard>
           <PreviewCard id="solar-specimen" title="Solar Journey">
-            <SolarJourney sunrise={null} sunset={null} solarNoon={null} daylightMinutes={null} progress={null} />
+            <SolarJourney
+              sunrise={null}
+              sunset={null}
+              solarNoon={null}
+              daylightMinutes={null}
+              progress={null}
+            />
           </PreviewCard>
           <PreviewCard id="timetable-specimen" title="Prayer rows">
             <PrayerTimetable times={{}} />
