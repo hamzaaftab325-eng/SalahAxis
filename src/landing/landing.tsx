@@ -2,7 +2,14 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { memo, useCallback, useId, useRef, useState, useSyncExternalStore } from "react";
+import {
+  memo,
+  useCallback,
+  useId,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { Button, ButtonLink, Select, TextInput } from "@/design/components";
 import { Icon, type IconName } from "./icons";
 import { Countdown, SolarJourney } from "@/design/product";
@@ -203,7 +210,10 @@ function Header({
                   }
                 }}
               >
-                <summary>{item.label}<Icon name="chevron" /></summary>
+                <summary>
+                  {item.label}
+                  <Icon name="chevron" />
+                </summary>
                 <div className="lp-dropdown-links">
                   {children.map((child) => (
                     <Link
@@ -221,7 +231,12 @@ function Header({
                 </div>
               </details>
             ) : (
-              <a key={item.href} href={item.href} onClick={() => setOpen(false)} aria-current={index === 0 ? "page" : undefined}>
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={() => setOpen(false)}
+                aria-current={index === 0 ? "page" : undefined}
+              >
                 {item.label}
               </a>
             );
@@ -823,7 +838,8 @@ function Developers({ data }: { data: Dashboard | null }) {
           </div>
           <pre aria-label="API request" tabIndex={0}>
             <code>
-              <span className="lp-code-literal">GET </span>{endpoint}
+              <span className="lp-code-literal">GET </span>
+              {endpoint}
               {query?.split("&").map((parameter, index) => (
                 <span className="lp-request-parameter" key={parameter}>
                   {"\n  " + (index === 0 ? "?" : "&") + parameter}

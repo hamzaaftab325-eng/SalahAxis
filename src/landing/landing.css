@@ -169,7 +169,10 @@
   text-decoration: none;
 }
 .lp-logo span {
-  font: 700 clamp(22px, 2vw, 29px)/1 Georgia, "Times New Roman", serif;
+  font:
+    700 clamp(22px, 2vw, 29px)/1 Georgia,
+    "Times New Roman",
+    serif;
   letter-spacing: -0.035em;
 }
 .lp-brand-description {
