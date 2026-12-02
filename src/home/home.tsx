@@ -363,11 +363,7 @@ export function Home() {
                   .includes(search.toLowerCase()),
               )
               .map((tool) => (
-                <Link
-                  key={tool.name}
-                  href={tool.href}
-                  onClick={closeSearch}
-                >
+                <Link key={tool.name} href={tool.href} onClick={closeSearch}>
                   <Icon name={tool.icon} /> {tool.name} <Icon name="arrow" />
                 </Link>
               ))}
