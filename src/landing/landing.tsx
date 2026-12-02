@@ -16,7 +16,6 @@ import { LocationPicker } from "./location-picker";
 import { Countdown, SolarJourney } from "@/design/product";
 import { Reveal } from "@/design/reveal";
 import { faq } from "./content";
-import { FaqDrawer } from "@/components/ui/faq-drawer";
 import {
   countdown,
   hijriLabel,
@@ -615,7 +614,7 @@ function Tools({ data }: { data: Dashboard | null }) {
           alt=""
         />
         <div className="lp-feature-copy">
-          <span className="lp-feature-category">01 / Direction</span>
+          <span className="lp-feature-category">Direction</span>
           <h3>Qibla Finder</h3>
           <p>Find the calculated direction of the Kaaba from your location.</p>
           {bearing ? (
@@ -639,7 +638,7 @@ function Tools({ data }: { data: Dashboard | null }) {
           alt=""
         />
         <div className="lp-feature-copy">
-          <span className="lp-feature-category">02 / Astronomy</span>
+          <span className="lp-feature-category">Astronomy</span>
           <h3>The Solar Journey</h3>
           <p>Explore sunrise, sunset and daylight duration.</p>
           <details className="lp-solar-details">
@@ -703,14 +702,6 @@ function Methodology() {
   return (
     <section className="lp-trust" id="about" aria-labelledby="lp-about-title">
       <div className="lp-wrap lp-trust-grid">
-        <div className="lp-trust-art">
-          <Image
-            src="/landing/trust-art.webp"
-            fill
-            sizes="(max-width: 800px) 100vw, 25vw"
-            alt=""
-          />
-        </div>
         <div className="lp-trust-copy">
           <p className="lp-eyebrow">Built on transparency</p>
           <h2 id="lp-about-title">
@@ -723,35 +714,46 @@ function Methodology() {
             design.
           </p>
         </div>
+        <div className="lp-trust-art">
+          <Image
+            src="/landing/trust-art.webp"
+            fill
+            sizes="(max-width: 900px) 100vw, 45vw"
+            alt=""
+          />
+        </div>
         <div className="lp-pillar-grid">
           {(
             [
               [
                 "layers",
                 "Native Engine",
-                "Independent prayer, astronomy and calendar calculations.",
+                "Our own TypeScript engines calculate prayer times, Qibla and calendar dates.",
+                "View service status",
                 "/status",
               ],
               [
                 "settings",
                 "Clear Settings",
-                "Understand the methods and conventions you use.",
+                "Calculation methods and Asr conventions remain explicit and selectable.",
+                "Explore calculation methods",
                 viewer("/v1/methods"),
               ],
               [
                 "shield",
                 "Respect for Practice",
-                "Calculated results with transparency and respect for diverse practices.",
+                "Calculated dates are not local religious confirmations. Follow your local masjid where appropriate.",
+                "Read data and practice notices",
                 "/data-notices",
               ],
             ] as const
-          ).map(([icon, title, copy, href]) => (
+          ).map(([icon, title, copy, link, href]) => (
             <article className="lp-pillar" key={title}>
               <Icon name={icon} />
               <h3>{title}</h3>
               <p>{copy}</p>
               <Link href={href}>
-                Learn more
+                {link}
                 <Icon name="arrow" />
               </Link>
             </article>
@@ -890,21 +892,35 @@ function Developers({ data }: { data: Dashboard | null }) {
 
 function Faq() {
   return (
-    <FaqDrawer
-      items={faq.map((item, index) => ({
-        ...item,
-        tab:
-          ["Prayer times", "Methods", "Qibla", "Calendar", "API"][index] ??
-          "Help",
-      }))}
-      label="Your questions, answered"
-      title="Frequently Asked Questions"
-      lead="Clear answers to common questions about prayer times, calculations, Qibla and the Islamic calendar."
-      drawer="SalahAxis · Knowledge index"
-      askNote="Explore our calculation methods and documented limitations."
-      askLabel="Calculation methodology"
-      askHref="#about"
-    />
+    <section
+      id="faq"
+      className="lp-wrap lp-section lp-faq"
+      aria-labelledby="lp-faq-title"
+    >
+      <div className="lp-faq-intro">
+        <p className="lp-eyebrow">Your questions, answered</p>
+        <h2 id="lp-faq-title">Frequently Asked Questions</h2>
+        <p>
+          Clear answers to common questions about prayer times, Qibla and the
+          Islamic calendar.
+        </p>
+        <a className="lp-faq-method" href="#about">
+          Explore our methodology
+          <Icon name="arrow" />
+        </a>
+      </div>
+      <div className="lp-faq-list">
+        {faq.map(({ q, a }, index) => (
+          <details key={q} name="landing-faq" open={index === 0}>
+            <summary>
+              {q}
+              <span aria-hidden="true" />
+            </summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
   );
 }
 

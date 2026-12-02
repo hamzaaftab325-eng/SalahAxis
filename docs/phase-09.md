@@ -182,3 +182,18 @@ change and preserve existing tokens and styles. Not required by this drawer.
 The closing photo remains the existing generated source, not native 4K.
 A taller composition exposes more of the scene; native higher-resolution
 artwork and visual acceptance remain separate from engineering validation.
+
+### Editorial restraint and FAQ restoration
+
+The owner rejected the tactile FAQ and requested a more polished editorial
+layout. Restore native grouped FAQ disclosures with the first answer open;
+remove the decorative drawer and retain the canonical FAQ content and schema.
+Use an asymmetric image-led tools grid with text on readable solid surfaces,
+a flat utility directory, and a single emerald methodology section with an
+uncropped astrolabe composition and three ruled, evidence-linked principles.
+Simplify the live API workspace to one frame without changing request or
+response handling. Retain the existing photograph-style assets; the newly
+supplied 640 × 427 reference is not a native high-resolution replacement.
+StageShow craft and bento guidance inform restraint and proportions; no faux
+UI runtime is installed. Require actual screenshots and complete CI before
+owner-authorized production promotion.

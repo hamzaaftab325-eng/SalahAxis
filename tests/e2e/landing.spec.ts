@@ -15,7 +15,7 @@ test("reference-led homepage renders native data and all responsive sections", a
   await expect(page.locator(".lp-prayer-tile")).toHaveCount(6);
   await expect(page.locator(".lp-hero .sa-countdown")).toHaveCount(0);
   await expect(page.locator(".lp-footer-art")).toHaveCount(0);
-  await expect(page.locator("#faq .fq-card")).toHaveCount(5);
+  await expect(page.locator("#faq details")).toHaveCount(5);
   await expect(
     page.getByRole("link", { name: "View Full Prayer Timetable" }),
   ).toHaveAttribute("href", /calendarByCity/);
@@ -47,6 +47,13 @@ test("reference-led homepage renders native data and all responsive sections", a
   await expect(
     page.getByText("Differences can result from coordinates", { exact: false }),
   ).toBeVisible();
+  await expect(page.locator("#faq details[open]")).toHaveCount(1);
+  await expect(page.locator("#faq details").first()).not.toHaveAttribute(
+    "open",
+    "",
+  );
+  await expect(page.locator("#about .lp-pillar")).toHaveCount(3);
+  await expect(page.locator("#tools .lp-feature")).toHaveCount(2);
   await page
     .locator("#faq")
     .getByText("How does SalahAxis calculate prayer times?")
