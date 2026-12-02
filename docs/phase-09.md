@@ -106,3 +106,15 @@ binary upload. Visual acceptance is not yet achieved. The dark-theme audit
 runs both independently loaded system themes with explicit computed color
 and background assertions before the full WCAG scan. Manual theme toggle
 coverage is retained. No server or API changes.
+
+### Kaaba artwork transfer
+
+The new generated hero has been uploaded as a verified binary Git blob.
+Original source: 1774 × 887. Optimized high-resolution WebP export:
+3840 × 1920, 795058 bytes, Lanczos resampling and mild sharpening.
+SHA-256: 86bd076b1012a55f92b8cda16d6ec1d7f16b0924711d420d3e8cc8771411b94d.
+Git blob: c3dd0e058273c7185eede31eb7dad5ede4630c6a.
+This is an upscaled original illustration, not native 4K photography.
+Next.js serves responsive optimized derivatives; no remote image host.
+Previous temporary archival hero is superseded. Visual and engineering
+acceptance must be re-established against the new exact revision.

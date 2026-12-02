@@ -242,7 +242,7 @@ function Hero({ data, now }: { data: Dashboard | null; now: number }) {
           fill
           priority
           sizes="100vw"
-          alt="Illustrated mosque courtyard framed by a carved Islamic arch"
+          alt="Illustrated view of the Kaaba framed by a carved Islamic arch"
         />
       </div>
       <div className="lp-wrap lp-hero-grid">
@@ -957,7 +957,13 @@ function Footer({
             </Button>
           </div>
           <div className="lp-footer-art">
-            <Image src="/landing/footer-arch.svg" fill sizes="180px" alt="" unoptimized />
+            <Image
+              src="/landing/footer-arch.svg"
+              fill
+              sizes="180px"
+              alt=""
+              unoptimized
+            />
           </div>
         </div>
         <div className="lp-footer-bottom">

@@ -100,10 +100,21 @@ test("homepage has no automatically detectable WCAG A or AA violations in either
   for (const theme of ["light", "dark"] as const) {
     await page.emulateMedia({ colorScheme: theme, reducedMotion: "reduce" });
     await page.goto("/");
-    await expect(page.locator(".lp-shell")).toHaveAttribute("data-theme", theme);
-    await expect(page.locator(".lp-shell")).toHaveCSS("color", theme === "dark" ? "rgb(247, 246, 240)" : "rgb(20, 36, 33)");
-    await expect(page.locator(".lp-prayer")).toHaveCSS("background-color", theme === "dark" ? "rgb(21, 47, 43)" : "rgb(251, 249, 244)");
-    await expect(page.locator(".lp-prayer-tile").first().locator("strong")).toHaveText(/\d{2}:\d{2} (AM|PM)/, { timeout: 20000 });
+    await expect(page.locator(".lp-shell")).toHaveAttribute(
+      "data-theme",
+      theme,
+    );
+    await expect(page.locator(".lp-shell")).toHaveCSS(
+      "color",
+      theme === "dark" ? "rgb(247, 246, 240)" : "rgb(20, 36, 33)",
+    );
+    await expect(page.locator(".lp-prayer")).toHaveCSS(
+      "background-color",
+      theme === "dark" ? "rgb(21, 47, 43)" : "rgb(251, 249, 244)",
+    );
+    await expect(
+      page.locator(".lp-prayer-tile").first().locator("strong"),
+    ).toHaveText(/\d{2}:\d{2} (AM|PM)/, { timeout: 20000 });
     await page.addScriptTag({ path: "node_modules/axe-core/axe.min.js" });
     const violations = await page.evaluate(async () => {
       const axe = (
@@ -113,7 +124,10 @@ test("homepage has no automatically detectable WCAG A or AA violations in either
               root: Document,
               options: { runOnly: { type: string; values: string[] } },
             ) => Promise<{
-              violations: { id: string; nodes: { target: string[]; failureSummary?: string }[] }[];
+              violations: {
+                id: string;
+                nodes: { target: string[]; failureSummary?: string }[];
+              }[];
             }>;
           };
         }
@@ -127,7 +141,10 @@ test("homepage has no automatically detectable WCAG A or AA violations in either
         })
       ).violations.map((item) => ({
         id: item.id,
-        targets: item.nodes.map((node) => ({ target: node.target, reason: node.failureSummary })),
+        targets: item.nodes.map((node) => ({
+          target: node.target,
+          reason: node.failureSummary,
+        })),
       }));
     });
     expect(violations, "WCAG scan: " + theme).toEqual([]);
