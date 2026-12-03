@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Button, ButtonLink, TextInput } from "./components";
 import { useSiteMotion, useSiteTheme } from "./site-theme";
 import { Icon } from "./icons";
@@ -49,10 +49,9 @@ export function SiteHeader({
   dark,
   toggleTheme,
   navigation = plannerNavigation,
-  description,
   actions,
   below,
-  mobileAction,
+  primaryAction,
   onMenuOpen,
   id: headerId,
 }: {
@@ -61,21 +60,37 @@ export function SiteHeader({
   dark: boolean;
   toggleTheme: () => void;
   navigation?: readonly SiteNavItem[];
-  description?: ReactNode;
   actions?: (closeMenu: () => void) => ReactNode;
   below?: ReactNode;
-  mobileAction?: ReactNode;
+  primaryAction?: ReactNode;
   onMenuOpen?: () => void;
   id?: string;
 }) {
   const [open, setOpen] = useState(false);
   const id = useId();
   const menu = useRef<HTMLButtonElement>(null);
+  const root = useRef<HTMLElement>(null);
   function close() {
     setOpen(false);
+    root.current?.querySelectorAll("details[open]").forEach((item) => {
+      item.removeAttribute("open");
+    });
   }
+  useEffect(() => {
+    function outside(event: PointerEvent) {
+      if (event.target instanceof Node && !root.current?.contains(event.target)) {
+        setOpen(false);
+        root.current?.querySelectorAll("details[open]").forEach((item) => {
+          item.removeAttribute("open");
+        });
+      }
+    }
+    document.addEventListener("pointerdown", outside);
+    return () => document.removeEventListener("pointerdown", outside);
+  }, []);
   return (
     <header
+      ref={root}
       id={headerId}
       className="sa-site-header"
       data-tone={tone}
@@ -88,12 +103,7 @@ export function SiteHeader({
       }}
     >
       <div className="sa-site-wrap sa-site-nav-row">
-        <div className="sa-site-brand-group">
-          <BrandLockup inverse={tone === "navy"} />
-          {description && (
-            <span className="sa-site-description">{description}</span>
-          )}
-        </div>
+        <BrandLockup inverse={tone === "navy"} />
         <Button
           ref={menu}
           variant="ghost"
@@ -134,22 +144,38 @@ export function SiteHeader({
                   <Icon name="chevron" />
                 </summary>
                 <div className="sa-site-dropdown-links">
-                  {item.children.map((child) => (
+                  <div className="sa-mega-links">
+                    <p className="lp-eyebrow">{item.label}</p>
+                    {item.children.map((child) => (
+                      <Link
+                        key={child.href}
+                        href={child.href}
+                        aria-current={
+                          child.href === activePath ? "page" : undefined
+                        }
+                        onClick={close}
+                      >
+                        {child.label}
+                        <Icon name="arrow" />
+                      </Link>
+                    ))}
+                  </div>
+                  {item.feature && (
                     <Link
-                      key={child.href}
-                      href={child.href}
-                      aria-current={
-                        child.href === activePath ? "page" : undefined
-                      }
-                      onClick={(event) => {
-                        const parent = event.currentTarget.closest("details");
-                        if (parent) parent.open = false;
-                        close();
-                      }}
+                      className="sa-mega-feature"
+                      href={item.feature.href}
+                      onClick={close}
                     >
-                      {child.label}
+                      <Image
+                        src={item.feature.image}
+                        alt=""
+                        width={438}
+                        height={220}
+                      />
+                      <strong>{item.feature.label}</strong>
+                      <span>{item.feature.description}</span>
                     </Link>
-                  ))}
+                  )}
                 </div>
               </details>
             ) : (
@@ -176,8 +202,8 @@ export function SiteHeader({
             <Icon name={dark ? "sun" : "moon"} />
           </Button>
         </div>
-        {mobileAction && (
-          <div className="sa-site-mobile-action">{mobileAction}</div>
+        {primaryAction && (
+          <div className="sa-site-primary-action">{primaryAction}</div>
         )}
       </div>
       {below}
@@ -255,10 +281,8 @@ export function ProductHeader({
       navigation={plannerNavigation}
       dark={dark}
       toggleTheme={toggleTheme}
-      description="Independent Islamic Technology"
       onMenuOpen={() => setSearchOpen(false)}
       actions={(closeMenu) => (
-        <>
           <Button
             ref={searchTrigger}
             variant="ghost"
@@ -273,21 +297,8 @@ export function ProductHeader({
           >
             <Icon name="search" />
           </Button>
-          <ButtonLink
-            href="/#tools"
-            className="lp-outline sa-site-home-explore"
-          >
-            Explore Tools
-          </ButtonLink>
-          <ButtonLink
-            href="/prayer-times#today"
-            className="lp-gold sa-site-home-cta"
-          >
-            View Prayer Times <Icon name="arrow" />
-          </ButtonLink>
-        </>
       )}
-      mobileAction={
+      primaryAction={
         <ButtonLink href="/prayer-times#today" className="lp-gold">
           View Prayer Times <Icon name="arrow" />
         </ButtonLink>
@@ -327,15 +338,28 @@ export function SiteFooter({
   preferences?: ReactNode;
   description?: string;
 }) {
+  const [repinned, setRepinned] = useState(false);
   return (
-    <footer className="sa-site-footer" data-tone={tone}>
+    <footer
+      className="sa-site-footer"
+      data-tone={tone}
+      data-repinned={repinned}
+    >
       <div className="sa-site-wrap">
-        <div className="sa-site-footer-grid" data-preferences={!!preferences}>
+        <div className="sa-footer-top">
           <div className="sa-site-footer-brand">
             <BrandLockup inverse />
-            <strong>Faith. Time. Precision.</strong>
             <p>{description}</p>
           </div>
+          <Button
+            variant="ghost"
+            className="sa-footer-top-action"
+            onClick={() => window.scrollTo({ top: 0, behavior: "auto" })}
+          >
+            Back to top <Icon name="arrow" />
+          </Button>
+        </div>
+        <div className="sa-site-footer-grid" data-preferences={!!preferences}>
           {siteFooterGroups.map((group) => (
             <div key={group.heading}>
               <h3>{group.heading}</h3>
@@ -353,12 +377,37 @@ export function SiteFooter({
             </div>
           )}
         </div>
-        <div className="sa-site-legal">
-          <span>© {year} SalahAxis. All rights reserved.</span>
-          <span>
-            Calculated guidance is not a substitute for local religious
-            authority confirmation.
-          </span>
+      </div>
+      <div className="sa-footer-paper">
+        <div className="sa-site-wrap">
+          <button
+            type="button"
+            className="sa-footer-pin"
+            aria-label="Re-pin decorative paper edge"
+            aria-pressed={repinned}
+            onClick={() => setRepinned((value) => !value)}
+          >
+            <svg viewBox="0 0 48 64" aria-hidden="true">
+              <path d="M23 35h3l-2 26z" fill="#a4a7a0" />
+              <path
+                d="M16 15h16l-2 17 9 7v6H9v-6l9-7z"
+                fill="var(--sa-site-accent)"
+              />
+              <ellipse cx="24" cy="13" rx="17" ry="8" fill="#f7d99b" />
+              <ellipse cx="20" cy="10" rx="7" ry="2" fill="#fff6df" />
+            </svg>
+          </button>
+          <p className="sa-footer-tagline">Faith. Time. Precision.</p>
+          <p className="sa-footer-wordmark" aria-hidden="true">
+            SalahAxis
+          </p>
+          <div className="sa-site-legal">
+            <span>© {year} SalahAxis. All rights reserved.</span>
+            <span>
+              Calculated guidance is not a substitute for local religious
+              authority confirmation.
+            </span>
+          </div>
         </div>
       </div>
     </footer>

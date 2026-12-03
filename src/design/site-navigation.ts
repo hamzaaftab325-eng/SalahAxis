@@ -1,6 +1,7 @@
 export type SiteLink = { label: string; href: string };
 export type SiteNavItem = SiteLink & {
   children?: readonly SiteLink[];
+  feature?: SiteLink & { image: string; description: string };
   current?: boolean;
 };
 
@@ -24,7 +25,19 @@ export const siteNavigation: readonly SiteNavItem[] = [
   {
     ...siteLinks.planner,
     label: "Prayer Times",
-    children: [siteLinks.planner, siteLinks.today, siteLinks.solar],
+    children: [
+      siteLinks.planner,
+      siteLinks.today,
+      siteLinks.solar,
+      siteLinks.hijri,
+      { label: "Explore all tools", href: "/#tools" },
+    ],
+    feature: {
+      label: "Plan your day",
+      href: "/prayer-times#today",
+      image: "/prayer-times/courtyard.webp",
+      description: "Your daily prayers and the rhythm of the sun.",
+    },
   },
   siteLinks.qibla,
   {
@@ -36,6 +49,12 @@ export const siteNavigation: readonly SiteNavItem[] = [
       siteLinks.status,
       siteLinks.notices,
     ],
+    feature: {
+      label: "Independent by design",
+      href: "/#developers",
+      image: "/landing/trust-art.webp",
+      description: "Explore our native calculation infrastructure.",
+    },
   },
   siteLinks.about,
 ];

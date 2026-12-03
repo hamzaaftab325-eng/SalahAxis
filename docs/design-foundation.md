@@ -61,3 +61,23 @@ just the disclosure rows. Pass page-specific content and a methodology link.
 Both production routes use the same width, grid columns, gaps, heading
 treatment and mobile stacking. The cross-route browser test compares the FAQ
 geometry and the padding of every ordinary section, with dedicated screenshots.
+
+## Phase 9C: shared navigation and footer reference candidate
+
+Adapt the Thatch navigation reference into the existing SiteHeader: compact
+brand, five navigation items, a single primary action, two grouped image-led
+mega menus, native disclosure and mobile stacking. Existing local artwork
+is reused. Keep keyboard, Escape, search and theme behavior.
+
+Adapt the supplied pushpin tear footer concept with the existing SiteFooter:
+flow-based navigation and preferences above a CSS torn-paper edge, a
+keyboard-operable decorative gold pin with two deterministic edge states,
+and the large SalahAxis wordmark and existing legal notice below. No
+canvas, animation loop, runtime CSS injection, fake subscription, social or
+email details, or additional dependencies. Reduced-motion and site motion
+settings govern transitions. All links remain available on mobile.
+
+Both references are adapted, not pixel-for-pixel reproductions. Visual
+approval and the exact candidate quality workflow are required before
+production promotion. Existing shared design modules are retained rather
+than introducing a parallel shadcn component library.

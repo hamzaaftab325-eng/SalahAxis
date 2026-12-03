@@ -229,3 +229,51 @@ test("design system exposes working production foundation specimens", async ({
   await catalog.getByRole("button", { name: "Retry calculation" }).click();
   await expect(catalog.getByRole("status")).toContainText("Schedule ready");
 });
+
+test("shared mega navigation and paper footer retain working controls", async ({
+  page,
+}, testInfo) => {
+  await page.emulateMedia({ reducedMotion: "reduce", colorScheme: "light" });
+  for (const route of ["/", "/prayer-times"]) {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(route);
+    const header = page.locator(".sa-site-header");
+    const nav = header.getByRole("navigation", { name: "Main navigation" });
+    await nav.getByText("Developers", { exact: true }).click();
+    await expect(nav.getByRole("link", { name: "API Explorer" })).toBeVisible();
+    await expect(nav.locator(".sa-mega-feature:visible")).toHaveCount(1);
+    await header.screenshot({
+      path: testInfo.outputPath(
+        `header-${route === "/" ? "home" : "prayer"}.png`,
+      ),
+      animations: "disabled",
+    });
+    await page.keyboard.press("Escape");
+    await expect(nav.getByRole("link", { name: "API Explorer" })).toBeHidden();
+    const footer = page.locator(".sa-site-footer");
+    const pin = footer.getByRole("button", { name: "Re-pin decorative paper edge" });
+    await expect(pin).toHaveAttribute("aria-pressed", "false");
+    await pin.click();
+    await expect(pin).toHaveAttribute("aria-pressed", "true");
+    for (const width of [1440, 390, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      await expect(footer.getByRole("link", { name: "Data and Licensing Notices" })).toBeVisible();
+      await expect(footer.getByRole("button", { name: "Use system appearance" })).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
+      if (width !== 320)
+        await footer.screenshot({
+          path: testInfo.outputPath(
+            `footer-${route === "/" ? "home" : "prayer"}-${width}.png`,
+          ),
+          animations: "disabled",
+        });
+    }
+    await footer.getByRole("button", { name: "Back to top" }).click();
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+    await header.getByRole("button", { name: "Open navigation" }).click();
+    await expect(nav.getByRole("link", { name: "Home" })).toBeVisible();
+    await nav.getByText("Developers", { exact: true }).click();
+    await expect(nav.getByRole("link", { name: "API Explorer" })).toBeVisible();
+    await expect(nav.locator(".sa-mega-feature:visible")).toHaveCount(0);
+  }
+});
