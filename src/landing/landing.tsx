@@ -464,11 +464,7 @@ function Tools({ data }: { data: Dashboard | null }) {
 
 function Methodology() {
   return (
-    <Section
-      className="lp-trust"
-      id="about"
-      aria-labelledby="lp-about-title"
-    >
+    <Section className="lp-trust" id="about" aria-labelledby="lp-about-title">
       <Container className="lp-trust-grid">
         <div className="lp-trust-copy">
           <p className="lp-eyebrow">Built on transparency</p>
@@ -670,10 +666,7 @@ function Faq() {
 
 function Closing() {
   return (
-    <Section
-      className="lp-closing"
-      aria-labelledby="lp-closing-title"
-    >
+    <Section className="lp-closing" aria-labelledby="lp-closing-title">
       <Image src="/landing/closing-landscape.webp" fill sizes="100vw" alt="" />
       <Container>
         <h2 id="lp-closing-title">
