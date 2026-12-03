@@ -32,39 +32,77 @@ export function Grid({
   );
 }
 
-export function SectionHeading({
-  id,
-  label,
-  title,
-  children,
-}: {
-  id: string;
-  label: string;
+type HeadingProps = {
+  id?: string;
   title: string;
-  children?: ReactNode;
-}) {
+  className?: string;
+} & (
+  | { label: string; children?: ReactNode; eyebrow?: never }
+  | {
+      eyebrow: string;
+      description?: ReactNode;
+      action?: ReactNode;
+      label?: never;
+    }
+);
+
+export function SectionHeading(props: HeadingProps) {
+  const studio = props.label !== undefined;
   return (
-    <div className="sa-section-head">
+    <div
+      className={[
+        studio ? "sa-section-head" : "sa-section-heading",
+        props.className,
+      ]
+        .filter(Boolean)
+        .join(" ")}
+    >
       <div>
-        <p className="sa-kicker">{label}</p>
-        <h2 id={id}>{title}</h2>
+        <p className={studio ? "sa-kicker" : "lp-eyebrow"}>
+          {studio ? props.label : props.eyebrow}
+        </p>
+        <h2 id={props.id}>{props.title}</h2>
+        {"description" in props && props.description && (
+          <p>{props.description}</p>
+        )}
       </div>
-      {children && <p>{children}</p>}
+      {"children" in props && props.children && <p>{props.children}</p>}
+      {"action" in props && props.action}
     </div>
   );
 }
 
-export function Surface({
-  tone = "default",
-  className,
-  ...props
-}: ComponentPropsWithoutRef<"article"> & {
-  tone?: "default" | "quiet" | "brand";
-}) {
+type SurfaceProps =
+  | (ComponentPropsWithoutRef<"article"> & {
+      variant?: "studio";
+      tone?: "default" | "quiet" | "brand";
+    })
+  | {
+      variant: "product";
+      children: ReactNode;
+      className?: string;
+    };
+
+export function Surface(props: SurfaceProps) {
+  if (props.variant === "product") {
+    return (
+      <div
+        className={["sa-site-card", props.className].filter(Boolean).join(" ")}
+      >
+        {props.children}
+      </div>
+    );
+  }
+
+  const { variant = "studio", tone = "default", className, ...rest } = props;
   return (
     <article
-      {...props}
-      className={["sa-surface", "sa-surface-" + tone, className]
+      {...rest}
+      className={[
+        variant === "studio" && "sa-surface",
+        "sa-surface-" + tone,
+        className,
+      ]
         .filter(Boolean)
         .join(" ")}
     />

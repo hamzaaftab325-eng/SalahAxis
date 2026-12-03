@@ -177,3 +177,17 @@ coverage to 1920px as well as 320, 390, 768 and 1440px. This increment is
 not a full 9C.04 completion claim: semantic section variants, further
 primitive consolidation, technical-page migration, accessibility and
 rendered visual comparison remain separate acceptance tasks.
+
+### Phase 9C.04 — Shared layout primitives
+
+Production and studio headings and surfaces share their implementations in
+layouts.tsx. The heading retains its studio label and description placement
+and its product eyebrow, description and action placement. Product surfaces
+retain their div and card styling; studio surfaces retain semantic articles
+and tone variants. site-primitives.tsx re-exports the shared components.
+The approved header, footer and hero composition remain unchanged.
+
+Eight earlier identical declarations are removed because their exact
+selector and property/value repeat later at the same top-level cascade
+scope. Differing values, media queries, animation rules and intentional
+layout overrides remain separate pending computed-style evidence.

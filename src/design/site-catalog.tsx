@@ -56,7 +56,7 @@ export function SiteCatalog() {
               </ButtonLink>
             }
           />
-          <Surface>
+          <Surface variant="product">
             <SectionHeading
               eyebrow="Product controls"
               title="Reusable fields and states"
