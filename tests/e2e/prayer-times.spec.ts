@@ -112,8 +112,8 @@ test("prayer page is discoverable without replacing the homepage dashboard", asy
   await page.goto("/");
   const menu = page.getByRole("navigation", { name: "Main navigation" });
   await page.setViewportSize({ width: 1440, height: 900 });
-  await menu.getByText("Prayer Times", { exact: true }).click();
-  await menu.getByRole("link", { name: "Prayer Times planner" }).click();
+  await menu.getByText("Tools", { exact: true }).click();
+  await menu.getByRole("link", { name: /Prayer Times Plan daily/ }).click();
   await expect(page).toHaveURL(/\/prayer-times$/);
 });
 

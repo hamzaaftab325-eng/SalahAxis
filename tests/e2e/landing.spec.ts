@@ -64,7 +64,7 @@ test("reference-led homepage renders native data and all responsive sections", a
   );
   await page.setViewportSize({ width: 1440, height: 900 });
   const navigation = page.getByRole("navigation", { name: "Main navigation" });
-  await navigation.getByText("Developers", { exact: true }).click();
+  await navigation.getByText("For developers", { exact: true }).click();
   await expect(
     navigation.getByRole("link", { name: "API Explorer" }),
   ).toBeVisible();

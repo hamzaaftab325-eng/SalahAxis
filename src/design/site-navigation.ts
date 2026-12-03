@@ -1,7 +1,14 @@
+import type { IconName } from "./icons";
+
 export type SiteLink = { label: string; href: string };
+export type SiteNavEntry = SiteLink & {
+  description: string;
+  icon: IconName;
+  image?: string;
+};
 export type SiteNavItem = SiteLink & {
-  children?: readonly SiteLink[];
-  feature?: SiteLink & { image: string; description: string };
+  children?: readonly SiteNavEntry[];
+  sectionLabel?: string;
   current?: boolean;
 };
 
@@ -20,43 +27,116 @@ export const siteLinks = {
   design: { label: "Design System", href: "/design-system" },
 } satisfies Record<string, SiteLink>;
 
+const tools: readonly SiteNavEntry[] = [
+  {
+    ...siteLinks.planner,
+    label: "Prayer Times",
+    description: "Plan daily and monthly prayers",
+    icon: "clock",
+    image: "/landing/hero-architecture.webp",
+  },
+  {
+    ...siteLinks.qibla,
+    description: "Find the direction of the Kaaba",
+    icon: "compass",
+    image: "/landing/qibla-art.webp",
+  },
+  {
+    ...siteLinks.solar,
+    description: "Explore the sun and daylight",
+    icon: "sun",
+    image: "/landing/solar-art.webp",
+  },
+  {
+    ...siteLinks.hijri,
+    label: "Hijri timetable",
+    description: "Calculated Hijri prayer dates",
+    icon: "calendar",
+  },
+  {
+    ...siteLinks.today,
+    label: "Today's prayers",
+    description: "Your local daily schedule",
+    icon: "clock",
+  },
+  {
+    label: "All Islamic tools",
+    href: "/#tools",
+    description: "Discover the platform",
+    icon: "layers",
+  },
+];
+
+const developers: readonly SiteNavEntry[] = [
+  {
+    ...siteLinks.api,
+    description: "Explore native calculation endpoints",
+    icon: "code",
+  },
+  {
+    ...siteLinks.status,
+    description: "Service information and availability",
+    icon: "info",
+  },
+  {
+    ...siteLinks.developers,
+    description: "Independent calculation infrastructure",
+    icon: "layers",
+  },
+  {
+    ...siteLinks.notices,
+    description: "Sources and licensing notices",
+    icon: "book",
+  },
+];
+
+const help: readonly SiteNavEntry[] = [
+  {
+    label: "Our methodology",
+    href: "/prayer-times#methodology",
+    description: "Understand the calculation approach",
+    icon: "shield",
+  },
+  {
+    ...siteLinks.about,
+    label: "About SalahAxis",
+    description: "Our mission and principles",
+    icon: "book",
+    image: "/landing/trust-art.webp",
+  },
+  {
+    label: "Frequently asked questions",
+    href: "/#faq",
+    description: "Answers about daily practice",
+    icon: "info",
+  },
+  {
+    ...siteLinks.design,
+    description: "Explore our shared visual foundation",
+    icon: "layers",
+  },
+];
+
 export const siteNavigation: readonly SiteNavItem[] = [
   siteLinks.home,
   {
     ...siteLinks.planner,
-    label: "Prayer Times",
-    children: [
-      siteLinks.planner,
-      siteLinks.today,
-      siteLinks.solar,
-      siteLinks.hijri,
-      { label: "Explore all tools", href: "/#tools" },
-    ],
-    feature: {
-      label: "Plan your day",
-      href: "/prayer-times#today",
-      image: "/prayer-times/courtyard.webp",
-      description: "Your daily prayers and the rhythm of the sun.",
-    },
+    label: "Tools",
+    sectionLabel: "Islamic tools",
+    children: tools,
   },
-  siteLinks.qibla,
   {
     ...siteLinks.developers,
-    label: "Developers",
-    children: [
-      siteLinks.developers,
-      siteLinks.api,
-      siteLinks.status,
-      siteLinks.notices,
-    ],
-    feature: {
-      label: "Independent by design",
-      href: "/#developers",
-      image: "/landing/trust-art.webp",
-      description: "Explore our native calculation infrastructure.",
-    },
+    label: "For developers",
+    sectionLabel: "Developer resources",
+    children: developers,
   },
-  siteLinks.about,
+  {
+    ...siteLinks.about,
+    label: "About & help",
+    sectionLabel: "About & help",
+    children: help,
+  },
 ];
 
 export const plannerNavigation = siteNavigation;
@@ -64,16 +144,9 @@ export const homeNavigation = siteNavigation;
 
 export const homeResources: readonly SiteLink[] = [
   siteLinks.home,
-  { label: "Prayer Times", href: "/prayer-times" },
-  siteLinks.today,
-  siteLinks.qibla,
-  { label: "Developers", href: "/#developers" },
-  siteLinks.about,
-  siteLinks.solar,
-  siteLinks.hijri,
-  siteLinks.api,
-  siteLinks.status,
-  siteLinks.notices,
+  ...tools,
+  ...developers,
+  ...help,
 ];
 
 export const siteFooterGroups = [

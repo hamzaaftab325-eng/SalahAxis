@@ -242,7 +242,7 @@ test("shared mega navigation and paper footer retain working controls", async ({
     await page.goto(route);
     const header = page.locator(".sa-site-header");
     const nav = header.getByRole("navigation", { name: "Main navigation" });
-    await nav.getByText("Developers", { exact: true }).click();
+    await nav.getByText("For developers", { exact: true }).click();
     await expect(nav.getByRole("link", { name: "API Explorer" })).toBeVisible();
     await expect(nav.locator(".sa-mega-feature:visible")).toHaveCount(1);
     await page.screenshot({
@@ -253,7 +253,7 @@ test("shared mega navigation and paper footer retain working controls", async ({
     });
     await page.keyboard.press("Escape");
     await expect(nav.getByRole("link", { name: "API Explorer" })).toBeHidden();
-    await nav.getByText("Developers", { exact: true }).click();
+    await nav.getByText("For developers", { exact: true }).click();
     await header.getByRole("button", { name: "Search SalahAxis" }).click();
     await expect(nav.getByRole("link", { name: "API Explorer" })).toBeHidden();
     await expect(
@@ -322,7 +322,7 @@ test("shared mega navigation and paper footer retain working controls", async ({
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
     await header.getByRole("button", { name: "Open navigation" }).click();
     await expect(nav.getByRole("link", { name: "Home" })).toBeVisible();
-    await nav.getByText("Developers", { exact: true }).click();
+    await nav.getByText("For developers", { exact: true }).click();
     await expect(nav.getByRole("link", { name: "API Explorer" })).toBeVisible();
     await expect(nav.locator(".sa-mega-feature:visible")).toHaveCount(0);
     await header.getByRole("button", { name: "Search SalahAxis" }).click();
@@ -400,4 +400,60 @@ test("footer full sheet tears on entry and replays without authored styles", asy
   await page.emulateMedia({ reducedMotion: "reduce" });
   await footer.getByRole("button", { name: "Motion off" }).click();
   await expect(pin.locator("svg")).toHaveCSS("animation-name", "none");
+});
+
+test("Horizon menu previews follow pointer and keyboard on both routes", async ({
+  page,
+}, testInfo) => {
+  test.setTimeout(60_000);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const route of ["/", "/prayer-times"]) {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(route);
+    const header = page.locator(".sa-site-header");
+    const nav = header.getByRole("navigation", { name: "Main navigation" });
+    const tools = nav.getByText("Tools", { exact: true });
+    await tools.click();
+    const preview = nav.locator(".sa-mega-feature:visible");
+    await expect(preview).toHaveAttribute("data-preview-title", "Prayer Times");
+    await expect(preview.locator("img")).toHaveAttribute("src", /hero-architecture/);
+    const qibla = nav.getByRole("link", { name: /Qibla Finder/ });
+    await qibla.hover();
+    await expect(preview).toHaveAttribute("data-preview-title", "Qibla Finder");
+    await expect(preview.getByRole("link", { name: "Explore" })).toHaveAttribute(
+      "href",
+      "/#qibla",
+    );
+    await nav.getByRole("link", { name: /Solar Journey/ }).focus();
+    await expect(preview).toHaveAttribute("data-preview-title", "Solar Journey");
+    await page.screenshot({
+      path: testInfo.outputPath(
+        `horizon-${route === "/" ? "home" : "prayer"}.png`,
+      ),
+      animations: "disabled",
+    });
+    await page.keyboard.press("Escape");
+    await expect(tools).toBeFocused();
+    await expect(preview).toHaveCount(0);
+    await nav.getByText("About & help", { exact: true }).click();
+    await nav.getByRole("link", { name: /About SalahAxis/ }).focus();
+    await expect(preview).toHaveAttribute("data-preview-title", "About SalahAxis");
+    await page.keyboard.press("Escape");
+    await page.setViewportSize({ width: 390, height: 844 });
+    await header.getByRole("button", { name: "Open navigation" }).click();
+    await tools.click();
+    await expect(qibla).toBeVisible();
+    await expect(preview).toHaveCount(0);
+    await expect
+      .poll(() =>
+        page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+      )
+      .toBeTruthy();
+    await header.screenshot({
+      path: testInfo.outputPath(
+        `horizon-mobile-${route === "/" ? "home" : "prayer"}.png`,
+      ),
+      animations: "disabled",
+    });
+  }
 });

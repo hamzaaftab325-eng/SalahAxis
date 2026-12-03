@@ -49,9 +49,10 @@ export function SiteCatalog() {
             tone={tone}
             dark={dark}
             toggleTheme={() => setDark(!dark)}
+            search
             primaryAction={
-              <ButtonLink href="/prayer-times#today" className="lp-gold">
-                View Prayer Times
+              <ButtonLink href="/prayer-times" className="lp-gold">
+                Prayer Times
               </ButtonLink>
             }
           />

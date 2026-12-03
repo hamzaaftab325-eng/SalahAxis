@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Button, ButtonLink, TextInput } from "./components";
 import { useSiteMotion, useSiteTheme } from "./site-theme";
-import { Icon } from "./icons";
+import { Icon, type IconName } from "./icons";
 import { SectionHeading } from "./site-primitives";
 import {
   plannerNavigation,
@@ -40,6 +40,122 @@ export function BrandLockup({ inverse = false }: { inverse?: boolean }) {
       />
       <span>SalahAxis</span>
     </Link>
+  );
+}
+
+function HorizonInstrument({ icon }: { icon: IconName }) {
+  return (
+    <div className="sa-mega-instrument" aria-hidden="true">
+      <svg viewBox="0 0 280 180" fill="none">
+        <g stroke="currentColor" strokeWidth=".8">
+          <circle cx="140" cy="90" r="74" />
+          <circle cx="140" cy="90" r="62" strokeDasharray="1 5" />
+          <circle cx="140" cy="90" r="46" />
+          <path d="M140 16v148M66 90h148M88 38l104 104M192 38 88 142M140 24l17 66-17 66-17-66Z" />
+          <ellipse
+            cx="140"
+            cy="90"
+            rx="100"
+            ry="36"
+            transform="rotate(-28 140 90)"
+          />
+        </g>
+        <circle cx="140" cy="90" r="4" fill="currentColor" />
+      </svg>
+      <Icon name={icon} />
+    </div>
+  );
+}
+
+function HorizonMenu({
+  item,
+  activePath,
+  group,
+  close,
+}: {
+  item: SiteNavItem;
+  activePath: string;
+  group: string;
+  close: () => void;
+}) {
+  const [selected, setSelected] = useState(0);
+  const children = item.children ?? [];
+  const feature = children[selected] ?? children[0];
+  const current =
+    item.current ??
+    children.some((child) => child.href === activePath);
+  if (!feature) return null;
+  return (
+    <details
+      name={group}
+      className="sa-site-dropdown"
+      onToggle={(event) => {
+        if (!event.currentTarget.open) setSelected(0);
+      }}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget))
+          event.currentTarget.open = false;
+      }}
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && event.currentTarget.open) {
+          event.preventDefault();
+          event.stopPropagation();
+          event.currentTarget.open = false;
+          event.currentTarget.querySelector("summary")?.focus();
+        }
+      }}
+    >
+      <summary aria-current={current ? "page" : undefined}>
+        {item.label}
+        <Icon name="chevron" />
+      </summary>
+      <div className="sa-site-dropdown-links">
+        <div className="sa-site-wrap sa-horizon-grid">
+          <div className="sa-mega-feature" data-preview-title={feature.label}>
+            <div className="sa-mega-art" key={feature.href}>
+              {feature.image ? (
+                <Image
+                  src={feature.image}
+                  alt=""
+                  width={640}
+                  height={440}
+                  sizes="(min-width: 1101px) 45vw, 1px"
+                />
+              ) : (
+                <HorizonInstrument icon={feature.icon} />
+              )}
+            </div>
+            <p className="sa-mega-kicker">{item.sectionLabel ?? item.label}</p>
+            <h2>{feature.label}</h2>
+            <p>{feature.description}</p>
+            <Link href={feature.href} onClick={close}>
+              Explore <Icon name="arrow" />
+            </Link>
+          </div>
+          <div className="sa-mega-links">
+            <p className="sa-mega-kicker">{item.sectionLabel ?? item.label}</p>
+            {children.map((child, index) => (
+              <Link
+                key={child.href}
+                href={child.href}
+                aria-current={child.href === activePath ? "page" : undefined}
+                data-preview-active={selected === index}
+                onPointerEnter={() => setSelected(index)}
+                onFocus={() => setSelected(index)}
+                onClick={close}
+              >
+                <Icon name={child.icon} />
+                <span>
+                  <strong>{child.label}</strong>
+                  <small>{child.description}</small>
+                </span>
+                <Icon name="arrow" />
+              </Link>
+            ))}
+          </div>
+        </div>
+      </div>
+    </details>
   );
 }
 
@@ -85,6 +201,7 @@ export function SiteHeader({
         !root.current?.contains(event.target)
       ) {
         setOpen(false);
+        setSearchOpen(false);
         root.current?.querySelectorAll("details[open]").forEach((item) => {
           item.removeAttribute("open");
         });
@@ -130,62 +247,13 @@ export function SiteHeader({
           {navigation.map((item) => {
             const current = item.current ?? item.href === activePath;
             return item.children ? (
-              <details
+              <HorizonMenu
                 key={item.href}
-                name={id + "-dropdown"}
-                className="sa-site-dropdown"
-                onBlur={(event) => {
-                  if (!event.currentTarget.contains(event.relatedTarget))
-                    event.currentTarget.open = false;
-                }}
-                onKeyDown={(event) => {
-                  if (event.key === "Escape" && event.currentTarget.open) {
-                    event.preventDefault();
-                    event.stopPropagation();
-                    event.currentTarget.open = false;
-                    event.currentTarget.querySelector("summary")?.focus();
-                  }
-                }}
-              >
-                <summary aria-current={current ? "page" : undefined}>
-                  {item.label}
-                  <Icon name="chevron" />
-                </summary>
-                <div className="sa-site-dropdown-links">
-                  <div className="sa-mega-links">
-                    <p className="lp-eyebrow">Explore {item.label}</p>
-                    {item.children.map((child) => (
-                      <Link
-                        key={child.href}
-                        href={child.href}
-                        aria-current={
-                          child.href === activePath ? "page" : undefined
-                        }
-                        onClick={close}
-                      >
-                        {child.label}
-                        <Icon name="arrow" />
-                      </Link>
-                    ))}
-                  </div>
-                  {item.feature && (
-                    <Link
-                      className="sa-mega-feature"
-                      href={item.feature.href}
-                      onClick={close}
-                    >
-                      <Image
-                        src={item.feature.image}
-                        alt=""
-                        width={438}
-                        height={220}
-                      />
-                      <strong>{item.feature.label}</strong>
-                      <span>{item.feature.description}</span>
-                    </Link>
-                  )}
-                </div>
-              </details>
+                item={item}
+                activePath={activePath}
+                group={id + "-dropdown"}
+                close={close}
+              />
             ) : (
               <Link
                 key={item.href}
@@ -300,8 +368,8 @@ export function ProductHeader({
       toggleTheme={toggleTheme}
       search
       primaryAction={
-        <ButtonLink href="/prayer-times#today" className="lp-gold">
-          View Prayer Times <Icon name="arrow" />
+        <ButtonLink href="/prayer-times" className="lp-gold">
+          Prayer Times <Icon name="arrow" />
         </ButtonLink>
       }
     />

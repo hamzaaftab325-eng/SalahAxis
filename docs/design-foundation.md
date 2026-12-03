@@ -138,3 +138,19 @@ Prototype asset Git blob hashes:
 
 - footer-mosque.webp: 7253141d4f1360143f7cad1f5a2f17761486d0ca
 - footer-mountains.webp: 60cd9a871198098152e7e6523586735cd939c298
+
+### Horizon navigation (approved prototype 05)
+
+The shared SiteHeader now uses the approved Horizon layout: a 78px cream
+masthead, separated navigation, squared gold action and three disclosure
+groups (Tools, For developers, About & help). The full-width mega panel
+places a contextual art card on the left and descriptive rows on the
+right. Pointer entry and keyboard focus update the preview and Explore
+destination. Existing local artwork and a reusable inline SVG instrument
+replace the prototype's embedded image crops. Native details preserve
+keyboard access and Escape dismissal; mobile uses the same navigation
+tree and hides the decorative preview. Search and theme controls retain
+their existing behavior. No additional packages, authored inline styles,
+new routes or footer changes. Catalog and production pages share the
+implementation. Verify both page routes, all groups and reduced motion
+before production promotion.
