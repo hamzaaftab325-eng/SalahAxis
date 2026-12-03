@@ -138,9 +138,7 @@ function Chip({
   children: string;
   good?: boolean;
 }) {
-  return (
-    <Badge tone={good ? "success" : "warning"}>{children}</Badge>
-  );
+  return <Badge tone={good ? "success" : "warning"}>{children}</Badge>;
 }
 
 function Field({ name, value }: { name: string; value: string }) {
@@ -495,7 +493,12 @@ export function HealthDashboard() {
                 <Button onClick={copyJson}>Copy JSON</Button>
                 <span role="status">{copyStatus}</span>
               </Cluster>
-              <pre className="sa-code-panel">
+              <pre
+                className="sa-code-panel"
+                role="region"
+                aria-label="Health response JSON"
+                tabIndex={0}
+              >
                 <code>{json}</code>
               </pre>
             </details>
@@ -504,10 +507,10 @@ export function HealthDashboard() {
       )}
       <p className="status-disclaimer">
         Engineering status, not a religious timetable. This is a point-in-time
-        engineering check, not an uptime history or
-        confirmation of religious calculation accuracy. Public prayer and
-        calendar results are calculated, not authority-confirmed. Unapproved
-        content and live geocoding remain subject to release gates.
+        engineering check, not an uptime history or confirmation of religious
+        calculation accuracy. Public prayer and calendar results are calculated,
+        not authority-confirmed. Unapproved content and live geocoding remain
+        subject to release gates.
       </p>
     </Stack>
   );

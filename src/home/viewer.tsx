@@ -101,6 +101,8 @@ export function Viewer() {
               value={path}
               onChange={(e) => setPath(e.target.value)}
               maxLength={2048}
+              aria-invalid={!valid}
+              aria-describedby={valid ? undefined : "request-path-error"}
             />
           </Field>
           <Button variant="primary" disabled={!valid} type="submit">
@@ -108,23 +110,20 @@ export function Viewer() {
           </Button>
         </form>
         {!valid && (
-          <p role="status">
+          <p id="request-path-error" role="status">
             Choose a supported public read-only endpoint. Credentials and
             address requests are not accepted here.
           </p>
         )}
         <Cluster className="sa-api-toolbar" gap="compact">
-          <strong>
+          <strong role="status">
             {active
               ? active.status
                 ? "HTTP " + active.status
                 : "Request failed"
               : "Requesting…"}
           </strong>
-          <Button
-            aria-pressed={pretty}
-            onClick={() => setPretty((v) => !v)}
-          >
+          <Button aria-pressed={pretty} onClick={() => setPretty((v) => !v)}>
             {pretty ? "Compact JSON" : "Pretty print"}
           </Button>
           <Button
@@ -146,7 +145,12 @@ export function Viewer() {
         {active?.error ? (
           <p role="status">{active.error}</p>
         ) : (
-          <pre className="sa-code-panel" aria-label="API response">
+          <pre
+            className="sa-code-panel"
+            role="region"
+            aria-label="API response"
+            tabIndex={0}
+          >
             <code>{text || "Loading…"}</code>
           </pre>
         )}
