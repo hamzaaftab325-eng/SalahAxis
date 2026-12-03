@@ -285,7 +285,10 @@ async function assertSchedule(
   });
   await expect
     .poll(async () => {
-      const text = await page.locator(".pt-countdown-top span").last().innerText();
+      const text = await page
+        .locator(".pt-countdown-top span")
+        .last()
+        .innerText();
       const now = Date.now();
       return [-2000, -1000, 0, 1000, 2000].some((offset) =>
         text.includes(formatter.format(now + offset)),
@@ -416,9 +419,9 @@ test("native daily, weekly, Asr, location, Ramadan and CSV remain consistent", a
   await expect(page.locator(".pt-table-scroll tbody tr")).toHaveCount(
     calculated.rows.length,
   );
-  await expect(
-    page.locator(".pt-table-scroll tbody tr").first(),
-  ).toContainText("Ramadan");
+  await expect(page.locator(".pt-table-scroll tbody tr").first()).toContainText(
+    "Ramadan",
+  );
   await expect(
     page.getByRole("columnheader", { name: "Calculated Hijri date" }),
   ).toBeVisible();

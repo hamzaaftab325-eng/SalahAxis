@@ -458,7 +458,9 @@ function Timetable({
           calculationError ? (
             <div role="status">
               <p>{calculationError} Retry to calculate the timetable.</p>
-              <Button onClick={retryCalculation}>Retry local calculation</Button>
+              <Button onClick={retryCalculation}>
+                Retry local calculation
+              </Button>
             </div>
           ) : (
             <p role="status">Resolving location and local date…</p>
