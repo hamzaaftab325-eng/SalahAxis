@@ -264,13 +264,13 @@ bounds. Use heading elements according to document hierarchy, not visual size.
 Keep keyboard focus visible, associate fields with labels and error text, and
 preserve reduced-motion behavior. Never rely on color alone for status.
 
-| Token family | Role |
-| --- | --- |
-| text-label, text-xs, text-sm, text-ui | Labels, metadata, secondary and UI |
-| text-base, text-lead, text-lg | Body, lead and emphasis |
-| text-xl, text-card, text-subheading, text-title | Small heading and title roles |
-| text-heading, text-display, site-heading | Fluid headings; route heroes stay distinct |
-| space-1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 24 | 4–96px spacing |
+| Token family                                    | Role                                       |
+| ----------------------------------------------- | ------------------------------------------ |
+| text-label, text-xs, text-sm, text-ui           | Labels, metadata, secondary and UI         |
+| text-base, text-lead, text-lg                   | Body, lead and emphasis                    |
+| text-xl, text-card, text-subheading, text-title | Small heading and title roles              |
+| text-heading, text-display, site-heading        | Fluid headings; route heroes stay distinct |
+| space-1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 24       | 4–96px spacing                             |
 
 All tokens use the `--sa-` prefix. The shared source of truth is tokens.css;
 layouts.tsx supplies the components, and foundation.css imports their styles.
