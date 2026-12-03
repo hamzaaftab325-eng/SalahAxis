@@ -153,7 +153,9 @@ export function SiteCatalog() {
             <Section>
               <Container width="narrow" data-testid="layout-reading">
                 <div className="sa-prose">
-                  <p className="sa-type-body">Body text, 16px at default zoom.</p>
+                  <p className="sa-type-body">
+                    Body text, 16px at default zoom.
+                  </p>
                   <p className="sa-type-secondary">Secondary text, 14px.</p>
                   <p className="sa-type-label">Label text, 12px.</p>
                 </div>

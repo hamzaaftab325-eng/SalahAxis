@@ -517,10 +517,16 @@ test("layout variants and type roles remain responsive and scale with root text"
   await page.evaluate(() => {
     document.documentElement.style.fontSize = "32px";
   });
-  await expect(specimen.locator(".sa-type-body")).toHaveCSS("font-size", "32px");
+  await expect(specimen.locator(".sa-type-body")).toHaveCSS(
+    "font-size",
+    "32px",
+  );
   await expect(specimen.locator(".sa-type-secondary")).toHaveCSS(
     "font-size",
     "28px",
   );
-  await expect(specimen.locator(".sa-type-label")).toHaveCSS("font-size", "24px");
+  await expect(specimen.locator(".sa-type-label")).toHaveCSS(
+    "font-size",
+    "24px",
+  );
 });

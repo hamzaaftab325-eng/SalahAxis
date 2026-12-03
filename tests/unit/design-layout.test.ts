@@ -19,7 +19,11 @@ test("shared and product screen typography uses relative sizes", () => {
     const root = postcss.parse(readFileSync(path, "utf8"), { from: path });
     root.walkDecls(/^(font|font-size)$/, (decl) => {
       const media = decl.parent?.parent;
-      if (media?.type === "atrule" && media.name === "media" && media.params === "print")
+      if (
+        media?.type === "atrule" &&
+        media.name === "media" &&
+        media.params === "print"
+      )
         return;
       if (/\b\d+(?:\.\d+)?px\b/.test(decl.value))
         violations.push(path + ": " + decl.toString());
