@@ -28,6 +28,7 @@
 - Only approved licensed datasets, translations and audio. No secrets or raw captures committed without review. No mock prayer times in production.
 - Keep server/client imports separate; accessible responsive interface and reduced motion. No inline styling. Install Tailwind, GSAP and Lenis when their actual features are introduced.
 - Require a committed genuine lockfile, clean install, lint, strict typecheck, unit/property checks, production build, browser testing, security and license review. No claim of 100% completion without evidence. Verify existing Vercel Git connection and deployment. No duplicate resources.
+- Run `pnpm format` before staging and `pnpm preflight` before committing. Use the tracked pre-commit hook in local clones. Remote connector commits cannot execute local hooks: require the exact testing revision's preflight job to pass before expensive candidate and quality jobs. Never bypass a failed check or start another feature while the current candidate is failing.
 
 - Owner authorized Phase 07 limited engineering promotion to main (2026-12-01).
   Public native calculated endpoints are candidate services, not religious

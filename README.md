@@ -8,6 +8,23 @@ Independent Islamic calculation infrastructure, under development. Original Type
 
 Use Node.js 24.x and pnpm 10.34.6. On the initial bootstrap only, run pnpm install --lockfile-only, then pnpm install --frozen-lockfile. Install the browser with pnpm exec playwright install chromium. Run pnpm dev for local development. For a full production-equivalent quality gate, run node scripts/geography/stage-release.mjs, node scripts/geography/stage-rules.mjs, node scripts/calendar/stage-uaq.mjs, then pnpm check after pnpm format. The build stages pinned data and requires tar, unzip, make and a C compiler; no runtime network dependency is added. Run pnpm audit --audit-level high for security review.
 
+### Fast preflight
+
+After installing the pinned dependencies, enable the tracked hook in your
+local clone once:
+
+```sh
+git config core.hooksPath .githooks
+```
+
+Before committing, run `pnpm format`, stage the intended changes, then run
+`pnpm preflight`. The hook rejects unstaged tracked changes and untracked
+files, and runs the same formatting, lint, typecheck and unit checks.
+Generated ignored outputs are permitted. GitHub API commits bypass local
+hooks; the testing branch workflow enforces preflight before the expensive
+candidate and quality jobs. Full `pnpm check` and the existing independent
+engine, security and API validations remain mandatory.
+
 The lockfile is committed. Quality checks include independent offline numerical validation of the native prayer engine; no live AlAdhan requests are required.
 
 ## Hosting

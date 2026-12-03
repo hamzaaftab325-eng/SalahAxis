@@ -49,10 +49,8 @@ export function SiteHeader({
   dark,
   toggleTheme,
   navigation = plannerNavigation,
-  actions,
-  below,
+  search = false,
   primaryAction,
-  onMenuOpen,
   id: headerId,
 }: {
   activePath: string;
@@ -60,16 +58,20 @@ export function SiteHeader({
   dark: boolean;
   toggleTheme: () => void;
   navigation?: readonly SiteNavItem[];
-  actions?: (closeMenu: () => void) => ReactNode;
-  below?: ReactNode;
+  search?: boolean;
   primaryAction?: ReactNode;
-  onMenuOpen?: () => void;
   id?: string;
 }) {
   const [open, setOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const id = useId();
   const menu = useRef<HTMLButtonElement>(null);
+  const searchTrigger = useRef<HTMLButtonElement>(null);
   const root = useRef<HTMLElement>(null);
+  function closeSearch() {
+    setSearchOpen(false);
+    searchTrigger.current?.focus({ preventScroll: true });
+  }
   function close() {
     setOpen(false);
     root.current?.querySelectorAll("details[open]").forEach((item) => {
@@ -115,8 +117,11 @@ export function SiteHeader({
           aria-controls={id}
           aria-expanded={open}
           onClick={() => {
-            if (!open) onMenuOpen?.();
-            setOpen(!open);
+            if (open) close();
+            else {
+              setSearchOpen(false);
+              setOpen(true);
+            }
           }}
         >
           <Icon name={open ? "close" : "menu"} />
@@ -194,7 +199,22 @@ export function SiteHeader({
           })}
         </nav>
         <div className="sa-site-actions">
-          {actions?.(close)}
+          {search && (
+            <Button
+              ref={searchTrigger}
+              variant="ghost"
+              className="lp-icon-button"
+              aria-label="Search SalahAxis"
+              aria-expanded={searchOpen}
+              aria-controls={searchOpen ? "lp-search-panel" : undefined}
+              onClick={() => {
+                close();
+                setSearchOpen((value) => !value);
+              }}
+            >
+              <Icon name="search" />
+            </Button>
+          )}
           <Button
             variant="ghost"
             className="lp-icon-button"
@@ -209,7 +229,7 @@ export function SiteHeader({
           <div className="sa-site-primary-action">{primaryAction}</div>
         )}
       </div>
-      {below}
+      {searchOpen && <Search closeSearch={closeSearch} />}
     </header>
   );
 }
@@ -271,12 +291,6 @@ export function ProductHeader({
   dark: boolean;
   toggleTheme: () => void;
 }) {
-  const [searchOpen, setSearchOpen] = useState(false);
-  const searchTrigger = useRef<HTMLButtonElement>(null);
-  function closeSearch() {
-    setSearchOpen(false);
-    searchTrigger.current?.focus({ preventScroll: true });
-  }
   return (
     <SiteHeader
       id="top"
@@ -284,29 +298,12 @@ export function ProductHeader({
       navigation={plannerNavigation}
       dark={dark}
       toggleTheme={toggleTheme}
-      onMenuOpen={() => setSearchOpen(false)}
-      actions={(closeMenu) => (
-        <Button
-          ref={searchTrigger}
-          variant="ghost"
-          className="lp-icon-button"
-          aria-label="Search SalahAxis"
-          aria-expanded={searchOpen}
-          aria-controls={searchOpen ? "lp-search-panel" : undefined}
-          onClick={() => {
-            closeMenu();
-            setSearchOpen((value) => !value);
-          }}
-        >
-          <Icon name="search" />
-        </Button>
-      )}
+      search
       primaryAction={
         <ButtonLink href="/prayer-times#today" className="lp-gold">
           View Prayer Times <Icon name="arrow" />
         </ButtonLink>
       }
-      below={searchOpen ? <Search closeSearch={closeSearch} /> : null}
     />
   );
 }

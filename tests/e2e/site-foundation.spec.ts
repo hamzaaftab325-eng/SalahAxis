@@ -250,12 +250,23 @@ test("shared mega navigation and paper footer retain working controls", async ({
     });
     await page.keyboard.press("Escape");
     await expect(nav.getByRole("link", { name: "API Explorer" })).toBeHidden();
+    await nav.getByText("Developers", { exact: true }).click();
+    await header.getByRole("button", { name: "Search SalahAxis" }).click();
+    await expect(nav.getByRole("link", { name: "API Explorer" })).toBeHidden();
+    await expect(
+      header.getByRole("region", { name: "Search SalahAxis" }),
+    ).toBeVisible();
+    await header.getByRole("button", { name: "Close search" }).click();
+    await expect(
+      header.getByRole("button", { name: "Search SalahAxis" }),
+    ).toBeFocused();
     const footer = page.locator(".sa-site-footer");
     const pin = footer.getByRole("button", {
       name: "Re-pin decorative paper edge",
     });
     await expect(pin).toHaveAttribute("aria-pressed", "false");
-    await pin.click();
+    await pin.focus();
+    await page.keyboard.press("Enter");
     await expect(pin).toHaveAttribute("aria-pressed", "true");
     for (const width of [1440, 390, 320]) {
       await page.setViewportSize({ width, height: 900 });
@@ -285,5 +296,11 @@ test("shared mega navigation and paper footer retain working controls", async ({
     await nav.getByText("Developers", { exact: true }).click();
     await expect(nav.getByRole("link", { name: "API Explorer" })).toBeVisible();
     await expect(nav.locator(".sa-mega-feature:visible")).toHaveCount(0);
+    await header.getByRole("button", { name: "Search SalahAxis" }).click();
+    await expect(nav).toBeHidden();
+    await expect(
+      header.getByRole("region", { name: "Search SalahAxis" }),
+    ).toBeVisible();
+    await header.getByRole("button", { name: "Close search" }).click();
   }
 });

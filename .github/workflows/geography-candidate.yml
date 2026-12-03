@@ -16,7 +16,40 @@ jobs:
       - run: python3 scripts/geography/check-updates.py
         env:
           GITHUB_TOKEN: ${{ github.token }}
+  preflight:
+    if: github.ref == 'refs/heads/phase-4-testing'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version-file: .node-version
+      - run: npm install --global pnpm@10.34.6
+      - run: pnpm install --frozen-lockfile
+      - name: Check exact candidate formatting
+        run: |
+          if ! pnpm format:check; then
+            pnpm format
+            git -c core.quotePath=false diff --no-color --no-ext-diff > /tmp/geography-format.patch
+            echo SA_FORMAT_PATCH_BEGIN
+            cat /tmp/geography-format.patch
+            echo SA_FORMAT_PATCH_END
+            exit 1
+          fi
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: preflight-format-evidence
+          path: /tmp/geography-format.patch
+          if-no-files-found: ignore
   candidate:
+    needs: preflight
     if: github.ref == 'refs/heads/phase-4-testing'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -72,6 +105,7 @@ jobs:
             /tmp/geography-smoke.json
             /tmp/geography-expanded.json
   quality:
+    needs: preflight
     if: github.ref == 'refs/heads/phase-4-testing'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -84,16 +118,6 @@ jobs:
           node-version-file: .node-version
       - run: npm install --global pnpm@10.34.6
       - run: pnpm install --frozen-lockfile
-      - name: Check exact candidate formatting
-        run: |
-          if ! pnpm format:check; then
-            pnpm format
-            git -c core.quotePath=false diff --no-color --no-ext-diff > /tmp/geography-format.patch
-            echo SA_FORMAT_PATCH_BEGIN
-            cat /tmp/geography-format.patch
-            echo SA_FORMAT_PATCH_END
-            exit 1
-          fi
       - name: Install Chromium and required system dependencies
         run: |
           set -eu
@@ -155,7 +179,6 @@ jobs:
         with:
           name: geography-quality-evidence
           path: |
-            /tmp/geography-format.patch
             /tmp/native-accuracy.json
             /tmp/hijri-evidence.json
             /tmp/uaq-evidence.json

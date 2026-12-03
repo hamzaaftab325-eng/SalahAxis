@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+cd "$(git rev-parse --show-toplevel)"
+
+if ! git diff --quiet -- || [ -n "$(git ls-files --others --exclude-standard)" ]; then
+  echo "Stage intended changes or remove unrelated unstaged/untracked files before preflight." >&2
+  exit 1
+fi
+
+pnpm preflight
