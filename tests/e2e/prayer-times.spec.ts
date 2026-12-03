@@ -218,16 +218,14 @@ function displayTime(event: ApiEvent, clock: "12" | "24") {
     : `${pad(hour % 12 || 12)}:${pad(minute)} ${hour < 12 ? "AM" : "PM"}`;
 }
 function captureSchedule(page: Page) {
-  const next = page.waitForResponse(
-    (r) => /\/v1\/nextPrayer(?:ByCity)?$/.test(new URL(r.url()).pathname),
+  const next = page.waitForResponse((r) =>
+    /\/v1\/nextPrayer(?:ByCity)?$/.test(new URL(r.url()).pathname),
   );
-  const daily = page.waitForResponse(
-    (r) =>
-      /\/v1\/timings(?:ByCity)?\/[^/]+$/.test(new URL(r.url()).pathname),
+  const daily = page.waitForResponse((r) =>
+    /\/v1\/timings(?:ByCity)?\/[^/]+$/.test(new URL(r.url()).pathname),
   );
-  const weekly = page.waitForResponse(
-    (r) =>
-      /\/v1\/calendar(?:ByCity)?\/from\//.test(new URL(r.url()).pathname),
+  const weekly = page.waitForResponse((r) =>
+    /\/v1\/calendar(?:ByCity)?\/from\//.test(new URL(r.url()).pathname),
   );
   return Promise.all([next, daily, weekly]);
 }
