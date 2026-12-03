@@ -338,12 +338,35 @@ export function SiteFooter({
   preferences?: ReactNode;
   description?: string;
 }) {
-  const [repinned, setRepinned] = useState(false);
+  const [tearCount, setTearCount] = useState(0);
+  const footer = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const root = footer.current;
+    const paper = root?.querySelector(".sa-footer-paper");
+    if (!root || !paper || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          if (entry.target === root) root.dataset.footerArrived = "true";
+          else root.dataset.paperArrived = "true";
+          observer.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.1 },
+    );
+    observer.observe(root);
+    observer.observe(paper);
+    return () => observer.disconnect();
+  }, []);
+  const repinned = tearCount % 2 === 1;
   return (
     <footer
+      ref={footer}
       className="sa-site-footer"
       data-tone={tone}
       data-repinned={repinned}
+      data-replay={tearCount > 0}
     >
       <div className="sa-site-wrap">
         <div className="sa-footer-top">
@@ -379,15 +402,21 @@ export function SiteFooter({
         </div>
       </div>
       <div className="sa-footer-paper">
+        <span className="sa-footer-flaps" aria-hidden="true" />
         <div className="sa-site-wrap">
           <button
             type="button"
             className="sa-footer-pin"
             aria-label="Re-pin decorative paper edge"
             aria-pressed={repinned}
-            onClick={() => setRepinned((value) => !value)}
+            onClick={() => setTearCount((value) => value + 1)}
           >
-            <svg viewBox="0 0 48 64" aria-hidden="true">
+            <svg
+              key={tearCount}
+              viewBox="0 0 48 64"
+              aria-hidden="true"
+              data-replay={tearCount > 0}
+            >
               <path d="M23 35h3l-2 26z" fill="#a4a7a0" />
               <path
                 d="M16 15h16l-2 17 9 7v6H9v-6l9-7z"

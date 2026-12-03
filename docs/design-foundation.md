@@ -81,3 +81,15 @@ Both references are adapted, not pixel-for-pixel reproductions. Visual
 approval and the exact candidate quality workflow are required before
 production promotion. Existing shared design modules are retained rather
 than introducing a parallel shadcn component library.
+
+### Footer animation refinement
+
+Keep the approved footer layout and navigation intact. A one-shot intersection
+observer starts the upper content assembly and, when the paper enters view,
+the pin drop, centre-out tear, fibre edge, flap reveal and wordmark print.
+Each pin activation lifts and reseats the pin while interpolating between
+the two existing deterministic tear shapes. The animation is a bounded CSS
+adaptation of the reference, not its random canvas and pointer-driven engine.
+The footer remains readable without JavaScript or motion, and the existing
+site motion preference and operating-system reduced motion disable animation.
+No new dependencies, inline style attributes or perpetual animation loops.

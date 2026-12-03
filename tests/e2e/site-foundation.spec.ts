@@ -304,3 +304,35 @@ test("shared mega navigation and paper footer retain working controls", async ({
     await header.getByRole("button", { name: "Close search" }).click();
   }
 });
+
+test("footer paper tears on entry and replays without authored styles", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const footer = page.locator(".sa-site-footer");
+  const paper = footer.locator(".sa-footer-paper");
+  const pin = footer.getByRole("button", {
+    name: "Re-pin decorative paper edge",
+  });
+  await paper.scrollIntoViewIfNeeded();
+  await expect(footer).toHaveAttribute("data-paper-arrived", "true");
+  await expect(pin).toHaveCSS("animation-name", "sa-pin-drop");
+  await expect
+    .poll(() =>
+      paper.evaluate((node) => getComputedStyle(node, "::after").animationName),
+    )
+    .toBe("sa-paper-rip");
+  await pin.focus();
+  await page.keyboard.press("Enter");
+  await expect(pin).toHaveAttribute("aria-pressed", "true");
+  await expect(pin.locator("svg")).toHaveCSS("animation-name", "sa-pin-replay");
+  await expect(pin.locator("svg[style]")).toHaveCount(0);
+  await page.keyboard.press("Enter");
+  await expect(pin).toHaveAttribute("aria-pressed", "false");
+  await footer.getByRole("button", { name: "Motion on" }).click();
+  await expect(pin.locator("svg")).toHaveCSS("animation-name", "none");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await footer.getByRole("button", { name: "Motion off" }).click();
+  await expect(pin.locator("svg")).toHaveCSS("animation-name", "none");
+});
