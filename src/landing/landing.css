@@ -164,12 +164,6 @@
   position: relative;
   z-index: 2;
   margin-top: -58px;
-  padding: clamp(20px, 2.5vw, 32px);
-  border: 1px solid var(--lp-border);
-  border-radius: var(--sa-radius-xl);
-  background: var(--lp-panel);
-  box-shadow: var(--lp-shadow);
-  scroll-margin-top: 24px;
 }
 .lp-prayer-heading {
   display: flex;
@@ -376,9 +370,6 @@
   align-self: center;
   padding-inline-end: 12px;
 }
-.lp-tools-intro h2 {
-  font-size: clamp(28px, 3vw, 42px);
-}
 .lp-feature {
   position: relative;
   display: flex;
@@ -511,9 +502,6 @@
   object-fit: cover;
   object-position: center;
 }
-.lp-trust h2 {
-  font-size: clamp(28px, 2.5vw, 38px);
-}
 .lp-trust p {
   font-size: 14px;
   margin-top: 8px;
@@ -625,39 +613,6 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr);
   gap: 24px;
-}
-.lp-faq-list {
-  display: grid;
-  gap: 8px;
-}
-.lp-faq-list details {
-  border: 1px solid var(--lp-border);
-  border-radius: 12px;
-  background: var(--lp-panel);
-}
-.lp-faq-list summary {
-  list-style: none;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 12px 16px;
-  font-size: 16px;
-  font-weight: 750;
-  min-height: 44px;
-  cursor: pointer;
-}
-.lp-faq-list summary span::before {
-  content: "+";
-  font-size: 22px;
-  font-weight: 500;
-}
-.lp-faq-list details[open] summary span::before {
-  content: "−";
-}
-.lp-faq-list details p {
-  padding: 0 16px 16px;
-  font-size: 16px;
 }
 .lp-closing {
   position: relative;
@@ -809,10 +764,6 @@
   }
 }
 @media (max-width: 540px) {
-  .lp-wrap {
-    width: calc(100% - 32px);
-  }
-
   .lp-hero-grid {
     grid-template-columns: minmax(0, 1fr);
     min-height: auto;
@@ -853,8 +804,6 @@
   }
   .lp-prayer {
     margin-top: -40px;
-    padding: 20px 16px;
-    border-radius: 16px;
   }
   .lp-dates {
     gap: 8px;
@@ -1004,9 +953,6 @@
   font-weight: 750;
 }
 
-.lp-tools-intro h2 {
-  font-size: clamp(27px, 2.35vw, 36px);
-}
 .lp-trust-art {
   overflow: hidden;
   border-radius: 12px;
@@ -1071,7 +1017,6 @@
 }
 .lp-prayer {
   margin-top: -64px;
-  padding: clamp(24px, 3vw, 40px);
   background-color: rgb(251 249 244 / 0.95);
   background-image: linear-gradient(
     180deg,
@@ -1157,7 +1102,6 @@
   grid-column: 1 / -1;
 }
 .lp-tools-intro h2 {
-  font-size: clamp(36px, 4vw, 56px);
   max-width: 16ch;
 }
 .lp-tools-intro p:not(.lp-eyebrow) {
@@ -1223,7 +1167,6 @@
   align-self: center;
 }
 .lp-trust h2 {
-  font-size: clamp(36px, 4.5vw, 62px);
   max-width: 17ch;
 }
 .lp-trust-copy p:not(.lp-eyebrow) {
@@ -1270,9 +1213,6 @@
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.65fr);
   gap: 40px;
   align-items: center;
-}
-.lp-developers h2 {
-  font-size: clamp(36px, 4vw, 54px);
 }
 .lp-developer-meta {
   display: grid;
@@ -1429,7 +1369,6 @@
   }
   .lp-prayer {
     margin-top: -32px;
-    padding: 24px 16px;
   }
   .lp-prayer-row {
     grid-template-columns: minmax(0, 1fr);
@@ -1704,7 +1643,6 @@
   align-items: start;
 }
 .lp-faq-intro h2 {
-  font-size: clamp(32px, 4vw, 52px);
   max-width: 14ch;
 }
 .lp-faq-intro > div > p:not(.lp-eyebrow) {
@@ -1719,40 +1657,6 @@
   margin-top: 16px;
   font-weight: 700;
   font-size: 14px;
-}
-.lp-faq-list {
-  gap: 0;
-  border-top: 1px solid var(--lp-border);
-}
-.lp-faq-list details,
-:is(
-    html[data-site-theme="dark"] .sa-product-shell:not([data-theme-preview]),
-    .sa-product-shell[data-theme-preview][data-theme="dark"],
-    html:not([data-site-theme]) .sa-product-shell[data-theme="dark"]
-  )
-  .lp-faq-list
-  details {
-  border: 0;
-  border-bottom: 1px solid var(--lp-border);
-  border-radius: 0;
-  background: transparent;
-}
-.lp-faq-list summary {
-  padding: 20px 8px;
-  min-height: 64px;
-  font-size: 18px;
-  font-weight: 700;
-}
-.lp-faq-list summary span {
-  flex-shrink: 0;
-  width: 24px;
-  text-align: center;
-}
-.lp-faq-list details p {
-  padding: 0 40px 24px 8px;
-  max-width: 65ch;
-  color: var(--lp-muted);
-  line-height: 1.7;
 }
 @media (max-width: 900px) {
   .lp-mini-tools {
@@ -1792,13 +1696,6 @@
   .lp-code-window + .lp-code-window {
     border-inline-start: 0;
     border-top: 1px solid #506b69;
-  }
-  .lp-faq-list summary {
-    font-size: 16px;
-    padding-inline: 4px;
-  }
-  .lp-faq-list details p {
-    padding-inline: 4px 24px;
   }
 }
 

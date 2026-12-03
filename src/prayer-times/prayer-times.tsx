@@ -16,12 +16,12 @@ import { Icon, type IconName } from "@/design/product-icons";
 import { LocationPicker, locationLabel } from "@/product/location-picker";
 import {
   ProductShell,
-  SiteHeader,
+  ProductHeader,
   SiteFooter,
+  SitePreferences,
   FaqList,
 } from "@/design/site-shell";
-import { plannerNavigation } from "@/design/site-navigation";
-import { useSiteTheme } from "@/design/site-theme";
+import { useSiteMotion, useSiteTheme } from "@/design/site-theme";
 import { DateInput, SectionHeading, Feedback } from "@/design/site-primitives";
 import { Countdown } from "@/design/product";
 import { MobileTimetable } from "./mobile-timetable";
@@ -878,7 +878,8 @@ function Heading({
 }
 
 export function PrayerTimes({ year }: { year: number }) {
-  const { dark, toggleTheme, followSystem } = useSiteTheme();
+  const { dark, toggleTheme } = useSiteTheme();
+  const { motion } = useSiteMotion();
   const [location, setLocation] = useState<Location>(initialLocation);
   const [settings, setSettings] = useState<Settings>(defaults);
   const { data, now, query, requestKey, error, refresh } = useSnapshot(
@@ -985,26 +986,17 @@ export function PrayerTimes({ year }: { year: number }) {
     <ProductShell
       className="lp-shell pt-shell"
       dark={dark}
+      motion={motion}
       skipTo="#pt-title"
       header={
-        <SiteHeader
+        <ProductHeader
           activePath="/prayer-times"
-          tone="navy"
-          navigation={plannerNavigation}
           dark={dark}
           toggleTheme={toggleTheme}
         />
       }
       footer={
-        <SiteFooter
-          year={year}
-          tone="navy"
-          preferences={
-            <Button variant="ghost" onClick={followSystem}>
-              Use system appearance
-            </Button>
-          }
-        />
+        <SiteFooter year={year} preferences={<SitePreferences />} />
       }
     >
       <section className="pt-hero" aria-labelledby="pt-title">
@@ -1030,7 +1022,7 @@ export function PrayerTimes({ year }: { year: number }) {
       </section>
       <div className="pt-wrap pt-main">
         <section
-          className="pt-section pt-today"
+          className="pt-section pt-today sa-schedule-panel"
           id="today"
           aria-labelledby="pt-today-title"
         >
@@ -1396,9 +1388,7 @@ export function PrayerTimes({ year }: { year: number }) {
             text="Understand your schedule, calculation preferences and local practice."
           />
           <FaqList
-            className="sa-site-card pt-card"
             items={questions.map(([q, a]) => ({ q, a }))}
-            marker="chevron"
           />
         </section>
       </div>

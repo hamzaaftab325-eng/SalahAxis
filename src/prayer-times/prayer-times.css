@@ -6,10 +6,6 @@
   --pt-gap: clamp(20px, 3vw, 40px);
   background: var(--lp-cream);
 }
-.pt-wrap {
-  width: min(var(--sa-site-max), calc(100% - 2 * var(--sa-site-gutter)));
-  margin-inline: auto;
-}
 
 .pt-hero {
   position: relative;
@@ -90,11 +86,8 @@
 }
 .pt-main {
   position: relative;
-  padding-bottom: clamp(56px, 6vw, 96px);
 }
 .pt-section {
-  padding-block: clamp(44px, 6vw, 88px);
-  scroll-margin-top: 24px;
   border-bottom: 1px solid var(--lp-border);
 }
 .pt-section:last-child {
@@ -105,11 +98,10 @@
   gap: 20px;
   align-items: flex-end;
   justify-content: space-between;
-  margin-bottom: 24px;
+  margin-bottom: var(--sa-site-heading-gap);
   flex-wrap: wrap;
 }
 .pt-heading h2 {
-  font-size: clamp(29px, 3.5vw, 46px);
   margin: 0 0 7px;
 }
 .pt-heading p:not(.lp-eyebrow) {
@@ -125,21 +117,9 @@
 .pt-heading .pt-actions {
   margin: 0;
 }
-.pt-card {
-  background: var(--lp-panel);
-  border: 1px solid var(--lp-border);
-  border-radius: var(--pt-radius);
-  padding: clamp(18px, 2.6vw, 32px);
-  box-shadow: 0 6px 24px #102d2909;
-  min-width: 0;
-}
 .pt-today {
-  padding: clamp(24px, 3.5vw, 44px);
   margin-top: -24px;
-  border: 1px solid var(--lp-border);
-  background: var(--lp-panel);
-  border-radius: var(--pt-radius);
-  box-shadow: 0 14px 40px #102d2914;
+  border: 1px solid var(--sa-line);
 }
 .pt-location-row {
   display: grid;
@@ -250,7 +230,7 @@
   grid-template-columns: 25px minmax(0, 1fr) auto minmax(60px, auto);
   align-items: center;
   gap: 12px;
-  min-height: 46px;
+  min-height: var(--sa-control-height);
   padding: 8px;
   border-bottom: 1px solid var(--lp-border);
   font-size: 14px;
@@ -315,8 +295,7 @@
   border-top: 1px solid var(--lp-border);
   padding-top: 18px;
 }
-.pt-advanced summary,
-.pt-faq summary {
+.pt-advanced summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -325,8 +304,7 @@
   font-weight: 750;
   list-style: none;
 }
-.pt-advanced summary::-webkit-details-marker,
-.pt-faq summary::-webkit-details-marker {
+.pt-advanced summary::-webkit-details-marker {
   display: none;
 }
 .pt-advanced > .pt-fields,
@@ -697,24 +675,6 @@
   color: #102d29;
   border-color: var(--pt-gold);
 }
-.pt-faq .pt-card {
-  padding-block: 10px;
-}
-.pt-faq details {
-  border-bottom: 1px solid var(--lp-border);
-  padding-block: 18px;
-}
-.pt-faq details:last-child {
-  border: 0;
-}
-.pt-faq details[open] summary .sa-icon {
-  transform: rotate(90deg);
-}
-.pt-faq details p {
-  color: var(--lp-muted);
-  max-width: 82ch;
-  margin-top: 12px;
-}
 .pt-closing {
   text-align: center;
   color: #102d29;
@@ -763,14 +723,10 @@
   }
   .pt-today {
     margin-top: -8px;
-    padding: 16px;
   }
   .pt-today .pt-heading {
     gap: 8px;
     margin-bottom: 12px;
-  }
-  .pt-today .pt-heading h2 {
-    font-size: 25px;
   }
   .pt-journey-events {
     grid-template-columns: repeat(3, minmax(0, 1fr));

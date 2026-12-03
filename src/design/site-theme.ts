@@ -72,3 +72,45 @@ export function useSiteTheme() {
   const followSystem = useCallback(() => setTheme(null), []);
   return { dark: theme === "dark", toggleTheme, followSystem };
 }
+
+const motionKey = "salahaxis-motion-v1";
+const motionEvent = "salahaxis:motion";
+let motionFallback = true;
+let motionMemoryOnly = false;
+
+function motionSnapshot() {
+  if (motionMemoryOnly) return motionFallback;
+  try {
+    return localStorage.getItem(motionKey) !== "off";
+  } catch {
+    return motionFallback;
+  }
+}
+
+function subscribeMotion(callback: () => void) {
+  window.addEventListener(motionEvent, callback);
+  window.addEventListener("storage", callback);
+  return () => {
+    window.removeEventListener(motionEvent, callback);
+    window.removeEventListener("storage", callback);
+  };
+}
+
+export function useSiteMotion() {
+  const motion = useSyncExternalStore(
+    subscribeMotion,
+    motionSnapshot,
+    () => true,
+  );
+  const toggleMotion = useCallback(() => {
+    motionFallback = !motionSnapshot();
+    try {
+      localStorage.setItem(motionKey, motionFallback ? "on" : "off");
+      motionMemoryOnly = false;
+    } catch {
+      motionMemoryOnly = true;
+    }
+    window.dispatchEvent(new Event(motionEvent));
+  }, []);
+  return { motion, toggleMotion };
+}

@@ -23,6 +23,8 @@ test("shared shell follows system and retains explicit theme across routes", asy
   );
   await expect(page.locator("html")).toHaveAttribute("data-site-theme", "dark");
   await page.getByRole("button", { name: "Light mode", exact: true }).click();
+  const sharedGeometry = new Map<string, unknown>();
+  await page.getByRole("button", { name: "Motion on" }).click();
   for (const route of ["/", "/prayer-times"]) {
     await page.goto(route);
     await expect(page.locator(".sa-product-shell")).toHaveAttribute(
@@ -31,6 +33,11 @@ test("shared shell follows system and retains explicit theme across routes", asy
     );
     await expect(page.locator(".sa-site-header")).toHaveCount(1);
     await expect(page.locator(".sa-site-footer")).toHaveCount(1);
+    await expect(page.getByRole("button", { name: "Motion off" })).toBeVisible();
+    await expect(page.locator(".sa-product-shell")).toHaveAttribute(
+      "data-motion",
+      "off",
+    );
     for (const theme of ["light", "dark"] as const) {
       if (theme === "dark")
         await page
@@ -44,6 +51,39 @@ test("shared shell follows system and retains explicit theme across routes", asy
           ),
         ).toBeTruthy();
         await expect(page.locator(".sa-site-header")).toBeVisible();
+        const geometry = await page.evaluate(() => {
+          const style = (selector: string) =>
+            getComputedStyle(document.querySelector(selector)!);
+          const panel = style(".sa-schedule-panel");
+          const header = style(".sa-site-header");
+          const footer = style(".sa-site-footer");
+          const heading = style(".sa-schedule-panel h2");
+          const section = style(".lp-section, .pt-section:not(.pt-today)");
+          const faq = style(".sa-site-faq summary");
+          return {
+            panelWidth: panel.width,
+            panelPadding: panel.padding,
+            panelRadius: panel.borderRadius,
+            headerColor: header.backgroundColor,
+            headerWidth: style(".sa-site-nav-row").width,
+            footerColor: footer.backgroundColor,
+            footerWidth: style(".sa-site-footer .sa-site-wrap").width,
+            headingSize: heading.fontSize,
+            headingFamily: heading.fontFamily,
+            sectionPadding: section.paddingBlock,
+            faqSize: faq.fontSize,
+            faqHeight: faq.minHeight,
+            navLabels: Array.from(
+              document.querySelectorAll(
+                ".sa-site-header nav > a, .sa-site-header nav > details > summary",
+              ),
+              (node) => node.textContent,
+            ),
+          };
+        });
+        const key = theme + ":" + width;
+        if (route === "/") sharedGeometry.set(key, geometry);
+        else expect(geometry).toEqual(sharedGeometry.get(key));
         if (width === 390 || width === 1440) {
           await page.screenshot({
             path: testInfo.outputPath(
@@ -57,6 +97,11 @@ test("shared shell follows system and retains explicit theme across routes", asy
     }
     await page.getByRole("button", { name: "Light mode", exact: true }).click();
   }
+  await page.getByRole("button", { name: "Motion off" }).click();
+  await expect(page.locator(".sa-product-shell")).toHaveAttribute(
+    "data-motion",
+    "on",
+  );
   await page.getByRole("button", { name: "Use system appearance" }).click();
   await expect(page.locator(".sa-product-shell")).toHaveAttribute(
     "data-theme",

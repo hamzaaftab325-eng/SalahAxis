@@ -90,7 +90,6 @@ html:not([data-site-theme]) .sa-product-shell[data-theme="dark"] {
 :root {
   --sa-font-serif: Georgia, "Times New Roman", serif;
   --sa-site-max: 1280px;
-  --sa-site-header-max: 1440px;
   --sa-site-gutter: clamp(18px, 4vw, 64px);
   --sa-site-navy: #071f2c;
   --sa-site-green: #062b25;
@@ -99,7 +98,12 @@ html:not([data-site-theme]) .sa-product-shell[data-theme="dark"] {
   --sa-site-accent: #f3c56d;
   --sa-site-accent-fill: linear-gradient(145deg, #ffe0a0, #e6ac4c);
   --sa-site-accent-border: #cb9846;
-  --sa-site-section: clamp(64px, 7vw, 112px);
+  --sa-site-section: clamp(48px, 6vw, 96px);
+  --sa-site-heading: clamp(30px, 3.5vw, 46px);
+  --sa-site-card-padding: clamp(18px, 2.6vw, 32px);
+  --sa-site-schedule-padding: clamp(16px, 3vw, 40px);
+  --sa-site-heading-gap: var(--sa-space-6);
+  --sa-site-anchor-offset: var(--sa-space-6);
   --sa-site-panel-radius: 20px;
 }
 .sa-product-shell {
@@ -132,4 +136,10 @@ html:not([data-site-theme]) .sa-product-shell[data-theme="dark"] {
   --sa-site-accent-text: #f3d59b;
   --sa-site-shadow: 0 8px 24px #0004;
   color-scheme: dark;
+}
+
+@media (max-width: 540px) {
+  :root {
+    --sa-site-gutter: var(--sa-space-4);
+  }
 }

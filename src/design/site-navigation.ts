@@ -19,53 +19,38 @@ export const siteLinks = {
   design: { label: "Design System", href: "/design-system" },
 } satisfies Record<string, SiteLink>;
 
-export const plannerNavigation: readonly SiteNavItem[] = [
+export const siteNavigation: readonly SiteNavItem[] = [
   siteLinks.home,
-  { ...siteLinks.planner, label: "Prayer Times" },
-  siteLinks.qibla,
-  { ...siteLinks.api, label: "Developers" },
-  siteLinks.about,
-];
-
-function homeHref(link: SiteLink): SiteLink {
-  return {
-    ...link,
-    href: link.href.startsWith("/#") ? link.href.slice(1) : link.href,
-  };
-}
-
-export const homeNavigation: readonly SiteNavItem[] = [
-  { ...siteLinks.home, href: "#top", current: true },
   {
     ...siteLinks.planner,
     label: "Prayer Times",
-    children: [
-      siteLinks.planner,
-      homeHref(siteLinks.today),
-      homeHref(siteLinks.solar),
-    ],
+    children: [siteLinks.planner, siteLinks.today, siteLinks.solar],
   },
-  homeHref(siteLinks.qibla),
+  siteLinks.qibla,
   {
-    ...homeHref(siteLinks.developers),
+    ...siteLinks.developers,
     label: "Developers",
     children: [
-      homeHref(siteLinks.developers),
+      siteLinks.developers,
       siteLinks.api,
       siteLinks.status,
       siteLinks.notices,
     ],
   },
-  homeHref(siteLinks.about),
+  siteLinks.about,
 ];
 
+export const plannerNavigation = siteNavigation;
+export const homeNavigation = siteNavigation;
+
 export const homeResources: readonly SiteLink[] = [
-  { label: "Home", href: "#top" },
-  { label: "Prayer Times", href: "#prayer-times" },
-  homeHref(siteLinks.qibla),
-  { label: "Developers", href: "#developers" },
-  homeHref(siteLinks.about),
-  homeHref(siteLinks.solar),
+  siteLinks.home,
+  { label: "Prayer Times", href: "/prayer-times" },
+  siteLinks.today,
+  siteLinks.qibla,
+  { label: "Developers", href: "/#developers" },
+  siteLinks.about,
+  siteLinks.solar,
   siteLinks.hijri,
   siteLinks.api,
   siteLinks.status,

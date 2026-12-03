@@ -34,3 +34,17 @@ export function CalendarDateField() {
 Mobile day cards read the same native rows as the desktop and print timetable.
 Only one presentation is visible at each screen width. Long schedules are
 paginated in groups of fourteen days; CSV export retains all requested rows.
+
+## Cross-route consistency
+
+Production product routes use the same surface header, canonical navigation,
+green footer and preference controls. Header variants remain available for
+the design catalog. The shared gutter, section rhythm, heading scale, panel
+padding and FAQ rows are defined in the design foundation. Hero artwork,
+schedule density and editorial layouts remain route-specific.
+
+Motion and theme preferences are shared across routes; the operating system's
+reduced-motion preference is still respected. Authored JSX inline styles and
+direct DOM style mutations are prohibited by lint. Framework-generated image
+layout attributes and design-library animation internals are not authored
+inline styles.

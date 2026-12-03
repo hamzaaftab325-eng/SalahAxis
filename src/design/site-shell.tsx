@@ -3,10 +3,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useId, useRef, useState, type ReactNode } from "react";
-import { Button } from "./components";
+import { Button, ButtonLink, TextInput } from "./components";
+import { useSiteMotion, useSiteTheme } from "./site-theme";
 import { Icon } from "./icons";
 import {
   plannerNavigation,
+  homeResources as resources,
   siteFooterGroups,
   type SiteNavItem,
 } from "./site-navigation";
@@ -85,10 +87,12 @@ export function SiteHeader({
       }}
     >
       <div className="sa-site-wrap sa-site-nav-row">
-        <BrandLockup inverse={tone === "navy"} />
-        {description && (
-          <span className="sa-site-description">{description}</span>
-        )}
+        <div className="sa-site-brand-group">
+          <BrandLockup inverse={tone === "navy"} />
+          {description && (
+            <span className="sa-site-description">{description}</span>
+          )}
+        </div>
         <Button
           ref={menu}
           variant="ghost"
@@ -124,7 +128,7 @@ export function SiteHeader({
                   }
                 }}
               >
-                <summary>
+                <summary aria-current={current ? "page" : undefined}>
                   {item.label}
                   <Icon name="chevron" />
                 </summary>
@@ -177,6 +181,131 @@ export function SiteHeader({
       </div>
       {below}
     </header>
+  );
+}
+
+function Search({ closeSearch }: { closeSearch: () => void }) {
+  const [query, setQuery] = useState("");
+  const id = useId();
+  const results = resources.filter((item) =>
+    item.label.toLowerCase().includes(query.trim().toLowerCase()),
+  );
+  return (
+    <section
+      id="lp-search-panel"
+      className="sa-site-search lp-wrap"
+      aria-labelledby={id}
+      onKeyDownCapture={(event) => {
+        if (event.key === "Escape" && !event.nativeEvent.isComposing) {
+          event.preventDefault();
+          closeSearch();
+        }
+      }}
+    >
+      <div className="sa-site-search-heading">
+        <h2 id={id}>Search SalahAxis</h2>
+        <Button
+          variant="ghost"
+          className="lp-icon-button"
+          aria-label="Close search"
+          onClick={closeSearch}
+        >
+          <Icon name="close" />
+        </Button>
+      </div>
+      <label htmlFor="lp-search-input">Search tools and resources</label>
+      <TextInput
+        id="lp-search-input"
+        value={query}
+        onChange={(event) => setQuery(event.target.value)}
+      />
+      <div className="sa-site-search-links">
+        {results.map((item) => (
+          <Link key={item.label} href={item.href} onClick={closeSearch}>
+            {item.label}
+            <Icon name="arrow" />
+          </Link>
+        ))}
+        {!results.length && <p>No matching resources.</p>}
+      </div>
+    </section>
+  );
+}
+
+export function ProductHeader({
+  activePath,
+  dark,
+  toggleTheme,
+}: {
+  activePath: string;
+  dark: boolean;
+  toggleTheme: () => void;
+}) {
+  const [searchOpen, setSearchOpen] = useState(false);
+  const searchTrigger = useRef<HTMLButtonElement>(null);
+  function closeSearch() {
+    setSearchOpen(false);
+    searchTrigger.current?.focus({ preventScroll: true });
+  }
+  return (
+    <SiteHeader
+      id="top"
+      activePath={activePath}
+      navigation={plannerNavigation}
+      dark={dark}
+      toggleTheme={toggleTheme}
+      description="Independent Islamic Technology"
+      onMenuOpen={() => setSearchOpen(false)}
+      actions={(closeMenu) => (
+        <>
+          <Button
+            ref={searchTrigger}
+            variant="ghost"
+            className="lp-icon-button"
+            aria-label="Search SalahAxis"
+            aria-expanded={searchOpen}
+            aria-controls={searchOpen ? "lp-search-panel" : undefined}
+            onClick={() => {
+              closeMenu();
+              setSearchOpen((value) => !value);
+            }}
+          >
+            <Icon name="search" />
+          </Button>
+          <ButtonLink href="/#tools" className="lp-outline sa-site-home-explore">
+            Explore Tools
+          </ButtonLink>
+          <ButtonLink href="/prayer-times#today" className="lp-gold sa-site-home-cta">
+            View Prayer Times <Icon name="arrow" />
+          </ButtonLink>
+        </>
+      )}
+      mobileAction={
+        <ButtonLink href="/prayer-times#today" className="lp-gold">
+          View Prayer Times <Icon name="arrow" />
+        </ButtonLink>
+      }
+      below={searchOpen ? <Search closeSearch={closeSearch} /> : null}
+    />
+  );
+}
+
+export function SitePreferences() {
+  const { dark, toggleTheme, followSystem } = useSiteTheme();
+  const { motion, toggleMotion } = useSiteMotion();
+  return (
+    <>
+      <Button variant="ghost" aria-pressed={dark} onClick={toggleTheme}>
+        <Icon name={dark ? "sun" : "moon"} />
+        {dark ? "Light appearance" : "Dark appearance"}
+      </Button>
+      <Button variant="ghost" onClick={followSystem}>
+        Use system appearance
+      </Button>
+      <Button variant="ghost" aria-pressed={motion} onClick={toggleMotion}>
+        <Icon name="settings" /> Motion {motion ? "on" : "off"}
+      </Button>
+    </>
   );
 }
 

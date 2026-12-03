@@ -2,21 +2,18 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { memo, useCallback, useId, useRef, useState } from "react";
-import { Button, ButtonLink, Select, TextInput } from "@/design/components";
+import { memo, useState } from "react";
+import { Button, ButtonLink, Select } from "@/design/components";
 import { Icon, type IconName } from "@/design/product-icons";
 import { LocationPicker } from "@/product/location-picker";
 import {
   FaqList,
   ProductShell,
-  SiteHeader,
+  ProductHeader,
   SiteFooter,
+  SitePreferences,
 } from "@/design/site-shell";
-import { useSiteTheme } from "@/design/site-theme";
-import {
-  homeNavigation,
-  homeResources as resources,
-} from "@/design/site-navigation";
+import { useSiteMotion, useSiteTheme } from "@/design/site-theme";
 import { Feedback, SectionHeading } from "@/design/site-primitives";
 import { Countdown, SolarJourney } from "@/design/product";
 import { Reveal } from "@/design/reveal";
@@ -55,110 +52,6 @@ const schedule: readonly {
 
 function viewer(path: string) {
   return "/api-viewer?request=" + encodeURIComponent(path);
-}
-
-function Search({ closeSearch }: { closeSearch: () => void }) {
-  const [query, setQuery] = useState("");
-  const id = useId();
-  const results = resources.filter((item) =>
-    item.label.toLowerCase().includes(query.trim().toLowerCase()),
-  );
-  return (
-    <section
-      id="lp-search-panel"
-      className="lp-search-inline lp-wrap"
-      aria-labelledby={id}
-      onKeyDownCapture={(event) => {
-        if (event.key === "Escape" && !event.nativeEvent.isComposing) {
-          event.preventDefault();
-          closeSearch();
-        }
-      }}
-    >
-      <div className="lp-search-heading">
-        <h2 id={id}>Search SalahAxis</h2>
-        <Button
-          variant="ghost"
-          className="lp-icon-button"
-          aria-label="Close search"
-          onClick={closeSearch}
-        >
-          <Icon name="close" />
-        </Button>
-      </div>
-      <label htmlFor="lp-search-input">Search tools and resources</label>
-      <TextInput
-        id="lp-search-input"
-        value={query}
-        onChange={(event) => setQuery(event.target.value)}
-      />
-      <div className="lp-search-links">
-        {results.map((item) => (
-          <Link key={item.label} href={item.href} onClick={closeSearch}>
-            {item.label}
-            <Icon name="arrow" />
-          </Link>
-        ))}
-        {!results.length && <p>No matching resources.</p>}
-      </div>
-    </section>
-  );
-}
-
-function HomeHeader({
-  dark,
-  toggleTheme,
-}: {
-  dark: boolean;
-  toggleTheme: () => void;
-}) {
-  const [searchOpen, setSearchOpen] = useState(false);
-  const searchTrigger = useRef<HTMLButtonElement>(null);
-  function closeSearch() {
-    setSearchOpen(false);
-    searchTrigger.current?.focus({ preventScroll: true });
-  }
-  return (
-    <SiteHeader
-      id="top"
-      activePath="/"
-      navigation={homeNavigation}
-      dark={dark}
-      toggleTheme={toggleTheme}
-      description="Independent Islamic Technology"
-      onMenuOpen={() => setSearchOpen(false)}
-      actions={(closeMenu) => (
-        <>
-          <Button
-            ref={searchTrigger}
-            variant="ghost"
-            className="lp-icon-button"
-            aria-label="Search SalahAxis"
-            aria-expanded={searchOpen}
-            aria-controls={searchOpen ? "lp-search-panel" : undefined}
-            onClick={() => {
-              closeMenu();
-              setSearchOpen((value) => !value);
-            }}
-          >
-            <Icon name="search" />
-          </Button>
-          <ButtonLink href="#tools" className="lp-outline sa-site-home-explore">
-            Explore Tools
-          </ButtonLink>
-          <ButtonLink href="#prayer-times" className="lp-gold sa-site-home-cta">
-            View Prayer Times <Icon name="arrow" />
-          </ButtonLink>
-        </>
-      )}
-      mobileAction={
-        <ButtonLink href="#prayer-times" className="lp-gold">
-          View Prayer Times <Icon name="arrow" />
-        </ButtonLink>
-      }
-      below={searchOpen ? <Search closeSearch={closeSearch} /> : null}
-    />
-  );
 }
 
 function Hero() {
@@ -290,7 +183,7 @@ function PrayerPanel({
   return (
     <section
       id="prayer-times"
-      className="lp-wrap lp-prayer"
+      className="lp-wrap lp-prayer sa-schedule-panel"
       aria-labelledby="lp-prayer-title"
     >
       <div className="lp-prayer-heading">
@@ -776,7 +669,7 @@ function Faq() {
           </a>
         }
       />
-      <FaqList className="lp-faq-list" items={faq} />
+      <FaqList items={faq} />
     </section>
   );
 }
@@ -807,7 +700,7 @@ function Closing() {
   );
 }
 
-const StableHeader = memo(HomeHeader);
+const StableHeader = memo(ProductHeader);
 const StableTools = memo(Tools);
 const StableMethodology = memo(Methodology);
 const StableDevelopers = memo(Developers);
@@ -815,41 +708,23 @@ const StableFaq = memo(Faq);
 const StableClosing = memo(Closing);
 
 export function Landing({ year }: { year: number }) {
-  const { dark, toggleTheme, followSystem } = useSiteTheme();
-  const [motion, setMotion] = useState(true);
+  const { dark, toggleTheme } = useSiteTheme();
+  const { motion } = useSiteMotion();
   const [location, setLocation] = useState<Location>(initialLocation);
   const [method, setMethod] = useState("3");
   const [school, setSchool] = useState("0");
   const dashboard = usePrayerDashboard(location, method, school);
-  const toggleMotion = useCallback(() => setMotion((value) => !value), []);
   return (
     <ProductShell
       className="lp-shell"
       dark={dark}
       motion={motion}
       skipTo="#lp-title"
-      header={<StableHeader dark={dark} toggleTheme={toggleTheme} />}
+      header={<StableHeader activePath="/" dark={dark} toggleTheme={toggleTheme} />}
       footer={
         <SiteFooter
           year={dashboard.now ? new Date(dashboard.now).getUTCFullYear() : year}
-          preferences={
-            <>
-              <Button variant="ghost" aria-pressed={dark} onClick={toggleTheme}>
-                <Icon name={dark ? "sun" : "moon"} />
-                {dark ? "Light appearance" : "Dark appearance"}
-              </Button>
-              <Button variant="ghost" onClick={followSystem}>
-                Use system appearance
-              </Button>
-              <Button
-                variant="ghost"
-                aria-pressed={motion}
-                onClick={toggleMotion}
-              >
-                <Icon name="settings" /> Motion {motion ? "on" : "off"}
-              </Button>
-            </>
-          }
+          preferences={<SitePreferences />}
         />
       }
     >
