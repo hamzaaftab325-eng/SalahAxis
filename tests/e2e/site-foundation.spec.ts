@@ -6,6 +6,9 @@ const prayerNames = ["Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"];
 test("shared shell follows system and retains explicit theme across routes", async ({
   page,
 }, testInfo) => {
+  // This matrix covers 16 route/theme/viewport combinations and 16 screenshots.
+  // Keep assertions and action behavior unchanged; budget the entire matrix.
+  test.setTimeout(90_000);
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (message) => {
