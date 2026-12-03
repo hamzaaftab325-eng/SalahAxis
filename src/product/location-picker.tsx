@@ -157,15 +157,17 @@ export function LocationPicker({
       <Button
         ref={opener}
         className="lp-location-trigger"
-        aria-label={
-          actionLabel ? actionLabel + " " + label : "Change location: " + label
-        }
+        aria-label={actionLabel ? undefined : "Change location: " + label}
         aria-expanded={open}
         aria-controls="lp-location-panel"
         onClick={open ? close : show}
       >
         <Icon name="location" />
-        {actionLabel && <strong>{actionLabel}</strong>}
+        {actionLabel && (
+          <>
+            <strong>{actionLabel}:</strong>{" "}
+          </>
+        )}
         <span>{label}</span>
         <Icon name="chevron" />
       </Button>
