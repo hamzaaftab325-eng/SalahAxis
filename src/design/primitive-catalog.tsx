@@ -129,7 +129,7 @@ export function PrimitiveCatalog() {
         </PreviewCard>
         <PreviewCard id="spacing-specimens" title="Spacing and density">
           <div className="sa-spacing-scale">
-            {[8, 16, 24, 32, 48, 64].map((step) => (
+            {[4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 96].map((step) => (
               <div className="sa-spacing-sample" key={step} data-step={step}>
                 <span>{step}px</span>
                 <span aria-hidden="true" />

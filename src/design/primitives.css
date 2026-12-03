@@ -144,8 +144,17 @@
   height: 12px;
   width: var(--sa-space-2);
 }
+.sa-spacing-sample[data-step="4"] span:last-child {
+  width: var(--sa-space-1);
+}
+.sa-spacing-sample[data-step="12"] span:last-child {
+  width: var(--sa-space-3);
+}
 .sa-spacing-sample[data-step="16"] span:last-child {
   width: var(--sa-space-4);
+}
+.sa-spacing-sample[data-step="20"] span:last-child {
+  width: var(--sa-space-5);
 }
 .sa-spacing-sample[data-step="24"] span:last-child {
   width: var(--sa-space-6);
@@ -153,9 +162,15 @@
 .sa-spacing-sample[data-step="32"] span:last-child {
   width: var(--sa-space-8);
 }
+.sa-spacing-sample[data-step="40"] span:last-child {
+  width: var(--sa-space-10);
+}
 .sa-spacing-sample[data-step="48"] span:last-child {
   width: var(--sa-space-12);
 }
 .sa-spacing-sample[data-step="64"] span:last-child {
   width: var(--sa-space-16);
+}
+.sa-spacing-sample[data-step="96"] span:last-child {
+  width: var(--sa-space-24);
 }

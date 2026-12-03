@@ -13,6 +13,7 @@ import { SystemCatalog } from "./system-catalog";
 import { ControlCatalog } from "./control-catalog";
 import { PatternCatalog } from "./patterns";
 import { SiteCatalog } from "./site-catalog";
+import { FoundationReference } from "./foundation-reference";
 
 const tools = [
   {
@@ -315,6 +316,7 @@ export function Studio({ showcase = false }: { showcase?: boolean }) {
         </div>
       </section>
       <SiteCatalog />
+      <FoundationReference dark={dark} />
       <PrimitiveCatalog />
       <ControlCatalog />
       <SystemCatalog />

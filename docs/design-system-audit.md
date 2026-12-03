@@ -85,3 +85,24 @@ the existing motion setting and reduced-motion preference.
 These are independently reviewable design-system components, not a new
 homepage or completed product integration. The quality gates and manual
 visual acceptance remain mandatory. No public data or calculation changes.
+
+## Phase 9C.04 — Final acceptance matrix
+
+The existing no-deployment testing branch reconciles the typography/layout
+candidate with the production technical accessibility fixes. The final browser
+audit covers Homepage, Prayer Times, Design System, API Explorer, Service
+Status and Data Notices at 320, 390, 768, 1440 and 1920 CSS pixels in light
+and dark themes. It captures reviewable screenshots at 390 and 1440,
+checks document overflow, keyboard skip navigation, single page heading and
+uncaught browser errors, and runs axe-core WCAG 2.1 A/AA checks against the
+whole document at both screenshot sizes. Existing functional and API tests
+remain required.
+
+Axe cannot establish full WCAG conformance or aesthetic acceptance. Review
+screenshots for clipped text, alignment, contrast, artwork fidelity, layout
+rhythm and focus visibility. Test real keyboard navigation, text enlargement
+and reduced motion. Record any exceptions and their disposition before owner
+approval. Do not infer an approval from a green build alone.
+
+Production promotion requires successful preflight, check, candidate and
+quality jobs for the exact integrated revision and explicit owner authorization.

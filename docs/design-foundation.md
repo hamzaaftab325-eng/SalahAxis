@@ -243,3 +243,35 @@ Retire six unprefixed legacy layout selectors from globals.css after
 checking the frontend JSX and stylesheet consumers. Keep the calendar
 notice, global focus and document defaults. The technical typography
 and JSON rules belong to the shared product foundation.
+
+### Phase 9C.04 — Complete foundation reference
+
+The catalog exposes all fourteen typography roles (including the product
+heading), all eleven four-point spacing tokens, standard and narrow reading
+containers, compact/standard/spacious sections, two/three/four-column grids,
+stack and cluster gaps, split layouts, product surfaces and section headings.
+The grid collapses to two columns at 850px where applicable, and to one at
+640px. Use the theme controls to inspect the same components in both themes.
+
+Use the actual shared components rather than copying catalog markup. The
+technical reference includes a read-only example endpoint, focusable JSON
+region and textual status badges. The example JSON and status states are
+explicitly illustrative. Production requests, health parsing and legal notices
+remain owned by their routes.
+
+Typography is relative to root text size; fluid display sizes retain relative
+bounds. Use heading elements according to document hierarchy, not visual size.
+Keep keyboard focus visible, associate fields with labels and error text, and
+preserve reduced-motion behavior. Never rely on color alone for status.
+
+| Token family | Role |
+| --- | --- |
+| text-label, text-xs, text-sm, text-ui | Labels, metadata, secondary and UI |
+| text-base, text-lead, text-lg | Body, lead and emphasis |
+| text-xl, text-card, text-subheading, text-title | Small heading and title roles |
+| text-heading, text-display, site-heading | Fluid headings; route heroes stay distinct |
+| space-1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 24 | 4–96px spacing |
+
+All tokens use the `--sa-` prefix. The shared source of truth is tokens.css;
+layouts.tsx supplies the components, and foundation.css imports their styles.
+Studio-only specimens belong in studio.css, not a production route stylesheet.
