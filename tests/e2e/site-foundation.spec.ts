@@ -281,6 +281,20 @@ test("shared mega navigation and paper footer retain working controls", async ({
           () => document.documentElement.scrollWidth <= innerWidth,
         ),
       ).toBeTruthy();
+      await expect(footer.locator(".sa-footer-flaps")).toHaveCount(0);
+      await expect(footer.locator(".sa-footer-tagline")).toHaveCount(0);
+      expect(
+        await footer.evaluate((node) => {
+          const paper = node.querySelector(".sa-footer-paper");
+          return (
+            !!paper &&
+            Math.abs(
+              node.getBoundingClientRect().bottom -
+                paper.getBoundingClientRect().bottom,
+            ) < 1
+          );
+        }),
+      ).toBeTruthy();
       if (width !== 320)
         await footer.screenshot({
           path: testInfo.outputPath(

@@ -366,6 +366,10 @@ export function SiteFooter({
     };
   }, []);
   const repinned = tearCount % 2 === 1;
+  const pinId = useId();
+  function replay() {
+    setTearCount((value) => value + 1);
+  }
   return (
     <footer
       ref={footer}
@@ -374,21 +378,23 @@ export function SiteFooter({
       data-repinned={repinned}
       data-replay={tearCount > 0}
     >
-      <div className="sa-site-wrap">
-        <div className="sa-footer-top">
-          <div className="sa-site-footer-brand">
-            <BrandLockup inverse />
-            <p>{description}</p>
+      <div className="sa-site-wrap sa-footer-nav">
+        <div className="sa-site-footer-brand">
+          <BrandLockup inverse />
+          <p>{description}</p>
+          <div className="sa-footer-utilities">
+            <Button
+              variant="ghost"
+              className="sa-footer-top-action"
+              aria-label="Back to top"
+              title="Back to top"
+              onClick={() => window.scrollTo({ top: 0, behavior: "auto" })}
+            >
+              <Icon name="arrow" />
+            </Button>
           </div>
-          <Button
-            variant="ghost"
-            className="sa-footer-top-action"
-            onClick={() => window.scrollTo({ top: 0, behavior: "auto" })}
-          >
-            Back to top <Icon name="arrow" />
-          </Button>
         </div>
-        <div className="sa-site-footer-grid" data-preferences={!!preferences}>
+        <div className="sa-site-footer-grid">
           {siteFooterGroups.map((group) => (
             <div key={group.heading}>
               <h3>{group.heading}</h3>
@@ -397,57 +403,102 @@ export function SiteFooter({
                   {item.label}
                 </Link>
               ))}
+              {group.heading === "About" && (
+                <>
+                  <Button variant="ghost" onClick={replay}>
+                    Replay animation
+                  </Button>
+                  {preferences}
+                </>
+              )}
             </div>
           ))}
-          {preferences && (
-            <div>
-              <h3>Website Preferences</h3>
-              {preferences}
-            </div>
-          )}
+        </div>
+        <div className="sa-site-legal">
+          <span>© {year} SalahAxis. All rights reserved.</span>
+          <span>
+            Calculated guidance is not a substitute for local religious
+            authority confirmation.
+          </span>
         </div>
       </div>
       <div className="sa-footer-paper">
-        <span className="sa-footer-sheet" aria-hidden="true" />
-        <span className="sa-footer-flaps" aria-hidden="true" />
+        <span key={tearCount} className="sa-footer-sheet" aria-hidden="true" />
         <div className="sa-site-wrap">
           <button
             type="button"
             className="sa-footer-pin"
             aria-label="Re-pin decorative paper edge"
             aria-pressed={repinned}
-            onClick={() => setTearCount((value) => value + 1)}
+            onClick={replay}
           >
             <svg
               key={tearCount}
-              viewBox="0 0 48 64"
+              viewBox="0 0 100 132"
               aria-hidden="true"
               data-replay={tearCount > 0}
             >
-              <path d="M23 35h3l-2 26z" fill="#9ba3a0" />
-              <path d="M24 44v16" stroke="#f4f3e9" strokeWidth="0.8" />
+              <defs>
+                <linearGradient id={pinId + "-body"} x1="0" x2="1">
+                  <stop stopColor="#8b511b" />
+                  <stop offset=".22" stopColor="#c48a34" />
+                  <stop offset=".46" stopColor="#ffe1a1" />
+                  <stop offset=".68" stopColor="#dba64c" />
+                  <stop offset="1" stopColor="#82501c" />
+                </linearGradient>
+                <radialGradient id={pinId + "-top"} cx=".35" cy=".22" r=".9">
+                  <stop stopColor="#fff3bf" />
+                  <stop offset=".47" stopColor="#f9cf73" />
+                  <stop offset="1" stopColor="#a36923" />
+                </radialGradient>
+              </defs>
+              <path d="M48 86 53 86 50 129Z" fill="#666d65" />
+              <path d="M49 91V125" stroke="#e7e9dc" strokeWidth="1.4" />
+              <ellipse cx="50" cy="82" rx="28" ry="15" fill="#92591c" />
               <path
-                d="M16 15h16l-2 17 9 7v6H9v-6l9-7z"
-                fill="var(--sa-site-accent)"
+                d="M22 72h56v10c0 18-56 18-56 0Z"
+                fill={`url(#${pinId}-body)`}
               />
-              <path d="M24 19h8l-2 13 9 7v6H24z" fill="#a66f2d" />
-              <ellipse cx="24" cy="39" rx="15" ry="4" fill="#d6a85b" />
-              <path d="M7 11h34v5a17 7 0 0 1-34 0z" fill="#b37a35" />
-              <ellipse cx="24" cy="11" rx="17" ry="7" fill="#f7d99b" />
-              <ellipse cx="19" cy="8" rx="8" ry="2" fill="#fff6df" />
+              <ellipse
+                cx="50"
+                cy="72"
+                rx="28"
+                ry="14"
+                fill={`url(#${pinId}-top)`}
+              />
+              <path
+                d="M34 26H66L61 55Q61 62 70 71 70 80 50 81 30 80 30 71 39 62 39 55Z"
+                fill={`url(#${pinId}-body)`}
+              />
+              <path
+                d="M20 19H80V27Q80 42 50 42 20 42 20 27Z"
+                fill={`url(#${pinId}-body)`}
+              />
+              <ellipse
+                cx="50"
+                cy="19"
+                rx="30"
+                ry="16"
+                fill={`url(#${pinId}-top)`}
+                stroke="#e5b45b"
+                strokeWidth="1.2"
+              />
+              <path
+                d="M29 14Q41 5 59 10"
+                fill="none"
+                stroke="#fff0bf"
+                strokeLinecap="round"
+                strokeWidth="3"
+              />
             </svg>
           </button>
-          <p className="sa-footer-tagline">Faith. Time. Precision.</p>
           <p className="sa-footer-wordmark" aria-hidden="true">
+            <svg viewBox="0 0 240 94" fill="currentColor">
+              <path d="M0 86C15 42 90 45 120 0c30 45 105 42 120 86C214 56 157 57 120 17 83 57 26 56 0 86Z" />
+              <path d="M124 40a14 14 0 1 0 13 20 12 12 0 0 1-13-20Z" />
+            </svg>
             SalahAxis
           </p>
-          <div className="sa-site-legal">
-            <span>© {year} SalahAxis. All rights reserved.</span>
-            <span>
-              Calculated guidance is not a substitute for local religious
-              authority confirmation.
-            </span>
-          </div>
         </div>
       </div>
     </footer>

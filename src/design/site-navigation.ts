@@ -78,7 +78,7 @@ export const homeResources: readonly SiteLink[] = [
 
 export const siteFooterGroups = [
   {
-    heading: "Islamic Tools",
+    heading: "Tools",
     links: [
       { ...siteLinks.planner, label: "Prayer Times" },
       siteLinks.qibla,
@@ -86,14 +86,20 @@ export const siteFooterGroups = [
       siteLinks.solar,
     ],
   },
-  { heading: "Developers", links: [siteLinks.api, siteLinks.status] },
   {
-    heading: "About SalahAxis",
+    heading: "Developers",
+    links: [siteLinks.api, siteLinks.status, siteLinks.developers],
+  },
+  {
+    heading: "Resources",
     links: [
-      { ...siteLinks.about, label: "About Us" },
       { label: "Calculation Methodology", href: "/prayer-times#methodology" },
+      { label: "FAQ", href: "/#faq" },
       siteLinks.notices,
-      siteLinks.design,
     ],
+  },
+  {
+    heading: "About",
+    links: [{ ...siteLinks.about, label: "Our Mission" }, siteLinks.design],
   },
 ];

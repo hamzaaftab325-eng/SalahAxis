@@ -106,3 +106,14 @@ pointer events. Without JavaScript or with motion disabled the final footer
 is immediately visible. Browser evidence includes the intact, tearing and
 revealed states. Two deterministic ridges replace the reference's random
 geometry; no canvas, dependencies or authored inline styles are introduced.
+
+### Approved compact poster footer
+
+Use the approved compact HTML composition: brand column, four navigation
+columns, legal notice above the paper, a large gold pin and a wordmark with
+an arch and crescent. Remove both curled flaps and decorative bottom text.
+The paper ends at the footer boundary. Reuse the existing site landscape
+asset and semantic emerald token rather than embedding unverified raster
+images from the prototype. A local original geometric SVG pattern supplies
+the emerald sheet texture. Existing links and preference controls are
+preserved; no fake social accounts, preview toolbar, or newsletter.
