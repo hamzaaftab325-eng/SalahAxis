@@ -219,18 +219,15 @@ function displayTime(event: ApiEvent, clock: "12" | "24") {
 }
 function captureSchedule(page: Page) {
   const next = page.waitForResponse(
-    (r) =>
-      /\/v1\/nextPrayer(?:ByCity)?$/.test(new URL(r.url()).pathname) && r.ok(),
+    (r) => /\/v1\/nextPrayer(?:ByCity)?$/.test(new URL(r.url()).pathname),
   );
   const daily = page.waitForResponse(
     (r) =>
-      /\/v1\/timings(?:ByCity)?\/[^/]+$/.test(new URL(r.url()).pathname) &&
-      r.ok(),
+      /\/v1\/timings(?:ByCity)?\/[^/]+$/.test(new URL(r.url()).pathname),
   );
   const weekly = page.waitForResponse(
     (r) =>
-      /\/v1\/calendar(?:ByCity)?\/from\//.test(new URL(r.url()).pathname) &&
-      r.ok(),
+      /\/v1\/calendar(?:ByCity)?\/from\//.test(new URL(r.url()).pathname),
   );
   return Promise.all([next, daily, weekly]);
 }
@@ -241,6 +238,12 @@ async function assertSchedule(
   clock: "12" | "24" = "12",
 ) {
   const [nextResponse, dailyResponse, weeklyResponse] = await requests;
+  for (const response of [nextResponse, dailyResponse, weeklyResponse]) {
+    expect(
+      response.ok(),
+      `Native API ${response.status()} ${response.url()}`,
+    ).toBeTruthy();
+  }
   const next: ApiNext = await nextResponse.json();
   const daily: ApiRow = await dailyResponse.json();
   const week: { rows: ApiRow[] } = await weeklyResponse.json();
@@ -303,14 +306,15 @@ async function pauseNextPrayer(page: Page) {
     release = resolve;
   });
   const pattern = /\/v1\/nextPrayer(?:ByCity)?\?/;
-  await page.route(pattern, async (route) => {
-    await hold;
-    await route.continue();
-  });
-  return async () => {
-    release();
-    await page.unroute(pattern);
-  };
+  await page.route(
+    pattern,
+    async (route) => {
+      await hold;
+      await route.continue();
+    },
+    { times: 1 },
+  );
+  return release;
 }
 async function assertCleared(page: Page) {
   await expect(page.locator(".pt-prayer-row time")).toHaveText(
@@ -336,7 +340,7 @@ test("native daily, weekly, Asr, location, Ramadan and CSV remain consistent", a
     await page.getByRole("button", { name: "Apply settings" }).click();
     await assertCleared(page);
   } finally {
-    await resumeMethod();
+    resumeMethod();
   }
   const adjusted = await assertSchedule(page, hanafi, "Asia/Karachi");
   expect(wallMinutes(adjusted.daily.timings.Asr)).toBeGreaterThan(
@@ -373,7 +377,7 @@ test("native daily, weekly, Asr, location, Ramadan and CSV remain consistent", a
     await picker.getByRole("button", { name: "Apply location" }).click();
     await assertCleared(page);
   } finally {
-    await resumeCity();
+    resumeCity();
   }
   const switched = await assertSchedule(page, london, "Europe/London");
   const downloadEvent = page.waitForEvent("download");
@@ -431,6 +435,8 @@ test("first viewport and honest calendar destinations", async ({
   page,
 }, testInfo) => {
   await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.goto("/prayer-times");
   for (const [width, height] of [
     [320, 720],
     [390, 844],
@@ -438,7 +444,6 @@ test("first viewport and honest calendar destinations", async ({
     [1440, 900],
   ] as const) {
     await page.setViewportSize({ width, height });
-    await page.goto("/prayer-times");
     await expect(page.locator(".pt-countdown time")).toHaveText(
       /\d{2}:\d{2}:\d{2}/,
       { timeout: 20000 },
