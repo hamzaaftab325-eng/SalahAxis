@@ -242,7 +242,7 @@ test("shared mega navigation and paper footer retain working controls", async ({
     await nav.getByText("Developers", { exact: true }).click();
     await expect(nav.getByRole("link", { name: "API Explorer" })).toBeVisible();
     await expect(nav.locator(".sa-mega-feature:visible")).toHaveCount(1);
-    await header.screenshot({
+    await page.screenshot({
       path: testInfo.outputPath(
         `header-${route === "/" ? "home" : "prayer"}.png`,
       ),

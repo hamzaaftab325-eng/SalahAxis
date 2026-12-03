@@ -145,7 +145,7 @@ export function SiteHeader({
                 </summary>
                 <div className="sa-site-dropdown-links">
                   <div className="sa-mega-links">
-                    <p className="lp-eyebrow">{item.label}</p>
+                    <p className="lp-eyebrow">Explore {item.label}</p>
                     {item.children.map((child) => (
                       <Link
                         key={child.href}
