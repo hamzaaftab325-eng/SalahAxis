@@ -13,9 +13,7 @@ export default function ApiViewer() {
     >
       <Container>
         <Section>
-          <Suspense
-            fallback={<h1 id="viewer-title">Loading API viewer…</h1>}
-          >
+          <Suspense fallback={<h1 id="viewer-title">Loading API viewer…</h1>}>
             <Viewer />
           </Suspense>
         </Section>

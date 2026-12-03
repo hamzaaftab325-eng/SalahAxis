@@ -238,3 +238,8 @@ Extend the typography test to both technical stylesheets and add
 responsive/theme regression coverage for all three routes. Verify
 the exact candidate before production authorization; no visual or
 accessibility certification is implied by this migration.
+
+Retire six unprefixed legacy layout selectors from globals.css after
+checking the frontend JSX and stylesheet consumers. Keep the calendar
+notice, global focus and document defaults. The technical typography
+and JSON rules belong to the shared product foundation.

@@ -503,7 +503,8 @@ export function HealthDashboard() {
         </>
       )}
       <p className="status-disclaimer">
-        This is a point-in-time engineering check, not an uptime history or
+        Engineering status, not a religious timetable. This is a point-in-time
+        engineering check, not an uptime history or
         confirmation of religious calculation accuracy. Public prayer and
         calendar results are calculated, not authority-confirmed. Unapproved
         content and live geocoding remain subject to release gates.
