@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import {
   Button,
   ButtonLink,
@@ -36,6 +36,7 @@ import {
   periods,
   schedule,
   today,
+  validDate,
   validSettings,
   type Period,
   type Row,
@@ -214,6 +215,7 @@ function useSnapshot(location: Location, settings: Settings) {
     data,
     now,
     query,
+    requestKey: key,
     error: result?.key === key ? result.error : "",
     refresh: () => setRevision((v) => v + 1),
   };
@@ -224,28 +226,34 @@ function Timetable({
   location,
   settings,
   query,
+  requestKey,
+  calculationError,
+  retryCalculation,
 }: {
   data: Snapshot | null;
   location: Location;
   settings: Settings;
   query: string;
+  requestKey: string;
+  calculationError: string;
+  retryCalculation: () => void;
 }) {
   const [period, setPeriod] = useState<Period>("Weekly");
   const [hijri, setHijri] = useState(false);
-  const [selected, setSelected] = useState("");
-  const [until, setUntil] = useState("");
-  const [hy, setHy] = useState("");
-  const [hm, setHm] = useState("");
+  const [selected, setSelected] = useState<string | null>(null);
+  const [until, setUntil] = useState<string | null>(null);
+  const [hy, setHy] = useState<string | null>(null);
+  const [hm, setHm] = useState<string | null>(null);
   const [revision, setRevision] = useState(0);
-  const start = selected || (data ? iso(data.date) : "");
-  const end = until || (start ? dayShift(start, 6) : "");
+  const start = selected ?? (data ? iso(data.date) : "");
+  const end = until ?? (validDate(start) ? dayShift(start, 6) : "");
   const hdate = data?.row?.hijri;
-  const hyear = hy || (hdate ? String(hdate.year) : "");
-  const hmonth = hm || (hdate ? String(hdate.month) : "1");
+  const hyear = hy ?? (hdate ? String(hdate.year) : "");
+  const hmonth = hm ?? (hdate ? String(hdate.month) : "1");
   const path = data
     ? periodPath(location, query, start, end, period, hijri, hyear, hmonth)
     : null;
-  const key = path ? path + "#" + revision : null;
+  const key = path ? JSON.stringify([requestKey, path, revision]) : null;
   const [result, setResult] = useState<{
     key: string;
     rows: Row[];
@@ -349,7 +357,7 @@ function Timetable({
                 aria-pressed={period === p}
                 onClick={() => {
                   setPeriod(p);
-                  if (p === "Today" || p === "Tomorrow") setSelected("");
+                  if (p === "Today" || p === "Tomorrow") setSelected(null);
                 }}
               >
                 {p}
@@ -427,8 +435,8 @@ function Timetable({
               {period !== "Today" && period !== "Tomorrow" && (
                 <Button
                   onClick={() => {
-                    setSelected("");
-                    setUntil("");
+                    setSelected(null);
+                    setUntil(null);
                   }}
                 >
                   Return to today
@@ -446,7 +454,21 @@ function Timetable({
           {settings.school === "1" ? "Hanafi" : "Standard"} ·{" "}
           {settings.calendar} · Calculated dates
         </p>
-        {!path ? (
+        {!data ? (
+          calculationError ? (
+            <div role="status">
+              <p>{calculationError} Retry to calculate the timetable.</p>
+              <Button onClick={retryCalculation}>Retry local calculation</Button>
+            </div>
+          ) : (
+            <p role="status">Resolving location and local date…</p>
+          )
+        ) : hijriPeriod && !hdate && hy === null ? (
+          <p role="status">
+            Local Hijri date unavailable. Enter a Hijri year to calculate a
+            timetable.
+          </p>
+        ) : !path ? (
           <p role="status">
             Choose a valid date range within the supported calendar coverage (up
             to 366 days).
@@ -470,6 +492,7 @@ function Timetable({
           className="pt-table-scroll"
           role="region"
           aria-label="Scrollable prayer timetable"
+          aria-busy={(!data && !calculationError) || (!!path && !current)}
           tabIndex={0}
         >
           <table>
@@ -812,6 +835,7 @@ function Preferences({
 
 function Header({ dark, toggle }: { dark: boolean; toggle: () => void }) {
   const [open, setOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
   return (
     <header className="pt-nav">
       <div className="pt-wrap pt-nav-inner">
@@ -826,6 +850,7 @@ function Header({ dark, toggle }: { dark: boolean; toggle: () => void }) {
           SalahAxis
         </Link>
         <Button
+          ref={menuButton}
           className="pt-mobile-menu"
           variant="ghost"
           aria-expanded={open}
@@ -839,7 +864,11 @@ function Header({ dark, toggle }: { dark: boolean; toggle: () => void }) {
           data-open={open}
           aria-label="Main navigation"
           onKeyDown={(e) => {
-            if (e.key === "Escape") setOpen(false);
+            if (open && e.key === "Escape") {
+              e.preventDefault();
+              setOpen(false);
+              menuButton.current?.focus();
+            }
           }}
         >
           <Link href="/">Home</Link>
@@ -847,7 +876,6 @@ function Header({ dark, toggle }: { dark: boolean; toggle: () => void }) {
             Prayer Times
           </Link>
           <Link href="/#qibla">Qibla Finder</Link>
-          <Link href="/#calendar">Islamic Calendar</Link>
           <Link href="/api-viewer">Developers</Link>
           <Link href="/#about">About</Link>
         </nav>
@@ -890,9 +918,20 @@ export function PrayerTimes({ year }: { year: number }) {
   const dark = theme ?? system;
   const [location, setLocation] = useState<Location>(initialLocation);
   const [settings, setSettings] = useState<Settings>(defaults);
-  const { data, now, query, error, refresh } = useSnapshot(location, settings);
+  const { data, now, query, requestKey, error, refresh } = useSnapshot(
+    location,
+    settings,
+  );
   const [locating, setLocating] = useState(false);
   const [locationError, setLocationError] = useState("");
+  function changeLocation(value: Location) {
+    refresh();
+    setLocation(value);
+  }
+  function changeSettings(value: Settings) {
+    if (parameters(location, value) !== query) refresh();
+    setSettings(value);
+  }
   const dateLabel = data
     ? new Intl.DateTimeFormat("en-GB", {
         dateStyle: "full",
@@ -920,7 +959,7 @@ export function PrayerTimes({ year }: { year: number }) {
     setLocationError("");
     navigator.geolocation.getCurrentPosition(
       (p) => {
-        setLocation({
+        changeLocation({
           kind: "coordinates",
           latitude: Number(p.coords.latitude.toFixed(6)),
           longitude: Number(p.coords.longitude.toFixed(6)),
@@ -952,13 +991,13 @@ export function PrayerTimes({ year }: { year: number }) {
         text: "Find the calculated direction of the Kaaba.",
       },
       {
-        name: "Islamic Calendar",
+        name: "Hijri prayer timetable",
         icon: "calendar",
-        href: "/#calendar",
-        text: "Explore calculated Hijri dates.",
+        href: "#timetable",
+        text: "Choose Hijri and Monthly to explore calculated dates.",
       },
       {
-        name: "Hijri Converter",
+        name: "Hijri conversion (API preview)",
         icon: "convert",
         href: data
           ? viewer(
@@ -969,8 +1008,8 @@ export function PrayerTimes({ year }: { year: number }) {
                 "&adjustment=" +
                 settings.adjustment,
             )
-          : "/#converter",
-        text: "Convert Gregorian and Hijri dates.",
+          : "",
+        text: "Inspect the calculated conversion of your local date in the API viewer.",
       },
       {
         name: "Solar Journey",
@@ -1002,29 +1041,11 @@ export function PrayerTimes({ year }: { year: number }) {
           <div className="pt-wrap pt-hero-copy">
             <p className="lp-eyebrow">Islamic prayer times</p>
             <h1 id="pt-title">
-              Keep your <em>Salah</em>
-              <br />
-              on time.
+              Keep your <em>Salah</em> on time.
             </h1>
-            <blockquote>
-              <p lang="ar" dir="rtl">
-                إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا
-                مَوْقُوتًا
-              </p>
-              <p>Prayer is prescribed for believers at appointed times.</p>
-              <cite>Surah An-Nisa · 4:103 · excerpt, paraphrased meaning</cite>
-            </blockquote>
-            <p>
-              Locally calculated prayer times, a clear daily rhythm, and the
-              tools to plan your day around Salah.
-            </p>
             <div className="pt-actions">
-              <ButtonLink href="#today" className="lp-gold">
-                View today’s prayer times <Icon name="arrow" />
-              </ButtonLink>
-              <ButtonLink href="#preferences" className="pt-hero-outline">
-                <Icon name="settings" />
-                Customize settings
+              <ButtonLink href="#timetable" className="lp-gold">
+                See full timetable <Icon name="arrow" />
               </ButtonLink>
             </div>
           </div>
@@ -1040,15 +1061,14 @@ export function PrayerTimes({ year }: { year: number }) {
                 <p className="lp-eyebrow">Your day at a glance</p>
                 <h2 id="pt-today-title">Today’s prayer times</h2>
               </div>
-              <a href="#timetable">
-                Open timetable <Icon name="arrow" />
-              </a>
+              <a href="#preferences">Calculation settings</a>
             </div>
             <div className="pt-location-row">
               <LocationPicker
                 location={location}
+                actionLabel="Change city"
                 onChoose={(v) => {
-                  setLocation(v);
+                  changeLocation(v);
                   setLocationError("");
                 }}
               />
@@ -1065,13 +1085,14 @@ export function PrayerTimes({ year }: { year: number }) {
               >
                 <div className="pt-countdown-top">
                   <span>
-                    <Icon name="clock" /> Next prayer
+                    <Icon name="clock" /> Next obligatory prayer
                   </span>
                   <span>{localClock} · local time</span>
                 </div>
                 <div className="pt-countdown-body">
                   <p className="pt-next-name">
-                    {upcoming?.prayer ?? "Unavailable"}
+                    {upcoming?.prayer ??
+                      (data || error ? "Unavailable" : "Loading…")}
                   </p>
                   <time>
                     {upcoming
@@ -1168,7 +1189,7 @@ export function PrayerTimes({ year }: { year: number }) {
               appropriate.
             </p>
           </section>
-          <Preferences settings={settings} onApply={setSettings} />
+          <Preferences settings={settings} onApply={changeSettings} />
           <section
             className="pt-section"
             id="journey"
@@ -1232,6 +1253,9 @@ export function PrayerTimes({ year }: { year: number }) {
             location={location}
             settings={settings}
             query={query}
+            requestKey={requestKey}
+            calculationError={error}
+            retryCalculation={refresh}
           />
           <section className="pt-section pt-education" id="understanding">
             <Heading
@@ -1239,6 +1263,14 @@ export function PrayerTimes({ year }: { year: number }) {
               title="The five daily prayers"
               text="Salah is one of the five pillars of Islam. Make time for the remembrance of Allah throughout the day."
             />
+            <blockquote className="pt-reflection">
+              <p lang="ar" dir="rtl">
+                إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا
+                مَوْقُوتًا
+              </p>
+              <p>Prayer is prescribed for believers at appointed times.</p>
+              <cite>Surah An-Nisa · 4:103 · excerpt, paraphrased meaning</cite>
+            </blockquote>
             <div className="pt-education-grid">
               <div className="pt-education-art">
                 <Image
@@ -1360,16 +1392,18 @@ export function PrayerTimes({ year }: { year: number }) {
               text="Explore more of SalahAxis’s Islamic calculation services."
             />
             <div className="pt-tools-grid">
-              {tools.map((t) => (
-                <Link className="pt-card pt-tool" key={t.name} href={t.href}>
-                  <Icon name={t.icon} />
-                  <div>
-                    <h3>{t.name}</h3>
-                    <p>{t.text}</p>
-                  </div>
-                  <Icon name="arrow" />
-                </Link>
-              ))}
+              {tools
+                .filter((t) => t.href)
+                .map((t) => (
+                  <Link className="pt-card pt-tool" key={t.name} href={t.href}>
+                    <Icon name={t.icon} />
+                    <div>
+                      <h3>{t.name}</h3>
+                      <p>{t.text}</p>
+                    </div>
+                    <Icon name="arrow" />
+                  </Link>
+                ))}
             </div>
           </section>
           <section className="pt-section pt-faq" id="faq">
@@ -1427,8 +1461,7 @@ export function PrayerTimes({ year }: { year: number }) {
               <h3>Salah tools</h3>
               <Link href="/prayer-times">Prayer Times</Link>
               <Link href="/#qibla">Qibla Finder</Link>
-              <Link href="/#calendar">Islamic Calendar</Link>
-              <Link href="/#converter">Hijri Converter</Link>
+              <a href="#timetable">Hijri prayer timetable</a>
             </div>
             <div>
               <h3>Developers</h3>

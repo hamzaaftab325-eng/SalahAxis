@@ -40,14 +40,13 @@ const navigation = [
   { label: "Home", href: "#top" },
   { label: "Prayer Times", href: "#prayer-times" },
   { label: "Qibla Finder", href: "#qibla" },
-  { label: "Islamic Calendar", href: "#calendar" },
   { label: "Developers", href: "#developers" },
   { label: "About", href: "#about" },
 ];
 const resources = [
   ...navigation,
   { label: "Solar Journey", href: "#solar" },
-  { label: "Hijri Converter", href: "#converter" },
+  { label: "Hijri prayer timetable", href: "/prayer-times#timetable" },
   { label: "API Explorer", href: "/api-viewer" },
   { label: "Service Status", href: "/status" },
   { label: "Data and Licensing Notices", href: "/data-notices" },
@@ -146,10 +145,6 @@ const menuLinks: Record<string, readonly { label: string; href: string }[]> = {
     { label: "Prayer Times planner", href: "/prayer-times" },
     { label: "Today's prayer times", href: "#prayer-times" },
     { label: "Solar Journey", href: "#solar" },
-  ],
-  "Islamic Calendar": [
-    { label: "Islamic Calendar", href: "#calendar" },
-    { label: "Hijri Converter", href: "#converter" },
   ],
   Developers: [
     { label: "Developer platform", href: "#developers" },
@@ -661,31 +656,29 @@ function Tools({ data }: { data: Dashboard | null }) {
         <Link
           className="lp-mini-tool"
           id="calendar"
-          href={date ? viewer("/v1/gToH/" + date) : "#prayer-times"}
+          href="/prayer-times#timetable"
         >
           <Icon name="calendar" />
           <span>
-            <strong>Islamic Calendar</strong>
-            <span>Explore calculated Hijri dates and Islamic months.</span>
+            <strong>Hijri prayer timetable</strong>
+            <span>Choose Hijri and Monthly to explore calculated dates.</span>
           </span>
           <Icon name="arrow" />
         </Link>
-        <Link
-          className="lp-mini-tool"
-          id="converter"
-          href={
-            date
-              ? viewer("/v1/gToH/" + date)
-              : "/design-system#converter-preview"
-          }
-        >
-          <Icon name="convert" />
-          <span>
-            <strong>Hijri Converter</strong>
-            <span>Convert between Hijri and Gregorian dates.</span>
-          </span>
-          <Icon name="arrow" />
-        </Link>
+        {date && (
+          <Link
+            className="lp-mini-tool"
+            id="converter"
+            href={viewer("/v1/gToH/" + date)}
+          >
+            <Icon name="convert" />
+            <span>
+              <strong>Hijri conversion (API preview)</strong>
+              <span>Inspect the calculated conversion of your local date.</span>
+            </span>
+            <Icon name="arrow" />
+          </Link>
+        )}
         <Link className="lp-mini-tool" href="/api-viewer">
           <Icon name="code" />
           <span>
@@ -977,8 +970,7 @@ function Footer({
             <h3>Islamic Tools</h3>
             <a href="#prayer-times">Prayer Times</a>
             <a href="#qibla">Qibla Finder</a>
-            <a href="#calendar">Islamic Calendar</a>
-            <a href="#converter">Hijri Converter</a>
+            <Link href="/prayer-times#timetable">Hijri prayer timetable</Link>
             <a href="#solar">Solar Journey</a>
           </div>
           <div>

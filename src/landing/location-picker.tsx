@@ -74,9 +74,11 @@ function isCity(value: unknown): value is City {
 export function LocationPicker({
   location,
   onChoose,
+  actionLabel,
 }: {
   location: Location;
   onChoose: (location: Location) => void;
+  actionLabel?: string;
 }) {
   const opener = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
@@ -155,12 +157,13 @@ export function LocationPicker({
       <Button
         ref={opener}
         className="lp-location-trigger"
-        aria-label={"Change location: " + label}
+        aria-label={(actionLabel ?? "Change location") + ": " + label}
         aria-expanded={open}
         aria-controls="lp-location-panel"
         onClick={open ? close : show}
       >
         <Icon name="location" />
+        {actionLabel && <strong>{actionLabel}</strong>}
         <span>{label}</span>
         <Icon name="chevron" />
       </Button>

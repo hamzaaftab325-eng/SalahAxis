@@ -1,4 +1,5 @@
-import { expect, test } from "@playwright/test";
+import { readFile } from "node:fs/promises";
+import { expect, test, type Page } from "@playwright/test";
 
 test("dedicated prayer page renders live timings and calendar controls", async ({
   page,
@@ -51,7 +52,7 @@ test("dedicated prayer page renders live timings and calendar controls", async (
   await page.getByRole("button", { name: "Reset to defaults" }).click();
   await page.getByRole("button", { name: "Load saved preferences" }).click();
   await expect(page.getByLabel("Time format")).toHaveValue("24");
-  await page.getByLabel(/Change location:/).click();
+  await page.getByLabel(/Change city:/).click();
   const picker = page.getByRole("region", { name: "Choose your location" });
   await expect(picker.getByLabel("Country or territory")).toBeEnabled({
     timeout: 20000,
@@ -71,7 +72,7 @@ test("dedicated prayer page renders live timings and calendar controls", async (
   await city.selectOption(value);
   await picker.getByRole("button", { name: "Apply location" }).click();
   await expect(
-    page.getByLabel("Change location: London, United Kingdom"),
+    page.getByLabel("Change city: London, United Kingdom"),
   ).toBeVisible();
   await expect(
     page.locator(".pt-prayer-row").first().locator("time"),
@@ -114,4 +115,382 @@ test("prayer page is discoverable without replacing the homepage dashboard", asy
   await menu.getByText("Prayer Times", { exact: true }).click();
   await menu.getByRole("link", { name: "Prayer Times planner" }).click();
   await expect(page).toHaveURL(/\/prayer-times$/);
+});
+
+test("timetable distinguishes unresolved date, failed calculation, retry and invalid range", async ({
+  page,
+}) => {
+  let release!: () => void;
+  const held = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  let fail = true;
+  await page.route(/\/v1\/nextPrayer(?:ByCity)?\?/, async (route) => {
+    if (!fail) {
+      await route.continue();
+      return;
+    }
+    await held;
+    await route.fulfill({ status: 503, json: {} });
+  });
+  const table = page.locator(".pt-timetable");
+  const warning = table.getByText("Choose a valid date range", {
+    exact: false,
+  });
+  try {
+    await page.goto("/prayer-times");
+    await expect(
+      table.getByText("Resolving location and local date…"),
+    ).toBeVisible();
+    await expect(warning).toHaveCount(0);
+    await expect(
+      table.getByRole("button", { name: "Download CSV" }),
+    ).toBeDisabled();
+    await expect(table.locator(".pt-table-scroll")).toHaveAttribute(
+      "aria-busy",
+      "true",
+    );
+  } finally {
+    release();
+  }
+  await expect(
+    table.getByRole("button", { name: "Retry local calculation" }),
+  ).toBeVisible();
+  await expect(warning).toHaveCount(0);
+  fail = false;
+  await table.getByRole("button", { name: "Retry local calculation" }).click();
+  await expect(table.locator("tbody tr")).toHaveCount(7, { timeout: 20000 });
+
+  let failRange = true;
+  await page.route(/\/v1\/calendar(?:ByCity)?\/from\//, async (route) => {
+    if (failRange) await route.fulfill({ status: 503, json: {} });
+    else await route.continue();
+  });
+  await table.getByRole("button", { name: "Today", exact: true }).click();
+  await expect(
+    table.getByRole("button", { name: "Retry timetable" }),
+  ).toBeVisible();
+  await expect(warning).toHaveCount(0);
+  await expect(table.locator("tbody tr")).toHaveCount(0);
+  failRange = false;
+  await table.getByRole("button", { name: "Retry timetable" }).click();
+  await expect(table.locator("tbody tr")).toHaveCount(1);
+
+  await table.getByRole("button", { name: "Custom range" }).click();
+  await table.getByLabel("Start date").fill("2026-12-03");
+  await table.getByLabel("End date").fill("2026-12-02");
+  await expect(warning).toBeVisible();
+  await expect(
+    table.getByRole("button", { name: "Download CSV" }),
+  ).toBeDisabled();
+  await expect(table.locator("tbody tr")).toHaveCount(0);
+  await table.getByLabel("End date").fill("2026-12-04");
+  await expect(table.locator("tbody tr")).toHaveCount(2, { timeout: 20000 });
+  await expect(warning).toHaveCount(0);
+  await table.getByLabel("Start date").fill("");
+  await expect(warning).toBeVisible();
+});
+
+const names = ["Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"] as const;
+type ApiEvent = {
+  status: string;
+  epochMs: number;
+  local: { wall: { hour: number; minute: number } };
+};
+type ApiRow = {
+  date: { year: number; month: number; day: number };
+  timings: Record<(typeof names)[number], ApiEvent>;
+};
+type ApiNext = {
+  metadata: { location: { timeZone: string } };
+  prayer: string;
+  event: ApiEvent;
+};
+const pad = (value: number) => String(value).padStart(2, "0");
+function wallMinutes(event: ApiEvent) {
+  return event.local.wall.hour * 60 + event.local.wall.minute;
+}
+function displayTime(event: ApiEvent, clock: "12" | "24") {
+  if (event.status !== "calculated") return "—";
+  const { hour, minute } = event.local.wall;
+  return clock === "24"
+    ? `${pad(hour)}:${pad(minute)}`
+    : `${pad(hour % 12 || 12)}:${pad(minute)} ${hour < 12 ? "AM" : "PM"}`;
+}
+function captureSchedule(page: Page) {
+  const next = page.waitForResponse(
+    (r) =>
+      /\/v1\/nextPrayer(?:ByCity)?$/.test(new URL(r.url()).pathname) && r.ok(),
+  );
+  const daily = page.waitForResponse(
+    (r) =>
+      /\/v1\/timings(?:ByCity)?\/[^/]+$/.test(new URL(r.url()).pathname) &&
+      r.ok(),
+  );
+  const weekly = page.waitForResponse(
+    (r) =>
+      /\/v1\/calendar(?:ByCity)?\/from\//.test(new URL(r.url()).pathname) &&
+      r.ok(),
+  );
+  return Promise.all([next, daily, weekly]);
+}
+async function assertSchedule(
+  page: Page,
+  requests: ReturnType<typeof captureSchedule>,
+  zone: string,
+  clock: "12" | "24" = "12",
+) {
+  const [nextResponse, dailyResponse, weeklyResponse] = await requests;
+  const next: ApiNext = await nextResponse.json();
+  const daily: ApiRow = await dailyResponse.json();
+  const week: { rows: ApiRow[] } = await weeklyResponse.json();
+  const query = new URL(nextResponse.url()).search;
+  expect(new URL(dailyResponse.url()).search).toBe(query);
+  expect(new URL(weeklyResponse.url()).search).toBe(query);
+  expect(next.metadata.location.timeZone).toBe(zone);
+  expect(week.rows).toHaveLength(7);
+  expect(week.rows[0]!.date).toEqual(daily.date);
+  const expected = names.map((name) => displayTime(daily.timings[name], clock));
+  expect(
+    names.map((name) => displayTime(week.rows[0]!.timings[name], clock)),
+  ).toEqual(expected);
+  await expect(page.locator(".pt-prayer-row time")).toHaveText(expected);
+  const first = page.locator(".pt-table-scroll tbody tr").first();
+  const { year, month, day } = daily.date;
+  await expect(first.locator("th")).toHaveText(
+    `${year}-${pad(month)}-${pad(day)}`,
+  );
+  await expect
+    .poll(async () => (await first.locator("td").allTextContents()).slice(1))
+    .toEqual(expected);
+  await expect(page.locator(".pt-countdown-bottom")).toContainText(zone);
+  expect(names.filter((name) => name !== "Sunrise")).toContain(next.prayer);
+  await expect(page.locator(".pt-next-name")).toHaveText(next.prayer);
+  await expect
+    .poll(async () => {
+      const text = await page.locator(".pt-countdown time").innerText();
+      const [h, m, s] = text.split(":").map(Number);
+      const shown = (h ?? 0) * 3600 + (m ?? 0) * 60 + (s ?? 0);
+      return Math.abs(
+        shown - Math.ceil((next.event.epochMs - Date.now()) / 1000),
+      );
+    })
+    .toBeLessThanOrEqual(5);
+  const formatter = new Intl.DateTimeFormat("en-GB", {
+    timeZone: zone,
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: clock === "12",
+  });
+  await expect
+    .poll(async () => {
+      const text = await page.locator(".pt-countdown-top span").last().innerText();
+      const now = Date.now();
+      return [-2000, -1000, 0, 1000, 2000].some((offset) =>
+        text.includes(formatter.format(now + offset)),
+      );
+    })
+    .toBeTruthy();
+  return { daily, expected };
+}
+async function pauseNextPrayer(page: Page) {
+  let release!: () => void;
+  const hold = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  const pattern = /\/v1\/nextPrayer(?:ByCity)?\?/;
+  await page.route(pattern, async (route) => {
+    await hold;
+    await route.continue();
+  });
+  return async () => {
+    release();
+    await page.unroute(pattern);
+  };
+}
+async function assertCleared(page: Page) {
+  await expect(page.locator(".pt-prayer-row time")).toHaveText(
+    names.map(() => "—"),
+  );
+  await expect(page.locator(".pt-countdown time")).toHaveText("—:—:—");
+  await expect(page.locator(".pt-table-scroll tbody tr")).toHaveCount(0);
+  await expect(
+    page.getByRole("button", { name: "Download CSV" }),
+  ).toBeDisabled();
+}
+
+test("native daily, weekly, Asr, location, Ramadan and CSV remain consistent", async ({
+  page,
+}) => {
+  const initial = captureSchedule(page);
+  await page.goto("/prayer-times");
+  const standard = await assertSchedule(page, initial, "Asia/Karachi");
+  await page.getByLabel("Asr calculation").selectOption("1");
+  const resumeMethod = await pauseNextPrayer(page);
+  const hanafi = captureSchedule(page);
+  try {
+    await page.getByRole("button", { name: "Apply settings" }).click();
+    await assertCleared(page);
+  } finally {
+    await resumeMethod();
+  }
+  const adjusted = await assertSchedule(page, hanafi, "Asia/Karachi");
+  expect(wallMinutes(adjusted.daily.timings.Asr)).toBeGreaterThan(
+    wallMinutes(standard.daily.timings.Asr),
+  );
+  const change = page.getByRole("button", { name: /Change city:/ });
+  await change.focus();
+  await page.keyboard.press("Enter");
+  const picker = page.getByRole("region", { name: "Choose your location" });
+  await expect(picker).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(picker).toBeHidden();
+  await expect(change).toBeFocused();
+  await change.click();
+  await expect(picker.getByLabel("Country or territory")).toBeEnabled({
+    timeout: 20000,
+  });
+  await picker.getByLabel("Country or territory").selectOption("GB");
+  await expect(picker.getByLabel("Search city")).toBeEnabled({
+    timeout: 20000,
+  });
+  await picker.getByLabel("Search city").fill("London");
+  const city = picker.getByLabel("City", { exact: true });
+  await expect(city).toBeEnabled();
+  const value = await city
+    .getByRole("option", { name: /^London\b/ })
+    .first()
+    .getAttribute("value");
+  if (!value) throw Error("London missing");
+  await city.selectOption(value);
+  const resumeCity = await pauseNextPrayer(page);
+  const london = captureSchedule(page);
+  try {
+    await picker.getByRole("button", { name: "Apply location" }).click();
+    await assertCleared(page);
+  } finally {
+    await resumeCity();
+  }
+  const switched = await assertSchedule(page, london, "Europe/London");
+  const downloadEvent = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download CSV" }).click();
+  const download = await downloadEvent;
+  const path = await download.path();
+  if (!path) throw Error("CSV download unavailable");
+  const csv = await readFile(path, "utf8");
+  expect(csv).toContain('"London, United Kingdom","Europe/London"');
+  expect(csv).toContain('"Calculation method","3","Asr convention","1"');
+  expect(csv).toContain(
+    '"Gregorian date","Calculated Hijri date","Fajr","Sunrise","Dhuhr","Asr","Maghrib","Isha","Status"',
+  );
+  expect(csv).toContain(
+    switched.expected.map((value) => `"${value}"`).join(","),
+  );
+  expect(csv.trim().split(/\r?\n/)).toHaveLength(12);
+
+  const monthly = page.waitForResponse(
+    (r) =>
+      /\/v1\/calendar(?:ByCity)?\/\d{4}\/\d{1,2}$/.test(
+        new URL(r.url()).pathname,
+      ) && r.ok(),
+  );
+  await page.getByRole("button", { name: "Monthly", exact: true }).click();
+  const month: { rows: ApiRow[] } = await (await monthly).json();
+  expect(month.rows.length).toBeGreaterThanOrEqual(28);
+  expect(month.rows.length).toBeLessThanOrEqual(31);
+  await expect(page.locator(".pt-table-scroll tbody tr")).toHaveCount(
+    month.rows.length,
+  );
+  const ramadan = page.waitForResponse(
+    (r) =>
+      /\/v1\/hijriCalendar(?:ByCity)?\/\d{4}\/9$/.test(
+        new URL(r.url()).pathname,
+      ) && r.ok(),
+  );
+  await page.getByRole("button", { name: "Hijri", exact: true }).click();
+  await page.getByLabel("Hijri month").selectOption("9");
+  const calculated: { rows: ApiRow[] } = await (await ramadan).json();
+  expect(calculated.rows.length).toBeGreaterThanOrEqual(29);
+  expect(calculated.rows.length).toBeLessThanOrEqual(30);
+  await expect(page.locator(".pt-table-scroll tbody tr")).toHaveCount(
+    calculated.rows.length,
+  );
+  await expect(
+    page.locator(".pt-table-scroll tbody tr").first(),
+  ).toContainText("Ramadan");
+  await expect(
+    page.getByRole("columnheader", { name: "Calculated Hijri date" }),
+  ).toBeVisible();
+});
+
+test("first viewport and honest calendar destinations", async ({
+  page,
+}, testInfo) => {
+  await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
+  for (const [width, height] of [
+    [320, 720],
+    [390, 844],
+    [768, 900],
+    [1440, 900],
+  ] as const) {
+    await page.setViewportSize({ width, height });
+    await page.goto("/prayer-times");
+    await expect(page.locator(".pt-countdown time")).toHaveText(
+      /\d{2}:\d{2}:\d{2}/,
+      { timeout: 20000 },
+    );
+    await expect(
+      page.getByRole("link", { name: "See full timetable" }),
+    ).toBeInViewport();
+    await expect(
+      page.getByRole("button", { name: /Change city:/ }),
+    ).toBeInViewport();
+    await expect(page.locator(".pt-countdown time")).toBeInViewport();
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBeTruthy();
+    if (width === 390 || width === 1440) {
+      await page.screenshot({
+        path: testInfo.outputPath(`prayer-first-screen-${width}.png`),
+        animations: "disabled",
+      });
+    }
+    if (width <= 1050) {
+      const menu = page.getByRole("button", { name: "Menu" });
+      await menu.focus();
+      await page.keyboard.press("Enter");
+      const nav = page.getByRole("navigation", { name: "Main navigation" });
+      await expect(nav).toBeVisible();
+      await page.keyboard.press("Tab");
+      await expect(nav.getByRole("link", { name: "Home" })).toBeFocused();
+      await page.keyboard.press("Escape");
+      await expect(nav).toBeHidden();
+      await expect(menu).toBeFocused();
+    }
+    await expect(
+      page.getByRole("link", { name: /Hijri conversion \(API preview\)/ }),
+    ).toHaveAttribute("href", /\/api-viewer\?request=%2Fv1%2FgToH%2F/);
+    await expect(
+      page.locator(
+        'a[href="/#calendar"], a[href="/#converter"], a[href*="converter-preview"]',
+      ),
+    ).toHaveCount(0);
+  }
+  await page.goto("/");
+  await expect(page.locator("#calendar")).toHaveAttribute(
+    "href",
+    "/prayer-times#timetable",
+  );
+  await expect(page.locator("#converter")).toHaveAttribute(
+    "href",
+    /\/api-viewer\?request=%2Fv1%2FgToH%2F/,
+  );
+  await expect(
+    page.locator(
+      'a[href="#calendar"], a[href="#converter"], a[href*="converter-preview"]',
+    ),
+  ).toHaveCount(0);
 });

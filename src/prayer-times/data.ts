@@ -273,7 +273,7 @@ export function dayShift(date: string, days: number) {
   const ms = Date.parse(date + "T00:00:00Z");
   return new Date(ms + days * 86400000).toISOString().slice(0, 10);
 }
-function validDate(s: string) {
+export function validDate(s: string) {
   return (
     /^\d{4}-\d{2}-\d{2}$/.test(s) &&
     s >= "1801-01-01" &&
