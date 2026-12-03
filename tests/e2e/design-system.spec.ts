@@ -5,7 +5,7 @@ test("design system exposes real controls and accessible responsive previews", a
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/design-system");
-  const shell = page.locator(".sa-shell");
+  const shell = page.locator(".sa-studio");
   await expect(
     page.getByRole("heading", { name: "Designed with intention." }),
   ).toBeVisible();
@@ -157,7 +157,7 @@ test("actual motion playback and cleanup respect preferences", async ({
 }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/design-system");
-  await expect(page.locator(".sa-shell")).toHaveAttribute(
+  await expect(page.locator(".sa-studio")).toHaveAttribute(
     "data-motion-ready",
     "true",
   );
@@ -169,7 +169,7 @@ test("actual motion playback and cleanup respect preferences", async ({
   await expect(page.locator(".sa-lottie svg")).toHaveCount(1);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(page.locator(".sa-lottie svg")).toHaveCount(0);
-  await expect(page.locator(".sa-shell")).not.toHaveAttribute(
+  await expect(page.locator(".sa-studio")).not.toHaveAttribute(
     "data-motion-ready",
     "true",
   );
@@ -181,15 +181,15 @@ test("automated accessibility scan in both themes", async ({ page }) => {
     await page.goto("/design-system");
     if (theme === "dark")
       await page.getByRole("button", { name: "Dark mode" }).click();
-    await expect(page.locator(".sa-shell")).toHaveAttribute(
+    await expect(page.locator(".sa-studio")).toHaveAttribute(
       "data-theme",
       theme,
     );
-    await expect(page.locator(".sa-shell")).toHaveCSS(
+    await expect(page.locator(".sa-studio")).toHaveCSS(
       "background-color",
       theme === "dark" ? "rgb(16, 30, 36)" : "rgb(247, 246, 240)",
     );
-    await expect(page.locator(".sa-shell")).toHaveCSS(
+    await expect(page.locator(".sa-studio")).toHaveCSS(
       "transition-property",
       "none",
     );
