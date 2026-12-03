@@ -2,13 +2,128 @@
 
 import { useState } from "react";
 import { SiteHeader, SiteFooter, FaqList } from "./site-shell";
-import { Button, ButtonLink, Field, Select, TextInput, Badge } from "./components";
-import { DateInput, Feedback, Surface, SectionHeading } from "./site-primitives";
+import {
+  Button,
+  ButtonLink,
+  Field,
+  Select,
+  TextInput,
+  Badge,
+} from "./components";
+import {
+  DateInput,
+  Feedback,
+  Surface,
+  SectionHeading,
+} from "./site-primitives";
 
 export function SiteCatalog() {
   const [dark, setDark] = useState(false);
   const [date, setDate] = useState("2026-12-03");
-  const [feedback, setFeedback] = useState<"loading" | "empty" | "error" | "success">("loading");
+  const [feedback, setFeedback] = useState<
+    "loading" | "empty" | "error" | "success"
+  >("loading");
   const [tone, setTone] = useState<"surface" | "navy">("surface");
-  return <section className="sa-wrap sa-section" id="site-foundation"><h2>Production site foundation</h2><p>Shared site shell and product controls. Toggle the specimen without changing site preferences.</p><details><summary>Open production site foundation specimen</summary><div className="sa-shell sa-product-shell lp-shell" data-theme={dark ? "dark" : "light"} data-motion="off" data-theme-preview="true"><Button onClick={() => setTone(tone === "surface" ? "navy" : "surface")}>Switch header variant</Button><SiteHeader activePath="/design-system" tone={tone} dark={dark} toggleTheme={() => setDark(!dark)} /><Surface><SectionHeading eyebrow="Product controls" title="Reusable fields and states" /><Button variant="primary">Primary action</Button>{" "}<ButtonLink href="/prayer-times" className="lp-gold">Prayer Times</ButtonLink>{" "}<Button disabled>Disabled</Button><Field label="Date" id="site-example-date"><DateInput id="site-example-date" value={date} onChange={(event) => setDate(event.target.value)} /></Field><Field label="Specimen city search" id="site-example-city"><TextInput id="site-example-city" placeholder="Search city" /></Field><Field label="Convention" id="site-example-method"><Select id="site-example-method"><option>Standard</option><option>Hanafi</option></Select></Field><Badge tone="warning">Calculated guidance</Badge><Field label="Feedback preview" id="site-example-feedback"><Select id="site-example-feedback" value={feedback} onChange={(event) => { const value = event.target.value; if (value === "loading" || value === "empty" || value === "error" || value === "success") setFeedback(value); }}><option value="loading">Loading</option><option value="empty">Empty</option><option value="error">Error</option><option value="success">Success</option></Select></Field><Feedback tone={feedback} {...(feedback === "error" ? { retry: () => setFeedback("success") } : {})}>{feedback === "loading" ? "Resolving location…" : feedback === "empty" ? "No matching results." : feedback === "error" ? "Calculation unavailable." : "Schedule ready."}</Feedback><FaqList items={[{ q: "Where should future pages import controls?", a: "Use src/design/components, site-primitives and site-shell. Put route-specific data fetching and layout in the route's own module." }]} /></Surface><SiteFooter year={2026} tone={tone === "navy" ? "navy" : "green"} /></div></details></section>;
+  return (
+    <section className="sa-wrap sa-section" id="site-foundation">
+      <h2>Production site foundation</h2>
+      <p>
+        Shared site shell and product controls. Toggle the specimen without
+        changing site preferences.
+      </p>
+      <details>
+        <summary>Open production site foundation specimen</summary>
+        <div
+          className="sa-shell sa-product-shell lp-shell"
+          data-theme={dark ? "dark" : "light"}
+          data-motion="off"
+          data-theme-preview="true"
+        >
+          <Button
+            onClick={() => setTone(tone === "surface" ? "navy" : "surface")}
+          >
+            Switch header variant
+          </Button>
+          <SiteHeader
+            activePath="/design-system"
+            tone={tone}
+            dark={dark}
+            toggleTheme={() => setDark(!dark)}
+          />
+          <Surface>
+            <SectionHeading
+              eyebrow="Product controls"
+              title="Reusable fields and states"
+            />
+            <Button variant="primary">Primary action</Button>{" "}
+            <ButtonLink href="/prayer-times" className="lp-gold">
+              Prayer Times
+            </ButtonLink>{" "}
+            <Button disabled>Disabled</Button>
+            <Field label="Date" id="site-example-date">
+              <DateInput
+                id="site-example-date"
+                value={date}
+                onChange={(event) => setDate(event.target.value)}
+              />
+            </Field>
+            <Field label="Specimen city search" id="site-example-city">
+              <TextInput id="site-example-city" placeholder="Search city" />
+            </Field>
+            <Field label="Convention" id="site-example-method">
+              <Select id="site-example-method">
+                <option>Standard</option>
+                <option>Hanafi</option>
+              </Select>
+            </Field>
+            <Badge tone="warning">Calculated guidance</Badge>
+            <Field label="Feedback preview" id="site-example-feedback">
+              <Select
+                id="site-example-feedback"
+                value={feedback}
+                onChange={(event) => {
+                  const value = event.target.value;
+                  if (
+                    value === "loading" ||
+                    value === "empty" ||
+                    value === "error" ||
+                    value === "success"
+                  )
+                    setFeedback(value);
+                }}
+              >
+                <option value="loading">Loading</option>
+                <option value="empty">Empty</option>
+                <option value="error">Error</option>
+                <option value="success">Success</option>
+              </Select>
+            </Field>
+            <Feedback
+              tone={feedback}
+              {...(feedback === "error"
+                ? { retry: () => setFeedback("success") }
+                : {})}
+            >
+              {feedback === "loading"
+                ? "Resolving location…"
+                : feedback === "empty"
+                  ? "No matching results."
+                  : feedback === "error"
+                    ? "Calculation unavailable."
+                    : "Schedule ready."}
+            </Feedback>
+            <FaqList
+              items={[
+                {
+                  q: "Where should future pages import controls?",
+                  a: "Use src/design/components, site-primitives and site-shell. Put route-specific data fetching and layout in the route's own module.",
+                },
+              ]}
+            />
+          </Surface>
+          <SiteFooter year={2026} tone={tone === "navy" ? "navy" : "green"} />
+        </div>
+      </details>
+    </section>
+  );
 }

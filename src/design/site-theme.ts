@@ -19,7 +19,10 @@ function choice(): Theme | null {
 }
 
 function snapshot(): Theme {
-  return choice() ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  return (
+    choice() ??
+    (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+  );
 }
 
 function synchronize() {
@@ -62,7 +65,10 @@ function setTheme(value: Theme | null) {
 
 export function useSiteTheme() {
   const theme = useSyncExternalStore(subscribe, snapshot, serverSnapshot);
-  const toggleTheme = useCallback(() => setTheme(snapshot() === "dark" ? "light" : "dark"), []);
+  const toggleTheme = useCallback(
+    () => setTheme(snapshot() === "dark" ? "light" : "dark"),
+    [],
+  );
   const followSystem = useCallback(() => setTheme(null), []);
   return { dark: theme === "dark", toggleTheme, followSystem };
 }

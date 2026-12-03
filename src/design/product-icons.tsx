@@ -1,8 +1,5 @@
 import type { SVGProps } from "react";
-import {
-  Icon as SharedIcon,
-  type IconName as SharedIconName,
-} from "./icons";
+import { Icon as SharedIcon, type IconName as SharedIconName } from "./icons";
 
 const detailPaths = {
   dawn: "M2 18h20M5 21h14M8 15a4 4 0 0 1 8 0M12 3v4M4 8l2 2m12 0 2-2M3 14h3m12 0h3",

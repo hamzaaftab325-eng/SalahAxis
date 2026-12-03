@@ -14,7 +14,12 @@ import { calendarNotice } from "@/domain/calendar";
 import { tuneOrder } from "@/domain/prayer-contract";
 import { Icon, type IconName } from "@/design/product-icons";
 import { LocationPicker, locationLabel } from "@/product/location-picker";
-import { ProductShell, SiteHeader, SiteFooter, FaqList } from "@/design/site-shell";
+import {
+  ProductShell,
+  SiteHeader,
+  SiteFooter,
+  FaqList,
+} from "@/design/site-shell";
 import { plannerNavigation } from "@/design/site-navigation";
 import { useSiteTheme } from "@/design/site-theme";
 import { DateInput, SectionHeading, Feedback } from "@/design/site-primitives";
@@ -259,11 +264,12 @@ function Timetable({
   const current = result?.key === key ? result : null;
   const rows = current?.rows ?? [];
   const hijriPeriod = hijri && (period === "Monthly" || period === "Yearly");
-  const referenceDate = hijriPeriod && data
-    ? iso(data.date)
-    : period === "Tomorrow" && validDate(start)
-      ? dayShift(start, 1)
-      : start;
+  const referenceDate =
+    hijriPeriod && data
+      ? iso(data.date)
+      : period === "Tomorrow" && validDate(start)
+        ? dayShift(start, 1)
+        : start;
   useEffect(() => {
     if (!path || !key) return;
     const controller = new AbortController();
@@ -487,7 +493,9 @@ function Timetable({
         ) : rows.length === 0 ? (
           <div role="status">
             <p>No calculated days returned. Try another date range or retry.</p>
-            <Button onClick={() => setRevision((v) => v + 1)}>Retry timetable</Button>
+            <Button onClick={() => setRevision((v) => v + 1)}>
+              Retry timetable
+            </Button>
           </div>
         ) : (
           <p role="status">
@@ -543,7 +551,14 @@ function Timetable({
           </table>
         </div>
         {data && key && rows.length > 0 && (
-          <MobileTimetable key={key + ":" + referenceDate} rows={rows} referenceDate={referenceDate} todayDate={iso(data.date)} hijri={hijri} clock={settings.clock} />
+          <MobileTimetable
+            key={key + ":" + referenceDate}
+            rows={rows}
+            referenceDate={referenceDate}
+            todayDate={iso(data.date)}
+            hijri={hijri}
+            clock={settings.clock}
+          />
         )}
         {rows.some((row) => row.reason) && (
           <p>
@@ -853,7 +868,12 @@ function Heading({
   text: string;
 }) {
   return (
-    <SectionHeading className="pt-heading" eyebrow={eyebrow} title={title} description={text} />
+    <SectionHeading
+      className="pt-heading"
+      eyebrow={eyebrow}
+      title={title}
+      description={text}
+    />
   );
 }
 
@@ -962,400 +982,441 @@ export function PrayerTimes({ year }: { year: number }) {
       },
     ];
   return (
-    <ProductShell className="lp-shell pt-shell" dark={dark} skipTo="#pt-title"
-      header={<SiteHeader activePath="/prayer-times" tone="navy" navigation={plannerNavigation} dark={dark} toggleTheme={toggleTheme} />}
-      footer={<SiteFooter year={year} tone="navy" preferences={<Button variant="ghost" onClick={followSystem}>Use system appearance</Button>} />}
+    <ProductShell
+      className="lp-shell pt-shell"
+      dark={dark}
+      skipTo="#pt-title"
+      header={
+        <SiteHeader
+          activePath="/prayer-times"
+          tone="navy"
+          navigation={plannerNavigation}
+          dark={dark}
+          toggleTheme={toggleTheme}
+        />
+      }
+      footer={
+        <SiteFooter
+          year={year}
+          tone="navy"
+          preferences={
+            <Button variant="ghost" onClick={followSystem}>
+              Use system appearance
+            </Button>
+          }
+        />
+      }
     >
-        <section className="pt-hero" aria-labelledby="pt-title">
-          <Image
-            className="pt-hero-art"
-            src="/prayer-times/courtyard.webp"
-            fill
-            priority
-            sizes="100vw"
-            alt=""
-          />
-          <div className="pt-wrap pt-hero-copy">
-            <p className="lp-eyebrow">Islamic prayer times</p>
-            <h1 id="pt-title" tabIndex={-1}>
-              Keep your <em>Salah</em> on time.
-            </h1>
-            <div className="pt-actions">
-              <ButtonLink href="#today" className="lp-gold">
-                See today’s prayer times <Icon name="arrow" />
-              </ButtonLink>
+      <section className="pt-hero" aria-labelledby="pt-title">
+        <Image
+          className="pt-hero-art"
+          src="/prayer-times/courtyard.webp"
+          fill
+          priority
+          sizes="100vw"
+          alt=""
+        />
+        <div className="pt-wrap pt-hero-copy">
+          <p className="lp-eyebrow">Islamic prayer times</p>
+          <h1 id="pt-title" tabIndex={-1}>
+            Keep your <em>Salah</em> on time.
+          </h1>
+          <div className="pt-actions">
+            <ButtonLink href="#today" className="lp-gold">
+              See today’s prayer times <Icon name="arrow" />
+            </ButtonLink>
+          </div>
+        </div>
+      </section>
+      <div className="pt-wrap pt-main">
+        <section
+          className="pt-section pt-today"
+          id="today"
+          aria-labelledby="pt-today-title"
+        >
+          <div className="pt-heading">
+            <div>
+              <p className="lp-eyebrow">Your day at a glance</p>
+              <h2 id="pt-today-title">Today’s prayer times</h2>
+            </div>
+            <a href="#preferences">Calculation settings</a>
+          </div>
+          <div className="pt-location-row">
+            <LocationPicker
+              location={location}
+              actionLabel="Change city"
+              onChoose={(v) => {
+                changeLocation(v);
+                setLocationError("");
+              }}
+            />
+            <Button onClick={locate} disabled={locating}>
+              <Icon name="locate" />
+              {locating ? "Locating…" : "Detect my location"}
+            </Button>
+          </div>
+          {locationError && <p role="status">{locationError}</p>}
+          <div className="pt-today-grid">
+            <article
+              className="pt-countdown"
+              aria-label="Next prayer countdown"
+            >
+              <div className="pt-countdown-top">
+                <span>
+                  <Icon name="clock" /> Next obligatory prayer
+                </span>
+                <span>{localClock} · local time</span>
+              </div>
+              <Countdown
+                variant="detailed"
+                prayer={upcoming?.prayer ?? null}
+                remainingSeconds={
+                  upcoming
+                    ? Math.max(
+                        0,
+                        Math.ceil((upcoming.event.epochMs - now) / 1000),
+                      )
+                    : null
+                }
+                intervalSeconds={null}
+                loading={!data && !error}
+              />
+              <div className="pt-countdown-bottom">
+                <span>
+                  {upcoming ? formatTime(upcoming.event, settings.clock) : "—"}
+                  {upcoming && data && iso(upcoming.date) !== iso(data.date)
+                    ? " · Next day"
+                    : ""}
+                </span>
+                <span>{data?.zone ?? "Timezone unavailable"}</span>
+              </div>
+              <div className="pt-countdown-decoration" aria-hidden="true" />
+            </article>
+            <article
+              className="sa-site-card pt-card pt-schedule"
+              aria-label="Daily prayer schedule"
+            >
+              <div className="pt-date">
+                <div>
+                  <Icon name="calendar" />
+                  <span>{dateLabel}</span>
+                </div>
+                <span>
+                  {hijriLabel(data?.row?.hijri ?? null)}
+                  {data?.row?.hijri ? " · Calculated" : ""}
+                </span>
+              </div>
+              <div className="pt-prayer-list">
+                {labels.map((p) => {
+                  const value = data?.row?.timings[p.name] ?? null;
+                  const isNext =
+                    upcoming?.prayer === p.name &&
+                    upcoming.event.epochMs === value?.epochMs;
+                  const passed = !!value && now > 0 && value.epochMs < now;
+                  return (
+                    <div
+                      key={p.name}
+                      className="pt-prayer-row"
+                      data-next={isNext}
+                    >
+                      <Icon name={p.icon} />
+                      <span>
+                        <strong>{p.name}</strong>{" "}
+                        <small lang="ar" dir="rtl">
+                          {p.arabic}
+                        </small>
+                      </span>
+                      <time>{formatTime(value, settings.clock)}</time>
+                      <small>
+                        {isNext
+                          ? "Next"
+                          : !value
+                            ? "Unavailable"
+                            : p.name === "Sunrise"
+                              ? "Solar event"
+                              : passed
+                                ? "Time passed"
+                                : "Upcoming"}
+                      </small>
+                    </div>
+                  );
+                })}
+              </div>
+              <a className="pt-timetable-link" href="#timetable">
+                View full timetable
+              </a>
+            </article>
+          </div>
+          {error ? (
+            <Feedback tone="error" retry={refresh}>
+              {error}
+            </Feedback>
+          ) : !data ? (
+            <Feedback>Calculating local prayer times…</Feedback>
+          ) : !data.row || !data.next ? (
+            <div role="status">
+              <p>
+                Some calculated events or the next prayer are unavailable for
+                this location and convention.
+              </p>
+              <Button onClick={refresh}>Retry calculation</Button>
+            </div>
+          ) : null}
+          <p className="pt-notice">
+            <Icon name="info" />
+            Calculated guidance is not a substitute for local religious
+            authority confirmation. Follow your local masjid’s timetable when
+            appropriate.
+          </p>
+        </section>
+        <Preferences settings={settings} onApply={changeSettings} />
+        <section
+          className="pt-section"
+          id="journey"
+          aria-labelledby="pt-journey-title"
+        >
+          <div className="pt-heading">
+            <div>
+              <p className="lp-eyebrow">The daily journey of Salah</p>
+              <h2 id="pt-journey-title">
+                From first light to the stillness of night.
+              </h2>
+              <p>
+                Each prayer has its appointed place in the rhythm of your day.
+              </p>
             </div>
           </div>
-        </section>
-        <div className="pt-wrap pt-main">
-          <section
-            className="pt-section pt-today"
-            id="today"
-            aria-labelledby="pt-today-title"
-          >
-            <div className="pt-heading">
-              <div>
-                <p className="lp-eyebrow">Your day at a glance</p>
-                <h2 id="pt-today-title">Today’s prayer times</h2>
-              </div>
-              <a href="#preferences">Calculation settings</a>
-            </div>
-            <div className="pt-location-row">
-              <LocationPicker
-                location={location}
-                actionLabel="Change city"
-                onChoose={(v) => {
-                  changeLocation(v);
-                  setLocationError("");
-                }}
-              />
-              <Button onClick={locate} disabled={locating}>
-                <Icon name="locate" />
-                {locating ? "Locating…" : "Detect my location"}
-              </Button>
-            </div>
-            {locationError && <p role="status">{locationError}</p>}
-            <div className="pt-today-grid">
-              <article
-                className="pt-countdown"
-                aria-label="Next prayer countdown"
-              >
-                <div className="pt-countdown-top">
-                  <span>
-                    <Icon name="clock" /> Next obligatory prayer
-                  </span>
-                  <span>{localClock} · local time</span>
-                </div>
-                <Countdown variant="detailed" prayer={upcoming?.prayer ?? null} remainingSeconds={upcoming ? Math.max(0, Math.ceil((upcoming.event.epochMs - now) / 1000)) : null} intervalSeconds={null} loading={!data && !error} />
-                <div className="pt-countdown-bottom">
-                  <span>
-                    {upcoming
-                      ? formatTime(upcoming.event, settings.clock)
-                      : "—"}
-                    {upcoming && data && iso(upcoming.date) !== iso(data.date)
-                      ? " · Next day"
-                      : ""}
-                  </span>
-                  <span>{data?.zone ?? "Timezone unavailable"}</span>
-                </div>
-                <div className="pt-countdown-decoration" aria-hidden="true" />
-              </article>
-              <article
-                className="sa-site-card pt-card pt-schedule"
-                aria-label="Daily prayer schedule"
-              >
-                <div className="pt-date">
-                  <div>
-                    <Icon name="calendar" />
-                    <span>{dateLabel}</span>
-                  </div>
-                  <span>
-                    {hijriLabel(data?.row?.hijri ?? null)}
-                    {data?.row?.hijri ? " · Calculated" : ""}
-                  </span>
-                </div>
-                <div className="pt-prayer-list">
-                  {labels.map((p) => {
-                    const value = data?.row?.timings[p.name] ?? null;
-                    const isNext =
-                      upcoming?.prayer === p.name &&
-                      upcoming.event.epochMs === value?.epochMs;
-                    const passed = !!value && now > 0 && value.epochMs < now;
-                    return (
-                      <div
-                        key={p.name}
-                        className="pt-prayer-row"
-                        data-next={isNext}
-                      >
-                        <Icon name={p.icon} />
-                        <span>
-                          <strong>{p.name}</strong>{" "}
-                          <small lang="ar" dir="rtl">
-                            {p.arabic}
-                          </small>
-                        </span>
-                        <time>{formatTime(value, settings.clock)}</time>
-                        <small>
-                          {isNext
-                            ? "Next"
-                            : !value
-                              ? "Unavailable"
-                              : p.name === "Sunrise"
-                                ? "Solar event"
-                                : passed
-                                  ? "Time passed"
-                                  : "Upcoming"}
-                        </small>
-                      </div>
-                    );
-                  })}
-                </div>
-                <a className="pt-timetable-link" href="#timetable">
-                  View full timetable
-                </a>
-              </article>
-            </div>
-            {error ? (
-              <Feedback tone="error" retry={refresh}>{error}</Feedback>
-            ) : !data ? (
-              <Feedback>Calculating local prayer times…</Feedback>
-            ) : !data.row || !data.next ? (
-              <div role="status">
-                <p>
-                  Some calculated events or the next prayer are unavailable for
-                  this location and convention.
-                </p>
-                <Button onClick={refresh}>Retry calculation</Button>
-              </div>
-            ) : null}
-            <p className="pt-notice">
-              <Icon name="info" />
-              Calculated guidance is not a substitute for local religious
-              authority confirmation. Follow your local masjid’s timetable when
-              appropriate.
-            </p>
-          </section>
-          <Preferences settings={settings} onApply={changeSettings} />
-          <section
-            className="pt-section"
-            id="journey"
-            aria-labelledby="pt-journey-title"
-          >
-            <div className="pt-heading">
-              <div>
-                <p className="lp-eyebrow">The daily journey of Salah</p>
-                <h2 id="pt-journey-title">
-                  From first light to the stillness of night.
-                </h2>
-                <p>
-                  Each prayer has its appointed place in the rhythm of your day.
-                </p>
-              </div>
-            </div>
-            <div className="pt-journey">
-              <div className="pt-horizon" aria-hidden="true">
-                <svg viewBox="0 0 1000 160" preserveAspectRatio="none">
-                  <path
-                    d="M0 140 Q250 150 500 25 Q750 150 1000 140"
-                    fill="none"
-                    stroke="#f5ca81"
-                    strokeWidth="2"
-                    strokeDasharray="5 7"
-                  />
-                  <path
-                    d="M0 128 L95 90 160 119 270 70 365 115 470 84 600 125 735 78 835 119 940 90 1000 121 V160 H0Z"
-                    fill="#203d4c"
-                    opacity=".65"
-                  />
-                  <path
-                    d="M0 148 L150 125 240 145 380 110 510 151 680 115 800 145 910 122 1000 144 V160 H0Z"
-                    fill="#102f3a"
-                  />
-                </svg>
-              </div>
-              <div className="pt-journey-events">
-                {labels.map((p) => (
-                  <div key={p.name}>
-                    <Icon name={p.icon} />
-                    <strong>{p.name}</strong>
-                    <span>
-                      {formatTime(
-                        data?.row?.timings[p.name] ?? null,
-                        settings.clock,
-                      )}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <p className="pt-note">
-              Illustrative day-to-night graphic; the displayed times are native
-              calculated events, not plotted solar elevation. Dhuhr is not a
-              solar-noon measurement.
-            </p>
-          </section>
-          <Timetable
-            data={data}
-            location={location}
-            settings={settings}
-            query={query}
-            requestKey={requestKey}
-            calculationError={error}
-            retryCalculation={refresh}
-          />
-          <section className="pt-section pt-education" id="understanding">
-            <Heading
-              eyebrow="A lifetime of devotion"
-              title="The five daily prayers"
-              text="Salah is one of the five pillars of Islam. Make time for the remembrance of Allah throughout the day."
-            />
-            <blockquote className="pt-reflection">
-              <p lang="ar" dir="rtl">
-                إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا
-                مَوْقُوتًا
-              </p>
-              <p>Prayer is prescribed for believers at appointed times.</p>
-              <cite>Surah An-Nisa · 4:103 · excerpt, paraphrased meaning</cite>
-            </blockquote>
-            <div className="pt-education-grid">
-              <div className="pt-education-art">
-                <Image
-                  src="/prayer-times/courtyard.webp"
-                  fill
-                  sizes="(max-width: 760px) 90vw, 45vw"
-                  alt="Illustrated mosque courtyard in the evening"
+          <div className="pt-journey">
+            <div className="pt-horizon" aria-hidden="true">
+              <svg viewBox="0 0 1000 160" preserveAspectRatio="none">
+                <path
+                  d="M0 140 Q250 150 500 25 Q750 150 1000 140"
+                  fill="none"
+                  stroke="#f5ca81"
+                  strokeWidth="2"
+                  strokeDasharray="5 7"
                 />
-                <div>
-                  <p className="lp-eyebrow">Faith · Time · Devotion</p>
-                  <h3>A day oriented around prayer.</h3>
-                </div>
-              </div>
-              <div className="sa-site-card pt-card pt-education-list">
-                {labels
-                  .filter((p) => p.name !== "Sunrise")
-                  .map((p) => (
-                    <div key={p.name}>
-                      <Icon name={p.icon} />
-                      <div>
-                        <h3>
-                          {p.name} <small lang="ar">{p.arabic}</small>
-                        </h3>
-                        <p>{p.detail}</p>
-                      </div>
-                    </div>
-                  ))}
-              </div>
+                <path
+                  d="M0 128 L95 90 160 119 270 70 365 115 470 84 600 125 735 78 835 119 940 90 1000 121 V160 H0Z"
+                  fill="#203d4c"
+                  opacity=".65"
+                />
+                <path
+                  d="M0 148 L150 125 240 145 380 110 510 151 680 115 800 145 910 122 1000 144 V160 H0Z"
+                  fill="#102f3a"
+                />
+              </svg>
             </div>
-          </section>
-          <section className="pt-section" id="additional">
-            <Heading
-              eyebrow="Understanding Islamic time"
-              title="Beyond the five daily prayers"
-              text="Explore additional calculated events and the divisions of the night."
-            />
-            <div className="pt-extra-grid">
-              {extras.map((p) => (
-                <article className="sa-site-card pt-card" key={p.name}>
+            <div className="pt-journey-events">
+              {labels.map((p) => (
+                <div key={p.name}>
                   <Icon name={p.icon} />
-                  <div>
-                    <h3>{p.title}</h3>
-                    <p>{p.text}</p>
-                  </div>
-                  <strong>
+                  <strong>{p.name}</strong>
+                  <span>
                     {formatTime(
                       data?.row?.timings[p.name] ?? null,
                       settings.clock,
                     )}
-                  </strong>
-                </article>
+                  </span>
+                </div>
               ))}
             </div>
-          </section>
-          <section className="pt-section pt-methodology" id="methodology">
-            <Heading
-              eyebrow="Independent by design"
-              title="Rooted in faith. Built with precision."
-              text="Our independent calculation infrastructure combines documented astronomy with configurable Islamic prayer conventions."
-            />
-            <div className="pt-method-grid">
-              {[
-                {
-                  icon: "layers",
-                  title: "Native calculations",
-                  text: "Original TypeScript engines, without an external prayer times API.",
-                },
-                {
-                  icon: "compass",
-                  title: "Astronomical foundations",
-                  text: "Geographic coordinates, solar position, twilight and shadow lengths.",
-                },
-                {
-                  icon: "settings",
-                  title: "Transparent settings",
-                  text: "Select your convention and inspect the schedule that results.",
-                },
-                {
-                  icon: "shield",
-                  title: "Respect for tradition",
-                  text: "Established differences in practice are respected; follow trusted local guidance.",
-                },
-              ].map((p) => (
-                <article key={p.title}>
-                  <Icon name={p.icon as IconName} />
-                  <h3>{p.title}</h3>
-                  <p>{p.text}</p>
-                </article>
-              ))}
-            </div>
-            <div className="pt-actions">
-              <ButtonLink href="/status">Service status</ButtonLink>
-              <ButtonLink
-                href={
-                  data
-                    ? viewer(
-                        "/v1/timings/" +
-                          iso(data.date) +
-                          "?" +
-                          parameters(
-                            { kind: "coordinates", ...data.coordinates },
-                            settings,
-                          ),
-                      )
-                    : "/api-viewer"
-                }
-              >
-                Inspect native API <Icon name="arrow" />
-              </ButtonLink>
-              <ButtonLink href="/data-notices">
-                Data and source notices
-              </ButtonLink>
-            </div>
-          </section>
-          <section className="pt-section" id="tools">
-            <Heading
-              eyebrow="Connected Islamic tools"
-              title="Continue your journey"
-              text="Explore more of SalahAxis’s Islamic calculation services."
-            />
-            <div className="pt-tools-grid">
-              {tools
-                .filter((t) => t.href)
-                .map((t) => (
-                  <Link className="sa-site-card pt-card pt-tool" key={t.name} href={t.href}>
-                    <Icon name={t.icon} />
-                    <div>
-                      <h3>{t.name}</h3>
-                      <p>{t.text}</p>
-                    </div>
-                    <Icon name="arrow" />
-                  </Link>
-                ))}
-            </div>
-          </section>
-          <section className="pt-section pt-faq" id="faq">
-            <Heading
-              eyebrow="Your questions, answered"
-              title="Frequently asked questions"
-              text="Understand your schedule, calculation preferences and local practice."
-            />
-            <FaqList className="sa-site-card pt-card" items={questions.map(([q, a]) => ({ q, a }))} marker="chevron" />
-          </section>
-        </div>
-        <section className="pt-closing">
-          <div className="pt-wrap">
+          </div>
+          <p className="pt-note">
+            Illustrative day-to-night graphic; the displayed times are native
+            calculated events, not plotted solar elevation. Dhuhr is not a
+            solar-noon measurement.
+          </p>
+        </section>
+        <Timetable
+          data={data}
+          location={location}
+          settings={settings}
+          query={query}
+          requestKey={requestKey}
+          calculationError={error}
+          retryCalculation={refresh}
+        />
+        <section className="pt-section pt-education" id="understanding">
+          <Heading
+            eyebrow="A lifetime of devotion"
+            title="The five daily prayers"
+            text="Salah is one of the five pillars of Islam. Make time for the remembrance of Allah throughout the day."
+          />
+          <blockquote className="pt-reflection">
             <p lang="ar" dir="rtl">
-              وَأَقِمِ الصَّلَاةَ لِذِكْرِي
+              إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَوْقُوتًا
             </p>
-            <h2>Make time for what matters.</h2>
-            <p>Establish prayer to remember Me.</p>
-            <small>Surah Taha · 20:14 · excerpt, paraphrased meaning</small>
-            <div className="pt-actions">
-              <ButtonLink className="lp-gold" href="#today">
-                View today’s prayer times <Icon name="arrow" />
-              </ButtonLink>
+            <p>Prayer is prescribed for believers at appointed times.</p>
+            <cite>Surah An-Nisa · 4:103 · excerpt, paraphrased meaning</cite>
+          </blockquote>
+          <div className="pt-education-grid">
+            <div className="pt-education-art">
+              <Image
+                src="/prayer-times/courtyard.webp"
+                fill
+                sizes="(max-width: 760px) 90vw, 45vw"
+                alt="Illustrated mosque courtyard in the evening"
+              />
+              <div>
+                <p className="lp-eyebrow">Faith · Time · Devotion</p>
+                <h3>A day oriented around prayer.</h3>
+              </div>
+            </div>
+            <div className="sa-site-card pt-card pt-education-list">
+              {labels
+                .filter((p) => p.name !== "Sunrise")
+                .map((p) => (
+                  <div key={p.name}>
+                    <Icon name={p.icon} />
+                    <div>
+                      <h3>
+                        {p.name} <small lang="ar">{p.arabic}</small>
+                      </h3>
+                      <p>{p.detail}</p>
+                    </div>
+                  </div>
+                ))}
             </div>
           </div>
         </section>
+        <section className="pt-section" id="additional">
+          <Heading
+            eyebrow="Understanding Islamic time"
+            title="Beyond the five daily prayers"
+            text="Explore additional calculated events and the divisions of the night."
+          />
+          <div className="pt-extra-grid">
+            {extras.map((p) => (
+              <article className="sa-site-card pt-card" key={p.name}>
+                <Icon name={p.icon} />
+                <div>
+                  <h3>{p.title}</h3>
+                  <p>{p.text}</p>
+                </div>
+                <strong>
+                  {formatTime(
+                    data?.row?.timings[p.name] ?? null,
+                    settings.clock,
+                  )}
+                </strong>
+              </article>
+            ))}
+          </div>
+        </section>
+        <section className="pt-section pt-methodology" id="methodology">
+          <Heading
+            eyebrow="Independent by design"
+            title="Rooted in faith. Built with precision."
+            text="Our independent calculation infrastructure combines documented astronomy with configurable Islamic prayer conventions."
+          />
+          <div className="pt-method-grid">
+            {[
+              {
+                icon: "layers",
+                title: "Native calculations",
+                text: "Original TypeScript engines, without an external prayer times API.",
+              },
+              {
+                icon: "compass",
+                title: "Astronomical foundations",
+                text: "Geographic coordinates, solar position, twilight and shadow lengths.",
+              },
+              {
+                icon: "settings",
+                title: "Transparent settings",
+                text: "Select your convention and inspect the schedule that results.",
+              },
+              {
+                icon: "shield",
+                title: "Respect for tradition",
+                text: "Established differences in practice are respected; follow trusted local guidance.",
+              },
+            ].map((p) => (
+              <article key={p.title}>
+                <Icon name={p.icon as IconName} />
+                <h3>{p.title}</h3>
+                <p>{p.text}</p>
+              </article>
+            ))}
+          </div>
+          <div className="pt-actions">
+            <ButtonLink href="/status">Service status</ButtonLink>
+            <ButtonLink
+              href={
+                data
+                  ? viewer(
+                      "/v1/timings/" +
+                        iso(data.date) +
+                        "?" +
+                        parameters(
+                          { kind: "coordinates", ...data.coordinates },
+                          settings,
+                        ),
+                    )
+                  : "/api-viewer"
+              }
+            >
+              Inspect native API <Icon name="arrow" />
+            </ButtonLink>
+            <ButtonLink href="/data-notices">
+              Data and source notices
+            </ButtonLink>
+          </div>
+        </section>
+        <section className="pt-section" id="tools">
+          <Heading
+            eyebrow="Connected Islamic tools"
+            title="Continue your journey"
+            text="Explore more of SalahAxis’s Islamic calculation services."
+          />
+          <div className="pt-tools-grid">
+            {tools
+              .filter((t) => t.href)
+              .map((t) => (
+                <Link
+                  className="sa-site-card pt-card pt-tool"
+                  key={t.name}
+                  href={t.href}
+                >
+                  <Icon name={t.icon} />
+                  <div>
+                    <h3>{t.name}</h3>
+                    <p>{t.text}</p>
+                  </div>
+                  <Icon name="arrow" />
+                </Link>
+              ))}
+          </div>
+        </section>
+        <section className="pt-section pt-faq" id="faq">
+          <Heading
+            eyebrow="Your questions, answered"
+            title="Frequently asked questions"
+            text="Understand your schedule, calculation preferences and local practice."
+          />
+          <FaqList
+            className="sa-site-card pt-card"
+            items={questions.map(([q, a]) => ({ q, a }))}
+            marker="chevron"
+          />
+        </section>
+      </div>
+      <section className="pt-closing">
+        <div className="pt-wrap">
+          <p lang="ar" dir="rtl">
+            وَأَقِمِ الصَّلَاةَ لِذِكْرِي
+          </p>
+          <h2>Make time for what matters.</h2>
+          <p>Establish prayer to remember Me.</p>
+          <small>Surah Taha · 20:14 · excerpt, paraphrased meaning</small>
+          <div className="pt-actions">
+            <ButtonLink className="lp-gold" href="#today">
+              View today’s prayer times <Icon name="arrow" />
+            </ButtonLink>
+          </div>
+        </div>
+      </section>
     </ProductShell>
   );
 }

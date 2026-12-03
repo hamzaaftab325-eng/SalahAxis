@@ -41,7 +41,10 @@ export function Countdown({
   const state = ready ? "ready" : loading ? "loading" : "unavailable";
   if (variant === "detailed") {
     return (
-      <div className="sa-countdown-detailed pt-countdown-body" data-state={state}>
+      <div
+        className="sa-countdown-detailed pt-countdown-body"
+        data-state={state}
+      >
         <p className="sa-countdown-name pt-next-name">{label}</p>
         <time>{value}</time>
         <p className="pt-digits">Hours · Minutes · Seconds</p>
@@ -50,10 +53,7 @@ export function Countdown({
   }
   if (variant === "compact") {
     return (
-      <div
-        className="sa-countdown-compact"
-        data-state={state}
-      >
+      <div className="sa-countdown-compact" data-state={state}>
         <Icon name="clock" />
         <div>
           <span>Next prayer · {label}</span>

@@ -3,69 +3,124 @@ import { expect, test } from "@playwright/test";
 const widths = [320, 390, 768, 1440];
 const prayerNames = ["Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"];
 
-test("shared shell follows system and retains explicit theme across routes", async ({ page }, testInfo) => {
+test("shared shell follows system and retains explicit theme across routes", async ({
+  page,
+}, testInfo) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (message) => {
-    if (message.type() === "error" && /hydration|did not match|Minified React error/i.test(message.text())) errors.push(message.text());
+    if (
+      message.type() === "error" &&
+      /hydration|did not match|Minified React error/i.test(message.text())
+    )
+      errors.push(message.text());
   });
   await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
   await page.goto("/");
-  await expect(page.locator(".sa-product-shell")).toHaveAttribute("data-theme", "dark");
+  await expect(page.locator(".sa-product-shell")).toHaveAttribute(
+    "data-theme",
+    "dark",
+  );
   await expect(page.locator("html")).toHaveAttribute("data-site-theme", "dark");
   await page.getByRole("button", { name: "Light mode", exact: true }).click();
   for (const route of ["/", "/prayer-times"]) {
     await page.goto(route);
-    await expect(page.locator(".sa-product-shell")).toHaveAttribute("data-theme", "light");
+    await expect(page.locator(".sa-product-shell")).toHaveAttribute(
+      "data-theme",
+      "light",
+    );
     await expect(page.locator(".sa-site-header")).toHaveCount(1);
     await expect(page.locator(".sa-site-footer")).toHaveCount(1);
     for (const theme of ["light", "dark"] as const) {
-      if (theme === "dark") await page.getByRole("button", { name: "Dark mode", exact: true }).click();
+      if (theme === "dark")
+        await page
+          .getByRole("button", { name: "Dark mode", exact: true })
+          .click();
       for (const width of widths) {
         await page.setViewportSize({ width, height: 900 });
-        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
+        expect(
+          await page.evaluate(
+            () => document.documentElement.scrollWidth <= innerWidth,
+          ),
+        ).toBeTruthy();
         await expect(page.locator(".sa-site-header")).toBeVisible();
         if (width === 390 || width === 1440) {
-          await page.screenshot({ path: testInfo.outputPath(`foundation-${route === "/" ? "home" : "prayer"}-${theme}-${width}.png`), animations: "disabled", fullPage: true });
+          await page.screenshot({
+            path: testInfo.outputPath(
+              `foundation-${route === "/" ? "home" : "prayer"}-${theme}-${width}.png`,
+            ),
+            animations: "disabled",
+            fullPage: true,
+          });
         }
       }
     }
     await page.getByRole("button", { name: "Light mode", exact: true }).click();
   }
   await page.getByRole("button", { name: "Use system appearance" }).click();
-  await expect(page.locator(".sa-product-shell")).toHaveAttribute("data-theme", "dark");
-  expect(await page.evaluate(() => Object.keys(localStorage).filter((key) => /location|coordinates/i.test(key)))).toEqual([]);
+  await expect(page.locator(".sa-product-shell")).toHaveAttribute(
+    "data-theme",
+    "dark",
+  );
+  expect(
+    await page.evaluate(() =>
+      Object.keys(localStorage).filter((key) =>
+        /location|coordinates/i.test(key),
+      ),
+    ),
+  ).toEqual([]);
   expect(errors).toEqual([]);
 });
 
-test("mobile timetable shows the same six native timings as the desktop row", async ({ page }, testInfo) => {
+test("mobile timetable shows the same six native timings as the desktop row", async ({
+  page,
+}, testInfo) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "reduce", colorScheme: "light" });
   await page.goto("/prayer-times");
   const timetable = page.locator("#timetable");
-  await expect(timetable.getByText(/Choose a valid date range|Invalid date range/i)).toHaveCount(0);
-  await expect(timetable.locator(".pt-table-scroll tbody tr")).toHaveCount(7, { timeout: 20000 });
+  await expect(
+    timetable.getByText(/Choose a valid date range|Invalid date range/i),
+  ).toHaveCount(0);
+  await expect(timetable.locator(".pt-table-scroll tbody tr")).toHaveCount(7, {
+    timeout: 20000,
+  });
   await expect(timetable.locator(".pt-table-scroll")).toBeHidden();
   const list = timetable.getByRole("list", { name: "Prayer timetable by day" });
   await expect(list).toBeVisible();
   await expect(list.locator(".pt-day-card")).toHaveCount(7);
   const first = list.locator(".pt-day-card").first();
-  await expect(first.getByRole("button")).toHaveAttribute("aria-expanded", "true");
+  await expect(first.getByRole("button")).toHaveAttribute(
+    "aria-expanded",
+    "true",
+  );
   await expect(first).toContainText("Calculated Hijri");
   await expect(first).toContainText("Sunrise (solar event)");
-  const desktopValues = (await timetable.locator("tbody tr").first().locator("td").allTextContents()).slice(1);
+  const desktopValues = (
+    await timetable.locator("tbody tr").first().locator("td").allTextContents()
+  ).slice(1);
   for (const [index, name] of prayerNames.entries()) {
-    await expect(first.locator(`[data-prayer="${name}"] dd`)).toHaveText(desktopValues[index]!);
+    await expect(first.locator(`[data-prayer="${name}"] dd`)).toHaveText(
+      desktopValues[index]!,
+    );
     await expect(first.locator(`[data-prayer="${name}"] dd`)).toBeVisible();
   }
   await first.scrollIntoViewIfNeeded();
-  await page.screenshot({ path: testInfo.outputPath("mobile-timetable-390.png"), animations: "disabled" });
+  await page.screenshot({
+    path: testInfo.outputPath("mobile-timetable-390.png"),
+    animations: "disabled",
+  });
   const second = list.locator(".pt-day-card").nth(1).getByRole("button");
   await second.focus();
   await page.keyboard.press("Enter");
   await expect(second).toHaveAttribute("aria-expanded", "true");
-  await expect(first.getByRole("button")).toHaveAttribute("aria-expanded", "false");
-  await expect(list.locator(".pt-day-toggle[aria-expanded=true]")).toHaveCount(1);
+  await expect(first.getByRole("button")).toHaveAttribute(
+    "aria-expanded",
+    "false",
+  );
+  await expect(list.locator(".pt-day-toggle[aria-expanded=true]")).toHaveCount(
+    1,
+  );
   await page.setViewportSize({ width: 1440, height: 900 });
   await expect(list).toBeHidden();
   await expect(timetable.locator(".pt-table-scroll")).toBeVisible();
@@ -75,7 +130,9 @@ test("mobile timetable shows the same six native timings as the desktop row", as
   await expect(timetable.locator(".pt-table-scroll")).toBeVisible();
 });
 
-test("design system exposes working production foundation specimens", async ({ page }) => {
+test("design system exposes working production foundation specimens", async ({
+  page,
+}) => {
   await page.goto("/design-system");
   const catalog = page.locator("#site-foundation");
   await catalog.getByText("Open production site foundation specimen").click();
@@ -84,9 +141,13 @@ test("design system exposes working production foundation specimens", async ({ p
   await catalog.getByRole("button", { name: "Switch header variant" }).click();
   await expect(header).toHaveAttribute("data-tone", "navy");
   await catalog.getByLabel("Date", { exact: true }).fill("2026-12-04");
-  await expect(catalog.getByLabel("Date", { exact: true })).toHaveValue("2026-12-04");
+  await expect(catalog.getByLabel("Date", { exact: true })).toHaveValue(
+    "2026-12-04",
+  );
   await catalog.getByLabel("Feedback preview").selectOption("error");
-  await expect(catalog.getByRole("status")).toContainText("Calculation unavailable");
+  await expect(catalog.getByRole("status")).toContainText(
+    "Calculation unavailable",
+  );
   await catalog.getByRole("button", { name: "Retry calculation" }).click();
   await expect(catalog.getByRole("status")).toContainText("Schedule ready");
 });

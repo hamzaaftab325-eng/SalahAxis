@@ -11,13 +11,6 @@
   margin-inline: auto;
 }
 
-
-
-
-
-
-
-
 .pt-hero {
   position: relative;
   isolation: isolate;
@@ -482,25 +475,100 @@
   background: var(--sa-warning-bg);
   color: var(--sa-warning-text);
 }
-.pt-mobile-timetable { display: none; }
+.pt-mobile-timetable {
+  display: none;
+}
 @media screen and (max-width: 900px) {
-  .pt-table-scroll { display: none; }
-  .pt-mobile-timetable { display: block; margin-block: 14px; }
-  .pt-day-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
-  .pt-day-card { min-width: 0; border: 1px solid var(--sa-line); border-radius: var(--sa-radius-md); background: var(--sa-panel); }
-  .pt-day-card[data-today="true"] { border-color: var(--sa-site-accent-text); }
-  .pt-shell .pt-day-toggle { width: 100%; min-height: 48px; justify-content: space-between; padding: 12px; text-align: start; color: var(--sa-text); background: transparent; border: 0; border-radius: var(--sa-radius-md); }
-  .pt-shell .pt-day-toggle:not(:disabled):hover { background: var(--sa-bg); }
-  .pt-day-dates { display: grid; min-width: 0; gap: 2px; overflow-wrap: anywhere; }
-  .pt-day-dates small { color: var(--sa-secondary); font-size: 13px; }
-  .pt-day-dates .pt-day-indicator { color: var(--sa-site-accent-text); font-weight: 750; }
-  .pt-day-toggle[aria-expanded="true"] .sa-icon { transform: rotate(180deg); }
-  .pt-day-times { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; border-top: 1px solid var(--sa-line); margin: 0; padding: 12px; }
-  .pt-day-times dt { color: var(--sa-secondary); font-size: 13px; }
-  .pt-day-times dd { margin: 0; font-size: 16px; font-weight: 750; font-variant-numeric: tabular-nums; }
-  .pt-day-sunrise { grid-column: 1 / -1; border-top: 1px dashed var(--sa-line); padding-top: 10px; }
-  .pt-day-pagination { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
-  .pt-day-pagination span { flex-basis: 100%; order: -1; font-size: 13px; color: var(--sa-secondary); }
+  .pt-table-scroll {
+    display: none;
+  }
+  .pt-mobile-timetable {
+    display: block;
+    margin-block: 14px;
+  }
+  .pt-day-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 8px;
+  }
+  .pt-day-card {
+    min-width: 0;
+    border: 1px solid var(--sa-line);
+    border-radius: var(--sa-radius-md);
+    background: var(--sa-panel);
+  }
+  .pt-day-card[data-today="true"] {
+    border-color: var(--sa-site-accent-text);
+  }
+  .pt-shell .pt-day-toggle {
+    width: 100%;
+    min-height: 48px;
+    justify-content: space-between;
+    padding: 12px;
+    text-align: start;
+    color: var(--sa-text);
+    background: transparent;
+    border: 0;
+    border-radius: var(--sa-radius-md);
+  }
+  .pt-shell .pt-day-toggle:not(:disabled):hover {
+    background: var(--sa-bg);
+  }
+  .pt-day-dates {
+    display: grid;
+    min-width: 0;
+    gap: 2px;
+    overflow-wrap: anywhere;
+  }
+  .pt-day-dates small {
+    color: var(--sa-secondary);
+    font-size: 13px;
+  }
+  .pt-day-dates .pt-day-indicator {
+    color: var(--sa-site-accent-text);
+    font-weight: 750;
+  }
+  .pt-day-toggle[aria-expanded="true"] .sa-icon {
+    transform: rotate(180deg);
+  }
+  .pt-day-times {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 12px;
+    border-top: 1px solid var(--sa-line);
+    margin: 0;
+    padding: 12px;
+  }
+  .pt-day-times dt {
+    color: var(--sa-secondary);
+    font-size: 13px;
+  }
+  .pt-day-times dd {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+  }
+  .pt-day-sunrise {
+    grid-column: 1 / -1;
+    border-top: 1px dashed var(--sa-line);
+    padding-top: 10px;
+  }
+  .pt-day-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .pt-day-pagination span {
+    flex-basis: 100%;
+    order: -1;
+    font-size: 13px;
+    color: var(--sa-secondary);
+  }
 }
 .pt-print-summary {
   display: none;
@@ -665,17 +733,7 @@
   justify-content: center;
 }
 
-
-
-
-
-
-
 @media (max-width: 1050px) {
-
-
-
-
 }
 @media (max-width: 760px) {
   .pt-hero::after {
@@ -718,12 +776,8 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
   }
-
 }
 @media (max-width: 400px) {
-
-
-
   .pt-schedule {
     padding: 8px;
   }
@@ -747,7 +801,6 @@
   .pt-method-grid {
     grid-template-columns: 1fr;
   }
-
 }
 @media (prefers-reduced-motion: reduce) {
   .pt-shell *,

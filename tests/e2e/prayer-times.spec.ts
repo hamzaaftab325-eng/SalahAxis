@@ -425,9 +425,13 @@ test("native daily, weekly, Asr, location, Ramadan and CSV remain consistent", a
     "Ramadan",
   );
   if (await page.locator(".pt-table-scroll").isVisible()) {
-    await expect(page.getByRole("columnheader", { name: "Calculated Hijri date" })).toBeVisible();
+    await expect(
+      page.getByRole("columnheader", { name: "Calculated Hijri date" }),
+    ).toBeVisible();
   } else {
-    await expect(page.locator(".pt-day-card").first()).toContainText("Calculated Hijri");
+    await expect(page.locator(".pt-day-card").first()).toContainText(
+      "Calculated Hijri",
+    );
   }
 });
 

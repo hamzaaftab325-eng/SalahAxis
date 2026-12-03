@@ -39,13 +39,22 @@ export const homeNavigation: readonly SiteNavItem[] = [
   {
     ...siteLinks.planner,
     label: "Prayer Times",
-    children: [siteLinks.planner, homeHref(siteLinks.today), homeHref(siteLinks.solar)],
+    children: [
+      siteLinks.planner,
+      homeHref(siteLinks.today),
+      homeHref(siteLinks.solar),
+    ],
   },
   homeHref(siteLinks.qibla),
   {
     ...homeHref(siteLinks.developers),
     label: "Developers",
-    children: [homeHref(siteLinks.developers), siteLinks.api, siteLinks.status, siteLinks.notices],
+    children: [
+      homeHref(siteLinks.developers),
+      siteLinks.api,
+      siteLinks.status,
+      siteLinks.notices,
+    ],
   },
   homeHref(siteLinks.about),
 ];
@@ -64,7 +73,23 @@ export const homeResources: readonly SiteLink[] = [
 ];
 
 export const siteFooterGroups = [
-  { heading: "Islamic Tools", links: [{ ...siteLinks.planner, label: "Prayer Times" }, siteLinks.qibla, siteLinks.hijri, siteLinks.solar] },
+  {
+    heading: "Islamic Tools",
+    links: [
+      { ...siteLinks.planner, label: "Prayer Times" },
+      siteLinks.qibla,
+      siteLinks.hijri,
+      siteLinks.solar,
+    ],
+  },
   { heading: "Developers", links: [siteLinks.api, siteLinks.status] },
-  { heading: "About SalahAxis", links: [{ ...siteLinks.about, label: "About Us" }, { label: "Calculation Methodology", href: "/prayer-times#methodology" }, siteLinks.notices, siteLinks.design] },
+  {
+    heading: "About SalahAxis",
+    links: [
+      { ...siteLinks.about, label: "About Us" },
+      { label: "Calculation Methodology", href: "/prayer-times#methodology" },
+      siteLinks.notices,
+      siteLinks.design,
+    ],
+  },
 ];

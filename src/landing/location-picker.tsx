@@ -1,1 +1,5 @@
-export { LocationPicker, locationLabel, countryName } from "@/product/location-picker";
+export {
+  LocationPicker,
+  locationLabel,
+  countryName,
+} from "@/product/location-picker";

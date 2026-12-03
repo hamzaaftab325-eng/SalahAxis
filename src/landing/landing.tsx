@@ -2,19 +2,21 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import {
-  memo,
-  useCallback,
-  useId,
-  useRef,
-  useState,
-} from "react";
+import { memo, useCallback, useId, useRef, useState } from "react";
 import { Button, ButtonLink, Select, TextInput } from "@/design/components";
 import { Icon, type IconName } from "@/design/product-icons";
 import { LocationPicker } from "@/product/location-picker";
-import { FaqList, ProductShell, SiteHeader, SiteFooter } from "@/design/site-shell";
+import {
+  FaqList,
+  ProductShell,
+  SiteHeader,
+  SiteFooter,
+} from "@/design/site-shell";
 import { useSiteTheme } from "@/design/site-theme";
-import { homeNavigation, homeResources as resources } from "@/design/site-navigation";
+import {
+  homeNavigation,
+  homeResources as resources,
+} from "@/design/site-navigation";
 import { Feedback, SectionHeading } from "@/design/site-primitives";
 import { Countdown, SolarJourney } from "@/design/product";
 import { Reveal } from "@/design/reveal";
@@ -103,7 +105,13 @@ function Search({ closeSearch }: { closeSearch: () => void }) {
   );
 }
 
-function HomeHeader({ dark, toggleTheme }: { dark: boolean; toggleTheme: () => void }) {
+function HomeHeader({
+  dark,
+  toggleTheme,
+}: {
+  dark: boolean;
+  toggleTheme: () => void;
+}) {
   const [searchOpen, setSearchOpen] = useState(false);
   const searchTrigger = useRef<HTMLButtonElement>(null);
   function closeSearch() {
@@ -121,12 +129,33 @@ function HomeHeader({ dark, toggleTheme }: { dark: boolean; toggleTheme: () => v
       onMenuOpen={() => setSearchOpen(false)}
       actions={(closeMenu) => (
         <>
-          <Button ref={searchTrigger} variant="ghost" className="lp-icon-button" aria-label="Search SalahAxis" aria-expanded={searchOpen} aria-controls={searchOpen ? "lp-search-panel" : undefined} onClick={() => { closeMenu(); setSearchOpen((value) => !value); }}><Icon name="search" /></Button>
-          <ButtonLink href="#tools" className="lp-outline sa-site-home-explore">Explore Tools</ButtonLink>
-          <ButtonLink href="#prayer-times" className="lp-gold sa-site-home-cta">View Prayer Times <Icon name="arrow" /></ButtonLink>
+          <Button
+            ref={searchTrigger}
+            variant="ghost"
+            className="lp-icon-button"
+            aria-label="Search SalahAxis"
+            aria-expanded={searchOpen}
+            aria-controls={searchOpen ? "lp-search-panel" : undefined}
+            onClick={() => {
+              closeMenu();
+              setSearchOpen((value) => !value);
+            }}
+          >
+            <Icon name="search" />
+          </Button>
+          <ButtonLink href="#tools" className="lp-outline sa-site-home-explore">
+            Explore Tools
+          </ButtonLink>
+          <ButtonLink href="#prayer-times" className="lp-gold sa-site-home-cta">
+            View Prayer Times <Icon name="arrow" />
+          </ButtonLink>
         </>
       )}
-      mobileAction={<ButtonLink href="#prayer-times" className="lp-gold">View Prayer Times <Icon name="arrow" /></ButtonLink>}
+      mobileAction={
+        <ButtonLink href="#prayer-times" className="lp-gold">
+          View Prayer Times <Icon name="arrow" />
+        </ButtonLink>
+      }
       below={searchOpen ? <Search closeSearch={closeSearch} /> : null}
     />
   );
@@ -326,7 +355,9 @@ function PrayerPanel({
         </p>
       )}
       {error ? (
-        <Feedback tone="error" retry={refresh}>Calculation unavailable. Check your selected location and settings.</Feedback>
+        <Feedback tone="error" retry={refresh}>
+          Calculation unavailable. Check your selected location and settings.
+        </Feedback>
       ) : !data ? (
         <Feedback>Calculating local prayer times…</Feedback>
       ) : null}
@@ -733,7 +764,18 @@ function Faq() {
       className="lp-wrap lp-section lp-faq"
       aria-labelledby="lp-faq-title"
     >
-      <SectionHeading className="lp-faq-intro" id="lp-faq-title" eyebrow="Your questions, answered" title="Frequently Asked Questions" description="Clear answers to common questions about prayer times, Qibla and the Islamic calendar." action={<a className="lp-faq-method" href="#about">Explore our methodology <Icon name="arrow" /></a>} />
+      <SectionHeading
+        className="lp-faq-intro"
+        id="lp-faq-title"
+        eyebrow="Your questions, answered"
+        title="Frequently Asked Questions"
+        description="Clear answers to common questions about prayer times, Qibla and the Islamic calendar."
+        action={
+          <a className="lp-faq-method" href="#about">
+            Explore our methodology <Icon name="arrow" />
+          </a>
+        }
+      />
       <FaqList className="lp-faq-list" items={faq} />
     </section>
   );
@@ -781,35 +823,55 @@ export function Landing({ year }: { year: number }) {
   const dashboard = usePrayerDashboard(location, method, school);
   const toggleMotion = useCallback(() => setMotion((value) => !value), []);
   return (
-    <ProductShell className="lp-shell" dark={dark} motion={motion} skipTo="#lp-title"
+    <ProductShell
+      className="lp-shell"
+      dark={dark}
+      motion={motion}
+      skipTo="#lp-title"
       header={<StableHeader dark={dark} toggleTheme={toggleTheme} />}
-      footer={<SiteFooter year={dashboard.now ? new Date(dashboard.now).getUTCFullYear() : year}
-        preferences={<>
-          <Button variant="ghost" aria-pressed={dark} onClick={toggleTheme}><Icon name={dark ? "sun" : "moon"} />{dark ? "Light appearance" : "Dark appearance"}</Button>
-          <Button variant="ghost" onClick={followSystem}>Use system appearance</Button>
-          <Button variant="ghost" aria-pressed={motion} onClick={toggleMotion}><Icon name="settings" /> Motion {motion ? "on" : "off"}</Button>
-        </>}
-      />}
-    >
-        <Hero />
-        <PrayerPanel
-          {...dashboard}
-          location={location}
-          setLocation={setLocation}
-          method={method}
-          setMethod={setMethod}
-          school={school}
-          setSchool={setSchool}
+      footer={
+        <SiteFooter
+          year={dashboard.now ? new Date(dashboard.now).getUTCFullYear() : year}
+          preferences={
+            <>
+              <Button variant="ghost" aria-pressed={dark} onClick={toggleTheme}>
+                <Icon name={dark ? "sun" : "moon"} />
+                {dark ? "Light appearance" : "Dark appearance"}
+              </Button>
+              <Button variant="ghost" onClick={followSystem}>
+                Use system appearance
+              </Button>
+              <Button
+                variant="ghost"
+                aria-pressed={motion}
+                onClick={toggleMotion}
+              >
+                <Icon name="settings" /> Motion {motion ? "on" : "off"}
+              </Button>
+            </>
+          }
         />
-        <Reveal>
-          <StableTools data={dashboard.data} />
-        </Reveal>
-        <StableMethodology />
-        <Reveal>
-          <StableDevelopers data={dashboard.data} />
-        </Reveal>
-        <StableFaq />
-        <StableClosing />
+      }
+    >
+      <Hero />
+      <PrayerPanel
+        {...dashboard}
+        location={location}
+        setLocation={setLocation}
+        method={method}
+        setMethod={setMethod}
+        school={school}
+        setSchool={setSchool}
+      />
+      <Reveal>
+        <StableTools data={dashboard.data} />
+      </Reveal>
+      <StableMethodology />
+      <Reveal>
+        <StableDevelopers data={dashboard.data} />
+      </Reveal>
+      <StableFaq />
+      <StableClosing />
     </ProductShell>
   );
 }
