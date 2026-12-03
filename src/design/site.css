@@ -597,8 +597,12 @@ html[data-site-theme="dark"]
   inset: 0;
   background-image:
     url("/brand/footer-mosque.webp"), url("/brand/footer-mountains.webp");
-  background-size: 33% auto, 33% auto;
-  background-position: left bottom, right bottom;
+  background-size:
+    33% auto,
+    33% auto;
+  background-position:
+    left bottom,
+    right bottom;
   background-repeat: no-repeat;
   opacity: 0.72;
   mask-image: linear-gradient(transparent 30%, #000 72%);
@@ -915,7 +919,9 @@ html[data-site-theme="dark"]
     height: 310px;
   }
   .sa-footer-paper::before {
-    background-size: 40% auto, 40% auto;
+    background-size:
+      40% auto,
+      40% auto;
   }
 }
 @media (max-width: 540px) {
@@ -948,7 +954,9 @@ html[data-site-theme="dark"]
     height: 270px;
   }
   .sa-footer-paper::before {
-    background-size: 49% auto, 49% auto;
+    background-size:
+      49% auto,
+      49% auto;
     opacity: 0.55;
   }
   .sa-footer-wordmark {

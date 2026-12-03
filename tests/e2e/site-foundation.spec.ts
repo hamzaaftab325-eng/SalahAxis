@@ -283,13 +283,13 @@ test("shared mega navigation and paper footer retain working controls", async ({
       ).toBeTruthy();
       await expect(footer.locator(".sa-footer-flaps")).toHaveCount(0);
       await expect(footer.locator(".sa-footer-tagline")).toHaveCount(0);
-      const artwork = await footer.locator(".sa-footer-paper").evaluate(
-        (node) => ({
+      const artwork = await footer
+        .locator(".sa-footer-paper")
+        .evaluate((node) => ({
           height: node.getBoundingClientRect().height,
           backgrounds: getComputedStyle(node, "::before").backgroundImage,
           points: getComputedStyle(node).getPropertyValue("--sa-sheet-edge"),
-        }),
-      );
+        }));
       expect(artwork.height).toBeGreaterThanOrEqual(width === 1440 ? 370 : 270);
       expect(artwork.backgrounds).toContain("/brand/footer-mosque.webp");
       expect(artwork.backgrounds).toContain("/brand/footer-mountains.webp");
