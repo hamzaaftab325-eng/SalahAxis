@@ -63,7 +63,10 @@
   --sa-danger-bg: #fce8e9;
   color-scheme: light;
 }
-.sa-shell[data-theme="dark"] {
+.sa-shell[data-theme="dark"]:not(.sa-product-shell),
+.sa-product-shell[data-theme-preview][data-theme="dark"],
+html[data-site-theme="dark"] .sa-product-shell:not([data-theme-preview]),
+html:not([data-site-theme]) .sa-product-shell[data-theme="dark"] {
   --sa-bg: #101e24;
   --sa-text: #f7f6f0;
   --sa-panel: #1c3034;
@@ -81,5 +84,52 @@
   --sa-warning-bg: #45381d;
   --sa-danger-text: #ffd0d2;
   --sa-danger-bg: #512b33;
+  color-scheme: dark;
+}
+
+:root {
+  --sa-font-serif: Georgia, "Times New Roman", serif;
+  --sa-site-max: 1280px;
+  --sa-site-header-max: 1440px;
+  --sa-site-gutter: clamp(18px, 4vw, 64px);
+  --sa-site-navy: #071f2c;
+  --sa-site-green: #062b25;
+  --sa-site-on-dark: #fffaf0;
+  --sa-site-muted-on-dark: #e5f0e9;
+  --sa-site-accent: #f3c56d;
+  --sa-site-accent-fill: linear-gradient(145deg, #ffe0a0, #e6ac4c);
+  --sa-site-accent-border: #cb9846;
+  --sa-site-section: clamp(64px, 7vw, 112px);
+  --sa-site-panel-radius: 20px;
+}
+.sa-product-shell {
+  --sa-bg: #f3efe7;
+  --sa-panel: #fbf9f4;
+  --sa-text: #142421;
+  --sa-secondary: #42564d;
+  --sa-line: #d9d5c9;
+  --sa-site-accent-text: #805213;
+  --sa-site-shadow: 0 8px 24px #102d2914;
+  --lp-cream: var(--sa-bg);
+  --lp-panel: var(--sa-panel);
+  --lp-ink: var(--sa-text);
+  --lp-muted: var(--sa-secondary);
+  --lp-border: var(--sa-line);
+  --lp-gold: var(--sa-site-accent);
+  --lp-gold-text: var(--sa-site-accent-text);
+  --lp-hero-ink: var(--sa-site-on-dark);
+  --lp-shadow: var(--sa-site-shadow);
+  --lp-section: var(--sa-site-section);
+}
+html[data-site-theme="dark"] .sa-product-shell:not([data-theme-preview]),
+.sa-product-shell[data-theme-preview][data-theme="dark"],
+html:not([data-site-theme]) .sa-product-shell[data-theme="dark"] {
+  --sa-bg: #0b201d;
+  --sa-panel: #152f2b;
+  --sa-text: #f7f6f0;
+  --sa-secondary: #c5d7ce;
+  --sa-line: #48665d;
+  --sa-site-accent-text: #f3d59b;
+  --sa-site-shadow: 0 8px 24px #0004;
   color-scheme: dark;
 }

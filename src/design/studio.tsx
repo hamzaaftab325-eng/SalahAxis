@@ -12,6 +12,7 @@ import { PrimitiveCatalog } from "./primitive-catalog";
 import { SystemCatalog } from "./system-catalog";
 import { ControlCatalog } from "./control-catalog";
 import { PatternCatalog } from "./patterns";
+import { SiteCatalog } from "./site-catalog";
 
 const tools = [
   {
@@ -78,7 +79,7 @@ export function Studio({ showcase = false }: { showcase?: boolean }) {
   return (
     <main
       ref={root}
-      className="sa-shell"
+      className="sa-shell sa-studio"
       data-theme={dark ? "dark" : "light"}
       data-motion={motion ? "on" : "off"}
     >
@@ -313,6 +314,7 @@ export function Studio({ showcase = false }: { showcase?: boolean }) {
           </article>
         </div>
       </section>
+      <SiteCatalog />
       <PrimitiveCatalog />
       <ControlCatalog />
       <SystemCatalog />

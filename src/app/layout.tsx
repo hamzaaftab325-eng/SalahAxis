@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 import "@fontsource-variable/manrope";
 import "@fontsource-variable/noto-sans-arabic";
 import "./globals.css";
+import "@/design/foundation.css";
+import { themeBootstrap } from "@/design/theme-bootstrap";
 
 export const metadata: Metadata = {
   title: "SalahAxis | Faith. Time. Precision.",
@@ -13,7 +15,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeBootstrap }} />
+      </head>
       <body>{children}</body>
     </html>
   );

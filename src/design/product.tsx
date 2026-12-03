@@ -1,4 +1,5 @@
 import { Icon, type IconName } from "./icons";
+import { formatCountdown } from "../product/countdown";
 
 export type PrayerName = "Fajr" | "Dhuhr" | "Asr" | "Maghrib" | "Isha";
 
@@ -10,23 +11,18 @@ const prayers: readonly { name: PrayerName; icon: IconName }[] = [
   { name: "Isha", icon: "moon" },
 ];
 
-function duration(seconds: number) {
-  const value = Math.max(0, Math.floor(seconds));
-  return [Math.floor(value / 3600), Math.floor(value / 60) % 60, value % 60]
-    .map((part) => String(part).padStart(2, "0"))
-    .join(":");
-}
-
 export function Countdown({
   prayer,
   remainingSeconds,
   intervalSeconds,
   variant = "circle",
+  loading = false,
 }: {
   prayer: PrayerName | null;
   remainingSeconds: number | null;
   intervalSeconds: number | null;
-  variant?: "circle" | "compact";
+  variant?: "circle" | "compact" | "detailed";
+  loading?: boolean;
 }) {
   const ready =
     prayer !== null &&
@@ -40,22 +36,34 @@ export function Countdown({
     intervalSeconds > 0
       ? Math.max(0, Math.min(1, 1 - remainingSeconds / intervalSeconds))
       : 0;
+  const label = ready ? prayer : loading ? "Loading…" : "Unavailable";
+  const value = ready ? formatCountdown(remainingSeconds) : "—:—:—";
+  const state = ready ? "ready" : loading ? "loading" : "unavailable";
+  if (variant === "detailed") {
+    return (
+      <div className="sa-countdown-detailed pt-countdown-body" data-state={state}>
+        <p className="sa-countdown-name pt-next-name">{label}</p>
+        <time>{value}</time>
+        <p className="pt-digits">Hours · Minutes · Seconds</p>
+      </div>
+    );
+  }
   if (variant === "compact") {
     return (
       <div
         className="sa-countdown-compact"
-        data-state={ready ? "ready" : "unavailable"}
+        data-state={state}
       >
         <Icon name="clock" />
         <div>
-          <span>Next prayer · {ready ? prayer : "Unavailable"}</span>
-          <strong>{ready ? duration(remainingSeconds) : "—:—:—"}</strong>
+          <span>Next prayer · {label}</span>
+          <strong>{value}</strong>
         </div>
       </div>
     );
   }
   return (
-    <div className="sa-countdown" data-state={ready ? "ready" : "unavailable"}>
+    <div className="sa-countdown" data-state={state}>
       <svg viewBox="0 0 240 240" aria-hidden="true">
         <circle className="sa-ring-track" cx="120" cy="120" r="110" />
         <circle
@@ -71,8 +79,8 @@ export function Countdown({
       <div className="sa-countdown-content">
         <Icon name="mosque" />
         <span>Next prayer</span>
-        <strong>{ready ? prayer : "Unavailable"}</strong>
-        <time>{ready ? duration(remainingSeconds) : "—:—:—"}</time>
+        <strong>{label}</strong>
+        <time>{value}</time>
         <small>
           {ready ? "Hours · minutes · seconds" : "Awaiting a calculation"}
         </small>

@@ -1,41 +1,37 @@
-@import "./tokens.css";
-@import "./primitives.css";
-@import "./system.css";
-@import "./completion.css";
 @import "lenis/dist/lenis.css";
-body:has(.sa-shell[data-theme="dark"]) {
+body:has(.sa-studio[data-theme="dark"]) {
   background-color: #101e24;
   color-scheme: dark;
 }
-.sa-shell .sa-header,
-.sa-shell .sa-hero,
-.sa-shell .sa-section,
-.sa-shell .sa-footer {
+.sa-studio .sa-header,
+.sa-studio .sa-hero,
+.sa-studio .sa-section,
+.sa-studio .sa-footer {
   background-color: var(--sa-bg);
 }
-.sa-shell {
+.sa-studio {
   background-color: var(--sa-bg);
   min-height: 100vh;
   color: var(--sa-text);
   font-family: var(--sa-font);
   line-height: 1.6;
 }
-.sa-shell * {
+.sa-studio * {
   box-sizing: border-box;
 }
-.sa-shell a {
+.sa-studio a {
   color: inherit;
 }
-.sa-shell button,
-.sa-shell input,
-.sa-shell select {
+.sa-studio button,
+.sa-studio input,
+.sa-studio select {
   font: inherit;
 }
-.sa-shell :focus-visible {
+.sa-studio :focus-visible {
   outline: 3px solid var(--sa-ring);
   outline-offset: 4px;
 }
-.sa-shell [dir="rtl"],
+.sa-studio [dir="rtl"],
 .sa-arabic {
   font-family: var(--sa-font-arabic);
 }
@@ -118,7 +114,7 @@ body:has(.sa-shell[data-theme="dark"]) {
   border-radius: 50%;
   background: var(--sa-action);
 }
-.sa-shell h1 {
+.sa-studio h1 {
   font-family: inherit;
   font-size: var(--sa-text-display);
   font-weight: 750;
@@ -127,14 +123,14 @@ body:has(.sa-shell[data-theme="dark"]) {
   margin: 0 0 24px;
   overflow-wrap: anywhere;
 }
-.sa-shell h2 {
+.sa-studio h2 {
   font-size: var(--sa-text-heading);
   letter-spacing: -0.055em;
   line-height: 1.14;
   margin: 0;
   font-weight: 720;
 }
-.sa-shell h3 {
+.sa-studio h3 {
   font-size: var(--sa-text-xl);
   letter-spacing: -0.025em;
   margin: 0 0 10px;
@@ -274,8 +270,8 @@ body:has(.sa-shell[data-theme="dark"]) {
   font-weight: 750;
   margin-top: 6px;
 }
-.sa-shell input,
-.sa-shell select {
+.sa-studio input,
+.sa-studio select {
   width: 100%;
   min-width: 0;
   min-height: var(--sa-control-height);
@@ -359,16 +355,16 @@ body:has(.sa-shell[data-theme="dark"]) {
   background: #14222b;
   color: #fff;
 }
-.sa-shell .calendar-notice {
+.sa-studio .calendar-notice {
   background: var(--sa-panel);
   border-color: var(--sa-line);
   border-radius: var(--sa-radius);
 }
-.sa-shell .calendar-notice h2 {
+.sa-studio .calendar-notice h2 {
   font-family: inherit;
   font-size: 1.5rem;
 }
-.sa-shell .calendar-notice p {
+.sa-studio .calendar-notice p {
   color: var(--sa-secondary);
 }
 .sa-footer {
@@ -415,10 +411,10 @@ body:has(.sa-shell[data-theme="dark"]) {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .sa-shell,
-  .sa-shell *,
-  .sa-shell *::before,
-  .sa-shell *::after {
+  .sa-studio,
+  .sa-studio *,
+  .sa-studio *::before,
+  .sa-studio *::after {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
@@ -464,8 +460,8 @@ body:has(.sa-shell[data-theme="dark"]) {
 .sa-content-preview .sa-actions {
   margin-block: 10px;
 }
-.sa-shell button:disabled,
-.sa-shell input:disabled {
+.sa-studio button:disabled,
+.sa-studio input:disabled {
   cursor: not-allowed;
 }
 
@@ -557,29 +553,29 @@ body:has(.sa-shell[data-theme="dark"]) {
   width: min(100%, 256px);
   height: auto;
 }
-.sa-shell input:not([type="range"]),
-.sa-shell select,
+.sa-studio input:not([type="range"]),
+.sa-studio select,
 .sa-button-subtle {
   border-color: var(--sa-control-border);
 }
-.sa-shell .sa-hero-panel .sa-button-subtle {
+.sa-studio .sa-hero-panel .sa-button-subtle {
   border-color: #81a99a;
 }
-.sa-shell[data-motion="on"] .sa-button:not(:disabled),
-.sa-shell[data-motion="on"] .sa-switch {
+.sa-studio[data-motion="on"] .sa-button:not(:disabled),
+.sa-studio[data-motion="on"] .sa-switch {
   transition:
     background-color var(--sa-duration) var(--sa-ease),
     border-color var(--sa-duration) var(--sa-ease);
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .sa-shell[data-motion="on"] .sa-button:not(:disabled):hover {
+  .sa-studio[data-motion="on"] .sa-button:not(:disabled):hover {
     filter: brightness(0.97);
   }
 }
-.sa-shell[data-motion="off"],
-.sa-shell[data-motion="off"] *,
-.sa-shell[data-motion="off"] *::before,
-.sa-shell[data-motion="off"] *::after {
+.sa-studio[data-motion="off"],
+.sa-studio[data-motion="off"] *,
+.sa-studio[data-motion="off"] *::before,
+.sa-studio[data-motion="off"] *::after {
   transition: none !important;
   animation: none !important;
 }

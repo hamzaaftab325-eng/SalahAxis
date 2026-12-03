@@ -8,11 +8,14 @@ import {
   useId,
   useRef,
   useState,
-  useSyncExternalStore,
 } from "react";
 import { Button, ButtonLink, Select, TextInput } from "@/design/components";
-import { Icon, type IconName } from "./icons";
-import { LocationPicker } from "./location-picker";
+import { Icon, type IconName } from "@/design/product-icons";
+import { LocationPicker } from "@/product/location-picker";
+import { FaqList, ProductShell, SiteHeader, SiteFooter } from "@/design/site-shell";
+import { useSiteTheme } from "@/design/site-theme";
+import { homeNavigation, homeResources as resources } from "@/design/site-navigation";
+import { Feedback, SectionHeading } from "@/design/site-primitives";
 import { Countdown, SolarJourney } from "@/design/product";
 import { Reveal } from "@/design/reveal";
 import { faq } from "./content";
@@ -36,21 +39,6 @@ const initialLocation: Location = {
   city: "Islamabad",
   country: "PK",
 };
-const navigation = [
-  { label: "Home", href: "#top" },
-  { label: "Prayer Times", href: "#prayer-times" },
-  { label: "Qibla Finder", href: "#qibla" },
-  { label: "Developers", href: "#developers" },
-  { label: "About", href: "#about" },
-];
-const resources = [
-  ...navigation,
-  { label: "Solar Journey", href: "#solar" },
-  { label: "Hijri prayer timetable", href: "/prayer-times#timetable" },
-  { label: "API Explorer", href: "/api-viewer" },
-  { label: "Service Status", href: "/status" },
-  { label: "Data and Licensing Notices", href: "/data-notices" },
-];
 const schedule: readonly {
   name: "Fajr" | "Sunrise" | "Dhuhr" | "Asr" | "Maghrib" | "Isha";
   icon: IconName;
@@ -65,16 +53,6 @@ const schedule: readonly {
 
 function viewer(path: string) {
   return "/api-viewer?request=" + encodeURIComponent(path);
-}
-
-function subscribeTheme(callback: () => void) {
-  const query = window.matchMedia("(prefers-color-scheme: dark)");
-  query.addEventListener("change", callback);
-  return () => query.removeEventListener("change", callback);
-}
-
-function prefersDark() {
-  return window.matchMedia("(prefers-color-scheme: dark)").matches;
 }
 
 function Search({ closeSearch }: { closeSearch: () => void }) {
@@ -125,43 +103,7 @@ function Search({ closeSearch }: { closeSearch: () => void }) {
   );
 }
 
-function BrandLockup({ dark }: { dark: boolean }) {
-  return (
-    <Link href="/" className="lp-logo" aria-label="SalahAxis home">
-      <Image
-        src={dark ? "/brand/mark-dark.svg" : "/brand/mark-light.svg"}
-        alt=""
-        width={40}
-        height={40}
-        unoptimized
-      />
-      <span>SalahAxis</span>
-    </Link>
-  );
-}
-
-const menuLinks: Record<string, readonly { label: string; href: string }[]> = {
-  "Prayer Times": [
-    { label: "Prayer Times planner", href: "/prayer-times" },
-    { label: "Today's prayer times", href: "#prayer-times" },
-    { label: "Solar Journey", href: "#solar" },
-  ],
-  Developers: [
-    { label: "Developer platform", href: "#developers" },
-    { label: "API Explorer", href: "/api-viewer" },
-    { label: "Service Status", href: "/status" },
-    { label: "Data and Licensing Notices", href: "/data-notices" },
-  ],
-};
-
-function Header({
-  dark,
-  toggleTheme,
-}: {
-  dark: boolean;
-  toggleTheme: () => void;
-}) {
-  const [open, setOpen] = useState(false);
+function HomeHeader({ dark, toggleTheme }: { dark: boolean; toggleTheme: () => void }) {
   const [searchOpen, setSearchOpen] = useState(false);
   const searchTrigger = useRef<HTMLButtonElement>(null);
   function closeSearch() {
@@ -169,116 +111,24 @@ function Header({
     searchTrigger.current?.focus({ preventScroll: true });
   }
   return (
-    <header className="lp-header" id="top">
-      <div className="lp-wrap lp-nav">
-        <BrandLockup dark={dark} />
-        <span className="lp-brand-description">
-          Independent Islamic Technology
-        </span>
-        <nav id="lp-navigation" aria-label="Main navigation" data-open={open}>
-          {navigation.map((item, index) => {
-            const children = menuLinks[item.label];
-            return children ? (
-              <details
-                className="lp-nav-dropdown"
-                name="lp-nav-dropdown"
-                key={item.href}
-                onBlur={(event) => {
-                  if (!event.currentTarget.contains(event.relatedTarget)) {
-                    event.currentTarget.open = false;
-                  }
-                }}
-                onKeyDown={(event) => {
-                  if (event.key === "Escape") {
-                    event.currentTarget.open = false;
-                    event.currentTarget.querySelector("summary")?.focus();
-                  }
-                }}
-              >
-                <summary>
-                  {item.label}
-                  <Icon name="chevron" />
-                </summary>
-                <div className="lp-dropdown-links">
-                  {children.map((child) => (
-                    <Link
-                      key={child.href}
-                      href={child.href}
-                      onClick={(event) => {
-                        const parent = event.currentTarget.closest("details");
-                        if (parent) parent.open = false;
-                        setOpen(false);
-                      }}
-                    >
-                      {child.label}
-                    </Link>
-                  ))}
-                </div>
-              </details>
-            ) : (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={() => setOpen(false)}
-                aria-current={index === 0 ? "page" : undefined}
-              >
-                {item.label}
-              </a>
-            );
-          })}
-        </nav>
-        <div className="lp-header-actions">
-          <Button
-            ref={searchTrigger}
-            variant="ghost"
-            className="lp-icon-button"
-            aria-label="Search SalahAxis"
-            aria-expanded={searchOpen}
-            aria-controls={searchOpen ? "lp-search-panel" : undefined}
-            onClick={() => {
-              setOpen(false);
-              setSearchOpen((value) => !value);
-            }}
-          >
-            <Icon name="search" />
-          </Button>
-          <Button
-            variant="ghost"
-            className="lp-icon-button"
-            aria-label={dark ? "Light mode" : "Dark mode"}
-            aria-pressed={dark}
-            onClick={toggleTheme}
-          >
-            <Icon name={dark ? "sun" : "moon"} />
-          </Button>
-          <ButtonLink href="#tools" className="lp-outline lp-header-explore">
-            Explore Tools
-          </ButtonLink>
-          <ButtonLink href="#prayer-times" className="lp-gold lp-header-cta">
-            View Prayer Times
-            <Icon name="arrow" />
-          </ButtonLink>
-          <Button
-            variant="ghost"
-            className="lp-icon-button lp-mobile-menu"
-            aria-controls="lp-navigation"
-            aria-expanded={open}
-            aria-label={open ? "Close navigation" : "Open navigation"}
-            onClick={() => {
-              setSearchOpen(false);
-              setOpen((value) => !value);
-            }}
-          >
-            <Icon name={open ? "close" : "menu"} />
-          </Button>
-        </div>
-        <ButtonLink href="#prayer-times" className="lp-gold lp-mobile-cta">
-          View Prayer Times
-          <Icon name="arrow" />
-        </ButtonLink>
-      </div>
-      {searchOpen && <Search closeSearch={closeSearch} />}
-    </header>
+    <SiteHeader
+      id="top"
+      activePath="/"
+      navigation={homeNavigation}
+      dark={dark}
+      toggleTheme={toggleTheme}
+      description="Independent Islamic Technology"
+      onMenuOpen={() => setSearchOpen(false)}
+      actions={(closeMenu) => (
+        <>
+          <Button ref={searchTrigger} variant="ghost" className="lp-icon-button" aria-label="Search SalahAxis" aria-expanded={searchOpen} aria-controls={searchOpen ? "lp-search-panel" : undefined} onClick={() => { closeMenu(); setSearchOpen((value) => !value); }}><Icon name="search" /></Button>
+          <ButtonLink href="#tools" className="lp-outline sa-site-home-explore">Explore Tools</ButtonLink>
+          <ButtonLink href="#prayer-times" className="lp-gold sa-site-home-cta">View Prayer Times <Icon name="arrow" /></ButtonLink>
+        </>
+      )}
+      mobileAction={<ButtonLink href="#prayer-times" className="lp-gold">View Prayer Times <Icon name="arrow" /></ButtonLink>}
+      below={searchOpen ? <Search closeSearch={closeSearch} /> : null}
+    />
   );
 }
 
@@ -297,7 +147,7 @@ function Hero() {
       <div className="lp-wrap lp-hero-grid">
         <div className="lp-hero-copy">
           <p className="lp-eyebrow">Faith. Time. Precision.</p>
-          <h1 id="lp-title">
+          <h1 id="lp-title" tabIndex={-1}>
             The rhythm
             <br />
             of <em>your day.</em>
@@ -476,18 +326,9 @@ function PrayerPanel({
         </p>
       )}
       {error ? (
-        <div className="lp-feedback" role="status">
-          <p>
-            Calculation unavailable. Check your selected location and settings.
-          </p>
-          <Button className="lp-outline" onClick={refresh}>
-            Retry calculation
-          </Button>
-        </div>
+        <Feedback tone="error" retry={refresh}>Calculation unavailable. Check your selected location and settings.</Feedback>
       ) : !data ? (
-        <p className="lp-feedback" role="status">
-          Calculating local prayer times…
-        </p>
+        <Feedback>Calculating local prayer times…</Feedback>
       ) : null}
       <div className="lp-prayer-body">
         <div className="lp-prayer-instrument">
@@ -495,6 +336,7 @@ function PrayerPanel({
             prayer={data?.next?.prayer ?? null}
             remainingSeconds={remainingSeconds(data, now)}
             intervalSeconds={intervalSeconds(data, now)}
+            loading={!data && !error}
           />
         </div>
         <div className="lp-prayer-schedule">
@@ -891,29 +733,8 @@ function Faq() {
       className="lp-wrap lp-section lp-faq"
       aria-labelledby="lp-faq-title"
     >
-      <div className="lp-faq-intro">
-        <p className="lp-eyebrow">Your questions, answered</p>
-        <h2 id="lp-faq-title">Frequently Asked Questions</h2>
-        <p>
-          Clear answers to common questions about prayer times, Qibla and the
-          Islamic calendar.
-        </p>
-        <a className="lp-faq-method" href="#about">
-          Explore our methodology
-          <Icon name="arrow" />
-        </a>
-      </div>
-      <div className="lp-faq-list">
-        {faq.map(({ q, a }, index) => (
-          <details key={q} name="landing-faq" open={index === 0}>
-            <summary>
-              {q}
-              <span aria-hidden="true" />
-            </summary>
-            <p>{a}</p>
-          </details>
-        ))}
-      </div>
+      <SectionHeading className="lp-faq-intro" id="lp-faq-title" eyebrow="Your questions, answered" title="Frequently Asked Questions" description="Clear answers to common questions about prayer times, Qibla and the Islamic calendar." action={<a className="lp-faq-method" href="#about">Explore our methodology <Icon name="arrow" /></a>} />
+      <FaqList className="lp-faq-list" items={faq} />
     </section>
   );
 }
@@ -944,109 +765,32 @@ function Closing() {
   );
 }
 
-function Footer({
-  year,
-  dark,
-  toggleTheme,
-  motion,
-  toggleMotion,
-}: {
-  year: number;
-  dark: boolean;
-  toggleTheme: () => void;
-  motion: boolean;
-  toggleMotion: () => void;
-}) {
-  return (
-    <footer className="lp-footer">
-      <div className="lp-wrap">
-        <div className="lp-footer-grid">
-          <div className="lp-footer-brand">
-            <BrandLockup dark />
-            <strong>Faith. Time. Precision.</strong>
-            <p>Independent Islamic technology for everyday life.</p>
-          </div>
-          <div>
-            <h3>Islamic Tools</h3>
-            <a href="#prayer-times">Prayer Times</a>
-            <a href="#qibla">Qibla Finder</a>
-            <Link href="/prayer-times#timetable">Hijri prayer timetable</Link>
-            <a href="#solar">Solar Journey</a>
-          </div>
-          <div>
-            <h3>Developers</h3>
-            <Link href="/api-viewer">API Explorer</Link>
-            <Link href="/status">Service Status</Link>
-          </div>
-          <div>
-            <h3>About SalahAxis</h3>
-            <a href="#about">About Us</a>
-            <a href="#about">Calculation Methodology</a>
-            <Link href="/data-notices">Data and Licensing Notices</Link>
-            <Link href="/design-system">Design System</Link>
-          </div>
-          <div>
-            <h3>Website Preferences</h3>
-            <Button variant="ghost" aria-pressed={dark} onClick={toggleTheme}>
-              <Icon name={dark ? "sun" : "moon"} />
-              {dark ? "Light appearance" : "Dark appearance"}
-            </Button>
-            <Button
-              variant="ghost"
-              aria-pressed={motion}
-              onClick={toggleMotion}
-            >
-              <Icon name="settings" />
-              Motion {motion ? "on" : "off"}
-            </Button>
-          </div>
-        </div>
-        <div className="lp-footer-bottom">
-          <span>© {year} SalahAxis. All rights reserved.</span>
-          <span>
-            Calculated guidance is not a substitute for local religious
-            authority confirmation.
-          </span>
-        </div>
-      </div>
-    </footer>
-  );
-}
-
-const StableHeader = memo(Header);
+const StableHeader = memo(HomeHeader);
 const StableTools = memo(Tools);
 const StableMethodology = memo(Methodology);
 const StableDevelopers = memo(Developers);
 const StableFaq = memo(Faq);
 const StableClosing = memo(Closing);
-const StableFooter = memo(Footer);
 
 export function Landing({ year }: { year: number }) {
-  const systemDark = useSyncExternalStore(
-    subscribeTheme,
-    prefersDark,
-    () => false,
-  );
-  const [theme, setTheme] = useState<boolean | null>(null);
-  const dark = theme ?? systemDark;
+  const { dark, toggleTheme, followSystem } = useSiteTheme();
   const [motion, setMotion] = useState(true);
   const [location, setLocation] = useState<Location>(initialLocation);
   const [method, setMethod] = useState("3");
   const [school, setSchool] = useState("0");
   const dashboard = usePrayerDashboard(location, method, school);
-  const toggleTheme = useCallback(() => setTheme(!dark), [dark]);
   const toggleMotion = useCallback(() => setMotion((value) => !value), []);
   return (
-    <div
-      className="sa-shell lp-shell"
-      data-theme={dark ? "dark" : "light"}
-      data-motion={motion ? "on" : "off"}
+    <ProductShell className="lp-shell" dark={dark} motion={motion} skipTo="#lp-title"
+      header={<StableHeader dark={dark} toggleTheme={toggleTheme} />}
+      footer={<SiteFooter year={dashboard.now ? new Date(dashboard.now).getUTCFullYear() : year}
+        preferences={<>
+          <Button variant="ghost" aria-pressed={dark} onClick={toggleTheme}><Icon name={dark ? "sun" : "moon"} />{dark ? "Light appearance" : "Dark appearance"}</Button>
+          <Button variant="ghost" onClick={followSystem}>Use system appearance</Button>
+          <Button variant="ghost" aria-pressed={motion} onClick={toggleMotion}><Icon name="settings" /> Motion {motion ? "on" : "off"}</Button>
+        </>}
+      />}
     >
-      <a className="lp-skip" href="#lp-title">
-        Skip to content
-      </a>
-      <StableHeader dark={dark} toggleTheme={toggleTheme} />
-      <main>
         <Hero />
         <PrayerPanel
           {...dashboard}
@@ -1066,14 +810,6 @@ export function Landing({ year }: { year: number }) {
         </Reveal>
         <StableFaq />
         <StableClosing />
-      </main>
-      <StableFooter
-        year={dashboard.now ? new Date(dashboard.now).getUTCFullYear() : year}
-        dark={dark}
-        toggleTheme={toggleTheme}
-        motion={motion}
-        toggleMotion={toggleMotion}
-      />
-    </div>
+    </ProductShell>
   );
 }

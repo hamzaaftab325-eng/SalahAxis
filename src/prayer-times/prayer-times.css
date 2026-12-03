@@ -1,62 +1,23 @@
 /* Milestone B: scoped, standalone reference-led prayer workspace. */
 .pt-shell {
-  --pt-night: #082633;
-  --pt-gold: #f2c77d;
-  --pt-radius: 20px;
+  --pt-night: var(--sa-site-navy);
+  --pt-gold: var(--sa-site-accent);
+  --pt-radius: var(--sa-site-panel-radius);
   --pt-gap: clamp(20px, 3vw, 40px);
   background: var(--lp-cream);
 }
 .pt-wrap {
-  width: min(1280px, calc(100% - 2 * clamp(18px, 4vw, 64px)));
+  width: min(var(--sa-site-max), calc(100% - 2 * var(--sa-site-gutter)));
   margin-inline: auto;
 }
-.pt-shell .pt-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  text-decoration: none;
-  font:
-    700 26px/1 Georgia,
-    serif;
-  white-space: nowrap;
-}
-.pt-nav {
-  background: #071f2c;
-  color: #fffaf0;
-  border-bottom: 1px solid #ffffff24;
-}
-.pt-nav-inner {
-  min-height: 70px;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  justify-content: space-between;
-}
-.pt-nav nav {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-}
-.pt-nav nav a {
-  padding: 8px 12px;
-  border-radius: 999px;
-  font-weight: 700;
-  font-size: 13px;
-  text-decoration: none;
-}
-.pt-nav nav a[aria-current="page"] {
-  background: var(--pt-gold);
-  color: #102d29;
-}
-.pt-shell .pt-theme,
-.pt-shell .pt-mobile-menu {
-  color: #fffaf0;
-  background: transparent;
-  border-color: #ffffff60;
-}
-.pt-shell .pt-mobile-menu {
-  display: none;
-}
+
+
+
+
+
+
+
+
 .pt-hero {
   position: relative;
   isolation: isolate;
@@ -521,6 +482,26 @@
   background: var(--sa-warning-bg);
   color: var(--sa-warning-text);
 }
+.pt-mobile-timetable { display: none; }
+@media screen and (max-width: 900px) {
+  .pt-table-scroll { display: none; }
+  .pt-mobile-timetable { display: block; margin-block: 14px; }
+  .pt-day-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .pt-day-card { min-width: 0; border: 1px solid var(--sa-line); border-radius: var(--sa-radius-md); background: var(--sa-panel); }
+  .pt-day-card[data-today="true"] { border-color: var(--sa-site-accent-text); }
+  .pt-shell .pt-day-toggle { width: 100%; min-height: 48px; justify-content: space-between; padding: 12px; text-align: start; color: var(--sa-text); background: transparent; border: 0; border-radius: var(--sa-radius-md); }
+  .pt-shell .pt-day-toggle:not(:disabled):hover { background: var(--sa-bg); }
+  .pt-day-dates { display: grid; min-width: 0; gap: 2px; overflow-wrap: anywhere; }
+  .pt-day-dates small { color: var(--sa-secondary); font-size: 13px; }
+  .pt-day-dates .pt-day-indicator { color: var(--sa-site-accent-text); font-weight: 750; }
+  .pt-day-toggle[aria-expanded="true"] .sa-icon { transform: rotate(180deg); }
+  .pt-day-times { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; border-top: 1px solid var(--sa-line); margin: 0; padding: 12px; }
+  .pt-day-times dt { color: var(--sa-secondary); font-size: 13px; }
+  .pt-day-times dd { margin: 0; font-size: 16px; font-weight: 750; font-variant-numeric: tabular-nums; }
+  .pt-day-sunrise { grid-column: 1 / -1; border-top: 1px dashed var(--sa-line); padding-top: 10px; }
+  .pt-day-pagination { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .pt-day-pagination span { flex-basis: 100%; order: -1; font-size: 13px; color: var(--sa-secondary); }
+}
 .pt-print-summary {
   display: none;
 }
@@ -683,60 +664,18 @@
 .pt-closing .pt-actions {
   justify-content: center;
 }
-.pt-footer {
-  background: #071f2c;
-  color: #fffaf0;
-  margin-top: 0;
-  padding-block: 48px 24px;
-}
-.pt-footer-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 24px;
-}
-.pt-footer-grid > div {
-  display: grid;
-  align-content: start;
-  gap: 8px;
-}
-.pt-footer h3 {
-  font: 750 15px/1.5 var(--sa-font);
-  letter-spacing: 0;
-}
-.pt-footer a {
-  text-decoration: none;
-}
-.pt-footer a:hover {
-  text-decoration: underline;
-}
-.pt-legal {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-  border-top: 1px solid #ffffff30;
-  padding-top: 18px;
-  margin-top: 32px;
-  font-size: 12px;
-  color: #d4e0dc;
-}
+
+
+
+
+
+
+
 @media (max-width: 1050px) {
-  .pt-shell .pt-mobile-menu {
-    display: inline-flex;
-  }
-  .pt-nav-inner {
-    flex-wrap: wrap;
-  }
-  .pt-nav nav {
-    display: none;
-    flex-basis: 100%;
-    order: 4;
-    padding-bottom: 12px;
-  }
-  .pt-nav nav[data-open="true"] {
-    display: flex;
-    flex-wrap: wrap;
-  }
+
+
+
+
 }
 @media (max-width: 760px) {
   .pt-hero::after {
@@ -779,20 +718,12 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
   }
-  .pt-footer-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+
 }
 @media (max-width: 400px) {
-  .pt-brand {
-    font-size: 22px !important;
-  }
-  .pt-nav-inner {
-    gap: 6px;
-  }
-  .pt-shell .pt-mobile-menu {
-    padding-inline: 10px;
-  }
+
+
+
   .pt-schedule {
     padding: 8px;
   }
@@ -816,9 +747,7 @@
   .pt-method-grid {
     grid-template-columns: 1fr;
   }
-  .pt-footer-grid {
-    grid-template-columns: 1fr;
-  }
+
 }
 @media (prefers-reduced-motion: reduce) {
   .pt-shell *,
@@ -834,10 +763,10 @@
     background: white !important;
     color: black !important;
   }
-  .pt-nav,
+  .sa-site-header,
   .pt-hero,
   .pt-closing,
-  .pt-footer,
+  .sa-site-footer,
   .pt-main > :not(.pt-timetable),
   .pt-timetable .pt-actions,
   .pt-table-toolbar,
@@ -877,6 +806,9 @@
   }
   .pt-table-scroll thead {
     display: table-header-group;
+  }
+  .pt-table-scroll thead th {
+    position: static;
   }
   .pt-table-scroll tr {
     break-inside: avoid;

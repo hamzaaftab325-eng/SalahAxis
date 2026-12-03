@@ -424,9 +424,11 @@ test("native daily, weekly, Asr, location, Ramadan and CSV remain consistent", a
   await expect(page.locator(".pt-table-scroll tbody tr").first()).toContainText(
     "Ramadan",
   );
-  await expect(
-    page.getByRole("columnheader", { name: "Calculated Hijri date" }),
-  ).toBeVisible();
+  if (await page.locator(".pt-table-scroll").isVisible()) {
+    await expect(page.getByRole("columnheader", { name: "Calculated Hijri date" })).toBeVisible();
+  } else {
+    await expect(page.locator(".pt-day-card").first()).toContainText("Calculated Hijri");
+  }
 });
 
 test("first viewport and honest calendar destinations", async ({
@@ -480,7 +482,7 @@ test("first viewport and honest calendar destinations", async ({
       });
     }
     if (width <= 1050) {
-      const menu = page.getByRole("button", { name: "Menu" });
+      const menu = page.getByRole("button", { name: "Open navigation" });
       await menu.focus();
       await page.keyboard.press("Enter");
       const nav = page.getByRole("navigation", { name: "Main navigation" });
@@ -535,7 +537,7 @@ test("first viewport and honest calendar destinations", async ({
         await expect
           .poll(async () => {
             const bounds = await heading.boundingBox();
-            const header = await page.locator(".pt-nav").boundingBox();
+            const header = await page.locator(".sa-site-header").boundingBox();
             return (
               !!bounds &&
               !!header &&

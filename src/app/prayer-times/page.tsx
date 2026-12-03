@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { PrayerTimes } from "@/prayer-times/prayer-times";
-import "@/landing/landing.css";
 import "@/prayer-times/prayer-times.css";
 
 const title = "Prayer Times Today & Islamic Salah Timetable | SalahAxis";

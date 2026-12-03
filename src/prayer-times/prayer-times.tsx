@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useState } from "react";
 import {
   Button,
   ButtonLink,
@@ -12,10 +12,15 @@ import {
 } from "@/design/components";
 import { calendarNotice } from "@/domain/calendar";
 import { tuneOrder } from "@/domain/prayer-contract";
-import { Icon, type IconName } from "@/landing/icons";
-import { LocationPicker, locationLabel } from "@/landing/location-picker";
+import { Icon, type IconName } from "@/design/product-icons";
+import { LocationPicker, locationLabel } from "@/product/location-picker";
+import { ProductShell, SiteHeader, SiteFooter, FaqList } from "@/design/site-shell";
+import { plannerNavigation } from "@/design/site-navigation";
+import { useSiteTheme } from "@/design/site-theme";
+import { DateInput, SectionHeading, Feedback } from "@/design/site-primitives";
+import { Countdown } from "@/design/product";
+import { MobileTimetable } from "./mobile-timetable";
 import {
-  countdown,
   dateInZone,
   hijriLabel,
   iso,
@@ -145,14 +150,6 @@ const questions = [
   ["Are Hijri dates confirmed?", calendarNotice.body],
 ] as const;
 
-function subscribeTheme(callback: () => void) {
-  const media = window.matchMedia("(prefers-color-scheme: dark)");
-  media.addEventListener("change", callback);
-  return () => media.removeEventListener("change", callback);
-}
-function systemDark() {
-  return window.matchMedia("(prefers-color-scheme: dark)").matches;
-}
 const viewer = (path: string) =>
   "/api-viewer?request=" + encodeURIComponent(path);
 const methodDefaults = [
@@ -262,6 +259,11 @@ function Timetable({
   const current = result?.key === key ? result : null;
   const rows = current?.rows ?? [];
   const hijriPeriod = hijri && (period === "Monthly" || period === "Yearly");
+  const referenceDate = hijriPeriod && data
+    ? iso(data.date)
+    : period === "Tomorrow" && validDate(start)
+      ? dayShift(start, 1)
+      : start;
   useEffect(() => {
     if (!path || !key) return;
     const controller = new AbortController();
@@ -344,7 +346,7 @@ function Timetable({
           </Button>
         </div>
       </div>
-      <div className="pt-card pt-table-card">
+      <div className="sa-site-card pt-card pt-table-card">
         <div className="pt-table-toolbar">
           <div
             className="pt-segments"
@@ -410,21 +412,19 @@ function Timetable({
                 }
                 id="pt-date"
               >
-                <TextInput
+                <DateInput
                   id="pt-date"
-                  type="date"
                   min="1801-01-01"
                   max="2099-12-31"
-                  value={start}
+                  value={referenceDate}
                   disabled={period === "Today" || period === "Tomorrow"}
                   onChange={(e) => setSelected(e.target.value)}
                 />
               </Field>
               {period === "Custom range" && (
                 <Field label="End date" id="pt-end">
-                  <TextInput
+                  <DateInput
                     id="pt-end"
-                    type="date"
                     min={start || "1801-01-01"}
                     max="2099-12-31"
                     value={end}
@@ -484,6 +484,11 @@ function Timetable({
               Retry timetable
             </Button>
           </div>
+        ) : rows.length === 0 ? (
+          <div role="status">
+            <p>No calculated days returned. Try another date range or retry.</p>
+            <Button onClick={() => setRevision((v) => v + 1)}>Retry timetable</Button>
+          </div>
         ) : (
           <p role="status">
             {rows.length} calculated schedule{" "}
@@ -537,6 +542,9 @@ function Timetable({
             </tbody>
           </table>
         </div>
+        {data && key && rows.length > 0 && (
+          <MobileTimetable key={key + ":" + referenceDate} rows={rows} referenceDate={referenceDate} todayDate={iso(data.date)} hijri={hijri} clock={settings.clock} />
+        )}
         {rows.some((row) => row.reason) && (
           <p>
             Some selected dates have unavailable prayer events. A dash
@@ -654,7 +662,7 @@ function Preferences({
         </div>
         <a href="#today">Change location ↑</a>
       </div>
-      <div className="pt-card pt-preferences">
+      <div className="sa-site-card pt-card pt-preferences">
         <div className="pt-fields">
           <Field label="Calculation method" id="pt-method">
             <Select
@@ -835,65 +843,6 @@ function Preferences({
   );
 }
 
-function Header({ dark, toggle }: { dark: boolean; toggle: () => void }) {
-  const [open, setOpen] = useState(false);
-  const menuButton = useRef<HTMLButtonElement>(null);
-  return (
-    <header className="pt-nav">
-      <div className="pt-wrap pt-nav-inner">
-        <Link href="/" className="pt-brand">
-          <Image
-            src="/brand/mark-dark.svg"
-            width={38}
-            height={38}
-            alt=""
-            unoptimized
-          />
-          SalahAxis
-        </Link>
-        <Button
-          ref={menuButton}
-          className="pt-mobile-menu"
-          variant="ghost"
-          aria-expanded={open}
-          aria-controls="pt-navigation"
-          onClick={() => setOpen((v) => !v)}
-        >
-          <Icon name="menu" /> Menu
-        </Button>
-        <nav
-          id="pt-navigation"
-          data-open={open}
-          aria-label="Main navigation"
-          onKeyDown={(e) => {
-            if (open && e.key === "Escape") {
-              e.preventDefault();
-              setOpen(false);
-              menuButton.current?.focus();
-            }
-          }}
-        >
-          <Link href="/">Home</Link>
-          <Link href="/prayer-times" aria-current="page">
-            Prayer Times
-          </Link>
-          <Link href="/#qibla">Qibla Finder</Link>
-          <Link href="/api-viewer">Developers</Link>
-          <Link href="/#about">About</Link>
-        </nav>
-        <Button
-          variant="ghost"
-          className="pt-theme"
-          aria-label={dark ? "Light mode" : "Dark mode"}
-          aria-pressed={dark}
-          onClick={toggle}
-        >
-          <Icon name={dark ? "sun" : "moon"} />
-        </Button>
-      </div>
-    </header>
-  );
-}
 function Heading({
   eyebrow,
   title,
@@ -904,20 +853,12 @@ function Heading({
   text: string;
 }) {
   return (
-    <div className="pt-heading">
-      <div>
-        <p className="lp-eyebrow">{eyebrow}</p>
-        <h2>{title}</h2>
-        <p>{text}</p>
-      </div>
-    </div>
+    <SectionHeading className="pt-heading" eyebrow={eyebrow} title={title} description={text} />
   );
 }
 
 export function PrayerTimes({ year }: { year: number }) {
-  const system = useSyncExternalStore(subscribeTheme, systemDark, () => false);
-  const [theme, setTheme] = useState<boolean | null>(null);
-  const dark = theme ?? system;
+  const { dark, toggleTheme, followSystem } = useSiteTheme();
   const [location, setLocation] = useState<Location>(initialLocation);
   const [settings, setSettings] = useState<Settings>(defaults);
   const { data, now, query, requestKey, error, refresh } = useSnapshot(
@@ -1021,16 +962,10 @@ export function PrayerTimes({ year }: { year: number }) {
       },
     ];
   return (
-    <div
-      className="sa-shell lp-shell pt-shell"
-      data-theme={dark ? "dark" : "light"}
-      data-motion="on"
+    <ProductShell className="lp-shell pt-shell" dark={dark} skipTo="#pt-title"
+      header={<SiteHeader activePath="/prayer-times" tone="navy" navigation={plannerNavigation} dark={dark} toggleTheme={toggleTheme} />}
+      footer={<SiteFooter year={year} tone="navy" preferences={<Button variant="ghost" onClick={followSystem}>Use system appearance</Button>} />}
     >
-      <a className="lp-skip" href="#pt-title">
-        Skip to content
-      </a>
-      <Header dark={dark} toggle={() => setTheme(!dark)} />
-      <main>
         <section className="pt-hero" aria-labelledby="pt-title">
           <Image
             className="pt-hero-art"
@@ -1042,7 +977,7 @@ export function PrayerTimes({ year }: { year: number }) {
           />
           <div className="pt-wrap pt-hero-copy">
             <p className="lp-eyebrow">Islamic prayer times</p>
-            <h1 id="pt-title">
+            <h1 id="pt-title" tabIndex={-1}>
               Keep your <em>Salah</em> on time.
             </h1>
             <div className="pt-actions">
@@ -1091,18 +1026,7 @@ export function PrayerTimes({ year }: { year: number }) {
                   </span>
                   <span>{localClock} · local time</span>
                 </div>
-                <div className="pt-countdown-body">
-                  <p className="pt-next-name">
-                    {upcoming?.prayer ??
-                      (data || error ? "Unavailable" : "Loading…")}
-                  </p>
-                  <time>
-                    {upcoming
-                      ? countdown(upcoming.event.epochMs - now)
-                      : "—:—:—"}
-                  </time>
-                  <p className="pt-digits">Hours · Minutes · Seconds</p>
-                </div>
+                <Countdown variant="detailed" prayer={upcoming?.prayer ?? null} remainingSeconds={upcoming ? Math.max(0, Math.ceil((upcoming.event.epochMs - now) / 1000)) : null} intervalSeconds={null} loading={!data && !error} />
                 <div className="pt-countdown-bottom">
                   <span>
                     {upcoming
@@ -1117,7 +1041,7 @@ export function PrayerTimes({ year }: { year: number }) {
                 <div className="pt-countdown-decoration" aria-hidden="true" />
               </article>
               <article
-                className="pt-card pt-schedule"
+                className="sa-site-card pt-card pt-schedule"
                 aria-label="Daily prayer schedule"
               >
                 <div className="pt-date">
@@ -1172,12 +1096,9 @@ export function PrayerTimes({ year }: { year: number }) {
               </article>
             </div>
             {error ? (
-              <div role="status">
-                <p>{error}</p>
-                <Button onClick={refresh}>Retry calculation</Button>
-              </div>
+              <Feedback tone="error" retry={refresh}>{error}</Feedback>
             ) : !data ? (
-              <p role="status">Calculating local prayer times…</p>
+              <Feedback>Calculating local prayer times…</Feedback>
             ) : !data.row || !data.next ? (
               <div role="status">
                 <p>
@@ -1289,7 +1210,7 @@ export function PrayerTimes({ year }: { year: number }) {
                   <h3>A day oriented around prayer.</h3>
                 </div>
               </div>
-              <div className="pt-card pt-education-list">
+              <div className="sa-site-card pt-card pt-education-list">
                 {labels
                   .filter((p) => p.name !== "Sunrise")
                   .map((p) => (
@@ -1314,7 +1235,7 @@ export function PrayerTimes({ year }: { year: number }) {
             />
             <div className="pt-extra-grid">
               {extras.map((p) => (
-                <article className="pt-card" key={p.name}>
+                <article className="sa-site-card pt-card" key={p.name}>
                   <Icon name={p.icon} />
                   <div>
                     <h3>{p.title}</h3>
@@ -1400,7 +1321,7 @@ export function PrayerTimes({ year }: { year: number }) {
               {tools
                 .filter((t) => t.href)
                 .map((t) => (
-                  <Link className="pt-card pt-tool" key={t.name} href={t.href}>
+                  <Link className="sa-site-card pt-card pt-tool" key={t.name} href={t.href}>
                     <Icon name={t.icon} />
                     <div>
                       <h3>{t.name}</h3>
@@ -1417,17 +1338,7 @@ export function PrayerTimes({ year }: { year: number }) {
               title="Frequently asked questions"
               text="Understand your schedule, calculation preferences and local practice."
             />
-            <div className="pt-card">
-              {questions.map(([q, a], i) => (
-                <details name="pt-faq" key={q} open={i === 0}>
-                  <summary>
-                    {q}
-                    <Icon name="chevron" />
-                  </summary>
-                  <p>{a}</p>
-                </details>
-              ))}
-            </div>
+            <FaqList className="sa-site-card pt-card" items={questions.map(([q, a]) => ({ q, a }))} marker="chevron" />
           </section>
         </div>
         <section className="pt-closing">
@@ -1445,49 +1356,6 @@ export function PrayerTimes({ year }: { year: number }) {
             </div>
           </div>
         </section>
-      </main>
-      <footer className="pt-footer">
-        <div className="pt-wrap">
-          <div className="pt-footer-grid">
-            <div>
-              <Link href="/" className="pt-brand">
-                <Image
-                  src="/brand/mark-dark.svg"
-                  width={38}
-                  height={38}
-                  alt=""
-                  unoptimized
-                />
-                SalahAxis
-              </Link>
-              <p>Faith. Time. Precision.</p>
-            </div>
-            <div>
-              <h3>Salah tools</h3>
-              <Link href="/prayer-times">Prayer Times</Link>
-              <Link href="/#qibla">Qibla Finder</Link>
-              <a href="#timetable">Hijri prayer timetable</a>
-            </div>
-            <div>
-              <h3>Developers</h3>
-              <Link href="/api-viewer">API Explorer</Link>
-              <Link href="/status">Service status</Link>
-            </div>
-            <div>
-              <h3>About SalahAxis</h3>
-              <a href="#methodology">Calculation methodology</a>
-              <Link href="/data-notices">Data notices</Link>
-              <Link href="/design-system">Design system</Link>
-            </div>
-          </div>
-          <div className="pt-legal">
-            <span>© {year} SalahAxis. All rights reserved.</span>
-            <span>
-              Calculated guidance, not local religious authority confirmation.
-            </span>
-          </div>
-        </div>
-      </footer>
-    </div>
+    </ProductShell>
   );
 }

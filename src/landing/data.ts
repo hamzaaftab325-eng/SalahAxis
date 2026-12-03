@@ -1,3 +1,6 @@
+import { formatCountdown } from "../product/countdown";
+import type { Location } from "../product/location";
+
 export const prayers = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"] as const;
 export const fields = [
   "Fajr",
@@ -10,15 +13,7 @@ export const fields = [
 ] as const;
 export type Prayer = (typeof prayers)[number];
 export type Event = { epochMs: number; hour: number; minute: number };
-export type Location =
-  | { kind: "city"; city: string; country: string }
-  | {
-      kind: "coordinates";
-      latitude: number;
-      longitude: number;
-      city?: string;
-      country?: string;
-    };
+export type { Location } from "../product/location";
 export type Civil = { year: number; month: number; day: number };
 export type Dashboard = {
   date: Civil;
@@ -97,12 +92,7 @@ export function localTime(value: Event | null) {
     : "—";
 }
 export function countdown(ms: number) {
-  const seconds = Math.max(0, Math.ceil(ms / 1000));
-  return [
-    pad(Math.floor(seconds / 3600)),
-    pad(Math.floor((seconds % 3600) / 60)),
-    pad(seconds % 60),
-  ].join(":");
+  return formatCountdown(Math.max(0, Math.ceil(ms / 1000)));
 }
 export const months = [
   "Muharram",

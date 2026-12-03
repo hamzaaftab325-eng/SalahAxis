@@ -1,0 +1,36 @@
+# Shared product foundation
+
+Home and Prayer Times consume the same site shell. Future product pages should
+import the shared SiteHeader, SiteFooter and ProductShell from
+`@/design/site-shell`, theme state from `@/design/site-theme`, and fields,
+buttons and selects from `@/design/components`. Use DateInput, Surface,
+SectionHeading and Feedback from `@/design/site-primitives`. The root layout
+imports the global foundation stylesheet; do not import another route's CSS.
+
+The site navigation is configured in `site-navigation.ts`. The surface and
+navy header variants are intentional. Home discovery, artwork, API data state,
+Prayer Times calculation preferences and timetable exports remain route-owned.
+
+The location picker resides at `@/product/location-picker`. Location is not
+persisted by the shared shell. The shared theme only persists explicit light or
+dark preference; "Use system appearance" removes it. Countdown presentation
+uses `@/design/product` and `@/product/countdown`.
+
+Example:
+
+```tsx
+import { Field } from "@/design/components";
+import { DateInput } from "@/design/site-primitives";
+
+export function CalendarDateField() {
+  return (
+    <Field label="Gregorian date" id="calendar-date">
+      <DateInput id="calendar-date" name="calendar-date" />
+    </Field>
+  );
+}
+```
+
+Mobile day cards read the same native rows as the desktop and print timetable.
+Only one presentation is visible at each screen width. Long schedules are
+paginated in groups of fourteen days; CSV export retains all requested rows.
