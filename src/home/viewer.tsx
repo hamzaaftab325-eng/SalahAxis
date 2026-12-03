@@ -2,7 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import Link from "next/link";
+import { Button, TextInput } from "@/design/components";
+import { Feedback } from "@/design/site-primitives";
+
 const fallback =
   "/v1/timings/01-12-2026?latitude=33.6844&longitude=73.0479&method=1";
 function safePath(path: string) {
@@ -73,13 +75,17 @@ export function Viewer() {
       ? JSON.stringify(active.body, null, pretty ? 2 : 0)
       : "";
   return (
-    <main className="home-shell home-viewer">
-      <div className="home-wrap">
-        <Link href="/">← Back to SalahAxis</Link>
-        <h1>API response viewer</h1>
-        <p>
+    <div className="home-viewer">
+      <header className="sa-technical-heading">
+        <p className="lp-eyebrow">Developer portal / API Explorer</p>
+        <h1 id="technical-title" tabIndex={-1}>
+          API response viewer
+        </h1>
+        <p className="sa-technical-description">
           Inspect the actual native REST response without changing its contract.
         </p>
+      </header>
+      <div className="sa-site-card">
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -90,28 +96,28 @@ export function Viewer() {
             }
           }}
         >
-          <label htmlFor="request-path">GET endpoint</label>
-          <input
+          <label className="sa-label" htmlFor="request-path">GET endpoint</label>
+          <TextInput
             id="request-path"
             value={path}
             onChange={(e) => setPath(e.target.value)}
             maxLength={2048}
           />
-          <button
-            className="home-button home-primary"
+          <Button
+            variant="primary"
             disabled={!valid}
             type="submit"
           >
             Send request
-          </button>
+          </Button>
         </form>
         {!valid && (
-          <p role="status">
+          <Feedback tone="error">
             Choose a supported public read-only endpoint. Credentials and
             address requests are not accepted here.
-          </p>
+          </Feedback>
         )}
-        <div className="home-viewer-bar">
+        <div className="home-viewer-bar sa-technical-actions">
           <strong>
             {active
               ? active.status
@@ -119,16 +125,14 @@ export function Viewer() {
                 : "Request failed"
               : "Requesting…"}
           </strong>
-          <button
+          <Button
             type="button"
-            className="home-button home-outline"
             aria-pressed={pretty}
             onClick={() => setPretty((v) => !v)}
           >
             {pretty ? "Compact JSON" : "Pretty print"}
-          </button>
-          <button
-            className="home-button home-outline"
+          </Button>
+          <Button
             type="button"
             disabled={!text}
             onClick={() => {
@@ -139,18 +143,18 @@ export function Viewer() {
             }}
           >
             Copy JSON
-          </button>
+          </Button>
           <a href={submitted}>Raw JSON</a>
           <span role="status">{copy}</span>
         </div>
         {active?.error ? (
-          <p role="status">{active.error}</p>
+          <Feedback tone="error">{active.error}</Feedback>
         ) : (
-          <pre aria-label="API response">
+          <pre className="sa-technical-code" aria-label="API response">
             <code>{text || "Loading…"}</code>
           </pre>
         )}
       </div>
-    </main>
+    </div>
   );
 }

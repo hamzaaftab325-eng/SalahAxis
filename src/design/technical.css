@@ -1,0 +1,53 @@
+/* Shared technical page layout; product tokens own visual primitives. */
+.sa-technical-content {
+  display: grid;
+  gap: var(--sa-space-6);
+  min-width: 0;
+}
+.sa-technical-content .sa-technical-heading {
+  display: grid;
+  gap: var(--sa-space-3);
+}
+.sa-technical-content h1 {
+  font-size: var(--sa-text-display);
+  overflow-wrap: anywhere;
+}
+.sa-technical-content .sa-technical-description {
+  color: var(--sa-secondary);
+  max-width: 72ch;
+}
+.sa-technical-content .sa-technical-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sa-space-3);
+}
+.sa-technical-content .sa-technical-code {
+  max-width: 100%;
+  min-width: 0;
+  max-height: 75vh;
+  overflow: auto;
+  margin: 0;
+  padding: var(--sa-site-card-padding);
+  border-radius: var(--sa-radius-md);
+  background: var(--sa-site-navy);
+  color: var(--sa-site-on-dark);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: var(--sa-text-sm)/1.6 var(--sa-font-mono);
+}
+.sa-technical-notices {
+  display: grid;
+  gap: var(--sa-space-4);
+  max-width: 80ch;
+}
+.sa-technical-notices .sa-site-card {
+  display: grid;
+  gap: var(--sa-space-3);
+}
+.sa-technical-notices h2 {
+  font-size: var(--sa-text-heading);
+}
+.sa-technical-notices a {
+  overflow-wrap: anywhere;
+}

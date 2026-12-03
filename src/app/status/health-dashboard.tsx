@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Badge, Button, ButtonLink } from "@/design/components";
 
 type Health = {
   service: string;
@@ -137,10 +138,7 @@ function Chip({
   good?: boolean;
 }) {
   return (
-    <span className={good ? "status-chip status-chip-good" : "status-chip"}>
-      <span aria-hidden="true" />
-      {children}
-    </span>
+    <Badge tone={good ? "success" : "warning"}>{children}</Badge>
   );
 }
 
@@ -163,7 +161,7 @@ function Engine({
   description: string;
 }) {
   return (
-    <article className="status-engine">
+    <article className="status-engine sa-site-card">
       <h3>{name}</h3>
       <p className="status-version">{version}</p>
       <p>{description}</p>
@@ -233,34 +231,33 @@ export function HealthDashboard() {
 
   return (
     <>
-      <section className="status-heading" aria-labelledby="status-title">
-        <div>
-          <p className="status-kicker">Developer portal / Service health</p>
-          <h1 id="status-title">API status</h1>
-          <p>
+      <section className="status-heading" aria-labelledby="technical-title">
+        <div className="sa-technical-heading">
+          <p className="lp-eyebrow">Developer portal / Service health</p>
+          <h1 id="technical-title" tabIndex={-1}>
+            API status
+          </h1>
+          <p className="sa-technical-description">
             Live engineering checks, engine versions and geographic, calendar
             and Islamic content provenance.
           </p>
         </div>
-        <div className="status-actions">
-          <a
-            className="status-button status-button-secondary"
-            href="/api/health"
-          >
+        <div className="sa-technical-actions">
+          <ButtonLink variant="subtle" href="/api/health">
             Raw JSON <span aria-hidden="true">↗</span>
-          </a>
-          <button
-            className="status-button"
+          </ButtonLink>
+          <Button
+            variant="primary"
             type="button"
             onClick={refresh}
             disabled={state.kind === "loading"}
           >
             Refresh status
-          </button>
+          </Button>
         </div>
       </section>
       <section
-        className="status-hero"
+        className="status-hero sa-site-card"
         aria-label="Current service status"
         aria-live="polite"
       >
@@ -308,17 +305,17 @@ export function HealthDashboard() {
       {health && geo && calendar && content && (
         <>
           <div className="status-overview">
-            <article>
+            <article className="sa-site-card">
               <h2>Engineering phase</h2>
               <strong>Phase {String(health.phase).padStart(2, "0")}</strong>
               <p>Reported by the API</p>
             </article>
-            <article>
+            <article className="sa-site-card">
               <h2>Geographic data</h2>
               <strong>{geo.data === "verified" ? "Verified" : geo.data}</strong>
               <p>Fixed runtime data probe</p>
             </article>
-            <article>
+            <article className="sa-site-card">
               <h2>Calculation services</h2>
               <strong>
                 {health.calculationServices === "not-available"
@@ -368,7 +365,7 @@ export function HealthDashboard() {
               <h2 id="data-heading">Geographic data &amp; runtime</h2>
               <a href="/data-notices">Source &amp; license notices ↗</a>
             </div>
-            <div className="status-data">
+            <div className="status-data sa-site-card">
               <dl>
                 <Field name="Boundary release" value={geo.boundaryVersion} />
                 <Field name="City snapshot" value={geo.citySnapshot} />
@@ -395,7 +392,7 @@ export function HealthDashboard() {
               <h2 id="calendar-heading">Calendar data &amp; methods</h2>
               <a href="/data-notices">Calendar source notices ↗</a>
             </div>
-            <div className="status-data">
+            <div className="status-data sa-site-card">
               <dl>
                 <Field name="Calendar dataset probe" value={calendar.data} />
                 <Field
@@ -439,7 +436,7 @@ export function HealthDashboard() {
               <h2 id="content-heading">Qibla &amp; Islamic content</h2>
               <a href="/data-notices">Content source notices ↗</a>
             </div>
-            <div className="status-data">
+            <div className="status-data sa-site-card">
               <dl>
                 <Field name="Qibla runtime probe" value={content.qiblaProbe} />
                 <Field name="Names engine probe" value={content.namesEngine} />
@@ -489,19 +486,18 @@ export function HealthDashboard() {
               <h2 id="response-heading">API response</h2>
               <code>GET /api/health</code>
             </div>
-            <details className="status-json">
+            <details className="status-json sa-site-card">
               <summary>View formatted JSON</summary>
               <div className="status-json-tools">
-                <button
+                <Button
                   type="button"
-                  className="status-button status-button-secondary"
                   onClick={copyJson}
                 >
                   Copy JSON
-                </button>
+                </Button>
                 <span role="status">{copyStatus}</span>
               </div>
-              <pre>
+              <pre className="sa-technical-code">
                 <code>{json}</code>
               </pre>
             </details>
