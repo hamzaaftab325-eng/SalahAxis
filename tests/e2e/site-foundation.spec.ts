@@ -440,7 +440,7 @@ test("Horizon menu previews follow pointer and keyboard on both routes", async (
     await page.keyboard.press("Escape");
     await expect(tools).toBeFocused();
     await expect(preview).toHaveCount(0);
-    await nav.getByText("About & help", { exact: true }).click();
+    await nav.locator("summary").filter({ hasText: /^About & help$/ }).click();
     await nav.getByRole("link", { name: /About SalahAxis/ }).focus();
     await expect(preview).toHaveAttribute(
       "data-preview-title",
