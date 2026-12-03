@@ -518,7 +518,10 @@ test("first viewport and honest calendar destinations", async ({
         {
           link: full,
           hash: /#timetable$/,
-          heading: page.getByRole("heading", { name: "Prayer timetable" }),
+          heading: page.getByRole("heading", {
+            name: "Prayer timetable",
+            exact: true,
+          }),
         },
       ]) {
         await link.focus();
