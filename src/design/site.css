@@ -424,7 +424,11 @@ html[data-site-theme="dark"]
 }
 .sa-footer-sheet::after {
   background:
-    radial-gradient(ellipse at 50% 25%, var(--sa-footer-ink) 20%, transparent 90%),
+    radial-gradient(
+      ellipse at 50% 25%,
+      var(--sa-footer-ink) 20%,
+      transparent 90%
+    ),
     url("/brand/footer-geometry.svg") left top / 62px 62px,
     var(--sa-footer-ink);
   transform: translateY(-4px);
