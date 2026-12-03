@@ -2,6 +2,68 @@ import type { ComponentPropsWithoutRef, ReactNode } from "react";
 
 type Space = "compact" | "normal" | "relaxed";
 
+export function Container({
+  width = "standard",
+  className,
+  ...props
+}: ComponentPropsWithoutRef<"div"> & { width?: "standard" | "narrow" }) {
+  return (
+    <div
+      {...props}
+      className={[
+        "sa-container",
+        width === "narrow" && "sa-container-narrow",
+        className,
+      ]
+        .filter(Boolean)
+        .join(" ")}
+    />
+  );
+}
+
+export function Section({
+  density = "standard",
+  className,
+  ...props
+}: ComponentPropsWithoutRef<"section"> & {
+  density?: "compact" | "standard" | "spacious";
+}) {
+  return (
+    <section
+      {...props}
+      data-density={density}
+      className={["sa-page-section", className].filter(Boolean).join(" ")}
+    />
+  );
+}
+
+export function Cluster({
+  gap = "normal",
+  className,
+  ...props
+}: ComponentPropsWithoutRef<"div"> & { gap?: Space }) {
+  return (
+    <div
+      {...props}
+      className={["sa-cluster", "sa-gap-" + gap, className]
+        .filter(Boolean)
+        .join(" ")}
+    />
+  );
+}
+
+export function Split({
+  className,
+  ...props
+}: ComponentPropsWithoutRef<"div">) {
+  return (
+    <div
+      {...props}
+      className={["sa-split", className].filter(Boolean).join(" ")}
+    />
+  );
+}
+
 export function Stack({
   gap = "normal",
   className,

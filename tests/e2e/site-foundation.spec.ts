@@ -473,3 +473,54 @@ test("Horizon menu previews follow pointer and keyboard on both routes", async (
     });
   }
 });
+
+test("layout variants and type roles remain responsive and scale with root text", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce", colorScheme: "light" });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/design-system");
+  const catalog = page.locator("#site-foundation");
+  await catalog.getByText("Open production site foundation specimen").click();
+  const specimen = catalog.getByTestId("layout-foundation");
+  await expect(specimen).toBeVisible();
+  const sizes = await specimen.evaluate((root) => {
+    const style = (selector: string) =>
+      getComputedStyle(root.querySelector(selector)!);
+    return {
+      compact: parseFloat(style('[data-density="compact"]').paddingTop),
+      standard: parseFloat(style('[data-density="standard"]').paddingTop),
+      spacious: parseFloat(style('[data-density="spacious"]').paddingTop),
+      reading: parseFloat(style(".sa-container-narrow").width),
+      body: style(".sa-type-body").fontSize,
+      secondary: style(".sa-type-secondary").fontSize,
+      label: style(".sa-type-label").fontSize,
+    };
+  });
+  expect(sizes.compact).toBeLessThan(sizes.standard);
+  expect(sizes.standard).toBeLessThan(sizes.spacious);
+  expect(sizes.reading).toBeLessThanOrEqual(760);
+  expect([sizes.body, sizes.secondary, sizes.label]).toEqual([
+    "16px",
+    "14px",
+    "12px",
+  ]);
+  const grid = specimen.getByTestId("layout-grid");
+  const split = specimen.getByTestId("layout-split");
+  const columns = (node: Element) =>
+    getComputedStyle(node).gridTemplateColumns.split(" ").length;
+  expect(await grid.evaluate(columns)).toBe(3);
+  expect(await split.evaluate(columns)).toBe(2);
+  await page.setViewportSize({ width: 390, height: 900 });
+  expect(await grid.evaluate(columns)).toBe(1);
+  expect(await split.evaluate(columns)).toBe(1);
+  await page.evaluate(() => {
+    document.documentElement.style.fontSize = "32px";
+  });
+  await expect(specimen.locator(".sa-type-body")).toHaveCSS("font-size", "32px");
+  await expect(specimen.locator(".sa-type-secondary")).toHaveCSS(
+    "font-size",
+    "28px",
+  );
+  await expect(specimen.locator(".sa-type-label")).toHaveCSS("font-size", "24px");
+});

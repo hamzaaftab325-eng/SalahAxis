@@ -15,6 +15,7 @@ import {
 } from "@/design/site-shell";
 import { useSiteMotion, useSiteTheme } from "@/design/site-theme";
 import { Feedback } from "@/design/site-primitives";
+import { Section } from "@/design/layouts";
 import { Countdown, SolarJourney } from "@/design/product";
 import { Reveal } from "@/design/reveal";
 import { faq } from "./content";
@@ -355,8 +356,8 @@ function Tools({ data }: { data: Dashboard | null }) {
       ? (sunset.epochMs - sunrise.epochMs) / 60000
       : null;
   return (
-    <section
-      className="sa-container lp-tools sa-page-section"
+    <Section
+      className="sa-container lp-tools"
       id="tools"
       aria-labelledby="lp-tools-title"
     >
@@ -454,7 +455,7 @@ function Tools({ data }: { data: Dashboard | null }) {
           <Icon name="arrow" />
         </Link>
       </div>
-    </section>
+    </Section>
   );
 }
 

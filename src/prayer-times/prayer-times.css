@@ -46,7 +46,7 @@
   color: var(--pt-gold);
 }
 .pt-hero h1 {
-  font-size: clamp(32px, 4vw, 56px);
+  font-size: clamp(2rem, 4vw, 3.5rem);
   line-height: 1.08;
   margin-block: 8px 12px;
 }
@@ -60,7 +60,7 @@
 }
 .pt-reflection p[lang="ar"] {
   font-family: var(--sa-font-arabic);
-  font-size: clamp(19px, 2.2vw, 29px);
+  font-size: clamp(1.1875rem, 2.2vw, 1.8125rem);
   line-height: 1.9;
   text-align: left;
 }
@@ -170,7 +170,7 @@
 }
 .pt-countdown time {
   display: block;
-  font: 650 clamp(32px, 5vw, 70px)/1.4 var(--sa-font);
+  font: 650 clamp(2rem, 5vw, 4.375rem)/1.4 var(--sa-font);
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.04em;
   color: var(--pt-gold);
@@ -579,7 +579,7 @@
   color: var(--pt-gold);
 }
 .pt-education-art h3 {
-  font-size: clamp(28px, 3.3vw, 42px);
+  font-size: clamp(1.75rem, 3.3vw, 2.625rem);
 }
 .pt-education-list {
   display: grid;
@@ -591,7 +591,7 @@
   align-items: flex-start;
 }
 .pt-education-list h3 {
-  font-size: 21px;
+  font-size: var(--sa-text-card);
 }
 .pt-education-list small {
   font-size: var(--sa-text-sm);
@@ -623,7 +623,7 @@
   min-width: 0;
 }
 .pt-extra-grid strong {
-  font-size: 15px;
+  font-size: var(--sa-text-ui);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
@@ -673,7 +673,7 @@
 }
 .pt-closing p[lang="ar"] {
   font-family: var(--sa-font-arabic);
-  font-size: clamp(23px, 3vw, 36px);
+  font-size: clamp(1.4375rem, 3vw, 2.25rem);
   margin-bottom: 14px;
 }
 .pt-closing h2 {

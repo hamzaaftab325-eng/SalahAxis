@@ -15,9 +15,12 @@
   --sa-text-label: 0.75rem;
   --sa-text-xs: 0.8125rem;
   --sa-text-sm: 0.875rem;
+  --sa-text-ui: 0.9375rem;
   --sa-text-base: 1rem;
+  --sa-text-lead: 1.0625rem;
   --sa-text-lg: 1.125rem;
   --sa-text-xl: 1.25rem;
+  --sa-text-card: 1.3125rem;
   --sa-text-subheading: 1.375rem;
   --sa-text-title: 1.5rem;
   --sa-text-display: clamp(2.5rem, 5vw, 4.75rem);
@@ -47,6 +50,7 @@
   --sa-shadow: 0 2px 8px #102d2908;
   --sa-font-serif: Georgia, "Times New Roman", serif;
   --sa-site-max: 1280px;
+  --sa-site-reading-max: 760px;
   --sa-site-gutter: clamp(18px, 4vw, 64px);
   --sa-site-navy: #071f2c;
   --sa-site-green: #062b25;
@@ -56,10 +60,14 @@
   --sa-site-accent-fill: linear-gradient(145deg, #ffe0a0, #e6ac4c);
   --sa-site-accent-border: #cb9846;
   --sa-site-section: clamp(40px, 5vw, 72px);
+  --sa-site-section-compact: clamp(24px, 3vw, 48px);
+  --sa-site-section-spacious: clamp(64px, 7vw, 96px);
   --sa-site-heading: clamp(1.875rem, 3.5vw, 2.875rem);
   --sa-site-card-padding: clamp(18px, 2.6vw, 32px);
   --sa-site-schedule-padding: clamp(16px, 3vw, 40px);
   --sa-site-heading-gap: var(--sa-space-6);
+  --sa-site-grid-gap: var(--sa-space-6);
+  --sa-site-split-gap: var(--sa-space-8);
   --sa-site-anchor-offset: var(--sa-space-6);
   --sa-site-panel-radius: 20px;
 }

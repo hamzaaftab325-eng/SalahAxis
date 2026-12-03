@@ -191,3 +191,31 @@ Eight earlier identical declarations are removed because their exact
 selector and property/value repeat later at the same top-level cascade
 scope. Differing values, media queries, animation rules and intentional
 layout overrides remain separate pending computed-style evidence.
+
+### Phase 9C.04 — Typography, layout variants and cascade cleanup
+
+Use shared relative type roles for body, labels, UI, lead and card text.
+Existing fluid type keeps its viewport coefficient and relative min/max
+bounds. Print timetable typography remains an explicit exception. The
+catalog's smallest labels now use the 12px-equivalent role. Existing
+header, footer and page hero compositions remain distinct.
+
+Container (standard/narrow), Section (compact/standard/spacious), Cluster,
+Split, Grid and Stack are defined in layouts.tsx. Narrow reading width
+is capped at 760px. Use these components rather than creating independent
+wrappers. Shared type utilities and prose measure are available in
+product-shell.css. The catalog demonstrates actual variants and the
+browser test checks their spacing, desktop/mobile column counts and
+relative type at a doubled root font size.
+
+Homepage cleanup removes 64 earlier declarations superseded by later
+unconditional declarations with the exact same selector/property and
+normal priority. Empty rules left by the cleanup are removed. Do not
+remove media-specific, print, animation, artwork or hero composition
+rules based on line counts alone. The new static test parses shared and
+product stylesheets and rejects fixed-pixel screen font sizes.
+
+Scope: shared foundation, Homepage, Prayer Times and catalog primitives.
+Technical page styles and the final rendered visual/accessibility audit
+remain later milestones. Validation of the exact revision is required
+before marking these tasks complete.

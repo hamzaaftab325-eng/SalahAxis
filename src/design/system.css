@@ -41,9 +41,21 @@
 .sa-gap-relaxed {
   gap: var(--sa-space-8);
 }
+.sa-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-width: 0;
+}
+.sa-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--sa-site-split-gap);
+}
 .sa-grid {
   display: grid;
-  gap: var(--sa-space-6);
+  gap: var(--sa-site-grid-gap);
 }
 .sa-grid-2 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -248,7 +260,7 @@
 }
 .sa-bearing-label {
   fill: var(--sa-text);
-  font-size: 12px;
+  font-size: var(--sa-text-label);
   font-weight: 650;
 }
 .sa-bearing-arrow {
@@ -356,6 +368,7 @@
   .sa-grid-2,
   .sa-grid-3,
   .sa-grid-4,
+  .sa-split,
   .sa-editorial-block {
     grid-template-columns: minmax(0, 1fr);
   }

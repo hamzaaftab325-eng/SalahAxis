@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { SiteHeader, SiteFooter, FaqList } from "./site-shell";
+import { Cluster, Container, Grid, Section, Split, Stack } from "./layouts";
 import {
   Button,
   ButtonLink,
@@ -127,6 +128,41 @@ export function SiteCatalog() {
               ]}
             />
           </Surface>
+          <Container data-testid="layout-foundation">
+            <Section density="compact">
+              <SectionHeading
+                eyebrow="Shared layout"
+                title="Responsive layout primitives"
+              />
+              <Stack gap="relaxed">
+                <Grid columns={3} data-testid="layout-grid">
+                  <Surface variant="product">One</Surface>
+                  <Surface variant="product">Two</Surface>
+                  <Surface variant="product">Three</Surface>
+                </Grid>
+                <Split data-testid="layout-split">
+                  <Surface variant="product">Editorial content</Surface>
+                  <Surface variant="product">Supporting content</Surface>
+                </Split>
+                <Cluster gap="compact">
+                  <Badge>Compact gap</Badge>
+                  <Badge>Wrapping layout</Badge>
+                </Cluster>
+              </Stack>
+            </Section>
+            <Section>
+              <Container width="narrow" data-testid="layout-reading">
+                <div className="sa-prose">
+                  <p className="sa-type-body">Body text, 16px at default zoom.</p>
+                  <p className="sa-type-secondary">Secondary text, 14px.</p>
+                  <p className="sa-type-label">Label text, 12px.</p>
+                </div>
+              </Container>
+            </Section>
+            <Section density="spacious">
+              <p>Spacious section rhythm.</p>
+            </Section>
+          </Container>
           <SiteFooter year={2026} tone={tone === "navy" ? "navy" : "green"} />
         </div>
       </details>

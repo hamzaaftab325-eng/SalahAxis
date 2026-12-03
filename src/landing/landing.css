@@ -48,7 +48,7 @@
   color: #f3d59b;
 }
 .lp-hero h1 {
-  font-size: clamp(46px, 5vw, 76px);
+  font-size: clamp(2.875rem, 5vw, 4.75rem);
   line-height: 0.99;
   letter-spacing: -0.05em;
   margin-bottom: 18px;
@@ -66,8 +66,6 @@
 .lp-values {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--sa-space-3);
-  margin-top: var(--sa-space-5);
 }
 .lp-values span {
   display: flex;
@@ -101,12 +99,12 @@
   gap: var(--sa-space-1);
 }
 .lp-prayer-instrument .sa-countdown-content strong {
-  font-family: Georgia, serif;
-  font-size: clamp(22px, 2.4vw, 34px);
+  font-family: var(--sa-font-serif);
+  font-size: clamp(1.375rem, 2.4vw, 2.125rem);
 }
 .lp-prayer-instrument .sa-countdown-content time {
-  font-family: Georgia, serif;
-  font-size: clamp(23px, 2.7vw, 40px);
+  font-family: var(--sa-font-serif);
+  font-size: clamp(1.4375rem, 2.7vw, 2.5rem);
 }
 .lp-prayer-instrument .sa-countdown-content span {
   color: #f3d59b;
@@ -118,7 +116,6 @@
 .lp-prayer {
   position: relative;
   z-index: 2;
-  margin-top: -58px;
 }
 .lp-prayer-heading {
   display: flex;
@@ -180,14 +177,12 @@
 .lp-prayer-row {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: var(--sa-space-2);
 }
 .lp-prayer-tile {
   display: grid;
   align-content: center;
   justify-items: center;
   gap: 5px;
-  min-height: 132px;
   min-width: 0;
   border: 1px solid var(--lp-border);
   border-radius: 16px;
@@ -206,7 +201,6 @@
   letter-spacing: -0.02em;
 }
 .lp-prayer-tile strong {
-  font-size: clamp(17px, 1.6vw, 24px);
   line-height: 1.25;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -242,7 +236,6 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: var(--sa-space-6);
   margin-top: var(--sa-space-4);
   font-size: var(--sa-text-sm);
 }
@@ -278,7 +271,6 @@
       0,
       0.95fr
     );
-  gap: var(--sa-space-3);
   align-items: stretch;
 }
 .lp-tools-intro {
@@ -287,18 +279,14 @@
 }
 .lp-feature {
   position: relative;
-  align-items: end;
   isolation: isolate;
   overflow: hidden;
-  min-height: 248px;
   color: #fffaf0;
   background: #0a392e;
   border: 1px solid #47665a;
 }
 .lp-feature > img {
-  position: absolute;
   inset: 0;
-  height: 100%;
   z-index: -2;
 }
 .lp-feature::after {
@@ -314,15 +302,7 @@
   z-index: -1;
 }
 .lp-feature-copy {
-  padding: var(--sa-space-5);
   width: 100%;
-}
-.lp-feature h3 {
-  font-size: clamp(23px, 2vw, 30px);
-}
-.lp-feature p {
-  font-size: var(--sa-text-sm);
-  margin-block: 6px;
 }
 .lp-feature a,
 .lp-solar-details summary {
@@ -342,7 +322,6 @@
 }
 .lp-solar-details[open] {
   background: #0b382e;
-  padding: var(--sa-space-2);
   border-radius: 8px;
 }
 .lp-solar-details .sa-solar-times {
@@ -353,20 +332,16 @@
 }
 .lp-mini-tools {
   display: grid;
-  gap: var(--sa-space-2);
 }
 .lp-mini-tool {
   display: grid;
   grid-template-columns: 32px minmax(0, 1fr) 18px;
   gap: 10px;
   align-items: center;
-  padding: 14px;
-  border-radius: 12px;
   background: var(--lp-panel);
   border: 1px solid var(--lp-border);
   box-shadow: var(--lp-shadow);
   text-decoration: none;
-  min-height: 82px;
 }
 .lp-mini-tool > .sa-icon:first-child {
   color: var(--sa-action);
@@ -379,8 +354,7 @@
 }
 .lp-mini-tool strong {
   display: block;
-  font-family: Georgia, serif;
-  font-size: 19px;
+  font-family: var(--sa-font-serif);
   line-height: 1.2;
 }
 .lp-mini-tool span span {
@@ -400,8 +374,6 @@
       3,
       minmax(0, 0.65fr)
     );
-  gap: var(--sa-space-5);
-  align-items: center;
 }
 .lp-trust-art {
   position: relative;
@@ -426,11 +398,8 @@
 }
 .lp-pillar .sa-icon {
   color: #f3d59b;
-  width: 30px;
-  height: 30px;
 }
 .lp-pillar h3 {
-  font-size: 19px;
   margin-top: 5px;
 }
 .lp-pillar p {
@@ -442,7 +411,6 @@
   align-items: center;
   gap: 6px;
   min-height: 44px;
-  font-size: var(--sa-text-xs);
   color: #f3d59b;
 }
 .lp-pillar a .sa-icon {
@@ -451,8 +419,6 @@
 }
 .lp-developers {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
-  gap: var(--sa-space-6);
 }
 .lp-developers .sa-button {
   margin-top: var(--sa-space-4);
@@ -460,15 +426,11 @@
 .lp-code-panels {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  gap: var(--sa-space-2);
-  border-radius: 16px;
-  padding: var(--sa-space-2);
   background: #79938a33;
 }
 .lp-code-window {
   background: #14222b;
   color: #f7f6f0;
-  border-radius: 10px;
   min-width: 0;
   overflow: hidden;
 }
@@ -476,10 +438,8 @@
   display: flex;
   align-items: center;
   gap: var(--sa-space-2);
-  padding: 8px 12px;
   background: #274047;
   min-height: 44px;
-  font-size: var(--sa-text-label);
 }
 .lp-code-head > span {
   color: #a1bbb4;
@@ -498,9 +458,7 @@
 }
 .lp-code-window pre {
   margin: 0;
-  padding: var(--sa-space-4);
-  font: 13px/1.65 var(--sa-font-mono);
-  height: 186px;
+  font: 0.8125rem/1.65 var(--sa-font-mono);
   overflow: auto;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -544,7 +502,7 @@
   );
 }
 .lp-closing h2 {
-  font-size: clamp(28px, 3vw, 42px);
+  font-size: clamp(1.75rem, 3vw, 2.625rem);
 }
 .lp-closing p {
   margin: 8px auto 0;
@@ -686,7 +644,7 @@
     );
   }
   .lp-hero h1 {
-    font-size: clamp(44px, 12vw, 60px);
+    font-size: clamp(2.75rem, 12vw, 3.75rem);
   }
   .lp-prayer-instrument .sa-countdown {
     width: 206px;
@@ -883,7 +841,7 @@
   max-width: 540px;
 }
 .lp-hero-description {
-  font-size: 17px;
+  font-size: var(--sa-text-lead);
   max-width: 45ch;
 }
 .lp-values {
@@ -926,7 +884,7 @@
   color: #fffaf0;
 }
 .lp-prayer-instrument .sa-countdown-content time {
-  font-size: clamp(23px, 2.4vw, 32px);
+  font-size: clamp(1.4375rem, 2.4vw, 2rem);
   font-variant-numeric: tabular-nums;
 }
 .lp-prayer-schedule {
@@ -939,7 +897,7 @@
   min-height: 152px;
 }
 .lp-prayer-tile strong {
-  font-size: clamp(15px, 1.5vw, 22px);
+  font-size: clamp(0.9375rem, 1.5vw, 1.375rem);
 }
 .lp-prayer-foot {
   gap: var(--sa-space-4);
@@ -947,37 +905,22 @@
 .lp-location-picker:has(.lp-location-inline:not([hidden])) {
   grid-column: 1 / -1;
 }
-.lp-tools {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-}
 .lp-tools-intro {
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
   align-items: end;
-  gap: 8px 48px;
   padding: 0 0 16px;
 }
 .lp-tools-intro .lp-eyebrow {
   grid-column: 1 / -1;
 }
-.lp-tools-intro h2 {
-  max-width: 16ch;
-}
 .lp-tools-intro p:not(.lp-eyebrow) {
-  font-size: 17px;
+  font-size: var(--sa-text-lead);
   max-width: 48ch;
 }
 .lp-feature {
   grid-column: span 3;
-  min-height: 360px;
-  border-radius: 20px;
-}
-.lp-feature-copy {
-  padding: clamp(24px, 3vw, 40px);
-}
-.lp-feature h3 {
-  font-size: clamp(28px, 3vw, 42px);
 }
 .lp-feature p {
   font-size: var(--sa-text-base);
@@ -990,26 +933,18 @@
   letter-spacing: 0.13em;
   text-transform: uppercase;
   color: #f3d59b;
-  margin-bottom: var(--sa-space-3);
 }
 .lp-mini-tools {
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--sa-space-5);
 }
 .lp-mini-tool {
   padding: var(--sa-space-6);
-  min-height: 132px;
-  border-radius: 16px;
 }
 .lp-mini-tool strong {
   font-size: var(--sa-text-subheading);
 }
 .lp-trust {
   background: radial-gradient(ellipse at 15% 10%, #1a5345, #082f28 65%);
-}
-.lp-trust-grid {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  gap: 40px 64px;
 }
 .lp-trust-art {
   min-height: 300px;
@@ -1021,39 +956,29 @@
   background: none;
 }
 .lp-trust-copy {
-  grid-column: auto;
   align-self: center;
 }
 .lp-trust h2 {
   max-width: 17ch;
 }
 .lp-trust-copy p:not(.lp-eyebrow) {
-  font-size: 17px;
+  font-size: var(--sa-text-lead);
   line-height: 1.75;
   max-width: 53ch;
   margin-top: var(--sa-space-5);
 }
 .lp-pillar-grid {
-  grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--sa-space-5);
 }
 .lp-pillar {
-  display: flex;
   flex-direction: column;
-  padding: 28px;
   border: 1px solid #71978a;
-  border-radius: 16px;
   background: #123e34;
 }
 .lp-pillar .sa-icon {
   width: 32px;
   height: 32px;
   margin-bottom: var(--sa-space-3);
-}
-.lp-pillar h3 {
-  font-size: 25px;
 }
 .lp-pillar p {
   font-size: var(--sa-text-base);
@@ -1093,8 +1018,6 @@
   background: #14222b;
   color: #f7f6f0;
   border: 1px solid #506b69;
-  border-radius: 20px;
-  padding: var(--sa-space-4);
   box-shadow: 0 16px 40px #102d2926;
 }
 .lp-console-top {
@@ -1103,7 +1026,6 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--sa-space-3);
-  padding: 4px 8px 16px;
   font-size: var(--sa-text-sm);
 }
 .lp-console-top span:first-child {
@@ -1119,8 +1041,6 @@
 .lp-code-panels {
   background: #0e191f;
   padding: 0;
-  gap: 2px;
-  border-radius: 12px;
   overflow: hidden;
 }
 .lp-code-window {
@@ -1214,7 +1134,7 @@
     );
   }
   .lp-hero h1 {
-    font-size: clamp(40px, 11vw, 60px);
+    font-size: clamp(2.5rem, 11vw, 3.75rem);
   }
   .lp-hero .lp-actions {
     gap: var(--sa-space-3);
@@ -1290,8 +1210,6 @@
     height: 220px;
     padding: var(--sa-space-4);
   }
-  .lp-closing {
-  }
   .lp-closing::after {
     background: #fff4dfe8;
   }
@@ -1346,7 +1264,7 @@
   margin-bottom: var(--sa-space-2);
 }
 .lp-feature h3 {
-  font-size: clamp(28px, 3vw, 38px);
+  font-size: clamp(1.75rem, 3vw, 2.375rem);
 }
 .lp-feature p {
   color: var(--lp-muted);

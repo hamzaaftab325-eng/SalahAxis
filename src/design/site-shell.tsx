@@ -310,7 +310,7 @@ function Search({ closeSearch }: { closeSearch: () => void }) {
   return (
     <section
       id="lp-search-panel"
-      className="sa-site-search lp-wrap"
+      className="sa-site-search sa-container"
       aria-labelledby={id}
       onKeyDownCapture={(event) => {
         if (event.key === "Escape" && !event.nativeEvent.isComposing) {

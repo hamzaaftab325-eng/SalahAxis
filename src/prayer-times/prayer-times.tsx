@@ -23,6 +23,7 @@ import {
 } from "@/design/site-shell";
 import { useSiteMotion, useSiteTheme } from "@/design/site-theme";
 import { DateInput, SectionHeading, Feedback } from "@/design/site-primitives";
+import { Section } from "@/design/layouts";
 import { Countdown } from "@/design/product";
 import { MobileTimetable } from "./mobile-timetable";
 import {
@@ -1270,7 +1271,7 @@ export function PrayerTimes({ year }: { year: number }) {
             </div>
           </div>
         </section>
-        <section className="sa-page-section" id="additional">
+        <Section id="additional">
           <Heading
             eyebrow="Understanding Islamic time"
             title="Beyond the five daily prayers"
@@ -1293,7 +1294,7 @@ export function PrayerTimes({ year }: { year: number }) {
               </article>
             ))}
           </div>
-        </section>
+        </Section>
         <section className="sa-page-section" id="methodology">
           <div className="pt-methodology sa-site-card">
             <Heading
