@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import Link from "next/link";
+import { Button, ButtonLink, Field, TextInput } from "@/design/components";
+import { Cluster, Stack, Surface } from "@/design/layouts";
 const fallback =
   "/v1/timings/01-12-2026?latitude=33.6844&longitude=73.0479&method=1";
 function safePath(path: string) {
@@ -73,13 +74,17 @@ export function Viewer() {
       ? JSON.stringify(active.body, null, pretty ? 2 : 0)
       : "";
   return (
-    <main className="home-shell home-viewer">
-      <div className="home-wrap">
-        <Link href="/">← Back to SalahAxis</Link>
-        <h1>API response viewer</h1>
+    <Stack gap="relaxed" className="sa-api-viewer">
+      <div className="sa-technical-heading">
+        <p className="lp-eyebrow">Developer portal / API Explorer</p>
+        <h1 id="viewer-title" tabIndex={-1}>
+          API response viewer
+        </h1>
         <p>
           Inspect the actual native REST response without changing its contract.
         </p>
+      </div>
+      <Surface variant="product" className="sa-api-workspace">
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -90,20 +95,17 @@ export function Viewer() {
             }
           }}
         >
-          <label htmlFor="request-path">GET endpoint</label>
-          <input
-            id="request-path"
-            value={path}
-            onChange={(e) => setPath(e.target.value)}
-            maxLength={2048}
-          />
-          <button
-            className="home-button home-primary"
-            disabled={!valid}
-            type="submit"
-          >
+          <Field id="request-path" label="GET endpoint">
+            <TextInput
+              id="request-path"
+              value={path}
+              onChange={(e) => setPath(e.target.value)}
+              maxLength={2048}
+            />
+          </Field>
+          <Button variant="primary" disabled={!valid} type="submit">
             Send request
-          </button>
+          </Button>
         </form>
         {!valid && (
           <p role="status">
@@ -111,7 +113,7 @@ export function Viewer() {
             address requests are not accepted here.
           </p>
         )}
-        <div className="home-viewer-bar">
+        <Cluster className="sa-api-toolbar" gap="compact">
           <strong>
             {active
               ? active.status
@@ -119,17 +121,13 @@ export function Viewer() {
                 : "Request failed"
               : "Requesting…"}
           </strong>
-          <button
-            type="button"
-            className="home-button home-outline"
+          <Button
             aria-pressed={pretty}
             onClick={() => setPretty((v) => !v)}
           >
             {pretty ? "Compact JSON" : "Pretty print"}
-          </button>
-          <button
-            className="home-button home-outline"
-            type="button"
+          </Button>
+          <Button
             disabled={!text}
             onClick={() => {
               void navigator.clipboard
@@ -139,18 +137,20 @@ export function Viewer() {
             }}
           >
             Copy JSON
-          </button>
-          <a href={submitted}>Raw JSON</a>
+          </Button>
+          <ButtonLink variant="subtle" href={submitted}>
+            Raw JSON
+          </ButtonLink>
           <span role="status">{copy}</span>
-        </div>
+        </Cluster>
         {active?.error ? (
           <p role="status">{active.error}</p>
         ) : (
-          <pre aria-label="API response">
+          <pre className="sa-code-panel" aria-label="API response">
             <code>{text || "Loading…"}</code>
           </pre>
         )}
-      </div>
-    </main>
+      </Surface>
+    </Stack>
   );
 }

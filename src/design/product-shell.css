@@ -336,3 +336,43 @@
   animation: none !important;
   scroll-behavior: auto !important;
 }
+
+/* Shared technical-page typography and JSON presentation. */
+.sa-technical-heading h1 {
+  font-size: var(--sa-text-display);
+  margin-block-end: var(--sa-space-3);
+}
+.sa-technical-heading p:not(.lp-eyebrow) {
+  color: var(--sa-secondary);
+  max-width: 68ch;
+}
+.sa-code-panel {
+  min-width: 0;
+  max-width: 100%;
+  overflow: auto;
+  margin: 0;
+  border: 1px solid var(--sa-line);
+  border-radius: var(--sa-radius-lg);
+  padding: var(--sa-space-6);
+  background: var(--sa-site-navy);
+  color: var(--sa-site-on-dark);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: var(--sa-text-sm)/1.65 var(--sa-font-mono);
+}
+.sa-notices {
+  margin-block-start: var(--sa-space-6);
+}
+.sa-notices h2 {
+  font-size: var(--sa-text-title);
+  margin-block-start: var(--sa-space-8);
+}
+.sa-notices a {
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 640px) {
+  .sa-code-panel {
+    padding: var(--sa-space-4);
+  }
+}

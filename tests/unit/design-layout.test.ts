@@ -11,6 +11,8 @@ const stylesheets = [
   "src/design/studio.css",
   "src/landing/landing.css",
   "src/prayer-times/prayer-times.css",
+  "src/home/home.css",
+  "src/app/status/status.css",
 ];
 
 test("shared and product screen typography uses relative sizes", () => {

@@ -530,3 +530,42 @@ test("layout variants and type roles remain responsive and scale with root text"
     "24px",
   );
 });
+
+test("technical routes share the site foundation in both themes", async ({
+  page,
+}, testInfo) => {
+  test.setTimeout(90_000);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const theme of ["light", "dark"] as const) {
+    await page.emulateMedia({ colorScheme: theme });
+    for (const route of ["/api-viewer", "/status", "/data-notices"]) {
+      await page.goto(route);
+      await expect(page.locator(".sa-technical")).toHaveAttribute(
+        "data-theme",
+        theme,
+      );
+      await expect(page.locator(".sa-site-header")).toHaveCount(1);
+      await expect(page.locator(".sa-site-footer")).toHaveCount(1);
+      await expect(page.locator("main")).toHaveCount(1);
+      await expect(page.locator("main h1")).toHaveCount(1);
+      await expect(page.locator("main .sa-container")).toBeVisible();
+      for (const width of [320, 390, 768, 1440, 1920]) {
+        await page.setViewportSize({ width, height: 900 });
+        expect(
+          await page.evaluate(
+            () => document.documentElement.scrollWidth <= innerWidth,
+          ),
+        ).toBeTruthy();
+        if (width === 390 || width === 1440) {
+          await page.screenshot({
+            path: testInfo.outputPath(
+              `technical-${route.slice(1)}-${theme}-${width}.png`,
+            ),
+            animations: "disabled",
+            fullPage: true,
+          });
+        }
+      }
+    }
+  }
+});

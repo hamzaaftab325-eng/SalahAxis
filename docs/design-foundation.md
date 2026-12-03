@@ -219,3 +219,22 @@ Scope: shared foundation, Homepage, Prayer Times and catalog primitives.
 Technical page styles and the final rendered visual/accessibility audit
 remain later milestones. Validation of the exact revision is required
 before marking these tasks complete.
+
+### Phase 9C.04 — Technical route migration
+
+API Explorer, Service Status and Data Notices use TechnicalShell,
+which composes the existing ProductShell, Horizon header, animated
+footer and shared appearance/motion preferences. Keep independent
+page introductions and the API viewer's suspense boundary. Reuse
+Container, Section, Stack, Cluster, Grid, Surface and shared controls.
+Both technical JSON presentations use sa-code-panel. The legal
+reading route uses the narrow container and readable prose.
+
+Replace the retired standalone viewer shell and status presentation
+with route-only composition rules. Preserve the native request
+allowlist, response parsing, refresh and clipboard logic, all status
+provenance fields, legal notice text, URLs and release restrictions.
+Extend the typography test to both technical stylesheets and add
+responsive/theme regression coverage for all three routes. Verify
+the exact candidate before production authorization; no visual or
+accessibility certification is implied by this migration.
