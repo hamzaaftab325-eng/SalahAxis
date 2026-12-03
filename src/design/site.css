@@ -399,8 +399,7 @@ html[data-site-theme="dark"]
 .sa-site-footer[data-footer-arrived="true"] .sa-site-footer-grid {
   animation-delay: 100ms;
 }
-.sa-site-footer[data-paper-arrived="true"][data-replay="false"]
-  .sa-footer-pin {
+.sa-site-footer[data-paper-arrived="true"][data-replay="false"] .sa-footer-pin {
   animation: sa-pin-drop 620ms cubic-bezier(0.5, 0, 0.75, 0) backwards;
 }
 .sa-site-footer[data-paper-arrived="true"][data-replay="false"]
