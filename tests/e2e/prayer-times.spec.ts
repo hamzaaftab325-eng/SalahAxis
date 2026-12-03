@@ -52,7 +52,7 @@ test("dedicated prayer page renders live timings and calendar controls", async (
   await page.getByRole("button", { name: "Reset to defaults" }).click();
   await page.getByRole("button", { name: "Load saved preferences" }).click();
   await expect(page.getByLabel("Time format")).toHaveValue("24");
-  await page.getByLabel(/Change city:/).click();
+  await page.getByRole("button", { name: /Change city:/ }).click();
   const picker = page.getByRole("region", { name: "Choose your location" });
   await expect(picker.getByLabel("Country or territory")).toBeEnabled({
     timeout: 20000,
@@ -72,7 +72,7 @@ test("dedicated prayer page renders live timings and calendar controls", async (
   await city.selectOption(value);
   await picker.getByRole("button", { name: "Apply location" }).click();
   await expect(
-    page.getByLabel("Change city: London, United Kingdom"),
+    page.getByRole("button", { name: "Change city: London, United Kingdom" }),
   ).toBeVisible();
   await expect(
     page.locator(".pt-prayer-row").first().locator("time"),
