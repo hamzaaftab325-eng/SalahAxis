@@ -224,3 +224,20 @@ remain. Shareable URL settings and further visual polish remain deferred.
 Require exact CI, actual screenshots at desktop/mobile, accessibility review,
 owner visual approval and separate production authorization. No completion
 claim is made for this unvalidated candidate.
+
+## Post-foundation page refinement — first increment
+
+Keep the owner-selected independent hero compositions, shared Horizon header,
+and paper footer. Use the canonical Container and Section components in the
+remaining equivalent page wrappers without changing their visual classes.
+The homepage distinguishes the dedicated Prayer Times planner from the raw
+monthly timetable JSON for its current calculation settings. The planner
+opens with its own existing defaults; this increment does not transfer or
+persist location coordinates across routes. Sunrise is explicitly a solar
+event, not an obligatory prayer. The dedicated daily schedule labels the
+next-day prayer separately from today's elapsed event. Native calculation
+logic, API requests and religious release boundaries are unchanged.
+
+Run exact candidate validation and inspect rendered pages before promotion.
+Further visual refinements, including any new hero artwork, require a
+separate reference-led acceptance step.

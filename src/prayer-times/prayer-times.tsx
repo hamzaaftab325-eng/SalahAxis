@@ -23,7 +23,7 @@ import {
 } from "@/design/site-shell";
 import { useSiteMotion, useSiteTheme } from "@/design/site-theme";
 import { DateInput, SectionHeading, Feedback } from "@/design/site-primitives";
-import { Section } from "@/design/layouts";
+import { Container, Section } from "@/design/layouts";
 import { Countdown } from "@/design/product";
 import { MobileTimetable } from "./mobile-timetable";
 import {
@@ -1007,7 +1007,7 @@ export function PrayerTimes({ year }: { year: number }) {
           sizes="100vw"
           alt=""
         />
-        <div className="sa-container pt-hero-copy">
+        <Container className="pt-hero-copy">
           <p className="lp-eyebrow">Islamic prayer times</p>
           <h1 id="pt-title" tabIndex={-1}>
             Keep your <em>Salah</em> on time.
@@ -1017,9 +1017,9 @@ export function PrayerTimes({ year }: { year: number }) {
               See today’s prayer times <Icon name="arrow" />
             </ButtonLink>
           </div>
-        </div>
+        </Container>
       </section>
-      <div className="sa-container pt-main">
+      <Container className="pt-main">
         <section
           className="pt-today sa-schedule-panel"
           id="today"
@@ -1103,6 +1103,10 @@ export function PrayerTimes({ year }: { year: number }) {
                   const isNext =
                     upcoming?.prayer === p.name &&
                     upcoming.event.epochMs === value?.epochMs;
+                  const nextDay =
+                    upcoming?.prayer === p.name &&
+                    !!value &&
+                    upcoming.event.epochMs > value.epochMs;
                   const passed = !!value && now > 0 && value.epochMs < now;
                   return (
                     <div
@@ -1121,13 +1125,15 @@ export function PrayerTimes({ year }: { year: number }) {
                       <small>
                         {isNext
                           ? "Next"
-                          : !value
-                            ? "Unavailable"
-                            : p.name === "Sunrise"
-                              ? "Solar event"
-                              : passed
-                                ? "Time passed"
-                                : "Upcoming"}
+                          : nextDay
+                            ? "Next day"
+                            : !value
+                              ? "Unavailable"
+                              : p.name === "Sunrise"
+                                ? "Solar event"
+                                : passed
+                                  ? "Time passed"
+                                  : "Upcoming"}
                       </small>
                     </div>
                   );
@@ -1382,14 +1388,14 @@ export function PrayerTimes({ year }: { year: number }) {
               ))}
           </div>
         </section>
-      </div>
+      </Container>
       <FaqSection
         items={questions.map(([q, a]) => ({ q, a }))}
         description="Understand your schedule, calculation preferences and local practice."
         methodologyHref="#methodology"
       />
-      <section className="pt-closing sa-page-section">
-        <div className="sa-container">
+      <Section className="pt-closing">
+        <Container>
           <p lang="ar" dir="rtl">
             وَأَقِمِ الصَّلَاةَ لِذِكْرِي
           </p>
@@ -1401,8 +1407,8 @@ export function PrayerTimes({ year }: { year: number }) {
               View today’s prayer times <Icon name="arrow" />
             </ButtonLink>
           </div>
-        </div>
-      </section>
+        </Container>
+      </Section>
     </ProductShell>
   );
 }

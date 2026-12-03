@@ -17,6 +17,9 @@ test("dedicated prayer page renders live timings and calendar controls", async (
     /\d{2}:\d{2}:\d{2}/,
   );
   await expect(page.locator(".pt-prayer-row")).toHaveCount(6);
+  await expect(
+    page.locator(".pt-prayer-row").filter({ hasText: "Sunrise" }),
+  ).toContainText("Solar event");
   await expect(page.locator(".pt-table-scroll tbody tr")).toHaveCount(7, {
     timeout: 20000,
   });

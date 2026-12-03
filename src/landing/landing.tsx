@@ -15,7 +15,7 @@ import {
 } from "@/design/site-shell";
 import { useSiteMotion, useSiteTheme } from "@/design/site-theme";
 import { Feedback } from "@/design/site-primitives";
-import { Section } from "@/design/layouts";
+import { Container, Section, Stack } from "@/design/layouts";
 import { Countdown, SolarJourney } from "@/design/product";
 import { Reveal } from "@/design/reveal";
 import { faq } from "./content";
@@ -67,7 +67,7 @@ function Hero() {
           alt="Illustrated view of the Kaaba framed by a carved Islamic arch"
         />
       </div>
-      <div className="sa-container lp-hero-grid">
+      <Container className="lp-hero-grid">
         <div className="lp-hero-copy">
           <p className="lp-eyebrow">Faith. Time. Precision.</p>
           <h1 id="lp-title" tabIndex={-1}>
@@ -110,7 +110,7 @@ function Hero() {
             </span>
           </div>
         </div>
-      </div>
+      </Container>
     </section>
   );
 }
@@ -307,11 +307,13 @@ function PrayerPanel({
                       ? "in " + countdown(data.next.event.epochMs - now)
                       : nextDay && data?.next
                         ? "Next: " + localTime(data.next.event)
-                        : past
-                          ? "Time passed"
-                          : event
-                            ? "Upcoming"
-                            : "Unavailable"}
+                        : name === "Sunrise" && event
+                          ? "Solar event"
+                          : past
+                            ? "Time passed"
+                            : event
+                              ? "Upcoming"
+                              : "Unavailable"}
                   </span>
                 </article>
               );
@@ -326,14 +328,15 @@ function PrayerPanel({
                 timetable when appropriate.
               </span>
             </p>
-            {monthly ? (
-              <Link href={viewer(monthly)}>
-                View Full Prayer Timetable
+            <Stack gap="compact">
+              <Link href="/prayer-times#timetable">
+                Open Prayer Times planner
                 <Icon name="arrow" />
               </Link>
-            ) : (
-              <span>Timetable available after calculation</span>
-            )}
+              {monthly && (
+                <Link href={viewer(monthly)}>View monthly timetable JSON</Link>
+              )}
+            </Stack>
           </div>
         </div>
       </div>
@@ -461,12 +464,12 @@ function Tools({ data }: { data: Dashboard | null }) {
 
 function Methodology() {
   return (
-    <section
-      className="lp-trust sa-page-section"
+    <Section
+      className="lp-trust"
       id="about"
       aria-labelledby="lp-about-title"
     >
-      <div className="sa-container lp-trust-grid">
+      <Container className="lp-trust-grid">
         <div className="lp-trust-copy">
           <p className="lp-eyebrow">Built on transparency</p>
           <h2 id="lp-about-title">
@@ -524,8 +527,8 @@ function Methodology() {
             </article>
           ))}
         </div>
-      </div>
-    </section>
+      </Container>
+    </Section>
   );
 }
 
@@ -557,8 +560,8 @@ function Developers({ data }: { data: Dashboard | null }) {
   const body = data ? JSON.stringify(data.raw, null, 2) : "";
   const [endpoint, query] = (data?.path ?? "/v1/methods").split("?");
   return (
-    <section
-      className="sa-container lp-developers sa-page-section"
+    <Section
+      className="sa-container lp-developers"
       id="developers"
       aria-labelledby="lp-developer-title"
     >
@@ -651,7 +654,7 @@ function Developers({ data }: { data: Dashboard | null }) {
           </div>
         </div>
       </div>
-    </section>
+    </Section>
   );
 }
 
@@ -667,12 +670,12 @@ function Faq() {
 
 function Closing() {
   return (
-    <section
-      className="lp-closing sa-page-section"
+    <Section
+      className="lp-closing"
       aria-labelledby="lp-closing-title"
     >
       <Image src="/landing/closing-landscape.webp" fill sizes="100vw" alt="" />
-      <div className="sa-container">
+      <Container>
         <h2 id="lp-closing-title">
           A clearer connection to your daily practice.
         </h2>
@@ -689,8 +692,8 @@ function Closing() {
             Explore All Tools
           </ButtonLink>
         </div>
-      </div>
-    </section>
+      </Container>
+    </Section>
   );
 }
 

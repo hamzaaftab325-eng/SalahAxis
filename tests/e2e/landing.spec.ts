@@ -13,15 +13,23 @@ test("reference-led homepage renders native data and all responsive sections", a
     page.locator(".lp-prayer .sa-countdown-content time"),
   ).toHaveText(/\d{2}:\d{2}:\d{2}/);
   await expect(page.locator(".lp-prayer-tile")).toHaveCount(6);
+  await expect(
+    page.getByRole("link", { name: "Open Prayer Times planner" }),
+  ).toHaveAttribute("href", "/prayer-times#timetable");
+  await expect(
+    page.locator(".lp-prayer-tile").filter({
+      has: page.getByRole("heading", { name: "Sunrise", exact: true }),
+    }),
+  ).toContainText("Solar event");
   await expect(page.locator(".lp-hero .sa-countdown")).toHaveCount(0);
   await expect(page.locator(".lp-footer-art")).toHaveCount(0);
   await expect(page.locator("#faq details")).toHaveCount(5);
   await expect(
-    page.getByRole("link", { name: "View Full Prayer Timetable" }),
+    page.getByRole("link", { name: "View monthly timetable JSON" }),
   ).toHaveAttribute("href", /calendarByCity/);
   await page.getByLabel("Calculation method").selectOption("1");
   await expect(
-    page.getByRole("link", { name: "View Full Prayer Timetable" }),
+    page.getByRole("link", { name: "View monthly timetable JSON" }),
   ).toHaveAttribute("href", /method%3D1/);
   await expect(page.getByLabel("API request")).toContainText("method=1");
   await expect(page.getByLabel("API response preview")).toContainText(
