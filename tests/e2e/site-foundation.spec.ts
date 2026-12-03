@@ -251,15 +251,25 @@ test("shared mega navigation and paper footer retain working controls", async ({
     await page.keyboard.press("Escape");
     await expect(nav.getByRole("link", { name: "API Explorer" })).toBeHidden();
     const footer = page.locator(".sa-site-footer");
-    const pin = footer.getByRole("button", { name: "Re-pin decorative paper edge" });
+    const pin = footer.getByRole("button", {
+      name: "Re-pin decorative paper edge",
+    });
     await expect(pin).toHaveAttribute("aria-pressed", "false");
     await pin.click();
     await expect(pin).toHaveAttribute("aria-pressed", "true");
     for (const width of [1440, 390, 320]) {
       await page.setViewportSize({ width, height: 900 });
-      await expect(footer.getByRole("link", { name: "Data and Licensing Notices" })).toBeVisible();
-      await expect(footer.getByRole("button", { name: "Use system appearance" })).toBeVisible();
-      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
+      await expect(
+        footer.getByRole("link", { name: "Data and Licensing Notices" }),
+      ).toBeVisible();
+      await expect(
+        footer.getByRole("button", { name: "Use system appearance" }),
+      ).toBeVisible();
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+      ).toBeTruthy();
       if (width !== 320)
         await footer.screenshot({
           path: testInfo.outputPath(

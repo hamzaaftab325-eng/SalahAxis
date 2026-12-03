@@ -78,7 +78,10 @@ export function SiteHeader({
   }
   useEffect(() => {
     function outside(event: PointerEvent) {
-      if (event.target instanceof Node && !root.current?.contains(event.target)) {
+      if (
+        event.target instanceof Node &&
+        !root.current?.contains(event.target)
+      ) {
         setOpen(false);
         root.current?.querySelectorAll("details[open]").forEach((item) => {
           item.removeAttribute("open");
@@ -283,20 +286,20 @@ export function ProductHeader({
       toggleTheme={toggleTheme}
       onMenuOpen={() => setSearchOpen(false)}
       actions={(closeMenu) => (
-          <Button
-            ref={searchTrigger}
-            variant="ghost"
-            className="lp-icon-button"
-            aria-label="Search SalahAxis"
-            aria-expanded={searchOpen}
-            aria-controls={searchOpen ? "lp-search-panel" : undefined}
-            onClick={() => {
-              closeMenu();
-              setSearchOpen((value) => !value);
-            }}
-          >
-            <Icon name="search" />
-          </Button>
+        <Button
+          ref={searchTrigger}
+          variant="ghost"
+          className="lp-icon-button"
+          aria-label="Search SalahAxis"
+          aria-expanded={searchOpen}
+          aria-controls={searchOpen ? "lp-search-panel" : undefined}
+          onClick={() => {
+            closeMenu();
+            setSearchOpen((value) => !value);
+          }}
+        >
+          <Icon name="search" />
+        </Button>
       )}
       primaryAction={
         <ButtonLink href="/prayer-times#today" className="lp-gold">
