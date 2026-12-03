@@ -37,6 +37,7 @@ test("technical routes share the product shell and appearance preferences", asyn
               `${route.slice(1)}-${theme}-${width}.png`,
             ),
             animations: "disabled",
+            fullPage: true,
           });
         }
       }

@@ -137,9 +137,7 @@ function Chip({
   children: string;
   good?: boolean;
 }) {
-  return (
-    <Badge tone={good ? "success" : "warning"}>{children}</Badge>
-  );
+  return <Badge tone={good ? "success" : "warning"}>{children}</Badge>;
 }
 
 function Field({ name, value }: { name: string; value: string }) {
@@ -488,13 +486,18 @@ export function HealthDashboard() {
             </div>
             <details className="status-json sa-site-card">
               <summary>View formatted JSON</summary>
-              <div className="status-json-tools">
+              <div className="status-json-tools sa-technical-actions">
                 <Button type="button" onClick={copyJson}>
                   Copy JSON
                 </Button>
                 <span role="status">{copyStatus}</span>
               </div>
-              <pre className="sa-technical-code">
+              <pre
+                className="sa-technical-code"
+                role="region"
+                aria-label="Health response JSON"
+                tabIndex={0}
+              >
                 <code>{json}</code>
               </pre>
             </details>

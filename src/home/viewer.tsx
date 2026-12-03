@@ -104,19 +104,23 @@ export function Viewer() {
             value={path}
             onChange={(e) => setPath(e.target.value)}
             maxLength={2048}
+            aria-invalid={!valid}
+            aria-describedby={valid ? undefined : "request-path-error"}
           />
           <Button variant="primary" disabled={!valid} type="submit">
             Send request
           </Button>
         </form>
         {!valid && (
-          <Feedback tone="error">
-            Choose a supported public read-only endpoint. Credentials and
-            address requests are not accepted here.
-          </Feedback>
+          <div id="request-path-error">
+            <Feedback tone="error">
+              Choose a supported public read-only endpoint. Credentials and
+              address requests are not accepted here.
+            </Feedback>
+          </div>
         )}
         <div className="home-viewer-bar sa-technical-actions">
-          <strong>
+          <strong role="status">
             {active
               ? active.status
                 ? "HTTP " + active.status
@@ -148,7 +152,12 @@ export function Viewer() {
         {active?.error ? (
           <Feedback tone="error">{active.error}</Feedback>
         ) : (
-          <pre className="sa-technical-code" aria-label="API response">
+          <pre
+            className="sa-technical-code"
+            role="region"
+            aria-label="API response"
+            tabIndex={0}
+          >
             <code>{text || "Loading…"}</code>
           </pre>
         )}

@@ -117,10 +117,6 @@
   font-weight: 700;
 }
 .status-json-tools {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--sa-space-3);
   margin-bottom: var(--sa-space-3);
 }
 @media (max-width: 680px) {
