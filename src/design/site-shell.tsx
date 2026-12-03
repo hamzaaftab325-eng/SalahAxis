@@ -82,8 +82,7 @@ function HorizonMenu({
   const children = item.children ?? [];
   const feature = children[selected] ?? children[0];
   const current =
-    item.current ??
-    children.some((child) => child.href === activePath);
+    item.current ?? children.some((child) => child.href === activePath);
   if (!feature) return null;
   return (
     <details

@@ -416,16 +416,21 @@ test("Horizon menu previews follow pointer and keyboard on both routes", async (
     await tools.click();
     const preview = nav.locator(".sa-mega-feature:visible");
     await expect(preview).toHaveAttribute("data-preview-title", "Prayer Times");
-    await expect(preview.locator("img")).toHaveAttribute("src", /hero-architecture/);
+    await expect(preview.locator("img")).toHaveAttribute(
+      "src",
+      /hero-architecture/,
+    );
     const qibla = nav.getByRole("link", { name: /Qibla Finder/ });
     await qibla.hover();
     await expect(preview).toHaveAttribute("data-preview-title", "Qibla Finder");
-    await expect(preview.getByRole("link", { name: "Explore" })).toHaveAttribute(
-      "href",
-      "/#qibla",
-    );
+    await expect(
+      preview.getByRole("link", { name: "Explore" }),
+    ).toHaveAttribute("href", "/#qibla");
     await nav.getByRole("link", { name: /Solar Journey/ }).focus();
-    await expect(preview).toHaveAttribute("data-preview-title", "Solar Journey");
+    await expect(preview).toHaveAttribute(
+      "data-preview-title",
+      "Solar Journey",
+    );
     await page.screenshot({
       path: testInfo.outputPath(
         `horizon-${route === "/" ? "home" : "prayer"}.png`,
@@ -437,7 +442,10 @@ test("Horizon menu previews follow pointer and keyboard on both routes", async (
     await expect(preview).toHaveCount(0);
     await nav.getByText("About & help", { exact: true }).click();
     await nav.getByRole("link", { name: /About SalahAxis/ }).focus();
-    await expect(preview).toHaveAttribute("data-preview-title", "About SalahAxis");
+    await expect(preview).toHaveAttribute(
+      "data-preview-title",
+      "About SalahAxis",
+    );
     await page.keyboard.press("Escape");
     await page.setViewportSize({ width: 390, height: 844 });
     await header.getByRole("button", { name: "Open navigation" }).click();

@@ -173,12 +173,7 @@ html[data-site-theme="dark"]
 .sa-mega-feature::after {
   content: "";
   z-index: -1;
-  background: linear-gradient(
-    0deg,
-    #062b25f0,
-    #062b25a0 27%,
-    transparent 80%
-  );
+  background: linear-gradient(0deg, #062b25f0, #062b25a0 27%, transparent 80%);
   pointer-events: none;
 }
 .sa-mega-instrument {
