@@ -325,11 +325,13 @@ test("footer full sheet tears on entry and replays without authored styles", asy
   await expect(pin).toHaveCSS("animation-name", "sa-pin-drop");
   const seek = (time: number) =>
     sheet.evaluate((node, time) => {
-      const animations = node.getAnimations({ subtree: true }).filter(
-        (animation) =>
-          animation instanceof CSSAnimation &&
-          animation.animationName === "sa-sheet-tear",
-      );
+      const animations = node
+        .getAnimations({ subtree: true })
+        .filter(
+          (animation) =>
+            animation instanceof CSSAnimation &&
+            animation.animationName === "sa-sheet-tear",
+        );
       for (const animation of animations) {
         animation.pause();
         animation.currentTime = time;
