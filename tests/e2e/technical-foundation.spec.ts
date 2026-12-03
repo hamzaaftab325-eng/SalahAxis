@@ -4,8 +4,8 @@ const routes = ["/api-viewer", "/status", "/data-notices"];
 
 test("technical routes share the product shell and appearance preferences", async ({
   page,
-}) => {
-  test.setTimeout(60_000);
+}, testInfo) => {
+  test.setTimeout(120_000);
   await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
   for (const route of routes) {
     await page.goto(route);
@@ -15,16 +15,32 @@ test("technical routes share the product shell and appearance preferences", asyn
     await expect(shell.locator(".sa-site-header")).toHaveCount(1);
     await expect(shell.locator(".sa-site-footer")).toHaveCount(1);
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
-    for (const width of [320, 390, 768, 1440]) {
-      await page.setViewportSize({ width, height: 900 });
-      expect(
-        await page.evaluate(
-          () => document.documentElement.scrollWidth <= innerWidth,
-        ),
-      ).toBeTruthy();
+    for (const theme of ["dark", "light"] as const) {
+      await page.setViewportSize({ width: 1440, height: 900 });
+      if (theme === "light") {
+        await page
+          .getByRole("button", { name: "Light mode", exact: true })
+          .click();
+      }
+      await expect(shell).toHaveAttribute("data-theme", theme);
+      for (const width of [320, 390, 768, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        expect(
+          await page.evaluate(
+            () => document.documentElement.scrollWidth <= innerWidth,
+          ),
+        ).toBeTruthy();
+        await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+        if (width === 390 || width === 1440) {
+          await page.screenshot({
+            path: testInfo.outputPath(
+              `${route.slice(1)}-${theme}-${width}.png`,
+            ),
+            animations: "disabled",
+          });
+        }
+      }
     }
-    await page.getByRole("button", { name: "Light mode", exact: true }).click();
-    await expect(shell).toHaveAttribute("data-theme", "light");
     await page.getByRole("button", { name: "Use system appearance" }).click();
   }
 });

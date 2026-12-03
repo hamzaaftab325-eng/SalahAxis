@@ -96,18 +96,16 @@ export function Viewer() {
             }
           }}
         >
-          <label className="sa-label" htmlFor="request-path">GET endpoint</label>
+          <label className="sa-label" htmlFor="request-path">
+            GET endpoint
+          </label>
           <TextInput
             id="request-path"
             value={path}
             onChange={(e) => setPath(e.target.value)}
             maxLength={2048}
           />
-          <Button
-            variant="primary"
-            disabled={!valid}
-            type="submit"
-          >
+          <Button variant="primary" disabled={!valid} type="submit">
             Send request
           </Button>
         </form>

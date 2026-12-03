@@ -8,7 +8,7 @@
   align-items: flex-end;
   gap: var(--sa-space-4);
 }
-.status-hero {
+.sa-technical-content .status-hero {
   align-items: center;
   background: var(--sa-site-green);
   color: var(--sa-site-on-dark);
@@ -68,7 +68,7 @@
   gap: var(--sa-space-3);
   min-width: 0;
 }
-.status-section-heading h2 {
+.sa-technical-content .status-section-heading h2 {
   font-size: var(--sa-text-heading);
 }
 .status-section-heading > span,

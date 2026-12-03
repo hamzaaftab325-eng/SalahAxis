@@ -1,11 +1,13 @@
 /* Shared technical page layout; product tokens own visual primitives. */
 .sa-technical-content {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--sa-space-6);
   min-width: 0;
 }
 .sa-technical-content .sa-technical-heading {
   display: grid;
+  min-width: 0;
   gap: var(--sa-space-3);
 }
 .sa-technical-content h1 {

@@ -489,10 +489,7 @@ export function HealthDashboard() {
             <details className="status-json sa-site-card">
               <summary>View formatted JSON</summary>
               <div className="status-json-tools">
-                <Button
-                  type="button"
-                  onClick={copyJson}
-                >
+                <Button type="button" onClick={copyJson}>
                   Copy JSON
                 </Button>
                 <span role="status">{copyStatus}</span>
