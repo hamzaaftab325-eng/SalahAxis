@@ -1,50 +1,5 @@
 /* Home-only layout and artwork. Shared shell: design/foundation.css. */
 
-.lp-search {
-  background: var(--lp-panel);
-  color: var(--lp-ink);
-  border: 1px solid var(--lp-border);
-  border-radius: 16px;
-  padding: 24px;
-  width: min(520px, calc(100% - 32px));
-  max-height: 80dvh;
-  box-shadow: var(--lp-shadow);
-}
-.lp-search::backdrop {
-  background: #071f1bc9;
-}
-.lp-search-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 12px;
-  gap: 16px;
-}
-.lp-search h2 {
-  font-size: 26px;
-}
-.lp-search input,
-.lp-location input {
-  display: block;
-  min-height: 44px;
-  padding: 8px 12px;
-  width: 100%;
-  background: var(--lp-panel);
-  color: var(--lp-ink);
-  border: 1px solid var(--sa-control-border);
-  border-radius: 8px;
-}
-.lp-search-links {
-  display: grid;
-  margin-top: 16px;
-}
-.lp-search-links a {
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--lp-border);
-}
 .lp-hero {
   position: relative;
   isolation: isolate;
@@ -173,8 +128,7 @@
 }
 .lp-prayer-heading p:not(.lp-eyebrow),
 .lp-tools-intro p:not(.lp-eyebrow),
-.lp-developers p:not(.lp-eyebrow),
-.lp-faq p:not(.lp-eyebrow) {
+.lp-developers p:not(.lp-eyebrow) {
   color: var(--lp-muted);
   max-width: 60ch;
   margin-top: 8px;
@@ -211,7 +165,6 @@
   align-items: start;
 }
 .lp-selectors select,
-.lp-location summary,
 .lp-selectors > button {
   font-size: 14px;
   font-weight: 700;
@@ -223,44 +176,6 @@
   max-width: 100%;
   width: 100%;
   padding: 8px 12px;
-}
-.lp-location {
-  position: relative;
-  min-width: 0;
-}
-.lp-location summary {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-  list-style: none;
-}
-.lp-location summary span {
-  flex: 1;
-  overflow-wrap: anywhere;
-}
-.lp-location summary::-webkit-details-marker,
-.lp-faq summary::-webkit-details-marker {
-  display: none;
-}
-.lp-location .sa-icon {
-  width: 18px;
-  height: 18px;
-}
-.lp-location form {
-  position: absolute;
-  z-index: 5;
-  top: calc(100% + 8px);
-  inset-inline-start: 0;
-  width: min(300px, calc(100vw - 64px));
-  background: var(--lp-panel);
-  color: var(--lp-ink);
-  border: 1px solid var(--lp-border);
-  border-radius: 12px;
-  box-shadow: var(--lp-shadow);
-  padding: 16px;
-  display: grid;
-  gap: 8px;
 }
 .lp-prayer-row {
   display: grid;
@@ -491,7 +406,6 @@
     );
   gap: 20px;
   align-items: center;
-  padding-block: 28px;
 }
 .lp-trust-art {
   position: relative;
@@ -544,7 +458,6 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
   gap: 24px;
   align-items: center;
-  border-bottom: 1px solid var(--lp-border);
 }
 .lp-developers .sa-button {
   margin-top: 16px;
@@ -609,11 +522,6 @@
   font-size: 12px;
   color: #d5e6de;
 }
-.lp-faq {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr);
-  gap: 24px;
-}
 .lp-closing {
   position: relative;
   isolation: isolate;
@@ -621,7 +529,6 @@
   background: #f7e9d2;
   color: #142421;
   text-align: center;
-  padding-block: 32px;
 }
 .lp-closing > img {
   object-fit: cover;
@@ -688,8 +595,6 @@
     transform: translateY(-3px);
     box-shadow: var(--lp-shadow);
   }
-}
-@media (min-width: 1360px) {
 }
 @media (max-width: 1150px) {
   .lp-tools {
@@ -758,8 +663,7 @@
   .lp-trust-copy {
     grid-column: 2 / -1;
   }
-  .lp-developers,
-  .lp-faq {
+  .lp-developers {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -862,7 +766,6 @@
   .lp-trust-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 20px;
-    padding-block: 36px;
   }
   .lp-trust-art,
   .lp-trust-copy {
@@ -904,14 +807,7 @@
     .sa-product-shell[data-theme-preview][data-theme="dark"],
     html:not([data-site-theme]) .sa-product-shell[data-theme="dark"]
   )
-  .lp-mini-tool,
-:is(
-    html[data-site-theme="dark"] .sa-product-shell:not([data-theme-preview]),
-    .sa-product-shell[data-theme-preview][data-theme="dark"],
-    html:not([data-site-theme]) .sa-product-shell[data-theme="dark"]
-  )
-  .lp-faq-list
-  details {
+  .lp-mini-tool {
   color: #f7f6f0;
 }
 :is(
@@ -925,26 +821,12 @@
     .sa-product-shell[data-theme-preview][data-theme="dark"],
     html:not([data-site-theme]) .sa-product-shell[data-theme="dark"]
   )
-  .lp-developers,
-:is(
-    html[data-site-theme="dark"] .sa-product-shell:not([data-theme-preview]),
-    .sa-product-shell[data-theme-preview][data-theme="dark"],
-    html:not([data-site-theme]) .sa-product-shell[data-theme="dark"]
-  )
-  .lp-faq {
+  .lp-developers {
   color: #f7f6f0;
-}
-@media (max-width: 1150px) {
-}
-@media (max-width: 900px) {
 }
 
 .lp-request-parameter {
   color: #d6e9ca;
-}
-@media (max-width: 1150px) {
-}
-@media (max-width: 540px) {
 }
 
 .lp-next-day {
@@ -989,8 +871,6 @@
   );
 }
 
-@media (min-width: 1151px) and (max-width: 1599px) {
-}
 @media (max-width: 540px) {
   .lp-next-day {
     grid-column: 2;
@@ -1072,20 +952,6 @@
 .lp-location-picker:has(.lp-location-inline:not([hidden])) {
   grid-column: 1 / -1;
 }
-.lp-search-inline {
-  padding-block: 24px;
-  border-top: 1px solid var(--lp-border);
-}
-.lp-search-inline input {
-  display: block;
-  min-height: 44px;
-  width: 100%;
-  padding: 12px;
-}
-.lp-search-inline .lp-search-links {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 24px;
-}
 .lp-tools {
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 24px;
@@ -1151,7 +1017,6 @@
 .lp-trust-grid {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
   gap: 40px 64px;
-  padding-block: var(--lp-section);
 }
 .lp-trust-art {
   min-height: 300px;
@@ -1281,10 +1146,8 @@
   padding: 20px;
 }
 .lp-closing {
-  min-height: 340px;
   display: grid;
   align-items: center;
-  padding-block: 64px;
 }
 .lp-closing > img {
   object-position: center 55%;
@@ -1406,9 +1269,6 @@
   .lp-prayer-tile[data-state="next"] {
     order: -1;
   }
-  .lp-search-inline .lp-search-links {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .lp-tools {
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
@@ -1439,8 +1299,6 @@
     padding: 16px;
   }
   .lp-closing {
-    min-height: 380px;
-    padding-block: 56px;
   }
   .lp-closing::after {
     background: #fff4dfe8;
@@ -1637,27 +1495,6 @@
   background: #1c3438;
   padding: 12px 16px;
 }
-.lp-faq {
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
-  gap: 48px;
-  align-items: start;
-}
-.lp-faq-intro h2 {
-  max-width: 14ch;
-}
-.lp-faq-intro > div > p:not(.lp-eyebrow) {
-  margin-top: 16px;
-  max-width: 38ch;
-}
-.lp-faq-method {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  margin-top: 16px;
-  font-weight: 700;
-  font-size: 14px;
-}
 @media (max-width: 900px) {
   .lp-mini-tools {
     grid-template-columns: minmax(0, 1fr);
@@ -1666,8 +1503,7 @@
     border-inline-start: 0;
     border-top: 1px solid var(--lp-border);
   }
-  .lp-trust-grid,
-  .lp-faq {
+  .lp-trust-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 32px;
   }
@@ -1697,9 +1533,4 @@
     border-inline-start: 0;
     border-top: 1px solid #506b69;
   }
-}
-
-.lp-faq-intro.sa-section-heading {
-  display: block;
-  margin: 0;
 }

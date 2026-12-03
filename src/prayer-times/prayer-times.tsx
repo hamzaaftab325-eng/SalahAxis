@@ -19,7 +19,7 @@ import {
   ProductHeader,
   SiteFooter,
   SitePreferences,
-  FaqList,
+  FaqSection,
 } from "@/design/site-shell";
 import { useSiteMotion, useSiteTheme } from "@/design/site-theme";
 import { DateInput, SectionHeading, Feedback } from "@/design/site-primitives";
@@ -333,7 +333,7 @@ function Timetable({
   }
   return (
     <section
-      className="pt-section pt-timetable"
+      className="sa-page-section pt-timetable"
       id="timetable"
       aria-labelledby="pt-timetable-title"
     >
@@ -662,7 +662,7 @@ function Preferences({
   }
   return (
     <section
-      className="pt-section"
+      className="sa-page-section"
       id="preferences"
       aria-labelledby="pt-preferences-title"
     >
@@ -1020,7 +1020,7 @@ export function PrayerTimes({ year }: { year: number }) {
       </section>
       <div className="pt-wrap pt-main">
         <section
-          className="pt-section pt-today sa-schedule-panel"
+          className="pt-today sa-schedule-panel"
           id="today"
           aria-labelledby="pt-today-title"
         >
@@ -1161,7 +1161,7 @@ export function PrayerTimes({ year }: { year: number }) {
         </section>
         <Preferences settings={settings} onApply={changeSettings} />
         <section
-          className="pt-section"
+          className="sa-page-section"
           id="journey"
           aria-labelledby="pt-journey-title"
         >
@@ -1227,7 +1227,7 @@ export function PrayerTimes({ year }: { year: number }) {
           calculationError={error}
           retryCalculation={refresh}
         />
-        <section className="pt-section pt-education" id="understanding">
+        <section className="sa-page-section pt-education" id="understanding">
           <Heading
             eyebrow="A lifetime of devotion"
             title="The five daily prayers"
@@ -1270,7 +1270,7 @@ export function PrayerTimes({ year }: { year: number }) {
             </div>
           </div>
         </section>
-        <section className="pt-section" id="additional">
+        <section className="sa-page-section" id="additional">
           <Heading
             eyebrow="Understanding Islamic time"
             title="Beyond the five daily prayers"
@@ -1294,67 +1294,69 @@ export function PrayerTimes({ year }: { year: number }) {
             ))}
           </div>
         </section>
-        <section className="pt-section pt-methodology" id="methodology">
-          <Heading
-            eyebrow="Independent by design"
-            title="Rooted in faith. Built with precision."
-            text="Our independent calculation infrastructure combines documented astronomy with configurable Islamic prayer conventions."
-          />
-          <div className="pt-method-grid">
-            {[
-              {
-                icon: "layers",
-                title: "Native calculations",
-                text: "Original TypeScript engines, without an external prayer times API.",
-              },
-              {
-                icon: "compass",
-                title: "Astronomical foundations",
-                text: "Geographic coordinates, solar position, twilight and shadow lengths.",
-              },
-              {
-                icon: "settings",
-                title: "Transparent settings",
-                text: "Select your convention and inspect the schedule that results.",
-              },
-              {
-                icon: "shield",
-                title: "Respect for tradition",
-                text: "Established differences in practice are respected; follow trusted local guidance.",
-              },
-            ].map((p) => (
-              <article key={p.title}>
-                <Icon name={p.icon as IconName} />
-                <h3>{p.title}</h3>
-                <p>{p.text}</p>
-              </article>
-            ))}
-          </div>
-          <div className="pt-actions">
-            <ButtonLink href="/status">Service status</ButtonLink>
-            <ButtonLink
-              href={
-                data
-                  ? viewer(
-                      "/v1/timings/" +
-                        iso(data.date) +
-                        "?" +
-                        parameters(
-                          { kind: "coordinates", ...data.coordinates },
-                          settings,
-                        ),
-                    )
-                  : "/api-viewer"
-              }
-            >
-              Inspect native API <Icon name="arrow" />
-            </ButtonLink>
-            <ButtonLink href="/data-notices">
-              Data and source notices
-            </ButtonLink>
+        <section className="sa-page-section" id="methodology">
+          <div className="pt-methodology sa-site-card">
+            <Heading
+              eyebrow="Independent by design"
+              title="Rooted in faith. Built with precision."
+              text="Our independent calculation infrastructure combines documented astronomy with configurable Islamic prayer conventions."
+            />
+            <div className="pt-method-grid">
+              {[
+                {
+                  icon: "layers",
+                  title: "Native calculations",
+                  text: "Original TypeScript engines, without an external prayer times API.",
+                },
+                {
+                  icon: "compass",
+                  title: "Astronomical foundations",
+                  text: "Geographic coordinates, solar position, twilight and shadow lengths.",
+                },
+                {
+                  icon: "settings",
+                  title: "Transparent settings",
+                  text: "Select your convention and inspect the schedule that results.",
+                },
+                {
+                  icon: "shield",
+                  title: "Respect for tradition",
+                  text: "Established differences in practice are respected; follow trusted local guidance.",
+                },
+              ].map((p) => (
+                <article key={p.title}>
+                  <Icon name={p.icon as IconName} />
+                  <h3>{p.title}</h3>
+                  <p>{p.text}</p>
+                </article>
+              ))}
+            </div>
+            <div className="pt-actions">
+              <ButtonLink href="/status">Service status</ButtonLink>
+              <ButtonLink
+                href={
+                  data
+                    ? viewer(
+                        "/v1/timings/" +
+                          iso(data.date) +
+                          "?" +
+                          parameters(
+                            { kind: "coordinates", ...data.coordinates },
+                            settings,
+                          ),
+                      )
+                    : "/api-viewer"
+                }
+              >
+                Inspect native API <Icon name="arrow" />
+              </ButtonLink>
+              <ButtonLink href="/data-notices">
+                Data and source notices
+              </ButtonLink>
+            </div>
           </div>
         </section>
-        <section className="pt-section" id="tools">
+        <section className="sa-page-section" id="tools">
           <Heading
             eyebrow="Connected Islamic tools"
             title="Continue your journey"
@@ -1379,16 +1381,13 @@ export function PrayerTimes({ year }: { year: number }) {
               ))}
           </div>
         </section>
-        <section className="pt-section pt-faq" id="faq">
-          <Heading
-            eyebrow="Your questions, answered"
-            title="Frequently asked questions"
-            text="Understand your schedule, calculation preferences and local practice."
-          />
-          <FaqList items={questions.map(([q, a]) => ({ q, a }))} />
-        </section>
       </div>
-      <section className="pt-closing">
+      <FaqSection
+        items={questions.map(([q, a]) => ({ q, a }))}
+        description="Understand your schedule, calculation preferences and local practice."
+        methodologyHref="#methodology"
+      />
+      <section className="pt-closing sa-page-section">
         <div className="pt-wrap">
           <p lang="ar" dir="rtl">
             وَأَقِمِ الصَّلَاةَ لِذِكْرِي

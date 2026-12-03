@@ -220,6 +220,38 @@ html[data-site-theme="dark"]
   font-size: 12px;
   color: var(--sa-site-muted-on-dark);
 }
+.sa-faq-section {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+  gap: var(--sa-space-12);
+  align-items: start;
+}
+.sa-faq-intro.sa-section-heading {
+  display: block;
+  margin: 0;
+}
+.sa-faq-intro h2 {
+  max-width: 14ch;
+}
+.sa-faq-intro > div > p:not(.lp-eyebrow) {
+  margin-top: var(--sa-space-4);
+  max-width: 38ch;
+}
+.sa-faq-method {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sa-space-2);
+  min-height: var(--sa-control-height);
+  margin-top: var(--sa-space-4);
+  font-weight: 700;
+  font-size: var(--sa-text-sm);
+}
+@media (max-width: 900px) {
+  .sa-faq-section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sa-space-8);
+  }
+}
 .sa-site-faq {
   border-top: 1px solid var(--sa-line);
 }

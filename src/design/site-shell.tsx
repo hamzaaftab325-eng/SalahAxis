@@ -6,6 +6,7 @@ import { useId, useRef, useState, type ReactNode } from "react";
 import { Button, ButtonLink, TextInput } from "./components";
 import { useSiteMotion, useSiteTheme } from "./site-theme";
 import { Icon } from "./icons";
+import { SectionHeading } from "./site-primitives";
 import {
   plannerNavigation,
   homeResources as resources,
@@ -390,6 +391,38 @@ export function FaqList({
         </details>
       ))}
     </div>
+  );
+}
+
+export function FaqSection({
+  items,
+  description,
+  methodologyHref,
+}: {
+  items: readonly { q: string; a: string }[];
+  description: string;
+  methodologyHref: string;
+}) {
+  return (
+    <section
+      id="faq"
+      className="sa-site-wrap sa-page-section sa-faq-section"
+      aria-labelledby="site-faq-title"
+    >
+      <SectionHeading
+        className="sa-faq-intro"
+        id="site-faq-title"
+        eyebrow="Your questions, answered"
+        title="Frequently Asked Questions"
+        description={description}
+        action={
+          <Link className="sa-faq-method" href={methodologyHref}>
+            Explore our methodology <Icon name="arrow" />
+          </Link>
+        }
+      />
+      <FaqList items={items} />
+    </section>
   );
 }
 

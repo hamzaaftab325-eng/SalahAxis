@@ -87,12 +87,6 @@
 .pt-main {
   position: relative;
 }
-.pt-section {
-  border-bottom: 1px solid var(--lp-border);
-}
-.pt-section:last-child {
-  border: 0;
-}
 .pt-heading {
   display: flex;
   gap: 20px;
@@ -650,10 +644,7 @@
 .pt-methodology {
   background: var(--pt-night);
   color: #fffaf0;
-  padding: clamp(24px, 5vw, 64px);
-  border-radius: var(--pt-radius);
   border: 0;
-  margin-block: 24px;
 }
 .pt-methodology .lp-eyebrow {
   color: var(--pt-gold);
@@ -678,7 +669,6 @@
 .pt-closing {
   text-align: center;
   color: #102d29;
-  padding-block: clamp(52px, 7vw, 104px);
   background: linear-gradient(135deg, #f5e2c1, #f7f6f0 48%, #d9e5d9);
 }
 .pt-closing p[lang="ar"] {
@@ -693,8 +683,6 @@
   justify-content: center;
 }
 
-@media (max-width: 1050px) {
-}
 @media (max-width: 760px) {
   .pt-hero::after {
     background: linear-gradient(90deg, #071f2cf5, #071f2caa 68%, #071f2c50);
@@ -775,6 +763,7 @@
   .sa-site-header,
   .pt-hero,
   .pt-closing,
+  .sa-faq-section,
   .sa-site-footer,
   .pt-main > :not(.pt-timetable),
   .pt-timetable .pt-actions,

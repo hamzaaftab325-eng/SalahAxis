@@ -48,3 +48,16 @@ reduced-motion preference is still respected. Authored JSX inline styles and
 direct DOM style mutations are prohibited by lint. Framework-generated image
 layout attributes and design-library animation internals are not authored
 inline styles.
+
+## Section geometry
+
+Use `sa-page-section` on every ordinary content section. The shared section
+padding is responsive (40–72px); do not add route-local outer section padding
+or margins. Schedule panels retain their independent shared card padding.
+Feature artwork and internal layout remain page-specific.
+
+Use `FaqSection` from `@/design/site-shell` for the complete FAQ section, not
+just the disclosure rows. Pass page-specific content and a methodology link.
+Both production routes use the same width, grid columns, gaps, heading
+treatment and mobile stacking. The cross-route browser test compares the FAQ
+geometry and the padding of every ordinary section, with dedicated screenshots.

@@ -80,8 +80,7 @@
   width: min(var(--sa-site-max), calc(100% - 2 * var(--sa-site-gutter)));
   margin-inline: auto;
 }
-.lp-section,
-.pt-section {
+.sa-page-section {
   padding-block: var(--sa-site-section);
   scroll-margin-top: var(--sa-site-anchor-offset);
 }

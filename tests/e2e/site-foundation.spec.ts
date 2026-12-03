@@ -60,7 +60,15 @@ test("shared shell follows system and retains explicit theme across routes", asy
           const header = style(".sa-site-header");
           const footer = style(".sa-site-footer");
           const heading = style(".sa-schedule-panel h2");
-          const section = style(".lp-section, .pt-section:not(.pt-today)");
+          const section = style(".sa-page-section");
+          const faqSection = style(".sa-faq-section");
+          const faqIntro = document.querySelector(".sa-faq-intro")!;
+          const faqList = document.querySelector(".sa-site-faq")!;
+          const introBounds = faqIntro.getBoundingClientRect();
+          const listBounds = faqList.getBoundingClientRect();
+          const faqBounds = document
+            .querySelector(".sa-faq-section")!
+            .getBoundingClientRect();
           const faq = style(".sa-site-faq summary");
           return {
             panelWidth: panel.width,
@@ -73,6 +81,16 @@ test("shared shell follows system and retains explicit theme across routes", asy
             headingSize: heading.fontSize,
             headingFamily: heading.fontFamily,
             sectionPadding: section.paddingBlock,
+            faqColumns: faqSection.gridTemplateColumns,
+            faqGap: faqSection.gap,
+            faqPadding: faqSection.paddingBlock,
+            faqWidth: faqSection.width,
+            faqIntroWidth: introBounds.width,
+            faqListWidth: listBounds.width,
+            faqIntroX: introBounds.x - faqBounds.x,
+            faqListX: listBounds.x - faqBounds.x,
+            faqHeadingSize: style(".sa-faq-intro h2").fontSize,
+            closingPadding: style(".lp-closing, .pt-closing").paddingBlock,
             faqSize: faq.fontSize,
             faqHeight: faq.minHeight,
             navLabels: Array.from(
@@ -83,10 +101,23 @@ test("shared shell follows system and retains explicit theme across routes", asy
             ),
           };
         });
+        const sectionRhythm = await page.evaluate(() =>
+          Array.from(document.querySelectorAll(".sa-page-section"), (node) => {
+            const css = getComputedStyle(node);
+            return css.paddingTop + ":" + css.paddingBottom;
+          }),
+        );
+        expect(new Set(sectionRhythm).size).toBe(1);
         const key = theme + ":" + width;
         if (route === "/") sharedGeometry.set(key, geometry);
         else expect(geometry).toEqual(sharedGeometry.get(key));
         if (width === 390 || width === 1440) {
+          await page.locator("#faq").screenshot({
+            path: testInfo.outputPath(
+              `faq-${route === "/" ? "home" : "prayer"}-${theme}-${width}.png`,
+            ),
+            animations: "disabled",
+          });
           await page.screenshot({
             path: testInfo.outputPath(
               `foundation-${route === "/" ? "home" : "prayer"}-${theme}-${width}.png`,

@@ -98,7 +98,7 @@ html:not([data-site-theme]) .sa-product-shell[data-theme="dark"] {
   --sa-site-accent: #f3c56d;
   --sa-site-accent-fill: linear-gradient(145deg, #ffe0a0, #e6ac4c);
   --sa-site-accent-border: #cb9846;
-  --sa-site-section: clamp(48px, 6vw, 96px);
+  --sa-site-section: clamp(40px, 5vw, 72px);
   --sa-site-heading: clamp(30px, 3.5vw, 46px);
   --sa-site-card-padding: clamp(18px, 2.6vw, 32px);
   --sa-site-schedule-padding: clamp(16px, 3vw, 40px);

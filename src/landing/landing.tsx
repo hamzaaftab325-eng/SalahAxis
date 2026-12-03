@@ -7,14 +7,14 @@ import { Button, ButtonLink, Select } from "@/design/components";
 import { Icon, type IconName } from "@/design/product-icons";
 import { LocationPicker } from "@/product/location-picker";
 import {
-  FaqList,
+  FaqSection,
   ProductShell,
   ProductHeader,
   SiteFooter,
   SitePreferences,
 } from "@/design/site-shell";
 import { useSiteMotion, useSiteTheme } from "@/design/site-theme";
-import { Feedback, SectionHeading } from "@/design/site-primitives";
+import { Feedback } from "@/design/site-primitives";
 import { Countdown, SolarJourney } from "@/design/product";
 import { Reveal } from "@/design/reveal";
 import { faq } from "./content";
@@ -356,7 +356,7 @@ function Tools({ data }: { data: Dashboard | null }) {
       : null;
   return (
     <section
-      className="lp-wrap lp-tools lp-section"
+      className="lp-wrap lp-tools sa-page-section"
       id="tools"
       aria-labelledby="lp-tools-title"
     >
@@ -460,7 +460,11 @@ function Tools({ data }: { data: Dashboard | null }) {
 
 function Methodology() {
   return (
-    <section className="lp-trust" id="about" aria-labelledby="lp-about-title">
+    <section
+      className="lp-trust sa-page-section"
+      id="about"
+      aria-labelledby="lp-about-title"
+    >
       <div className="lp-wrap lp-trust-grid">
         <div className="lp-trust-copy">
           <p className="lp-eyebrow">Built on transparency</p>
@@ -553,7 +557,7 @@ function Developers({ data }: { data: Dashboard | null }) {
   const [endpoint, query] = (data?.path ?? "/v1/methods").split("?");
   return (
     <section
-      className="lp-wrap lp-developers lp-section"
+      className="lp-wrap lp-developers sa-page-section"
       id="developers"
       aria-labelledby="lp-developer-title"
     >
@@ -652,31 +656,20 @@ function Developers({ data }: { data: Dashboard | null }) {
 
 function Faq() {
   return (
-    <section
-      id="faq"
-      className="lp-wrap lp-section lp-faq"
-      aria-labelledby="lp-faq-title"
-    >
-      <SectionHeading
-        className="lp-faq-intro"
-        id="lp-faq-title"
-        eyebrow="Your questions, answered"
-        title="Frequently Asked Questions"
-        description="Clear answers to common questions about prayer times, Qibla and the Islamic calendar."
-        action={
-          <a className="lp-faq-method" href="#about">
-            Explore our methodology <Icon name="arrow" />
-          </a>
-        }
-      />
-      <FaqList items={faq} />
-    </section>
+    <FaqSection
+      items={faq}
+      description="Clear answers to common questions about prayer times, Qibla and the Islamic calendar."
+      methodologyHref="#about"
+    />
   );
 }
 
 function Closing() {
   return (
-    <section className="lp-closing" aria-labelledby="lp-closing-title">
+    <section
+      className="lp-closing sa-page-section"
+      aria-labelledby="lp-closing-title"
+    >
       <Image src="/landing/closing-landscape.webp" fill sizes="100vw" alt="" />
       <div className="lp-wrap">
         <h2 id="lp-closing-title">
