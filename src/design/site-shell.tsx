@@ -344,6 +344,7 @@ export function SiteFooter({
     const root = footer.current;
     const paper = root?.querySelector(".sa-footer-paper");
     if (!root || !paper || typeof IntersectionObserver === "undefined") return;
+    root.dataset.tearReady = "true";
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -357,7 +358,12 @@ export function SiteFooter({
     );
     observer.observe(root);
     observer.observe(paper);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      delete root.dataset.tearReady;
+      delete root.dataset.paperArrived;
+      delete root.dataset.footerArrived;
+    };
   }, []);
   const repinned = tearCount % 2 === 1;
   return (
@@ -402,6 +408,7 @@ export function SiteFooter({
         </div>
       </div>
       <div className="sa-footer-paper">
+        <span className="sa-footer-sheet" aria-hidden="true" />
         <span className="sa-footer-flaps" aria-hidden="true" />
         <div className="sa-site-wrap">
           <button
@@ -417,13 +424,17 @@ export function SiteFooter({
               aria-hidden="true"
               data-replay={tearCount > 0}
             >
-              <path d="M23 35h3l-2 26z" fill="#a4a7a0" />
+              <path d="M23 35h3l-2 26z" fill="#9ba3a0" />
+              <path d="M24 44v16" stroke="#f4f3e9" strokeWidth="0.8" />
               <path
                 d="M16 15h16l-2 17 9 7v6H9v-6l9-7z"
                 fill="var(--sa-site-accent)"
               />
-              <ellipse cx="24" cy="13" rx="17" ry="8" fill="#f7d99b" />
-              <ellipse cx="20" cy="10" rx="7" ry="2" fill="#fff6df" />
+              <path d="M24 19h8l-2 13 9 7v6H24z" fill="#a66f2d" />
+              <ellipse cx="24" cy="39" rx="15" ry="4" fill="#d6a85b" />
+              <path d="M7 11h34v5a17 7 0 0 1-34 0z" fill="#b37a35" />
+              <ellipse cx="24" cy="11" rx="17" ry="7" fill="#f7d99b" />
+              <ellipse cx="19" cy="8" rx="8" ry="2" fill="#fff6df" />
             </svg>
           </button>
           <p className="sa-footer-tagline">Faith. Time. Precision.</p>

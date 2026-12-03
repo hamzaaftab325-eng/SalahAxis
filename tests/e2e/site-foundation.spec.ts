@@ -305,24 +305,53 @@ test("shared mega navigation and paper footer retain working controls", async ({
   }
 });
 
-test("footer paper tears on entry and replays without authored styles", async ({
+test("footer full sheet tears on entry and replays without authored styles", async ({
   page,
-}) => {
+}, testInfo) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
   const footer = page.locator(".sa-site-footer");
   const paper = footer.locator(".sa-footer-paper");
+  const sheet = paper.locator(".sa-footer-sheet");
   const pin = footer.getByRole("button", {
     name: "Re-pin decorative paper edge",
   });
+  await expect(footer).toHaveAttribute("data-tear-ready", "true");
+  const intact = await sheet.evaluate(
+    (node) => getComputedStyle(node, "::after").clipPath,
+  );
   await paper.scrollIntoViewIfNeeded();
   await expect(footer).toHaveAttribute("data-paper-arrived", "true");
   await expect(pin).toHaveCSS("animation-name", "sa-pin-drop");
-  await expect
-    .poll(() =>
-      paper.evaluate((node) => getComputedStyle(node, "::after").animationName),
-    )
-    .toBe("sa-paper-rip");
+  const seek = (time: number) =>
+    sheet.evaluate((node, time) => {
+      const animations = node.getAnimations({ subtree: true }).filter(
+        (animation) =>
+          animation instanceof CSSAnimation &&
+          animation.animationName === "sa-sheet-tear",
+      );
+      for (const animation of animations) {
+        animation.pause();
+        animation.currentTime = time;
+      }
+      return getComputedStyle(node, "::after").clipPath;
+    }, time);
+  await expect.poll(() => seek(0)).toBe(intact);
+  await paper.screenshot({
+    path: testInfo.outputPath("footer-intact.png"),
+  });
+  const partial = await seek(1370);
+  expect(partial).not.toBe(intact);
+  await paper.screenshot({
+    path: testInfo.outputPath("footer-tearing.png"),
+  });
+  const revealed = await seek(2300);
+  expect(revealed).not.toBe(intact);
+  expect(revealed).not.toBe(partial);
+  await paper.screenshot({
+    path: testInfo.outputPath("footer-revealed.png"),
+    animations: "disabled",
+  });
   await pin.focus();
   await page.keyboard.press("Enter");
   await expect(pin).toHaveAttribute("aria-pressed", "true");

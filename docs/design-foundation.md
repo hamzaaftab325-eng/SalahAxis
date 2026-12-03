@@ -93,3 +93,16 @@ adaptation of the reference, not its random canvas and pointer-driven engine.
 The footer remains readable without JavaScript or motion, and the existing
 site motion preference and operating-system reduced motion disable animation.
 No new dependencies, inline style attributes or perpetual animation loops.
+
+### Full-sheet tear correction
+
+The previous 26px edge animation did not conceal the underlying footer.
+Replace it with a full lower-poster overlay in the same ink as the upper
+footer. The intact overlay covers the paper and wordmark, then a 35-point
+ridge moves from the centre outward to uncover the paper after the pin
+lands. A fibre rim, shaded flaps and a pin shadow add depth. Preserve the
+existing flow-based links and preferences; decorative layers do not receive
+pointer events. Without JavaScript or with motion disabled the final footer
+is immediately visible. Browser evidence includes the intact, tearing and
+revealed states. Two deterministic ridges replace the reference's random
+geometry; no canvas, dependencies or authored inline styles are introduced.
