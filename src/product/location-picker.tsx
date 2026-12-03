@@ -157,7 +157,9 @@ export function LocationPicker({
       <Button
         ref={opener}
         className="lp-location-trigger"
-        aria-label={(actionLabel ?? "Change location") + ": " + label}
+        aria-label={
+          actionLabel ? actionLabel + " " + label : "Change location: " + label
+        }
         aria-expanded={open}
         aria-controls="lp-location-panel"
         onClick={open ? close : show}
