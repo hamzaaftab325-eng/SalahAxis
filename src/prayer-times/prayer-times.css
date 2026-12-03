@@ -164,9 +164,7 @@
   padding-block: 14px;
 }
 .pt-next-name {
-  font:
-    600 clamp(32px, 4vw, 58px)/1.15 Georgia,
-    serif;
+  font: 600 clamp(2rem, 4vw, 3.625rem)/1.15 var(--sa-font-serif);
 }
 .pt-countdown time {
   display: block;
