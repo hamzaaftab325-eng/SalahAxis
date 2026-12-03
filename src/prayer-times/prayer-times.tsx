@@ -1046,8 +1046,8 @@ export function PrayerTimes({ year }: { year: number }) {
               Keep your <em>Salah</em> on time.
             </h1>
             <div className="pt-actions">
-              <ButtonLink href="#timetable" className="lp-gold">
-                See full timetable <Icon name="arrow" />
+              <ButtonLink href="#today" className="lp-gold">
+                See today’s prayer times <Icon name="arrow" />
               </ButtonLink>
             </div>
           </div>
@@ -1166,6 +1166,9 @@ export function PrayerTimes({ year }: { year: number }) {
                     );
                   })}
                 </div>
+                <a className="pt-timetable-link" href="#timetable">
+                  View full timetable
+                </a>
               </article>
             </div>
             {error ? (

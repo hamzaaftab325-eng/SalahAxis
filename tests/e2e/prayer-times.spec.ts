@@ -434,7 +434,22 @@ test("first viewport and honest calendar destinations", async ({
 }, testInfo) => {
   await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
   await page.setViewportSize({ width: 320, height: 720 });
-  await page.goto("/prayer-times");
+  const resume = await pauseNextPrayer(page);
+  const table = page.locator(".pt-timetable");
+  const warning = table.getByText(
+    /Choose a valid date range|Invalid date range/i,
+  );
+  try {
+    await page.goto("/prayer-times");
+    await expect(
+      table.getByText("Resolving location and local date…"),
+    ).toBeVisible();
+    await expect(warning).toHaveCount(0);
+  } finally {
+    resume();
+  }
+  await expect(table.locator("tbody tr")).toHaveCount(7, { timeout: 20000 });
+  await expect(warning).toHaveCount(0);
   for (const [width, height] of [
     [320, 720],
     [390, 844],
@@ -447,7 +462,7 @@ test("first viewport and honest calendar destinations", async ({
       { timeout: 20000 },
     );
     await expect(
-      page.getByRole("link", { name: "See full timetable" }),
+      page.getByRole("link", { name: "See today’s prayer times", exact: true }),
     ).toBeInViewport();
     await expect(
       page.getByRole("button", { name: /Change city:/ }),
@@ -484,6 +499,55 @@ test("first viewport and honest calendar destinations", async ({
         'a[href="/#calendar"], a[href="/#converter"], a[href*="converter-preview"]',
       ),
     ).toHaveCount(0);
+    if (width === 390 || width === 1440) {
+      const hero = page.getByRole("link", {
+        name: "See today’s prayer times",
+        exact: true,
+      });
+      const full = page.getByRole("link", { name: "View full timetable" });
+      await expect(hero).toHaveAttribute("href", "#today");
+      await expect(full).toHaveAttribute("href", "#timetable");
+      for (const { link, hash, heading } of [
+        {
+          link: hero,
+          hash: /#today$/,
+          heading: page.getByRole("heading", {
+            name: "Today’s prayer times",
+          }),
+        },
+        {
+          link: full,
+          hash: /#timetable$/,
+          heading: page.getByRole("heading", { name: "Prayer timetable" }),
+        },
+      ]) {
+        await link.focus();
+        await page.keyboard.press("Shift+Tab");
+        await page.keyboard.press("Tab");
+        await expect(link).toBeFocused();
+        await expect(link).toHaveCSS("outline-style", "solid");
+        await page.keyboard.press("Enter");
+        await expect(page).toHaveURL(hash);
+        await expect(heading).toBeInViewport({ ratio: 1 });
+        await expect
+          .poll(async () => {
+            const bounds = await heading.boundingBox();
+            const header = await page.locator(".pt-nav").boundingBox();
+            return (
+              !!bounds &&
+              !!header &&
+              bounds.y >= Math.max(0, header.y + header.height)
+            );
+          })
+          .toBeTruthy();
+        expect(
+          await page.evaluate(
+            () => document.documentElement.scrollWidth <= innerWidth,
+          ),
+        ).toBeTruthy();
+      }
+      await page.evaluate(() => window.scrollTo(0, 0));
+    }
   }
   await page.goto("/");
   await expect(page.locator("#calendar")).toHaveAttribute(

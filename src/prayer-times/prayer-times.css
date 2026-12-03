@@ -270,6 +270,12 @@
   padding: 18px;
   box-shadow: none;
 }
+.pt-timetable-link {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 750;
+}
 .pt-date {
   display: flex;
   flex-wrap: wrap;
