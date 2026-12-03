@@ -720,7 +720,9 @@ export function Landing({ year }: { year: number }) {
       dark={dark}
       motion={motion}
       skipTo="#lp-title"
-      header={<StableHeader activePath="/" dark={dark} toggleTheme={toggleTheme} />}
+      header={
+        <StableHeader activePath="/" dark={dark} toggleTheme={toggleTheme} />
+      }
       footer={
         <SiteFooter
           year={dashboard.now ? new Date(dashboard.now).getUTCFullYear() : year}

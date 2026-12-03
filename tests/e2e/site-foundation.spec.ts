@@ -33,7 +33,9 @@ test("shared shell follows system and retains explicit theme across routes", asy
     );
     await expect(page.locator(".sa-site-header")).toHaveCount(1);
     await expect(page.locator(".sa-site-footer")).toHaveCount(1);
-    await expect(page.getByRole("button", { name: "Motion off" })).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: "Motion off" }),
+    ).toBeVisible();
     await expect(page.locator(".sa-product-shell")).toHaveAttribute(
       "data-motion",
       "off",

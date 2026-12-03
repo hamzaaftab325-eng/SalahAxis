@@ -995,9 +995,7 @@ export function PrayerTimes({ year }: { year: number }) {
           toggleTheme={toggleTheme}
         />
       }
-      footer={
-        <SiteFooter year={year} preferences={<SitePreferences />} />
-      }
+      footer={<SiteFooter year={year} preferences={<SitePreferences />} />}
     >
       <section className="pt-hero" aria-labelledby="pt-title">
         <Image
@@ -1387,9 +1385,7 @@ export function PrayerTimes({ year }: { year: number }) {
             title="Frequently asked questions"
             text="Understand your schedule, calculation preferences and local practice."
           />
-          <FaqList
-            items={questions.map(([q, a]) => ({ q, a }))}
-          />
+          <FaqList items={questions.map(([q, a]) => ({ q, a }))} />
         </section>
       </div>
       <section className="pt-closing">

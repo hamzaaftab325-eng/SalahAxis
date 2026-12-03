@@ -272,10 +272,16 @@ export function ProductHeader({
           >
             <Icon name="search" />
           </Button>
-          <ButtonLink href="/#tools" className="lp-outline sa-site-home-explore">
+          <ButtonLink
+            href="/#tools"
+            className="lp-outline sa-site-home-explore"
+          >
             Explore Tools
           </ButtonLink>
-          <ButtonLink href="/prayer-times#today" className="lp-gold sa-site-home-cta">
+          <ButtonLink
+            href="/prayer-times#today"
+            className="lp-gold sa-site-home-cta"
+          >
             View Prayer Times <Icon name="arrow" />
           </ButtonLink>
         </>

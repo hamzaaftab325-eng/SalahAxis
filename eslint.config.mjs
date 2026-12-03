@@ -12,7 +12,8 @@ export default defineConfig([
         "error",
         {
           selector: "JSXAttribute[name.name='style']",
-          message: "Use shared CSS tokens and classes instead of inline styles.",
+          message:
+            "Use shared CSS tokens and classes instead of inline styles.",
         },
         {
           selector: "AssignmentExpression[left.object.property.name='style']",
