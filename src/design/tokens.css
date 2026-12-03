@@ -12,11 +12,14 @@
   --sa-font: "Manrope Variable", system-ui, sans-serif;
   --sa-font-arabic: "Noto Sans Arabic Variable", sans-serif;
   --sa-font-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --sa-text-label: 0.75rem;
   --sa-text-xs: 0.8125rem;
   --sa-text-sm: 0.875rem;
   --sa-text-base: 1rem;
   --sa-text-lg: 1.125rem;
   --sa-text-xl: 1.25rem;
+  --sa-text-subheading: 1.375rem;
+  --sa-text-title: 1.5rem;
   --sa-text-display: clamp(2.5rem, 5vw, 4.75rem);
   --sa-text-heading: clamp(1.75rem, 3vw, 2.75rem);
   --sa-space-1: 4px;
@@ -42,6 +45,23 @@
   --sa-duration: 160ms;
   --sa-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --sa-shadow: 0 2px 8px #102d2908;
+  --sa-font-serif: Georgia, "Times New Roman", serif;
+  --sa-site-max: 1280px;
+  --sa-site-gutter: clamp(18px, 4vw, 64px);
+  --sa-site-navy: #071f2c;
+  --sa-site-green: #062b25;
+  --sa-site-on-dark: #fffaf0;
+  --sa-site-muted-on-dark: #e5f0e9;
+  --sa-site-accent: #f3c56d;
+  --sa-site-accent-fill: linear-gradient(145deg, #ffe0a0, #e6ac4c);
+  --sa-site-accent-border: #cb9846;
+  --sa-site-section: clamp(40px, 5vw, 72px);
+  --sa-site-heading: clamp(1.875rem, 3.5vw, 2.875rem);
+  --sa-site-card-padding: clamp(18px, 2.6vw, 32px);
+  --sa-site-schedule-padding: clamp(16px, 3vw, 40px);
+  --sa-site-heading-gap: var(--sa-space-6);
+  --sa-site-anchor-offset: var(--sa-space-6);
+  --sa-site-panel-radius: 20px;
 }
 .sa-shell {
   --sa-bg: var(--sa-ivory);
@@ -87,25 +107,6 @@ html:not([data-site-theme]) .sa-product-shell[data-theme="dark"] {
   color-scheme: dark;
 }
 
-:root {
-  --sa-font-serif: Georgia, "Times New Roman", serif;
-  --sa-site-max: 1280px;
-  --sa-site-gutter: clamp(18px, 4vw, 64px);
-  --sa-site-navy: #071f2c;
-  --sa-site-green: #062b25;
-  --sa-site-on-dark: #fffaf0;
-  --sa-site-muted-on-dark: #e5f0e9;
-  --sa-site-accent: #f3c56d;
-  --sa-site-accent-fill: linear-gradient(145deg, #ffe0a0, #e6ac4c);
-  --sa-site-accent-border: #cb9846;
-  --sa-site-section: clamp(40px, 5vw, 72px);
-  --sa-site-heading: clamp(30px, 3.5vw, 46px);
-  --sa-site-card-padding: clamp(18px, 2.6vw, 32px);
-  --sa-site-schedule-padding: clamp(16px, 3vw, 40px);
-  --sa-site-heading-gap: var(--sa-space-6);
-  --sa-site-anchor-offset: var(--sa-space-6);
-  --sa-site-panel-radius: 20px;
-}
 .sa-product-shell {
   --sa-bg: #f3efe7;
   --sa-panel: #fbf9f4;

@@ -66,7 +66,7 @@ function Hero() {
           alt="Illustrated view of the Kaaba framed by a carved Islamic arch"
         />
       </div>
-      <div className="lp-wrap lp-hero-grid">
+      <div className="sa-container lp-hero-grid">
         <div className="lp-hero-copy">
           <p className="lp-eyebrow">Faith. Time. Precision.</p>
           <h1 id="lp-title" tabIndex={-1}>
@@ -183,7 +183,7 @@ function PrayerPanel({
   return (
     <section
       id="prayer-times"
-      className="lp-wrap lp-prayer sa-schedule-panel"
+      className="sa-container lp-prayer sa-schedule-panel"
       aria-labelledby="lp-prayer-title"
     >
       <div className="lp-prayer-heading">
@@ -356,7 +356,7 @@ function Tools({ data }: { data: Dashboard | null }) {
       : null;
   return (
     <section
-      className="lp-wrap lp-tools sa-page-section"
+      className="sa-container lp-tools sa-page-section"
       id="tools"
       aria-labelledby="lp-tools-title"
     >
@@ -465,7 +465,7 @@ function Methodology() {
       id="about"
       aria-labelledby="lp-about-title"
     >
-      <div className="lp-wrap lp-trust-grid">
+      <div className="sa-container lp-trust-grid">
         <div className="lp-trust-copy">
           <p className="lp-eyebrow">Built on transparency</p>
           <h2 id="lp-about-title">
@@ -557,7 +557,7 @@ function Developers({ data }: { data: Dashboard | null }) {
   const [endpoint, query] = (data?.path ?? "/v1/methods").split("?");
   return (
     <section
-      className="lp-wrap lp-developers sa-page-section"
+      className="sa-container lp-developers sa-page-section"
       id="developers"
       aria-labelledby="lp-developer-title"
     >
@@ -671,7 +671,7 @@ function Closing() {
       aria-labelledby="lp-closing-title"
     >
       <Image src="/landing/closing-landscape.webp" fill sizes="100vw" alt="" />
-      <div className="lp-wrap">
+      <div className="sa-container">
         <h2 id="lp-closing-title">
           A clearer connection to your daily practice.
         </h2>

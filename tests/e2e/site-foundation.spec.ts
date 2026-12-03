@@ -1,12 +1,12 @@
 import { expect, test } from "@playwright/test";
 
-const widths = [320, 390, 768, 1440];
+const widths = [320, 390, 768, 1440, 1920];
 const prayerNames = ["Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"];
 
 test("shared shell follows system and retains explicit theme across routes", async ({
   page,
 }, testInfo) => {
-  // This matrix covers 16 route/theme/viewport combinations and 16 screenshots.
+  // This matrix covers 20 route/theme/viewport combinations and 16 screenshots.
   // Keep assertions and action behavior unchanged; budget the entire matrix.
   test.setTimeout(90_000);
   const errors: string[] = [];
@@ -56,6 +56,10 @@ test("shared shell follows system and retains explicit theme across routes", asy
           ),
         ).toBeTruthy();
         await expect(page.locator(".sa-site-header")).toBeVisible();
+        await expect(page.locator("main .sa-container").first()).toBeVisible();
+        await expect(page.locator("main .lp-wrap, main .pt-wrap")).toHaveCount(
+          0,
+        );
         const geometry = await page.evaluate(() => {
           const style = (selector: string) =>
             getComputedStyle(document.querySelector(selector)!);
@@ -79,6 +83,7 @@ test("shared shell follows system and retains explicit theme across routes", asy
             panelRadius: panel.borderRadius,
             headerColor: header.backgroundColor,
             headerWidth: style(".sa-site-nav-row").width,
+            containerWidth: style("main .sa-container").width,
             footerColor: footer.backgroundColor,
             footerWidth: style(".sa-site-footer .sa-site-wrap").width,
             headingSize: heading.fontSize,

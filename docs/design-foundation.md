@@ -154,3 +154,26 @@ their existing behavior. No additional packages, authored inline styles,
 new routes or footer changes. Catalog and production pages share the
 implementation. Verify both page routes, all groups and reduced motion
 before production promotion.
+
+## Phase 9C.04 — Layout and visual hierarchy
+
+Page-specific heroes remain independent. Begin with a value-preserving
+token migration, not a visual redesign. Use `sa-container` in new content
+and retain the shared header/footer container selector. The existing Grid
+and Stack components in layouts.tsx remain canonical. Reuse the existing
+section and surface primitives; consolidate further only after checking
+their consumers and visual contracts.
+
+First increment: combine the root token declarations; use relative text
+roles for equivalent pixel font sizes and the existing four-point spacing
+tokens for matching single-value declarations. Preserve nonmatching
+dimensions, hero display sizes, print typography, navigation and footer
+animation geometry. The common card and schedule panel surface rules
+are grouped while their individual padding remains independent.
+
+The home and prayer pages use the canonical container class, with the
+closing and print exceptions retained. Extend cross-route geometry
+coverage to 1920px as well as 320, 390, 768 and 1440px. This increment is
+not a full 9C.04 completion claim: semantic section variants, further
+primitive consolidation, technical-page migration, accessibility and
+rendered visual comparison remain separate acceptance tasks.

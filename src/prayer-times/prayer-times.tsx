@@ -1006,7 +1006,7 @@ export function PrayerTimes({ year }: { year: number }) {
           sizes="100vw"
           alt=""
         />
-        <div className="pt-wrap pt-hero-copy">
+        <div className="sa-container pt-hero-copy">
           <p className="lp-eyebrow">Islamic prayer times</p>
           <h1 id="pt-title" tabIndex={-1}>
             Keep your <em>Salah</em> on time.
@@ -1018,7 +1018,7 @@ export function PrayerTimes({ year }: { year: number }) {
           </div>
         </div>
       </section>
-      <div className="pt-wrap pt-main">
+      <div className="sa-container pt-main">
         <section
           className="pt-today sa-schedule-panel"
           id="today"
@@ -1388,7 +1388,7 @@ export function PrayerTimes({ year }: { year: number }) {
         methodologyHref="#methodology"
       />
       <section className="pt-closing sa-page-section">
-        <div className="pt-wrap">
+        <div className="sa-container">
           <p lang="ar" dir="rtl">
             وَأَقِمِ الصَّلَاةَ لِذِكْرِي
           </p>
