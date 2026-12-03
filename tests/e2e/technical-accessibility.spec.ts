@@ -34,7 +34,7 @@ for (const route of routes) {
       for (const width of [390, 1440]) {
         await page.setViewportSize({ width, height: 900 });
         const violations = await page.evaluate(async (tags) => {
-          const engine = (window as Window & { axe: typeof axe }).axe;
+          const engine = (window as unknown as { axe: typeof axe }).axe;
           const result = await engine.run(document.querySelector("main")!, {
             runOnly: { type: "tag", values: tags },
           });
