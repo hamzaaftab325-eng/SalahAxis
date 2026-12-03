@@ -117,3 +117,24 @@ asset and semantic emerald token rather than embedding unverified raster
 images from the prototype. A local original geometric SVG pattern supplies
 the emerald sheet texture. Existing links and preference controls are
 preserved; no fake social accounts, preview toolbar, or newsletter.
+
+### Approved poster asset and curve fidelity
+
+The approved SalahAxis-Footer-Compact.html prototype is now the source of
+the footer's original 101-point ridge, intact sheet and centre-out keyframe.
+Use the two embedded WebP artworks byte-for-byte, stored locally under
+public/brand. They are the approved prototype's decorative concept-art
+crops, not a photograph or a location claim. The shared landscape used by
+the closing CTA is no longer used in the footer. The artwork is anchored
+to the bottom corners, with a soft top mask to hide the pre-existing
+paper-edge fragments in the crops. Keep the centre cream, add subtle
+paper grain, and increase the lower panel to 320-510px on desktop,
+310px on tablet and 270px on small mobile. No curls or extra bottom spacer.
+Replay retains the exact approved ridge rather than changing the silhouette.
+The original screenshot is the visual reference, not a pixel-identical
+acceptance claim after the requested height change.
+
+Prototype asset Git blob hashes:
+
+- footer-mosque.webp: 7253141d4f1360143f7cad1f5a2f17761486d0ca
+- footer-mountains.webp: 60cd9a871198098152e7e6523586735cd939c298
