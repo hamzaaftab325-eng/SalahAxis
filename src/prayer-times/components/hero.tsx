@@ -20,8 +20,8 @@ export function Hero() {
           Accurate Prayer Times for <em>Every Location</em>
         </h1>
         <p className="pt-hero-description">
-          Stay connected to your daily Salah with location-based prayer times, a
-          live countdown and personalized Islamic timetables.
+          Local Salah times, a live next-prayer countdown and personalized
+          timetables, calculated by our independent engine.
         </p>
         <div className="pt-actions">
           <ButtonLink href="#today" className="lp-gold">

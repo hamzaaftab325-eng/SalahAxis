@@ -96,3 +96,67 @@ browser check for desktop countdown, schedule, settings and notice
 positions before and after loading. No fake timings or API changes.
 The existing log did not attribute the shift to specific elements; these
 source-based corrections require exact candidate browser verification.
+
+## Premium redesign review candidate — no branch update
+
+Base: 410be7c, verified live and successful main workflow 69. Owner requested
+an in-place redesign and explicitly prohibited push/deployment. Compare the
+owner-provided desktop capture against the latest approved desktop/mobile
+reference, not a generated screenshot. Current defects: blurred 438 x 220
+hero, awkward forced headline wrap, undersized timing typography, empty
+schedule space, identical education artwork, and overly spaced editorial
+sections. The candidate uses a compact two-column planner with horizontal
+countdown interior, clearer event states, native date/time for the next
+prayer, compact section token, schematic layered solar graphic, original
+sunlit arcade illustration, concise methodology band and hierarchical
+connected tools. Preserve native endpoints, settings, exports, existing
+indexing policy, shared navigation and footer.
+
+Restore the original repository-owned 1648 x 927 generated Madinah hero
+from commit 4d78078, blob 36024a5845cc38f726fbe996acc7acaa5827bc8d.
+This is the actual candidate hero, not native 4K or documentary photography.
+A separate newly generated wide hero WebP can be installed locally after
+review; it is not represented as committed binary data in this candidate.
+Education art is an original scalable architectural illustration. Solar arc
+is schematic, not measured solar elevation.
+
+Fix after-Isha presentation: today's Fajr remains the elapsed event with
+its own time; tomorrow's native Fajr is shown only in the countdown, with
+its date and time. Sunrise stays a solar event. Keep native calculation
+and refresh logic intact. Extend unit and native-response browser tests
+and assert the first mobile row starts above 818 px at 390. The compact
+rhythm is intentional; shared geometry tests retain other assertions and
+exact spacing checks. No checks are disabled or budgets increased.
+
+The local environment could not resolve GitHub or the public Vercel domain,
+and has no installed project dependency tree. Fresh before/after captures,
+local pnpm format/preflight/build, browser acceptance, manual footer review
+and pixel-level fidelity are not certified. Generated comparison graphics
+are not test evidence. Review the candidate in a full local checkout and
+run all existing quality gates before any branch update.
+
+Additional browser scenarios are prepared for Islamabad to Lahore, Hanafi
+and 24-hour display, native monthly Hijri CSV contents, and complete page
+and arrived-footer screenshot capture at all four requested widths in both
+themes. These scenarios are not executed on this unpublished candidate.
+
+## Final consolidation candidate
+
+Owner requested the full review candidate and removal of unnecessary sections.
+Move unique Imsak, Islamic midnight and night-third times into an accessible
+Additional time markers disclosure inside Solar Journey; retain the additional
+anchor and avoid repeating Sunrise and Sunset. Remove the redundant timetable
+and Solar Journey self-links from Connected Tools; retain Qibla and Hijri
+conversion destinations. Simplify the closing section while preserving its
+Qur'anic excerpt, paraphrase, attribution and return-to-today action. Remove the
+extra calculation-settings shortcut because the applied settings links already
+provide access to the same controls. Keep the full preferences, native planner,
+SEO FAQ, methodology, educational material, header and approved footer.
+
+The candidate includes the sharper verified 1648 x 927 repository WebP and
+separate original scalable interior illustration. The separately prepared
+3840 x 1280 WebP is not installed: no binary handoff from local storage to
+this connector has been established. No claim of native 4K. The existing
+first-viewport, ring clearance, native data, shared-shell, accessibility and
+performance assertions remain required. Verify the exact candidate through
+preflight and full CI; visual acceptance requires actual rendered evidence.

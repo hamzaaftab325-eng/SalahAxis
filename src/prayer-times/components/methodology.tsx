@@ -1,4 +1,4 @@
-import { ButtonLink } from "@/design/components";
+import Link from "next/link";
 import { Icon, type IconName } from "@/design/product-icons";
 import { iso } from "@/product/prayer-data";
 import { viewer } from "@/product/api-link";
@@ -14,11 +14,11 @@ export function Methodology({
 }) {
   return (
     <section className="sa-page-section" id="methodology">
-      <div className="pt-methodology sa-site-card">
+      <div className="pt-methodology">
         <Heading
-          eyebrow="Independent by design"
+          eyebrow="Our methodology"
           title="Independent by design."
-          text="SalahAxis combines astronomical calculations, established Islamic prayer conventions and transparent settings without relying on an external prayer-times API."
+          text="Native astronomical calculations. Established Islamic conventions. Transparent settings, without an external prayer-times API."
         />
         <div className="pt-method-grid">
           {[
@@ -50,9 +50,11 @@ export function Methodology({
             </article>
           ))}
         </div>
-        <div className="pt-actions">
-          <ButtonLink href="/status">Service status</ButtonLink>
-          <ButtonLink
+        <div className="pt-method-links">
+          <Link href="/status">
+            Service status <Icon name="arrow" />
+          </Link>
+          <Link
             href={
               data
                 ? viewer(
@@ -68,8 +70,10 @@ export function Methodology({
             }
           >
             Inspect native API <Icon name="arrow" />
-          </ButtonLink>
-          <ButtonLink href="/data-notices">Data and source notices</ButtonLink>
+          </Link>
+          <Link href="/data-notices">
+            Data and source notices <Icon name="arrow" />
+          </Link>
         </div>
       </div>
     </section>

@@ -1,37 +1,36 @@
 import { Icon } from "@/design/product-icons";
-import { Section } from "@/design/layouts";
-import { formatTime, type Settings, type Snapshot } from "@/prayer-times/data";
+import { formatTime, type Snapshot } from "@/prayer-times/data";
 import { extras } from "@/prayer-times/content";
-import { Heading } from "./heading";
 
 export function AdditionalEvents({
   data,
-  settings,
+  clock,
 }: {
   data: Snapshot | null;
-  settings: Settings;
+  clock: string;
 }) {
   return (
-    <Section id="additional">
-      <Heading
-        eyebrow="Understanding Islamic time"
-        title="Beyond the five daily prayers"
-        text="Explore additional calculated time markers for fasting, worship and the divisions of the night."
-      />
+    <details className="pt-additional" id="additional">
+      <summary>
+        <span>Additional time markers</span>
+        <Icon name="chevron" />
+      </summary>
       <div className="pt-extra-grid">
-        {extras.map((p) => (
-          <article className="sa-site-card pt-card" key={p.name}>
-            <Icon name={p.icon} />
-            <div>
-              <h3>{p.title}</h3>
-              <p>{p.text}</p>
-            </div>
-            <strong>
-              {formatTime(data?.row?.timings[p.name] ?? null, settings.clock)}
-            </strong>
-          </article>
-        ))}
+        {extras
+          .filter((item) => item.name !== "Sunrise" && item.name !== "Sunset")
+          .map((item) => (
+            <article key={item.name}>
+              <Icon name={item.icon} />
+              <div>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </div>
+              <strong>
+                {formatTime(data?.row?.timings[item.name] ?? null, clock)}
+              </strong>
+            </article>
+          ))}
       </div>
-    </Section>
+    </details>
   );
 }

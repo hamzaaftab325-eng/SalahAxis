@@ -21,17 +21,18 @@ export function Education() {
       <div className="pt-education-grid">
         <div className="pt-education-art">
           <Image
-            src="/prayer-times/courtyard.webp"
+            src="/prayer-times/interior-arches.svg"
             fill
             sizes="(max-width: 760px) 90vw, 45vw"
-            alt="Illustrated mosque courtyard in the evening"
+            alt="Architectural illustration of a sunlit mosque arcade"
+            unoptimized
           />
           <div>
             <p className="lp-eyebrow">Faith · Time · Devotion</p>
             <h3>A day oriented around prayer.</h3>
           </div>
         </div>
-        <div className="sa-site-card pt-card pt-education-list">
+        <div className="pt-education-list">
           {labels
             .filter((p) => p.name !== "Sunrise")
             .map((p) => (

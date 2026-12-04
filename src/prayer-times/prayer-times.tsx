@@ -24,7 +24,6 @@ import { parameters, type Settings } from "@/prayer-times/data";
 import { useSnapshot } from "./use-snapshot";
 import { Timetable } from "./components/timetable";
 import { Preferences } from "./components/preferences";
-import { AdditionalEvents } from "./components/additional-events";
 
 import { DailySchedule } from "./components/daily-schedule";
 import { SolarJourney } from "./components/solar-journey";
@@ -34,7 +33,6 @@ import { Tools } from "./components/tools";
 const StableSolarJourney = memo(SolarJourney);
 const StableMethodology = memo(Methodology);
 const StableTools = memo(Tools);
-const StableAdditionalEvents = memo(AdditionalEvents);
 const StableHeader = memo(ProductHeader);
 const StableFooter = memo(SiteFooter);
 const StablePreferences = memo(Preferences);
@@ -156,7 +154,6 @@ function PrayerTimes({
           retryCalculation={refresh}
         />
         <StablePreferences settings={settings} onApply={changeSettings} />
-        <StableAdditionalEvents data={data} settings={settings} />
         {education}
         <StableMethodology data={data} settings={settings} />
         <StableTools data={data} settings={settings} />

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Sunlit mosque arcade, original architectural illustration">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#14332c"/><stop offset=".42" stop-color="#825b33"/><stop offset="1" stop-color="#efd5a0"/>
+    </linearGradient>
+    <linearGradient id="column" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#473b2a"/><stop offset=".28" stop-color="#aa895a"/><stop offset=".58" stop-color="#eed8ad"/><stop offset=".83" stop-color="#b49261"/><stop offset="1" stop-color="#59452c"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#f9e4b6"/><stop offset="1" stop-color="#a58a60"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#fff7ce"/><stop offset=".25" stop-color="#e9bd79"/><stop offset="1" stop-color="#6a704b"/>
+    </radialGradient>
+    <pattern id="tile" width="56" height="56" patternUnits="userSpaceOnUse">
+      <path d="M28 0 56 28 28 56 0 28ZM28 10 46 28 28 46 10 28Z" fill="none" stroke="#d9b77b" stroke-width="2" opacity=".38"/>
+    </pattern>
+    <g id="arch">
+      <path d="M-500 660V300Q-500 88 0 -120 500 88 500 300V660" fill="none" stroke="#58472e" stroke-width="108"/>
+      <path d="M-500 660V300Q-500 88 0 -120 500 88 500 300V660" fill="none" stroke="url(#column)" stroke-width="88"/>
+      <path d="M-500 660V300Q-500 88 0 -120 500 88 500 300V660" fill="none" stroke="#f3dca6" stroke-width="5"/>
+      <path d="M-548 303h96M452 303h96M-548 624h96M452 624h96" stroke="#efd3a0" stroke-width="13"/>
+      <path d="M-535 330V625M535 330V625" stroke="#fbebc5" stroke-width="5" opacity=".6"/>
+    </g>
+    <g id="lantern">
+      <path d="M0-120V-46" stroke="#8b6b36" stroke-width="5"/>
+      <path d="M-26-20 0-44 26-20 20 42 0 61-20 42Z" fill="#ffe1a0" stroke="#67441f" stroke-width="6"/>
+      <path d="M-26-20 26-20M-20 42H20M0-20V42M-13-20V42M13-20V42" stroke="#986c32" stroke-width="3"/>
+    </g>
+  </defs>
+  <rect width="1600" height="900" fill="url(#wall)"/>
+  <rect width="1600" height="600" fill="url(#tile)" opacity=".45"/>
+  <path d="M0 568 1600 568V900H0Z" fill="url(#floor)"/>
+  <path d="M0 900 800 568 1600 900M240 900 800 568 1360 900M480 900 800 568 1120 900M720 900 800 568 880 900M0 690H1600M0 775H1600" fill="none" stroke="#725a3c" stroke-width="3" opacity=".55"/>
+  <path d="M580 570V390Q580 264 800 166 1020 264 1020 390V570Z" fill="url(#light)" stroke="#d1ad70" stroke-width="20"/>
+  <path d="M630 570V405Q630 310 800 229 970 310 970 405V570Z" fill="#fbebc0" opacity=".65"/>
+  <use href="#arch" transform="translate(800 345) scale(.36)"/>
+  <use href="#lantern" transform="translate(800 350) scale(.34)"/>
+  <use href="#arch" transform="translate(800 270) scale(.57)"/>
+  <use href="#lantern" transform="translate(800 290) scale(.6)"/>
+  <use href="#arch" transform="translate(800 157) scale(.86)"/>
+  <use href="#lantern" transform="translate(800 195) scale(.9)"/>
+  <use href="#arch" transform="translate(800 18) scale(1.36)"/>
+  <use href="#lantern" transform="translate(800 100) scale(1.15)"/>
+  <path d="M590 600 0 880 0 900 850 900 920 600Z" fill="#fff1b9" opacity=".22"/>
+  <path d="M0 0H130V900H0ZM1470 0H1600V900H1470Z" fill="url(#column)"/>
+  <rect x="16" y="30" width="85" height="480" fill="url(#tile)"/>
+  <rect x="1497" y="30" width="85" height="480" fill="url(#tile)"/>
+</svg>

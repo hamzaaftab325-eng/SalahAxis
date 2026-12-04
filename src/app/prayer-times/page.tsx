@@ -23,9 +23,9 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/prayer-times/courtyard.webp",
-        width: 438,
-        height: 220,
-        alt: "Illustrated mosque courtyard at sunset",
+        width: 1648,
+        height: 927,
+        alt: "Illustrated Madinah mosque courtyard framed by an arch",
       },
     ],
   },

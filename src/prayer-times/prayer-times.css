@@ -3,7 +3,8 @@
   --pt-night: var(--sa-site-navy);
   --pt-gold: var(--sa-site-accent);
   --pt-radius: var(--sa-site-panel-radius);
-  --pt-gap: clamp(20px, 3vw, 40px);
+  --pt-gap: clamp(16px, 2vw, 28px);
+  --sa-site-section: var(--sa-site-section-compact);
   background: var(--lp-cream);
 }
 
@@ -19,7 +20,7 @@
 }
 .pt-hero-art {
   object-fit: cover;
-  object-position: right center;
+  object-position: right 55%;
   z-index: -2;
 }
 .pt-hero::after {
@@ -29,10 +30,11 @@
   z-index: -1;
   background: linear-gradient(
     90deg,
-    #071f2c 0%,
-    #071f2cf2 28%,
-    #071f2cb3 47%,
-    #071f2c1a 78%
+    #062b25 0%,
+    #062b25f5 29%,
+    #062b25d9 46%,
+    #062b2533 76%,
+    transparent 100%
   );
 }
 .pt-hero-copy {
@@ -192,7 +194,9 @@
     0 0 0 45px #d9bb8509;
 }
 .pt-schedule {
-  padding: 18px;
+  padding: 0;
+  border: 0;
+  background: transparent;
   box-shadow: none;
 }
 .pt-timetable-link {
@@ -409,7 +413,7 @@
 }
 .pt-table-scroll th,
 .pt-table-scroll td {
-  padding: 14px 12px;
+  padding: var(--sa-space-2) var(--sa-space-3);
   border-bottom: 1px solid var(--lp-border);
   white-space: nowrap;
   text-align: left;
@@ -530,7 +534,7 @@
 .pt-education-art {
   position: relative;
   isolation: isolate;
-  min-height: 340px;
+  min-height: clamp(240px, 25vw, 340px);
   border-radius: var(--pt-radius);
   overflow: hidden;
   background: var(--pt-night);
@@ -547,7 +551,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(0deg, #071f2cf0, #071f2c00 85%);
+  background: linear-gradient(0deg, #062b25e6, #062b2500 65%);
 }
 .pt-education-art > div {
   padding: 30px;
@@ -560,12 +564,20 @@
 }
 .pt-education-list {
   display: grid;
-  gap: 14px;
+  gap: 0;
 }
 .pt-education-list > div {
   display: flex;
-  gap: 14px;
+  gap: var(--sa-space-3);
   align-items: flex-start;
+  padding-block: var(--sa-space-3);
+  border-bottom: 1px solid var(--lp-border);
+}
+.pt-education-list > div:first-child {
+  border-top: 1px solid var(--lp-border);
+}
+.pt-education-list > div > .sa-icon {
+  color: var(--lp-gold-text);
 }
 .pt-education-list h3 {
   font-size: var(--sa-text-card);
@@ -796,16 +808,17 @@
   }
 }
 
-/* Phase 09C.07: standalone prayer planner editorial composition. */
+/* Prayer Times premium composition. All shared shell geometry is retained. */
 .pt-shell .pt-hero-copy {
-  padding-block: var(--sa-space-6) var(--sa-space-12);
+  padding-block: var(--sa-space-4) var(--sa-space-8);
 }
 .pt-shell .pt-hero h1 {
-  max-width: 16ch;
-  font-size: clamp(2rem, 3.8vw, 3.5rem);
+  max-width: min(58%, 720px);
+  font-size: clamp(2rem, 3.4vw, 3.5rem);
+  line-height: 1.08;
 }
 .pt-hero-description {
-  max-width: 48ch;
+  max-width: min(46ch, 52%);
   color: var(--sa-site-muted-on-dark);
   font-size: var(--sa-text-base);
   line-height: 1.5;
@@ -816,7 +829,7 @@
   gap: var(--sa-space-3);
   list-style: none;
   padding: 0;
-  margin: var(--sa-space-4) 0 0;
+  margin: var(--sa-space-3) 0 0;
   font-size: var(--sa-text-sm);
 }
 .pt-hero-trust li {
@@ -832,22 +845,59 @@
 .pt-shell .pt-today {
   background: var(--lp-panel);
 }
+.pt-shell .pt-today-grid {
+  align-items: start;
+}
+.pt-shell .pt-countdown {
+  min-height: 0;
+  gap: var(--sa-space-2);
+  padding: var(--sa-space-4);
+}
+.pt-shell .pt-countdown-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  min-height: 3.25em;
+  align-content: start;
+  line-height: 1.35;
+}
+.pt-shell .pt-countdown-top > span:last-child {
+  font-variant-numeric: tabular-nums;
+}
 .pt-shell .pt-countdown-body {
   display: grid;
-  justify-items: center;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--sa-space-2);
+  padding-block: 0;
+}
+.pt-next-prayer {
+  display: grid;
   gap: var(--sa-space-1);
-  text-align: center;
-  padding-block: var(--sa-space-2);
+  min-width: 0;
+  align-content: center;
 }
 .pt-shell .pt-next-name {
-  min-height: 1.2em;
+  display: grid;
+  align-content: center;
+  min-height: 2.4em;
+  font-size: clamp(1.375rem, 2vw, 1.875rem);
+  overflow-wrap: anywhere;
   color: var(--sa-site-on-dark);
+}
+.pt-next-arabic {
+  min-height: 1.8em;
+  font-family: var(--sa-font-arabic);
+  font-size: var(--sa-text-lg);
+  color: var(--pt-gold);
+  text-align: left;
 }
 .pt-countdown-dial {
   position: relative;
   display: grid;
   place-items: center;
-  width: min(176px, 100%);
+  width: clamp(132px, 12vw, 172px);
+  max-width: 100%;
   aspect-ratio: 1;
 }
 .pt-countdown-dial > svg {
@@ -881,14 +931,56 @@
 }
 .pt-shell .pt-countdown time {
   white-space: nowrap;
-  font-size: clamp(1.25rem, 2vw, 1.625rem);
+  font-size: clamp(1.25rem, 1.8vw, 1.625rem);
 }
-.pt-shell .pt-countdown-top,
 .pt-shell .pt-countdown-bottom {
-  min-height: 2.5em;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: start;
+  gap: 2px var(--sa-space-2);
+  min-height: 3.2em;
+  line-height: 1.35;
+}
+.pt-next-event {
+  font-weight: 750;
+  color: var(--sa-site-on-dark);
+}
+.pt-next-date,
+.pt-timezone {
+  overflow-wrap: anywhere;
+}
+.pt-timezone {
+  grid-column: 1 / -1;
+}
+.pt-shell .pt-schedule {
+  min-width: 0;
+  padding: 0;
+}
+.pt-shell .pt-date {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  min-height: 3.5em;
+  line-height: 1.4;
+}
+.pt-shell .pt-prayer-row time {
+  font-size: var(--sa-text-base);
+}
+.pt-shell .pt-row-status {
+  overflow-wrap: anywhere;
+}
+.pt-shell .pt-prayer-row[data-state="Time passed"] .pt-row-status {
+  color: var(--lp-muted);
+}
+.pt-shell .pt-prayer-row[data-state="Solar event"] .pt-row-status {
+  color: var(--lp-gold-text);
 }
 .pt-shell .pt-prayer-row[data-next="true"] .sa-icon {
   color: var(--pt-gold);
+}
+.pt-shell .pt-prayer-row[data-next="true"] .pt-row-status {
+  color: var(--sa-site-on-dark);
+  font-weight: 750;
 }
 .pt-applied-settings {
   display: grid;
@@ -902,8 +994,7 @@
   min-height: 48px;
   gap: var(--sa-space-3);
   padding: var(--sa-space-3);
-  border: 1px solid var(--lp-border);
-  border-radius: var(--sa-radius-md);
+  border-block: 1px solid var(--lp-border);
   color: var(--lp-ink);
   text-decoration: none;
 }
@@ -925,8 +1016,19 @@
   overflow-wrap: anywhere;
   font-size: var(--sa-text-sm);
 }
+.pt-shell .pt-today .sa-site-feedback {
+  min-height: 44px;
+  padding: var(--sa-space-2) var(--sa-space-3);
+  font-size: var(--sa-text-sm);
+}
+.pt-shell .pt-today .sa-site-feedback[data-tone="success"] {
+  color: var(--lp-muted);
+  background: var(--lp-panel);
+}
 .pt-applied-summary {
   margin-bottom: var(--sa-space-4);
+  padding-bottom: var(--sa-space-3);
+  border-bottom: 1px solid var(--lp-border);
   color: var(--lp-muted);
   font-size: var(--sa-text-sm);
 }
@@ -937,6 +1039,7 @@
 }
 .pt-journey-art {
   object-fit: cover;
+  object-position: center 55%;
   z-index: -2;
 }
 .pt-shell .pt-journey::before {
@@ -944,11 +1047,17 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(90deg, #062b25f5, #062b25b3 65%, #062b2588);
+  background: linear-gradient(
+    90deg,
+    #062b25fa,
+    #062b25e6 28%,
+    #062b2566 60%,
+    #062b2566
+  );
 }
 .pt-journey-layout {
   display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
   gap: var(--sa-space-5);
   align-items: center;
   padding: var(--sa-site-card-padding);
@@ -977,7 +1086,7 @@
   padding: var(--sa-space-3);
   border: 1px solid #ffffff40;
   border-radius: var(--sa-radius-md);
-  background: #062b25b3;
+  background: #062b25d9;
 }
 .pt-daylight .sa-icon {
   color: var(--pt-gold);
@@ -989,9 +1098,40 @@
 .pt-daylight strong {
   font-size: var(--sa-text-sm);
   font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
 }
 .pt-shell .pt-journey-events {
-  padding: var(--sa-space-3) 0 0;
+  padding: var(--sa-space-2) 0 0;
+  gap: var(--sa-space-2);
+  background: #062b25d9;
+  border-radius: var(--sa-radius-md);
+}
+.pt-shell .pt-journey-events > div {
+  min-width: 0;
+  gap: 2px;
+  padding-block: var(--sa-space-2);
+  overflow-wrap: anywhere;
+}
+.pt-shell .pt-table-card,
+.pt-shell .pt-preferences {
+  box-shadow: none;
+}
+.pt-shell .pt-table-toolbar {
+  padding-bottom: var(--sa-space-3);
+  border-bottom: 1px solid var(--lp-border);
+}
+.pt-period-segments {
+  flex: 1 1 auto;
+}
+.pt-calendar-segments {
+  flex: 0 0 auto;
+}
+.pt-shell .pt-segments {
+  border-radius: var(--sa-radius-md);
+  background: var(--sa-bg);
+}
+.pt-shell .pt-segments .sa-button {
+  min-height: var(--sa-control-height);
 }
 .pt-shell .pt-table-scroll thead th {
   background: var(--sa-site-green);
@@ -1000,27 +1140,72 @@
 .pt-shell .pt-table-scroll tbody tr:not([data-today="true"]):nth-child(even) {
   background: var(--sa-bg);
 }
+.pt-shell .pt-advanced summary {
+  min-height: var(--sa-control-height);
+}
+.pt-shell .pt-methodology {
+  display: grid;
+  gap: var(--sa-space-5);
+  padding: var(--sa-site-card-padding);
+  border-radius: var(--pt-radius);
+}
 .pt-shell .pt-methodology,
 .pt-shell .pt-closing {
   background: var(--sa-site-green);
   color: var(--sa-site-on-dark);
 }
+.pt-shell .pt-methodology .pt-heading {
+  margin: 0;
+}
+.pt-shell .pt-method-grid article {
+  padding: var(--sa-space-3) 0;
+}
+.pt-method-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sa-space-3) var(--sa-space-5);
+  border-top: 1px solid #ffffff30;
+  padding-top: var(--sa-space-3);
+}
+.pt-method-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sa-space-2);
+  min-height: var(--sa-control-height);
+  color: var(--pt-gold);
+  font-weight: 700;
+  font-size: var(--sa-text-sm);
+}
+.pt-method-links .sa-icon {
+  width: 18px;
+  height: 18px;
+}
+.pt-shell .pt-tools-grid {
+  gap: 0;
+  border-block: 1px solid var(--lp-border);
+}
+.pt-shell .pt-tool {
+  align-items: center;
+  padding: var(--sa-space-4);
+  border-bottom: 1px solid var(--lp-border);
+}
+.pt-shell .pt-tool:first-child {
+  background: var(--lp-panel);
+}
+.pt-shell .pt-tool:first-child > .sa-icon:first-child {
+  width: 40px;
+  height: 40px;
+}
+.pt-shell .pt-tool h3 {
+  margin-bottom: var(--sa-space-1);
+}
 .pt-shell .pt-closing p {
   max-width: 62ch;
   margin-inline: auto;
 }
+
 @media screen and (min-width: 1180px) {
-  /* Give the first-screen planner a compact, content-driven desktop layout. */
-  .pt-shell .pt-hero-copy {
-    padding-block: var(--sa-space-4) var(--sa-space-10);
-  }
-  .pt-shell .pt-hero h1 {
-    max-width: 640px;
-    font-size: clamp(2.5rem, 3.4vw, 3.25rem);
-  }
-  .pt-shell .pt-hero h1 em {
-    display: block;
-  }
   .pt-shell .pt-hero-trust {
     max-width: 640px;
   }
@@ -1049,42 +1234,9 @@
     > .pt-location-row {
     grid-column: 1 / -1;
   }
-  .pt-shell .pt-today-grid {
-    align-items: start;
-  }
-  .pt-shell .pt-countdown {
-    justify-content: flex-start;
-    gap: var(--sa-space-2);
-    padding: var(--sa-space-5);
-  }
-  /* Reserve the same text rows before and after native data arrives. */
-  .pt-shell .pt-countdown-top,
-  .pt-shell .pt-countdown-bottom {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: start;
-    align-content: start;
-    gap: var(--sa-space-1);
-    min-height: 3.5em;
-    line-height: 1.35;
-  }
-  .pt-shell .pt-countdown-top > span,
-  .pt-shell .pt-countdown-bottom > span {
-    min-width: 0;
-    overflow-wrap: anywhere;
-  }
-  .pt-shell .pt-countdown-top > span:last-child {
-    font-variant-numeric: tabular-nums;
-  }
   .pt-shell .pt-schedule {
     display: grid;
     align-content: start;
-  }
-  .pt-shell .pt-date {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--sa-space-1);
-    min-height: 4em;
   }
   .pt-shell .pt-prayer-list {
     display: grid;
@@ -1093,14 +1245,19 @@
   }
   .pt-shell .pt-prayer-row {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: 24px auto minmax(2.8em, auto) minmax(3.2em, auto);
+    grid-template-rows:
+      28px minmax(3em, auto) minmax(2.8em, auto)
+      minmax(3.2em, auto);
     justify-items: center;
     align-content: start;
-    gap: var(--sa-space-2);
+    gap: var(--sa-space-1);
     text-align: center;
     padding: var(--sa-space-3) var(--sa-space-1);
     border: 1px solid var(--lp-border);
     border-radius: var(--sa-radius-md);
+  }
+  .pt-shell .pt-prayer-row[data-next="true"] {
+    border-color: var(--pt-gold);
   }
   .pt-shell .pt-prayer-row > span {
     display: grid;
@@ -1114,8 +1271,8 @@
     align-content: center;
     min-height: 2.8em;
     white-space: normal;
-    font-size: var(--sa-text-sm);
-    line-height: 1.4;
+    font-size: var(--sa-text-base);
+    line-height: 1.25;
   }
   .pt-shell .pt-row-status {
     min-height: 3.2em;
@@ -1126,50 +1283,96 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   .pt-shell .pt-extra-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .pt-shell .pt-method-grid,
-  .pt-shell .pt-tools-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
-@media (max-width: 1179px) {
+@media screen and (min-width: 1001px) {
+  .pt-shell .pt-methodology {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: start;
+  }
+  .pt-method-links {
+    grid-column: 1 / -1;
+  }
+  .pt-shell .pt-tools-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pt-shell .pt-tool:first-child {
+    border-inline-end: 1px solid var(--lp-border);
+    padding: var(--sa-space-5);
+  }
+}
+@media screen and (min-width: 761px) and (max-width: 1179px) {
   .pt-shell .pt-today-grid {
     grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   }
+  .pt-shell .pt-countdown-body {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+  }
+  .pt-next-arabic {
+    text-align: center;
+  }
 }
-@media (max-width: 1000px) {
+@media screen and (max-width: 1000px) {
   .pt-journey-layout {
     grid-template-columns: minmax(0, 1fr);
   }
 }
-@media (max-width: 760px) {
+@media screen and (max-width: 760px) {
+  .pt-shell .pt-hero-art {
+    object-position: 68% center;
+  }
+  .pt-shell .pt-hero::after {
+    background: linear-gradient(90deg, #062b25fa, #062b25e6 54%, #062b2577);
+  }
   .pt-shell .pt-hero-copy {
-    padding-block: var(--sa-space-3) var(--sa-space-6);
+    padding-block: var(--sa-space-2) var(--sa-space-4);
   }
   .pt-shell .pt-hero h1 {
+    max-width: min(100%, 32ch);
     font-size: clamp(1.75rem, 6vw, 2.25rem);
   }
   .pt-hero-description {
+    max-width: 40ch;
     font-size: var(--sa-text-sm);
+    line-height: 1.4;
   }
   .pt-hero-trust {
     display: none;
   }
   .pt-shell .pt-today-grid {
     grid-template-columns: minmax(0, 1fr);
+    gap: var(--sa-space-3);
   }
   .pt-shell .pt-today .pt-heading p:not(.lp-eyebrow) {
     font-size: var(--sa-text-sm);
   }
   .pt-shell .pt-countdown {
-    min-height: 210px;
+    padding: var(--sa-space-3);
   }
   .pt-countdown-dial {
     width: min(144px, 100%);
   }
-  .pt-applied-settings {
+  .pt-shell .pt-prayer-row {
+    grid-template-columns: 22px minmax(0, 1fr) auto;
+    gap: var(--sa-space-1) var(--sa-space-2);
+    padding: var(--sa-space-2) var(--sa-space-1);
+  }
+  .pt-shell .pt-prayer-row > small {
+    grid-column: 2 / -1;
+    min-height: 1.4em;
+  }
+  .pt-shell .pt-prayer-row > span {
+    min-width: 0;
+  }
+  .pt-shell .pt-applied-settings {
     grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .pt-applied-settings a {
+    border-top: 0;
   }
   .pt-daylight > div {
     padding: var(--sa-space-2);
@@ -1177,26 +1380,18 @@
   .pt-shell .pt-journey-events {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-}
-@media print {
-  .pt-shell .pt-table-scroll thead th {
-    color: black !important;
-    background: white !important;
+  .pt-shell .pt-tools-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pt-shell .pt-education-art {
+    min-height: 230px;
   }
 }
-
-/* Keep the first-screen planner reachable at narrow phone widths. */
-@media (max-width: 480px) {
+@media screen and (max-width: 480px) {
   .pt-shell .pt-hero h1 {
-    font-size: clamp(1.5rem, 5.6vw, 2rem);
+    font-size: clamp(1.5rem, 6.5vw, 1.875rem);
     max-width: none;
     margin-block: var(--sa-space-1) var(--sa-space-2);
-  }
-  .pt-shell .pt-hero-copy {
-    padding-block: var(--sa-space-2) var(--sa-space-4);
-  }
-  .pt-shell .pt-hero-description {
-    line-height: 1.4;
   }
   .pt-shell .pt-hero-copy .pt-actions {
     margin-top: var(--sa-space-2);
@@ -1207,6 +1402,9 @@
   .pt-shell .pt-today .pt-heading h2 {
     margin-bottom: 0;
   }
+  .pt-shell .pt-today .pt-heading .lp-eyebrow {
+    margin-bottom: var(--sa-space-1) !important;
+  }
   .pt-shell .pt-today .pt-heading p:not(.lp-eyebrow) {
     display: none;
   }
@@ -1215,7 +1413,7 @@
     align-items: stretch;
     margin-bottom: var(--sa-space-2);
   }
-  /* Give the location name its own full-width text column. */
+  /* Keep the location label in its own text column at narrow widths. */
   .pt-shell .pt-location-row .lp-location-trigger {
     display: grid;
     grid-template-columns: 18px minmax(0, 1fr) 18px;
@@ -1246,27 +1444,106 @@
     min-height: var(--sa-control-height);
     padding-inline: var(--sa-space-2);
   }
-  .pt-shell .pt-countdown {
-    padding: var(--sa-space-3);
-  }
   .pt-shell .pt-countdown-body {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
+    gap: var(--sa-space-1);
+  }
+  .pt-shell .pt-next-name {
+    font-size: var(--sa-text-title);
   }
   .pt-countdown-dial {
     width: 132px;
   }
-  .pt-shell .pt-countdown-top,
-  .pt-shell .pt-countdown-bottom {
-    min-height: 3.25em;
-  }
-  .pt-shell .pt-next-name {
-    overflow-wrap: anywhere;
-  }
   .pt-shell .pt-countdown .pt-digits {
     font-size: var(--sa-text-label);
   }
-  .pt-shell .pt-daylight strong {
-    overflow-wrap: anywhere;
+}
+@media print {
+  .pt-shell .pt-table-scroll thead th {
+    color: black !important;
+    background: white !important;
+  }
+}
+
+/* Keep secondary time markers available without repeating the main schedule. */
+.pt-additional {
+  margin-top: var(--sa-space-3);
+  border-block: 1px solid var(--lp-border);
+  scroll-margin-top: var(--sa-site-anchor-offset);
+}
+.pt-additional summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--sa-control-height);
+  gap: var(--sa-space-3);
+  padding-block: var(--sa-space-2);
+  list-style: none;
+  cursor: pointer;
+  font-weight: 750;
+}
+.pt-additional summary::-webkit-details-marker {
+  display: none;
+}
+.pt-additional[open] summary .sa-icon {
+  transform: rotate(90deg);
+}
+.pt-additional .pt-extra-grid {
+  gap: var(--sa-space-3);
+  padding-block: var(--sa-space-3);
+}
+.pt-additional .pt-extra-grid article {
+  min-width: 0;
+  padding: var(--sa-space-3);
+  background: var(--lp-panel);
+  border-radius: var(--sa-radius-md);
+  border: 1px solid var(--lp-border);
+  flex-wrap: wrap;
+}
+.pt-additional .pt-extra-grid article > div {
+  flex-basis: calc(100% - 40px);
+}
+.pt-additional .pt-extra-grid strong {
+  padding-inline-start: 38px;
+}
+.pt-closing-layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sa-space-5);
+  text-align: start;
+}
+.pt-closing-layout > div {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+.pt-closing-layout p[lang="ar"] {
+  margin-block: var(--sa-space-2);
+  font-size: var(--sa-text-lg);
+}
+.pt-closing-layout small {
+  color: var(--sa-site-muted-on-dark);
+}
+.pt-closing-layout .sa-button {
+  flex-shrink: 0;
+}
+@media screen and (min-width: 1180px) and (max-width: 1370px) {
+  .pt-shell .pt-countdown-dial {
+    width: 132px;
+  }
+  .pt-shell .pt-next-name {
+    font-size: var(--sa-text-title);
+  }
+}
+@media screen and (max-width: 480px) {
+  .pt-shell .pt-countdown-top {
+    min-height: 3.25em;
+  }
+  .pt-shell .pt-countdown-bottom {
+    min-height: 3.4em;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .pt-closing-layout .sa-button {
+    width: 100%;
   }
 }

@@ -28,12 +28,6 @@ export function Tools({
         text: "Find the calculated direction of the Kaaba.",
       },
       {
-        name: "Hijri prayer timetable",
-        icon: "calendar",
-        href: "#timetable",
-        text: "Choose Hijri and Monthly to explore calculated dates.",
-      },
-      {
         name: "Hijri conversion (API preview)",
         icon: "convert",
         href: data
@@ -48,29 +42,19 @@ export function Tools({
           : "",
         text: "Inspect the calculated conversion of your local date in the API viewer.",
       },
-      {
-        name: "Solar Journey",
-        icon: "sun",
-        href: "#journey",
-        text: "Explore the rhythm of the sun and your day.",
-      },
     ];
   return (
     <section className="sa-page-section" id="tools">
       <Heading
         eyebrow="Connected Islamic tools"
         title="Explore more with SalahAxis"
-        text="Explore more of SalahAxis’s Islamic calculation services."
+        text="Find Qibla direction or inspect Gregorian-to-Hijri date conversion."
       />
       <div className="pt-tools-grid">
         {tools
           .filter((t) => t.href)
           .map((t) => (
-            <Link
-              className="sa-site-card pt-card pt-tool"
-              key={t.name}
-              href={t.href}
-            >
+            <Link className="pt-tool" key={t.name} href={t.href}>
               <Icon name={t.icon} />
               <div>
                 <h3>{t.name}</h3>

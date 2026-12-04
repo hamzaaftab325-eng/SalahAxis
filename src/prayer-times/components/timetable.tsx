@@ -162,7 +162,7 @@ export function Timetable({
       <div className="sa-site-card pt-card pt-table-card">
         <div className="pt-table-toolbar">
           <div
-            className="pt-segments"
+            className="pt-segments pt-period-segments"
             role="group"
             aria-label="Schedule period"
           >
@@ -179,7 +179,11 @@ export function Timetable({
               </Button>
             ))}
           </div>
-          <div className="pt-segments" role="group" aria-label="Calendar type">
+          <div
+            className="pt-segments pt-calendar-segments"
+            role="group"
+            aria-label="Calendar type"
+          >
             <Button aria-pressed={!hijri} onClick={() => setHijri(false)}>
               Gregorian
             </Button>

@@ -1,4 +1,4 @@
-import { prayers } from "@/product/prayer-data";
+import { iso, prayers } from "@/product/prayer-data";
 import type { schedule, Snapshot } from "./data";
 
 export function dailyEventState(
@@ -9,13 +9,16 @@ export function dailyEventState(
   if (!data) return "";
   const value = data.row?.timings[name];
   if (!value) return "Unavailable";
-  const next = data.next;
-  if (next?.prayer === name && next.event.epochMs > now) {
-    if (next.event.epochMs === value.epochMs) return "Next";
-    if (next.event.epochMs > value.epochMs) return "Next day";
-  }
   if (name === "Sunrise") return "Solar event";
-  return now > 0 && value.epochMs < now ? "Time passed" : "Upcoming";
+  const next = data.next;
+  if (
+    next?.prayer === name &&
+    iso(next.date) === iso(data.date) &&
+    next.event.epochMs === value.epochMs &&
+    next.event.epochMs > now
+  )
+    return "Next";
+  return now > 0 && value.epochMs <= now ? "Time passed" : "Upcoming";
 }
 
 // Do not invent an interval when the previous obligatory prayer is unknown.

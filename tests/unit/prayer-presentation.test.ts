@@ -59,7 +59,11 @@ test("the next-day Fajr is distinct from today's elapsed event", () => {
       event: { ...event(5), epochMs: 29 * 3600000 },
     },
   };
-  expect(dailyEventState("Fajr", tomorrow, 20 * 3600000)).toBe("Next day");
+  expect(dailyEventState("Fajr", tomorrow, 20 * 3600000)).toBe("Time passed");
+  expect(dailyEventState("Isha", tomorrow, 19 * 3600000)).toBe("Time passed");
+  expect(dailyEventState("Sunrise", tomorrow, 20 * 3600000)).toBe(
+    "Solar event",
+  );
   expect(countdownProgress(tomorrow, 20 * 3600000)).toBe(0.1);
   expect(countdownProgress(snapshot, 4 * 3600000)).toBeNull();
 });

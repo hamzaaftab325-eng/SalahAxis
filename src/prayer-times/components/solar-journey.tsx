@@ -3,6 +3,7 @@ import { Icon } from "@/design/product-icons";
 import { formatTime, type Snapshot } from "@/prayer-times/data";
 import { labels } from "@/prayer-times/content";
 import { daylightDuration } from "../presentation";
+import { AdditionalEvents } from "./additional-events";
 
 export function SolarJourney({
   data,
@@ -67,15 +68,39 @@ export function SolarJourney({
           </div>
           <div>
             <div className="pt-horizon" aria-hidden="true">
-              <svg viewBox="0 0 1000 160" preserveAspectRatio="none">
+              <svg viewBox="0 0 600 160" preserveAspectRatio="none">
+                <defs>
+                  <radialGradient id="pt-sun-halo">
+                    <stop offset="0%" stopColor="#ffe9b4" stopOpacity=".8" />
+                    <stop offset="100%" stopColor="#f5ca81" stopOpacity="0" />
+                  </radialGradient>
+                </defs>
                 <path
-                  d="M24 140 Q500 -95 976 140"
+                  d="M0 133 75 107 120 123 205 92 260 116 325 90 400 122 480 102 600 139V160H0Z"
+                  fill="#143e39"
+                  opacity=".64"
+                />
+                <path
+                  d="M0 145 85 128 160 143 235 120 310 145 420 119 510 143 600 132V160H0Z"
+                  fill="#062b25"
+                />
+                <path
+                  d="M50 138 Q300 -62 550 138"
                   fill="none"
                   stroke="#f5ca81"
-                  strokeWidth="2"
-                  strokeDasharray="5 7"
+                  strokeWidth="1.5"
+                  strokeDasharray="3 4"
                 />
-                <circle cx="500" cy="23" r="14" fill="#f5ca81" />
+                <circle cx="300" cy="38" r="37" fill="url(#pt-sun-halo)" />
+                <circle cx="300" cy="38" r="9" fill="#ffe0a0" />
+                <g stroke="#f5ca81" strokeWidth="1" opacity=".8">
+                  <path d="M50 138V151 M150 74V151 M250 42V151 M350 42V151 M450 74V151 M550 138V151" />
+                </g>
+                <g fill="#f5ca81">
+                  {[50, 150, 250, 350, 450, 550].map((x) => (
+                    <circle key={x} cx={x} cy="151" r="3" />
+                  ))}
+                </g>
               </svg>
             </div>
             <div className="pt-journey-events">
@@ -97,6 +122,7 @@ export function SolarJourney({
         calculated events, not plotted solar elevation. Dhuhr is not a
         solar-noon measurement.
       </p>
+      <AdditionalEvents data={data} clock={clock} />
     </section>
   );
 }

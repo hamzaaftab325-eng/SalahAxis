@@ -36,6 +36,19 @@ export function DailySchedule({
     : "Awaiting local date";
   const next = data?.next;
   const upcoming = next && now && next.event.epochMs > now ? next : null;
+  const nextDate = upcoming ? iso(upcoming.date) : null;
+  const nextDay = !!nextDate && !!data && nextDate !== iso(data.date);
+  const nextDateLabel = nextDate
+    ? new Intl.DateTimeFormat("en-GB", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        timeZone: "UTC",
+      }).format(new Date(nextDate + "T00:00:00Z"))
+    : "—";
+  const nextArabic = labels.find(
+    (label) => label.name === upcoming?.prayer,
+  )?.arabic;
   const loading = !data && !error;
   const remaining = upcoming
     ? Math.max(0, Math.ceil((upcoming.event.epochMs - now) / 1000))
@@ -96,9 +109,14 @@ export function DailySchedule({
               remaining !== null ? "ready" : loading ? "loading" : "unavailable"
             }
           >
-            <p className="pt-next-name">
-              {upcoming?.prayer ?? (loading ? "Loading…" : "Unavailable")}
-            </p>
+            <div className="pt-next-prayer">
+              <p className="pt-next-name">
+                {upcoming?.prayer ?? (loading ? "Loading…" : "Unavailable")}
+              </p>
+              <span className="pt-next-arabic" lang="ar" dir="rtl">
+                {nextArabic ?? "—"}
+              </span>
+            </div>
             <div className="pt-countdown-dial">
               <svg viewBox="0 0 200 200" aria-hidden="true">
                 <circle className="pt-dial-track" cx="100" cy="100" r="91" />
@@ -123,13 +141,14 @@ export function DailySchedule({
             </div>
           </div>
           <div className="pt-countdown-bottom">
-            <span>
+            <span className="pt-next-event">
               {upcoming ? formatTime(upcoming.event, settings.clock) : "—"}
-              {upcoming && data && iso(upcoming.date) !== iso(data.date)
-                ? " · Next day"
-                : ""}
+              {upcoming ? (nextDay ? " · Next day" : " · Today") : ""}
             </span>
-            <span>
+            <span className="pt-next-date" data-date={nextDate ?? undefined}>
+              {nextDateLabel}
+            </span>
+            <span className="pt-timezone">
               {data?.zone ?? (loading ? "—" : "Timezone unavailable")}
             </span>
           </div>
@@ -158,6 +177,7 @@ export function DailySchedule({
                 <div
                   key={p.name}
                   className="pt-prayer-row"
+                  data-prayer={p.name}
                   data-next={state === "Next"}
                   data-state={state || (loading ? "loading" : "error")}
                 >
@@ -169,7 +189,9 @@ export function DailySchedule({
                     </small>
                   </span>
                   <time>{formatTime(value, settings.clock)}</time>
-                  <small className="pt-row-status">{state}</small>
+                  <small className="pt-row-status">
+                    {state === "Next" ? "Next prayer" : state}
+                  </small>
                 </div>
               );
             })}
@@ -208,9 +230,6 @@ export function DailySchedule({
           </span>
         </a>
       </div>
-      <a className="pt-timetable-link" href="#preferences">
-        Calculation settings
-      </a>
       {error ? (
         <Feedback tone="error" retry={refresh}>
           {error}
