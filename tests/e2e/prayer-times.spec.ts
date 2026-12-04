@@ -469,6 +469,56 @@ test("the mobile countdown reserves room for the local clock while loading", asy
   expect((await schedule.boundingBox())!.y).toBeCloseTo(loadingTop!, 0);
 });
 
+test("desktop planner geometry stays stable when native timings arrive", async ({
+  page,
+}, testInfo) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 1280, height: 720 });
+  const resume = await pauseNextPrayer(page);
+  const selectors = [
+    ".pt-countdown time",
+    ".pt-schedule",
+    ".pt-applied-settings",
+    ".pt-today .sa-site-feedback",
+    ".pt-today .pt-notice",
+  ];
+  const measure = () =>
+    page.evaluate((targets) => {
+      return targets.map((selector) => {
+        const rect = document.querySelector(selector)!.getBoundingClientRect();
+        return { selector, top: rect.top, height: rect.height };
+      });
+    }, selectors);
+  let before: Awaited<ReturnType<typeof measure>>;
+  try {
+    await page.goto("/prayer-times");
+    await expect(
+      page.locator(".pt-today .sa-site-feedback"),
+    ).toHaveAttribute("data-tone", "loading");
+    await page.evaluate(() => document.fonts.ready);
+    before = await measure();
+  } finally {
+    resume();
+  }
+  await expect(
+    page.locator(".pt-today .sa-site-feedback"),
+  ).toHaveAttribute("data-tone", "success");
+  await expect(page.locator(".pt-countdown time")).toHaveText(
+    /\d{2}:\d{2}:\d{2}/,
+  );
+  const after = await measure();
+  await testInfo.attach("desktop-loading-geometry", {
+    body: JSON.stringify({ before, after }, null, 2),
+    contentType: "application/json",
+  });
+  for (const [index, item] of before.entries()) {
+    expect(
+      Math.abs(item.top - after[index]!.top),
+      item.selector + " moved during calculation",
+    ).toBeLessThanOrEqual(4);
+  }
+});
+
 test("first viewport and honest calendar destinations", async ({
   page,
 }, testInfo) => {

@@ -225,7 +225,11 @@ export function DailySchedule({
           </p>
           <Button onClick={refresh}>Retry calculation</Button>
         </div>
-      ) : null}
+      ) : (
+        <Feedback tone="success">
+          Calculated for your selected location and preferences.
+        </Feedback>
+      )}
       <p className="pt-notice">
         <Icon name="info" />
         Calculated guidance is not a substitute for local religious authority

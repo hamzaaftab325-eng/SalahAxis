@@ -76,3 +76,23 @@ fonts, then records actual element bounds at each required width. All
 existing viewport, ring clearance, keyboard, location and navigation
 assertions remain. Exact candidate validation is required; no full-page
 local reproduction is claimed for this desktop failure.
+
+## Workflow 197: full loading-stability audit
+
+Workflow 197 passes every first-viewport and ring-clearance assertion,
+119 unit tests and 157 of 158 browser tests. The sole failing assertion is
+the desktop Prayer Times layout-shift total of 0.10335351443290709 against
+0.10 at 1280 x 720. Mobile records zero. The earlier viewport defect is
+therefore distinct from the present failure.
+
+Source inspection identifies several potential contributors: wrapping
+clock and timezone rows, a flexible date row, changing time and status
+heights, and removal of the loading feedback panel on success. Preserve
+space for these states and render useful success feedback with the same
+component. Keep the original CLS, LCP, bundle, viewport and accessibility
+thresholds. Extend performance evidence with source element names and
+previous/current rectangles. Add a deterministic delayed-native-response
+browser check for desktop countdown, schedule, settings and notice
+positions before and after loading. No fake timings or API changes.
+The existing log did not attribute the shift to specific elements; these
+source-based corrections require exact candidate browser verification.

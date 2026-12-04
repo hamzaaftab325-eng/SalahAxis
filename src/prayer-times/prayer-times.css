@@ -1057,9 +1057,34 @@
     gap: var(--sa-space-2);
     padding: var(--sa-space-5);
   }
+  /* Reserve the same text rows before and after native data arrives. */
+  .pt-shell .pt-countdown-top,
+  .pt-shell .pt-countdown-bottom {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    align-content: start;
+    gap: var(--sa-space-1);
+    min-height: 3.5em;
+    line-height: 1.35;
+  }
+  .pt-shell .pt-countdown-top > span,
+  .pt-shell .pt-countdown-bottom > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .pt-shell .pt-countdown-top > span:last-child {
+    font-variant-numeric: tabular-nums;
+  }
   .pt-shell .pt-schedule {
     display: grid;
-    align-content: center;
+    align-content: start;
+  }
+  .pt-shell .pt-date {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sa-space-1);
+    min-height: 4em;
   }
   .pt-shell .pt-prayer-list {
     display: grid;
@@ -1068,7 +1093,7 @@
   }
   .pt-shell .pt-prayer-row {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: 24px auto auto minmax(2.5em, auto);
+    grid-template-rows: 24px auto minmax(2.8em, auto) minmax(3.2em, auto);
     justify-items: center;
     align-content: start;
     gap: var(--sa-space-2);
@@ -1085,11 +1110,17 @@
     margin: 0;
   }
   .pt-shell .pt-prayer-row time {
+    display: grid;
+    align-content: center;
+    min-height: 2.8em;
     white-space: normal;
     font-size: var(--sa-text-sm);
+    line-height: 1.4;
   }
   .pt-shell .pt-row-status {
+    min-height: 3.2em;
     font-size: var(--sa-text-label);
+    line-height: 1.4;
   }
   .pt-shell .pt-preferences > .pt-fields {
     grid-template-columns: repeat(4, minmax(0, 1fr));

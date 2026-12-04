@@ -12,7 +12,19 @@ for (const route of ["/", "/prayer-times"] as const) {
   test(`frontend performance evidence: ${route}`, async ({ page }, info) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.addInitScript(() => {
-      const metrics = { lcp: null as number | null, layoutShiftTotal: 0 };
+      const metrics = {
+        lcp: null as number | null,
+        layoutShiftTotal: 0,
+        layoutShifts: [] as {
+          value: number;
+          at: number;
+          sources: {
+            element: string;
+            previous: DOMRectReadOnly;
+            current: DOMRectReadOnly;
+          }[];
+        }[],
+      };
       Object.defineProperty(window, "__saPerformance", { value: metrics });
       if (
         PerformanceObserver.supportedEntryTypes.includes(
@@ -30,8 +42,29 @@ for (const route of ["/", "/prayer-times"] as const) {
             const shift = entry as PerformanceEntry & {
               value: number;
               hadRecentInput: boolean;
+              sources?: {
+                node: Node | null;
+                previousRect: DOMRectReadOnly;
+                currentRect: DOMRectReadOnly;
+              }[];
             };
-            if (!shift.hadRecentInput) metrics.layoutShiftTotal += shift.value;
+            if (shift.hadRecentInput) continue;
+            metrics.layoutShiftTotal += shift.value;
+            metrics.layoutShifts.push({
+              value: shift.value,
+              at: shift.startTime,
+              sources: (shift.sources ?? []).map((source) => {
+                const node = source.node;
+                return {
+                  element:
+                    node instanceof Element
+                      ? node.tagName + "." + Array.from(node.classList).join(".")
+                      : (node?.nodeName ?? "unknown"),
+                  previous: source.previousRect,
+                  current: source.currentRect,
+                };
+              }),
+            });
           }
         }).observe({ type: "layout-shift", buffered: true });
       }
