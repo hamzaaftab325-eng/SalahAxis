@@ -44,3 +44,21 @@ side when closed and stack them when the city chooser is open. Preserve the
 44px control minimum, ring clearance assertion, original viewport matrix,
 hero CTA, and full settings access. The corrected layout requires exact
 candidate browser validation; no full-page rendering is claimed locally.
+
+## Workflow 194 follow-up
+
+The quality job passed all 119 unit tests and 156 of 158 browser tests.
+Both failing browser projects identified the 320 x 720 first-viewport
+countdown assertion. The narrow side-by-side location controls squeezed the
+city name between the action label and icons. An isolated Chromium fixture
+using the relevant markup and reconstructed CSS with system fallback fonts
+reproduced the excess wrapping: the city button was 371 px high at 320 px.
+A full-width two-row grid for the button reduced its height to about 55 px
+and moved the countdown digits from y=876–900 to y=612–636. These are
+component reproduction measurements, not measurements of the full site.
+The same fixture placed the digits within the 390 x 844 and 412 x 839
+viewports. Keep the original countdown size, location actions, accessible
+name, loading stability and ring-clearance checks. Add a default-city
+control height regression assertion at narrow widths. The earlier
+side-by-side phone control layout is superseded by this correction.
+Exact candidate CI and full-page review remain mandatory.

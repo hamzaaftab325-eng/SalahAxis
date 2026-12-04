@@ -504,9 +504,14 @@ test("first viewport and honest calendar destinations", async ({
     await expect(
       page.getByRole("link", { name: "See today’s prayer times", exact: true }),
     ).toBeInViewport();
-    await expect(
-      page.getByRole("button", { name: /Change city:/ }),
-    ).toBeInViewport();
+    const city = page.getByRole("button", { name: /Change city:/ });
+    await expect(city).toBeInViewport();
+    if (width <= 480) {
+      const bounds = await city.boundingBox();
+      expect(bounds).not.toBeNull();
+      expect(bounds!.height).toBeGreaterThanOrEqual(44);
+      expect(bounds!.height).toBeLessThanOrEqual(96);
+    }
     await expect(
       page.locator(".pt-countdown time"),
       `Countdown must be visible without scrolling at ${width} × ${height}`,

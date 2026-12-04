@@ -1133,15 +1133,40 @@
     display: none;
   }
   .pt-shell .pt-location-row {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+    grid-template-columns: minmax(0, 1fr);
     align-items: stretch;
     margin-bottom: var(--sa-space-2);
   }
-  .pt-shell .pt-location-row > .sa-button {
-    padding-inline: var(--sa-space-2);
+  /* Give the location name its own full-width text column. */
+  .pt-shell .pt-location-row .lp-location-trigger {
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr) 18px;
+    grid-template-rows: auto auto;
+    gap: 2px var(--sa-space-2);
+    padding: var(--sa-space-2) var(--sa-space-3);
+    min-height: var(--sa-control-height);
+    line-height: 1.35;
   }
-  .pt-shell .pt-location-row:has(.lp-location-inline:not([hidden])) {
-    grid-template-columns: minmax(0, 1fr);
+  .pt-shell .pt-location-row .lp-location-trigger > strong {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: var(--sa-text-label);
+  }
+  .pt-shell .pt-location-row .lp-location-trigger > span {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .pt-shell .pt-location-row .lp-location-trigger > .sa-icon:first-child {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+  .pt-shell .pt-location-row .lp-location-trigger > .sa-icon:last-child {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+  }
+  .pt-shell .pt-location-row > .sa-button {
+    min-height: var(--sa-control-height);
+    padding-inline: var(--sa-space-2);
   }
   .pt-shell .pt-countdown {
     padding: var(--sa-space-3);
