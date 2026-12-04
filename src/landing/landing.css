@@ -93,14 +93,18 @@
 }
 .lp-prayer-instrument .sa-countdown-content {
   gap: var(--sa-space-1);
+  line-height: 1.25;
 }
 .lp-prayer-instrument .sa-countdown-content strong {
   font-family: var(--sa-font-serif);
-  font-size: clamp(1.375rem, 2.4vw, 2.125rem);
+  font-size: clamp(1.375rem, 2.1vw, 1.875rem);
 }
 .lp-prayer-instrument .sa-countdown-content time {
   font-family: var(--sa-font-serif);
   font-size: clamp(1.4375rem, 2.7vw, 2.5rem);
+}
+.lp-prayer-instrument .sa-countdown-content small {
+  line-height: 1.4;
 }
 .lp-prayer-instrument .sa-countdown-content span {
   color: #f3d59b;
@@ -1451,5 +1455,27 @@
   }
   .lp-home .lp-feature > img {
     height: auto;
+  }
+}
+
+/* Keep the countdown content inside its ring in the narrow desktop grid. */
+@media (min-width: 901px) and (max-width: 1399px) {
+  .lp-prayer-instrument .sa-countdown-content {
+    line-height: 1.2;
+    gap: calc(var(--sa-space-1) / 2);
+  }
+  .lp-prayer-instrument .sa-countdown-content .sa-icon {
+    width: var(--sa-space-5);
+    height: var(--sa-space-5);
+  }
+  .lp-prayer-instrument .sa-countdown-content strong {
+    font-size: var(--sa-text-xl);
+  }
+  .lp-prayer-instrument .sa-countdown-content time {
+    font-size: var(--sa-text-title);
+  }
+  .lp-prayer-instrument .sa-countdown-content small {
+    font-size: var(--sa-text-label);
+    line-height: 1.2;
   }
 }

@@ -159,6 +159,7 @@ export function PrayerPanel({
             remainingSeconds={remainingSeconds(data, now)}
             intervalSeconds={intervalSeconds(data, now)}
             loading={loading}
+            circleCaption="Time remaining"
           />
         </div>
         <div className="lp-prayer-schedule">

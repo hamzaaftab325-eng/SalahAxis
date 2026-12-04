@@ -17,12 +17,14 @@ export function Countdown({
   intervalSeconds,
   variant = "circle",
   loading = false,
+  circleCaption,
 }: {
   prayer: PrayerName | null;
   remainingSeconds: number | null;
   intervalSeconds: number | null;
   variant?: "circle" | "compact" | "detailed";
   loading?: boolean;
+  circleCaption?: string;
 }) {
   const ready =
     prayer !== null &&
@@ -82,7 +84,8 @@ export function Countdown({
         <strong>{label}</strong>
         <time>{value}</time>
         <small>
-          {ready ? "Hours · minutes · seconds" : "Awaiting a calculation"}
+          {circleCaption ??
+            (ready ? "Hours · minutes · seconds" : "Awaiting a calculation")}
         </small>
       </div>
     </div>
