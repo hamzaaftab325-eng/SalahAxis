@@ -25,7 +25,9 @@ export function countdownProgress(data: Snapshot | null, now: number) {
   if (end <= now) return null;
   const previous = prayers
     .map((name) => data.row?.timings[name]?.epochMs)
-    .filter((value): value is number => typeof value === "number" && value <= now)
+    .filter(
+      (value): value is number => typeof value === "number" && value <= now,
+    )
     .sort((a, b) => b - a)[0];
   if (previous === undefined || previous >= end) return null;
   return Math.max(0, Math.min(1, (now - previous) / (end - previous)));

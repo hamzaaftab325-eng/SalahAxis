@@ -65,7 +65,9 @@ export function DailySchedule({
         <div>
           <p className="lp-eyebrow">Your day at a glance</p>
           <h2 id="pt-today-title">Today’s prayer times</h2>
-          <p>Local Salah times, calculated for your location and preferences.</p>
+          <p>
+            Local Salah times, calculated for your location and preferences.
+          </p>
         </div>
         <a href="#preferences">Calculation settings</a>
       </div>
@@ -128,7 +130,9 @@ export function DailySchedule({
                 ? " · Next day"
                 : ""}
             </span>
-            <span>{data?.zone ?? (loading ? "—" : "Timezone unavailable")}</span>
+            <span>
+              {data?.zone ?? (loading ? "—" : "Timezone unavailable")}
+            </span>
           </div>
           <div className="pt-countdown-decoration" aria-hidden="true" />
         </article>
