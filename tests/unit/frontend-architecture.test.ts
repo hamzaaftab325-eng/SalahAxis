@@ -139,6 +139,10 @@ test("report source inventory, runtime dependency cycles and CSS review candidat
     "sa-grid-2",
     "sa-grid-3",
     "sa-grid-4",
+    "sa-hero-pattern-center",
+    "sa-notice-danger",
+    "sa-notice-success",
+    "sa-notice-warning",
     "sa-surface-brand",
     "sa-surface-quiet",
   ]);
@@ -195,6 +199,7 @@ test("report source inventory, runtime dependency cycles and CSS review candidat
   );
   expect(cycles).toEqual([]);
   expect(repeats).toEqual([]);
+  expect([...unconfirmedSelectors].sort()).toEqual([]);
   expect(modules.length).toBeGreaterThan(0);
   expect(styles.length).toBeGreaterThan(0);
 });

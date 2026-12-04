@@ -527,19 +527,6 @@ body:has(.sa-studio[data-theme="dark"]) {
   gap: 8px;
   margin-top: 16px;
 }
-.sa-month-grid {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 4px;
-  text-align: center;
-}
-.sa-day {
-  background: var(--sa-bg);
-  border: 1px solid var(--sa-line);
-  border-radius: 8px;
-  padding-block: 8px;
-  font-variant-numeric: tabular-nums;
-}
 .sa-code {
   white-space: pre-wrap;
   overflow-wrap: anywhere;

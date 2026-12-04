@@ -1,6 +1,14 @@
 import { expect, test } from "@playwright/test";
 
-for (const route of ["/", "/prayer-times"]) {
+// Workflow 180 baseline: 532636 and 579256 decoded script bytes.
+// Headroom covers build variability and intentional small improvements.
+// These are local browser lab guardrails, not field Core Web Vitals.
+const budgets = {
+  "/": { scriptBytes: 650 * 1024, scripts: 10 },
+  "/prayer-times": { scriptBytes: 700 * 1024, scripts: 11 },
+} as const;
+
+for (const route of ["/", "/prayer-times"] as const) {
   test(`frontend performance evidence: ${route}`, async ({ page }, info) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.addInitScript(() => {
@@ -34,6 +42,12 @@ for (const route of ["/", "/prayer-times"]) {
     );
     await expect(schedule.first()).toHaveText(/\d{2}:\d{2}/);
     await page.evaluate(() => document.fonts.ready);
+    await page.waitForFunction(() => {
+      const metrics = (
+        window as unknown as { __saPerformance: { lcp: number | null } }
+      ).__saPerformance;
+      return metrics.lcp !== null;
+    });
     const evidence = await page.evaluate(() => {
       const resources = performance.getEntriesByType(
         "resource",
@@ -74,6 +88,13 @@ for (const route of ["/", "/prayer-times"]) {
       body: JSON.stringify(evidence, null, 2),
       contentType: "application/json",
     });
+    const budget = budgets[route];
     expect(evidence.scriptCount).toBeGreaterThan(0);
+    expect(evidence.scriptCount).toBeLessThanOrEqual(budget.scripts);
+    expect(evidence.scriptDecodedBytes).toBeGreaterThan(0);
+    expect(evidence.scriptDecodedBytes).toBeLessThanOrEqual(budget.scriptBytes);
+    expect(evidence.lcp).not.toBeNull();
+    expect(evidence.lcp ?? Infinity).toBeLessThanOrEqual(2500);
+    expect(evidence.layoutShiftTotal).toBeLessThanOrEqual(0.1);
   });
 }
