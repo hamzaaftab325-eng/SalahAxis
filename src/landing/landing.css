@@ -1659,7 +1659,6 @@
 .lp-home .lp-closing {
   padding-block: var(--sa-site-section-compact);
 }
-.lp-home .lp-developers,
-.lp-home #faq {
+.lp-home .lp-developers {
   gap: clamp(var(--sa-space-4), 3vw, var(--sa-space-8));
 }
