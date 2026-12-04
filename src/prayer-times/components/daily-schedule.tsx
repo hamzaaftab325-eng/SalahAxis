@@ -5,10 +5,11 @@ import { Icon } from "@/design/product-icons";
 import { LocationPicker } from "@/product/location-picker";
 import { useDeviceLocation } from "@/product/use-device-location";
 import { Feedback } from "@/design/site-primitives";
-import { Countdown } from "@/design/product";
+import { formatCountdown } from "@/product/countdown";
 import { iso, hijriLabel, type Location } from "@/product/prayer-data";
 import { formatTime, type Settings, type Snapshot } from "@/prayer-times/data";
-import { labels } from "@/prayer-times/content";
+import { labels, methodDefaults } from "@/prayer-times/content";
+import { dailyEventState, countdownProgress } from "../presentation";
 
 export function DailySchedule({
   data,
@@ -35,6 +36,11 @@ export function DailySchedule({
     : "Awaiting local date";
   const next = data?.next;
   const upcoming = next && now && next.event.epochMs > now ? next : null;
+  const loading = !data && !error;
+  const remaining = upcoming
+    ? Math.max(0, Math.ceil((upcoming.event.epochMs - now) / 1000))
+    : null;
+  const progress = countdownProgress(data, now);
   const localClock =
     data && now
       ? new Intl.DateTimeFormat("en-GB", {
@@ -59,6 +65,7 @@ export function DailySchedule({
         <div>
           <p className="lp-eyebrow">Your day at a glance</p>
           <h2 id="pt-today-title">Today’s prayer times</h2>
+          <p>Local Salah times, calculated for your location and preferences.</p>
         </div>
         <a href="#preferences">Calculation settings</a>
       </div>
@@ -82,17 +89,38 @@ export function DailySchedule({
             </span>
             <span>{localClock} · local time</span>
           </div>
-          <Countdown
-            variant="detailed"
-            prayer={upcoming?.prayer ?? null}
-            remainingSeconds={
-              upcoming
-                ? Math.max(0, Math.ceil((upcoming.event.epochMs - now) / 1000))
-                : null
+          <div
+            className="pt-countdown-body"
+            data-state={
+              remaining !== null ? "ready" : loading ? "loading" : "unavailable"
             }
-            intervalSeconds={null}
-            loading={!data && !error}
-          />
+          >
+            <p className="pt-next-name">
+              {upcoming?.prayer ?? (loading ? "Loading…" : "Unavailable")}
+            </p>
+            <div className="pt-countdown-dial">
+              <svg viewBox="0 0 200 200" aria-hidden="true">
+                <circle className="pt-dial-track" cx="100" cy="100" r="91" />
+                {progress !== null && (
+                  <circle
+                    className="pt-dial-value"
+                    cx="100"
+                    cy="100"
+                    r="91"
+                    pathLength="100"
+                    strokeDasharray={progress * 100 + " 100"}
+                    transform="rotate(-90 100 100)"
+                  />
+                )}
+              </svg>
+              <div className="pt-dial-content">
+                <time>
+                  {remaining === null ? "—:—:—" : formatCountdown(remaining)}
+                </time>
+                <span className="pt-digits">Time remaining</span>
+              </div>
+            </div>
+          </div>
           <div className="pt-countdown-bottom">
             <span>
               {upcoming ? formatTime(upcoming.event, settings.clock) : "—"}
@@ -100,13 +128,14 @@ export function DailySchedule({
                 ? " · Next day"
                 : ""}
             </span>
-            <span>{data?.zone ?? "Timezone unavailable"}</span>
+            <span>{data?.zone ?? (loading ? "—" : "Timezone unavailable")}</span>
           </div>
           <div className="pt-countdown-decoration" aria-hidden="true" />
         </article>
         <article
           className="sa-site-card pt-card pt-schedule"
           aria-label="Daily prayer schedule"
+          aria-busy={loading}
         >
           <div className="pt-date">
             <div>
@@ -114,23 +143,21 @@ export function DailySchedule({
               <span>{dateLabel}</span>
             </div>
             <span>
-              {hijriLabel(data?.row?.hijri ?? null)}
+              {loading ? "—" : hijriLabel(data?.row?.hijri ?? null)}
               {data?.row?.hijri ? " · Calculated" : ""}
             </span>
           </div>
           <div className="pt-prayer-list">
             {labels.map((p) => {
               const value = data?.row?.timings[p.name] ?? null;
-              const isNext =
-                upcoming?.prayer === p.name &&
-                upcoming.event.epochMs === value?.epochMs;
-              const nextDay =
-                upcoming?.prayer === p.name &&
-                !!value &&
-                upcoming.event.epochMs > value.epochMs;
-              const passed = !!value && now > 0 && value.epochMs < now;
+              const state = dailyEventState(p.name, data, now);
               return (
-                <div key={p.name} className="pt-prayer-row" data-next={isNext}>
+                <div
+                  key={p.name}
+                  className="pt-prayer-row"
+                  data-next={state === "Next"}
+                  data-state={state || (loading ? "loading" : "error")}
+                >
                   <Icon name={p.icon} />
                   <span>
                     <strong>{p.name}</strong>{" "}
@@ -139,19 +166,7 @@ export function DailySchedule({
                     </small>
                   </span>
                   <time>{formatTime(value, settings.clock)}</time>
-                  <small>
-                    {isNext
-                      ? "Next"
-                      : nextDay
-                        ? "Next day"
-                        : !value
-                          ? "Unavailable"
-                          : p.name === "Sunrise"
-                            ? "Solar event"
-                            : passed
-                              ? "Time passed"
-                              : "Upcoming"}
-                  </small>
+                  <small className="pt-row-status">{state}</small>
                 </div>
               );
             })}
@@ -160,6 +175,35 @@ export function DailySchedule({
             View full timetable
           </a>
         </article>
+      </div>
+      <div
+        className="pt-applied-settings"
+        aria-label="Applied calculation preferences"
+      >
+        <a href="#pt-method">
+          <Icon name="settings" />
+          <span>
+            <small>Calculation method</small>
+            <strong>
+              {methodDefaults.find((method) => method.id === settings.method)
+                ?.name ?? "Method " + settings.method}
+            </strong>
+          </span>
+        </a>
+        <a href="#pt-school">
+          <Icon name="clock" />
+          <span>
+            <small>Asr convention</small>
+            <strong>{settings.school === "1" ? "Hanafi" : "Standard"}</strong>
+          </span>
+        </a>
+        <a href="#pt-clock">
+          <Icon name="calendar" />
+          <span>
+            <small>Time format</small>
+            <strong>{settings.clock}-hour</strong>
+          </span>
+        </a>
       </div>
       {error ? (
         <Feedback tone="error" retry={refresh}>

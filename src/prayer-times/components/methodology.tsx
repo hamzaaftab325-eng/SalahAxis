@@ -17,8 +17,8 @@ export function Methodology({
       <div className="pt-methodology sa-site-card">
         <Heading
           eyebrow="Independent by design"
-          title="Rooted in faith. Built with precision."
-          text="Our independent calculation infrastructure combines documented astronomy with configurable Islamic prayer conventions."
+          title="Independent by design."
+          text="SalahAxis combines astronomical calculations, established Islamic prayer conventions and transparent settings without relying on an external prayer-times API."
         />
         <div className="pt-method-grid">
           {[

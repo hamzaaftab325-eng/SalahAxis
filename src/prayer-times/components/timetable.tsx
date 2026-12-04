@@ -145,7 +145,10 @@ export function Timetable({
         <div>
           <p className="lp-eyebrow">Your days in Salah</p>
           <h2 id="pt-timetable-title">Prayer timetable</h2>
-          <p>Plan today, the coming week, a month or a full year.</p>
+          <p>
+            Plan today, tomorrow, a week, a month or a year with your
+            personalized Islamic prayer timetable.
+          </p>
         </div>
         <div className="pt-actions">
           <Button disabled={!rows.length} onClick={download}>

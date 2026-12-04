@@ -16,7 +16,7 @@ export function AdditionalEvents({
       <Heading
         eyebrow="Understanding Islamic time"
         title="Beyond the five daily prayers"
-        text="Explore additional calculated events and the divisions of the night."
+        text="Explore additional calculated time markers for fasting, worship and the divisions of the night."
       />
       <div className="pt-extra-grid">
         {extras.map((p) => (

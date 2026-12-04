@@ -112,13 +112,20 @@ export function Preferences({
           <p className="lp-eyebrow">Your practice, your preferences</p>
           <h2 id="pt-preferences-title">Personalize your prayer times</h2>
           <p>
-            Choose established calculation conventions appropriate to your local
-            practice.
+            Customize your Salah times using established Islamic calculation
+            conventions appropriate to your location and practice.
           </p>
         </div>
         <a href="#today">Change location ↑</a>
       </div>
       <div className="sa-site-card pt-card pt-preferences">
+        <p className="pt-applied-summary">
+          Applied:{" "}
+          {methods.find((m) => m.id === settings.method)?.name ??
+            "Method " + settings.method}{" "}
+          · {settings.school === "1" ? "Hanafi" : "Standard"} · {settings.clock}
+          -hour
+        </p>
         <div className="pt-fields">
           <Field label="Calculation method" id="pt-method">
             <Select

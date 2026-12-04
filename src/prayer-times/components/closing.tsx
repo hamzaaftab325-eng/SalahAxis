@@ -10,6 +10,10 @@ export function Closing() {
           وَأَقِمِ الصَّلَاةَ لِذِكْرِي
         </p>
         <h2>Make time for what matters.</h2>
+        <p>
+          Stay connected to your daily prayers with thoughtful planning,
+          transparent calculations and tools designed around your practice.
+        </p>
         <p>Establish prayer to remember Me.</p>
         <small>Surah Taha · 20:14 · excerpt, paraphrased meaning</small>
         <div className="pt-actions">

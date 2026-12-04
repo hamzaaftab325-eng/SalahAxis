@@ -59,7 +59,7 @@ export function Tools({
     <section className="sa-page-section" id="tools">
       <Heading
         eyebrow="Connected Islamic tools"
-        title="Continue your journey"
+        title="Explore more with SalahAxis"
         text="Explore more of SalahAxis’s Islamic calculation services."
       />
       <div className="pt-tools-grid">

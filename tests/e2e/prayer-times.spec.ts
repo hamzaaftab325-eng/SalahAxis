@@ -450,6 +450,12 @@ test("the mobile countdown reserves room for the local clock while loading", asy
   try {
     await page.goto("/prayer-times");
     await expect(clock).toHaveText("— · local time");
+    await expect(
+      page.locator('.pt-prayer-row[data-state="loading"]'),
+    ).toHaveCount(6);
+    await expect(
+      page.locator(".pt-row-status").filter({ hasText: "Unavailable" }),
+    ).toHaveCount(0);
     await page.evaluate(() => document.fonts.ready);
     loadingTop = (await schedule.boundingBox())?.y;
   } finally {
@@ -502,6 +508,26 @@ test("first viewport and honest calendar destinations", async ({
       page.getByRole("button", { name: /Change city:/ }),
     ).toBeInViewport();
     await expect(page.locator(".pt-countdown time")).toBeInViewport();
+    await expect(page.locator(".pt-countdown-dial")).toBeVisible();
+    const fits = await page.locator(".pt-countdown-dial").evaluate((node) => {
+      const circle = node.querySelector<SVGCircleElement>(".pt-dial-track")!;
+      const matrix = circle.getScreenCTM()!;
+      const center = new DOMPoint(100, 100).matrixTransform(matrix);
+      const radius = (91 - 4) * Math.hypot(matrix.a, matrix.b);
+      const content = node.querySelector(".pt-dial-content")!;
+      return Array.from(content.children).every((child) => {
+        const range = document.createRange();
+        range.selectNodeContents(child);
+        return Array.from(range.getClientRects()).every((rect) =>
+          [rect.left, rect.right].every((x) =>
+            [rect.top, rect.bottom].every(
+              (y) => Math.hypot(x - center.x, y - center.y) < radius,
+            ),
+          ),
+        );
+      });
+    });
+    expect(fits).toBeTruthy();
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,

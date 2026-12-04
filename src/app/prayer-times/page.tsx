@@ -11,7 +11,7 @@ import "@/prayer-times/prayer-times.css";
 
 const title = "Prayer Times Today & Islamic Salah Timetable | SalahAxis";
 const description =
-  "Explore daily Islamic prayer times, the next Salah countdown, weekly and monthly timetables, and personalized calculation settings.";
+  "Find today’s Islamic prayer times for your location, track the next Salah countdown, customize calculation methods and download your daily or monthly timetable.";
 export const metadata: Metadata = {
   title,
   description,

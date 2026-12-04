@@ -9,7 +9,7 @@ export function Education() {
       <Heading
         eyebrow="A lifetime of devotion"
         title="The five daily prayers"
-        text="Salah is one of the five pillars of Islam. Make time for the remembrance of Allah throughout the day."
+        text="Salah is one of the five pillars of Islam. The five obligatory daily prayers structure a Muslim’s day around remembrance, devotion and worship of Allah."
       />
       <blockquote className="pt-reflection">
         <p lang="ar" dir="rtl">

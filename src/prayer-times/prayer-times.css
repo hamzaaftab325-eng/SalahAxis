@@ -122,7 +122,7 @@
 }
 .pt-today-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr);
   gap: var(--sa-space-5);
 }
 .pt-countdown {
@@ -134,7 +134,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background: radial-gradient(ellipse at 100% 0%, #235c68, #082633 72%);
+  background: radial-gradient(ellipse at 100% 0%, #1b5545, var(--sa-site-green) 72%);
   color: #fffaf0;
   border-radius: 16px;
 }
@@ -159,11 +159,11 @@
   padding-block: 14px;
 }
 .pt-next-name {
-  font: 600 clamp(2rem, 4vw, 3.625rem)/1.15 var(--sa-font-serif);
+  font: 600 clamp(1.5rem, 2.4vw, 2.25rem)/1.2 var(--sa-font-serif);
 }
 .pt-countdown time {
   display: block;
-  font: 650 clamp(2rem, 5vw, 4.375rem)/1.4 var(--sa-font);
+  font: 650 clamp(1.25rem, 2.2vw, 1.875rem)/1.2 var(--sa-font);
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.04em;
   color: var(--pt-gold);
@@ -229,8 +229,8 @@
   color: var(--lp-gold-text);
 }
 .pt-prayer-row[data-next="true"] {
-  background: var(--sa-warning-bg);
-  color: var(--sa-warning-text);
+  background: var(--sa-site-green);
+  color: var(--sa-site-on-dark);
   border-radius: 9px;
   border: 0;
 }
@@ -315,29 +315,9 @@
   background: #102f3a;
 }
 .pt-horizon {
-  min-height: 180px;
+  min-height: 130px;
   display: flex;
   align-items: flex-end;
-  background: linear-gradient(
-    105deg,
-    #29445e 0%,
-    #8f9db2 22%,
-    #ffdcad 48%,
-    #bc7c8f 72%,
-    #344761 100%
-  );
-  position: relative;
-}
-.pt-horizon::before {
-  content: "";
-  position: absolute;
-  left: 49%;
-  top: 15%;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: #fff2ba;
-  box-shadow: 0 0 45px #fff2ba;
 }
 .pt-horizon svg {
   width: 100%;
@@ -809,5 +789,350 @@
   }
   .pt-table-scroll tr {
     break-inside: avoid;
+  }
+}
+
+/* Phase 09C.07: standalone prayer planner editorial composition. */
+.pt-shell .pt-hero-copy {
+  padding-block: var(--sa-space-6) var(--sa-space-12);
+}
+.pt-shell .pt-hero h1 {
+  max-width: 16ch;
+  font-size: clamp(2rem, 3.8vw, 3.5rem);
+}
+.pt-hero-description {
+  max-width: 48ch;
+  color: var(--sa-site-muted-on-dark);
+  font-size: var(--sa-text-base);
+  line-height: 1.5;
+}
+.pt-hero-trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sa-space-3);
+  list-style: none;
+  padding: 0;
+  margin: var(--sa-space-4) 0 0;
+  font-size: var(--sa-text-sm);
+}
+.pt-hero-trust li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sa-space-1);
+}
+.pt-hero-trust .sa-icon {
+  width: 16px;
+  height: 16px;
+  color: var(--pt-gold);
+}
+.pt-shell .pt-today {
+  background: var(--lp-panel);
+}
+.pt-shell .pt-countdown-body {
+  display: grid;
+  justify-items: center;
+  gap: var(--sa-space-1);
+  text-align: center;
+  padding-block: var(--sa-space-2);
+}
+.pt-shell .pt-next-name {
+  min-height: 1.2em;
+  color: var(--sa-site-on-dark);
+}
+.pt-countdown-dial {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(176px, 100%);
+  aspect-ratio: 1;
+}
+.pt-countdown-dial > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.pt-dial-track,
+.pt-dial-value {
+  fill: none;
+  stroke-width: 8;
+}
+.pt-dial-track {
+  stroke: #ffffff30;
+}
+.pt-dial-value {
+  stroke: var(--pt-gold);
+  stroke-linecap: round;
+}
+.pt-dial-content {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: var(--sa-space-1);
+}
+.pt-shell .pt-digits {
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--sa-site-muted-on-dark);
+}
+.pt-shell .pt-countdown time {
+  white-space: nowrap;
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
+}
+.pt-shell .pt-countdown-top,
+.pt-shell .pt-countdown-bottom {
+  min-height: 2.5em;
+}
+.pt-shell .pt-prayer-row[data-next="true"] .sa-icon {
+  color: var(--pt-gold);
+}
+.pt-applied-settings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sa-space-3);
+  margin-top: var(--sa-space-4);
+}
+.pt-applied-settings a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  gap: var(--sa-space-3);
+  padding: var(--sa-space-3);
+  border: 1px solid var(--lp-border);
+  border-radius: var(--sa-radius-md);
+  color: var(--lp-ink);
+  text-decoration: none;
+}
+.pt-applied-settings a:hover {
+  border-color: var(--sa-action);
+}
+.pt-applied-settings .sa-icon {
+  color: var(--lp-gold-text);
+}
+.pt-applied-settings span {
+  display: grid;
+  min-width: 0;
+}
+.pt-applied-settings small {
+  color: var(--lp-muted);
+  font-size: var(--sa-text-label);
+}
+.pt-applied-settings strong {
+  overflow-wrap: anywhere;
+  font-size: var(--sa-text-sm);
+}
+.pt-applied-summary {
+  margin-bottom: var(--sa-space-4);
+  color: var(--lp-muted);
+  font-size: var(--sa-text-sm);
+}
+.pt-shell .pt-journey {
+  position: relative;
+  isolation: isolate;
+  background: var(--sa-site-green);
+}
+.pt-journey-art {
+  object-fit: cover;
+  z-index: -2;
+}
+.pt-shell .pt-journey::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #062b25f5, #062b25b3 65%, #062b2588);
+}
+.pt-journey-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: var(--sa-space-5);
+  align-items: center;
+  padding: var(--sa-site-card-padding);
+}
+.pt-journey-copy h2 {
+  color: var(--sa-site-on-dark);
+  margin-block: var(--sa-space-2);
+}
+.pt-journey-copy h2 em,
+.pt-journey-copy .lp-eyebrow {
+  color: var(--pt-gold);
+}
+.pt-journey-copy p:not(.lp-eyebrow) {
+  color: var(--sa-site-muted-on-dark);
+}
+.pt-daylight {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sa-space-2);
+  margin-top: var(--sa-space-4);
+}
+.pt-daylight > div {
+  display: grid;
+  gap: var(--sa-space-1);
+  justify-items: start;
+  padding: var(--sa-space-3);
+  border: 1px solid #ffffff40;
+  border-radius: var(--sa-radius-md);
+  background: #062b25b3;
+}
+.pt-daylight .sa-icon {
+  color: var(--pt-gold);
+}
+.pt-daylight small {
+  font-size: var(--sa-text-label);
+  color: var(--sa-site-muted-on-dark);
+}
+.pt-daylight strong {
+  font-size: var(--sa-text-sm);
+  font-variant-numeric: tabular-nums;
+}
+.pt-shell .pt-journey-events {
+  padding: var(--sa-space-3) 0 0;
+}
+.pt-shell .pt-table-scroll thead th {
+  background: var(--sa-site-green);
+  color: var(--sa-site-on-dark);
+}
+.pt-shell .pt-table-scroll tbody tr:not([data-today="true"]):nth-child(even) {
+  background: var(--sa-bg);
+}
+.pt-shell .pt-methodology,
+.pt-shell .pt-closing {
+  background: var(--sa-site-green);
+  color: var(--sa-site-on-dark);
+}
+.pt-shell .pt-closing p {
+  max-width: 62ch;
+  margin-inline: auto;
+}
+@media (min-width: 1180px) {
+  .pt-shell .pt-schedule {
+    display: grid;
+    align-content: center;
+  }
+  .pt-shell .pt-prayer-list {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--sa-space-2);
+  }
+  .pt-shell .pt-prayer-row {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 24px auto auto minmax(2.5em, auto);
+    justify-items: center;
+    align-content: start;
+    gap: var(--sa-space-2);
+    text-align: center;
+    padding: var(--sa-space-3) var(--sa-space-1);
+    border: 1px solid var(--lp-border);
+    border-radius: var(--sa-radius-md);
+  }
+  .pt-shell .pt-prayer-row > span {
+    display: grid;
+    justify-items: center;
+  }
+  .pt-shell .pt-prayer-row small[lang="ar"] {
+    margin: 0;
+  }
+  .pt-shell .pt-prayer-row time {
+    white-space: normal;
+    font-size: var(--sa-text-sm);
+  }
+  .pt-shell .pt-row-status {
+    font-size: var(--sa-text-label);
+  }
+  .pt-shell .pt-preferences > .pt-fields {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .pt-shell .pt-extra-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .pt-shell .pt-method-grid,
+  .pt-shell .pt-tools-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1179px) {
+  .pt-shell .pt-today-grid {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  }
+}
+@media (max-width: 1000px) {
+  .pt-journey-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .pt-shell .pt-hero-copy {
+    padding-block: var(--sa-space-3) var(--sa-space-6);
+  }
+  .pt-shell .pt-hero h1 {
+    font-size: clamp(1.75rem, 6vw, 2.25rem);
+  }
+  .pt-hero-description {
+    font-size: var(--sa-text-sm);
+  }
+  .pt-hero-trust {
+    display: none;
+  }
+  .pt-shell .pt-today-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pt-shell .pt-today .pt-heading p:not(.lp-eyebrow) {
+    font-size: var(--sa-text-sm);
+  }
+  .pt-shell .pt-countdown {
+    min-height: 210px;
+  }
+  .pt-countdown-dial {
+    width: min(144px, 100%);
+  }
+  .pt-applied-settings {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pt-daylight > div {
+    padding: var(--sa-space-2);
+  }
+  .pt-shell .pt-journey-events {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media print {
+  .pt-shell .pt-table-scroll thead th {
+    color: black !important;
+    background: white !important;
+  }
+}
+
+/* Keep the first-screen planner reachable at narrow phone widths. */
+@media (max-width: 480px) {
+  .pt-shell .pt-hero h1 {
+    font-size: clamp(1.5rem, 5.6vw, 2rem);
+    max-width: 22ch;
+  }
+  .pt-shell .pt-hero-copy {
+    padding-block: var(--sa-space-2) var(--sa-space-5);
+  }
+  .pt-shell .pt-today .pt-heading p:not(.lp-eyebrow) {
+    display: none;
+  }
+  .pt-shell .pt-countdown-body {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  .pt-countdown-dial {
+    width: 132px;
+  }
+  .pt-shell .pt-countdown-top,
+  .pt-shell .pt-countdown-bottom {
+    min-height: 3.25em;
+  }
+  .pt-shell .pt-next-name {
+    overflow-wrap: anywhere;
+  }
+  .pt-shell .pt-countdown .pt-digits {
+    font-size: var(--sa-text-label);
+  }
+  .pt-shell .pt-daylight strong {
+    overflow-wrap: anywhere;
   }
 }

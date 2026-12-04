@@ -79,6 +79,22 @@ export const extras = [
 ] as const;
 export const questions = [
   [
+    "What are today’s Islamic prayer times?",
+    "Today’s prayer times depend on your location, timezone, date and selected calculation method. Choose your city or detect your location to view Fajr, Dhuhr, Asr, Maghrib and Isha.",
+  ],
+  [
+    "Which prayer time calculation method should I use?",
+    "Choose the convention recommended by your local masjid or trusted religious authority. Different twilight angles and other rules may affect the resulting prayer times.",
+  ],
+  [
+    "Can I adjust prayer times for my location?",
+    "Yes. Select your location, calculation method, Asr convention and other supported settings, including individual minute adjustments.",
+  ],
+  [
+    "How are Islamic midnight and the thirds of the night calculated?",
+    "The midpoint and divisions of the night are calculated using the night boundaries defined by your selected convention.",
+  ],
+  [
     "How does SalahAxis calculate prayer times?",
     "Our native calculation engine uses geographic coordinates, local civil time and selected prayer conventions. The results are calculated guidance, not religious certification.",
   ],

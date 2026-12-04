@@ -144,7 +144,6 @@ function PrayerTimes({
           refresh={refresh}
           changeLocation={changeLocation}
         />
-        <StablePreferences settings={settings} onApply={changeSettings} />
         <StableSolarJourney data={data} clock={settings.clock} />
         <StableTimetable
           hijriMonthly={hijriMonthly}
@@ -156,8 +155,9 @@ function PrayerTimes({
           calculationError={error}
           retryCalculation={refresh}
         />
-        {education}
+        <StablePreferences settings={settings} onApply={changeSettings} />
         <StableAdditionalEvents data={data} settings={settings} />
+        {education}
         <StableMethodology data={data} settings={settings} />
         <StableTools data={data} settings={settings} />
       </Container>
