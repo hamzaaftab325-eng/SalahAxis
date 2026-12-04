@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Button } from "@/design/components";
 import { Icon } from "@/design/product-icons";
-import { hijriLabel, iso } from "@/landing/data";
+import { hijriLabel, iso } from "@/product/prayer-data";
 import { formatTime, schedule, type Row } from "./data";
 
 const pageSize = 14;

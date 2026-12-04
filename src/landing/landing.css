@@ -789,7 +789,6 @@
 }
 
 .lp-trust-art {
-  overflow: hidden;
   border-radius: 12px;
   isolation: isolate;
 }

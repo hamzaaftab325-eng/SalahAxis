@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import { Landing } from "@/landing/landing";
+import { Hero } from "@/landing/components/hero";
+import { Methodology } from "@/landing/components/methodology";
+import { Faq } from "@/landing/components/faq";
+import { Closing } from "@/landing/components/closing";
 import { faq } from "@/landing/content";
 import "@/landing/landing.css";
 
@@ -61,7 +65,13 @@ export default function HomePage() {
           __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
         }}
       />
-      <Landing year={new Date().getUTCFullYear()} />
+      <Landing
+        year={new Date().getUTCFullYear()}
+        hero={<Hero />}
+        methodology={<Methodology />}
+        faq={<Faq />}
+        closing={<Closing />}
+      />
     </>
   );
 }

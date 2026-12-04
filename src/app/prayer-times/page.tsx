@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import { PrayerTimes } from "@/prayer-times/prayer-times";
+import { Hero } from "@/prayer-times/components/hero";
+import { Education } from "@/prayer-times/components/education";
+import { Faq } from "@/prayer-times/components/faq";
+import { Closing } from "@/prayer-times/components/closing";
 import "@/prayer-times/prayer-times.css";
 
 const title = "Prayer Times Today & Islamic Salah Timetable | SalahAxis";
@@ -25,5 +29,13 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 export default function PrayerTimesPage() {
-  return <PrayerTimes year={new Date().getUTCFullYear()} />;
+  return (
+    <PrayerTimes
+      year={new Date().getUTCFullYear()}
+      hero={<Hero />}
+      education={<Education />}
+      faq={<Faq />}
+      closing={<Closing />}
+    />
+  );
 }

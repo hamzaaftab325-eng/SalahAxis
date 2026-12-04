@@ -6,10 +6,12 @@ import {
   prayers,
   queryFor,
   record,
+  requestPrayerJson,
+  localTime,
   type Civil,
   type Event,
   type Location,
-} from "@/landing/data";
+} from "@/product/prayer-data";
 import {
   timingFields,
   tuneOrder,
@@ -192,14 +194,10 @@ export type Snapshot = {
   next: { prayer: (typeof prayers)[number]; event: Event; date: Civil } | null;
 };
 async function request(path: string, signal: AbortSignal) {
-  const response = await fetch(path, {
-    signal,
-    cache: "no-store",
-    headers: { Accept: "application/json" },
-  });
-  const body: unknown = await response.json();
-  return { ok: response.ok, body: record(body) };
+  const result = await requestPrayerJson(path, signal);
+  return { ok: result.ok, body: record(result.body) };
 }
+
 export async function today(
   location: Location,
   query: string,
@@ -260,15 +258,11 @@ export async function periodRows(path: string, signal: AbortSignal) {
   return rows.filter((r): r is Row => r !== null);
 }
 export function formatTime(value: Event | null, clock: string) {
-  if (!value) return "—";
+  if (!value || clock !== "24") return localTime(value);
   const pad = (v: number) => String(v).padStart(2, "0");
-  return clock === "24"
-    ? pad(value.hour) + ":" + pad(value.minute)
-    : pad(value.hour % 12 || 12) +
-        ":" +
-        pad(value.minute) +
-        (value.hour < 12 ? " AM" : " PM");
+  return pad(value.hour) + ":" + pad(value.minute);
 }
+
 export function dayShift(date: string, days: number) {
   const ms = Date.parse(date + "T00:00:00Z");
   return new Date(ms + days * 86400000).toISOString().slice(0, 10);

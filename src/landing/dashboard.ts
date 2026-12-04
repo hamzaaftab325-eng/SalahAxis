@@ -1,21 +1,18 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import {
-  dateInZone,
-  iso,
-  loadDashboard,
-  type Dashboard,
-  type Location,
-} from "./data";
+import { useCallback, useEffect, useState } from "react";
+import { loadDashboard, type Dashboard } from "./data";
+import type { Location } from "@/product/prayer-data";
+import { usePrayerClock, usePrayerRefresh } from "@/product/use-prayer-clock";
 
 export function usePrayerDashboard(
   location: Location,
   method: string,
   school: string,
 ) {
-  const [now, setNow] = useState(0);
+  const { now } = usePrayerClock();
   const [revision, setRevision] = useState(0);
+  const refresh = useCallback(() => setRevision((value) => value + 1), []);
   const key = JSON.stringify([location, method, school, revision]);
   const [result, setResult] = useState<{
     key: string;
@@ -24,10 +21,6 @@ export function usePrayerDashboard(
   } | null>(null);
   const current = result?.key === key ? result : null;
   const data = current?.data ?? null;
-  useEffect(() => {
-    const id = window.setInterval(() => setNow(Date.now()), 1000);
-    return () => window.clearInterval(id);
-  }, []);
   useEffect(() => {
     const controller = new AbortController();
     void loadDashboard(location, method, school, controller.signal).then(
@@ -49,25 +42,12 @@ export function usePrayerDashboard(
     );
     return () => controller.abort();
   }, [location, method, school, key]);
-  useEffect(() => {
-    if (!data) return;
-    const id = window.setInterval(() => {
-      const time = Date.now();
-      if (
-        iso(dateInZone(time, data.zone)) !== iso(data.date) ||
-        (data.next && data.next.event.epochMs <= time)
-      ) {
-        window.clearInterval(id);
-        setRevision((value) => value + 1);
-      }
-    }, 1000);
-    return () => window.clearInterval(id);
-  }, [data]);
+  usePrayerRefresh(data, refresh);
   return {
     data,
     now,
     error: current?.error ?? "",
-    refresh: () => setRevision((value) => value + 1),
+    refresh,
   };
 }
 
