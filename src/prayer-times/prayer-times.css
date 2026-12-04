@@ -714,6 +714,12 @@
     gap: var(--sa-space-5);
   }
 }
+@media (max-width: 480px) {
+  .pt-countdown-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
 @media (max-width: 400px) {
   .pt-schedule {
     padding: var(--sa-space-2);

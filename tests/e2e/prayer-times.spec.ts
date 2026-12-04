@@ -438,6 +438,31 @@ test("native daily, weekly, Asr, location, Ramadan and CSV remain consistent", a
   }
 });
 
+test("the mobile countdown reserves room for the local clock while loading", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 412, height: 839 });
+  const resume = await pauseNextPrayer(page);
+  const clock = page.locator(".pt-countdown-top span").last();
+  const schedule = page.locator(".pt-schedule");
+  let loadingTop: number | undefined;
+  try {
+    await page.goto("/prayer-times");
+    await expect(clock).toHaveText("— · local time");
+    await page.evaluate(() => document.fonts.ready);
+    loadingTop = (await schedule.boundingBox())?.y;
+  } finally {
+    resume();
+  }
+  await expect(clock).toHaveText(/\d{2}:\d{2}:\d{2}/);
+  await expect(page.locator(".pt-prayer-row time").first()).toHaveText(
+    /\d{2}:\d{2}/,
+  );
+  expect(loadingTop).toBeDefined();
+  expect((await schedule.boundingBox())!.y).toBeCloseTo(loadingTop!, 0);
+});
+
 test("first viewport and honest calendar destinations", async ({
   page,
 }, testInfo) => {
