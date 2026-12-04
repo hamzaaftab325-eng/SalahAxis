@@ -1044,7 +1044,9 @@
     margin-bottom: var(--sa-space-4);
   }
   .pt-shell .pt-today:has(.lp-location-inline:not([hidden])) > .pt-heading,
-  .pt-shell .pt-today:has(.lp-location-inline:not([hidden])) > .pt-location-row {
+  .pt-shell
+    .pt-today:has(.lp-location-inline:not([hidden]))
+    > .pt-location-row {
     grid-column: 1 / -1;
   }
   .pt-shell .pt-today-grid {
