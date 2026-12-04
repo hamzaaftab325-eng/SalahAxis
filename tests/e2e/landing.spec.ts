@@ -172,10 +172,16 @@ test("homepage has no automatically detectable WCAG A or AA violations in either
       "color",
       theme === "dark" ? "rgb(247, 246, 240)" : "rgb(20, 36, 33)",
     );
-    await expect(page.locator(".lp-prayer")).toHaveCSS(
-      "background-color",
-      theme === "dark" ? "rgba(21, 47, 43, 0.95)" : "rgba(251, 249, 244, 0.95)",
+    const panel = page.locator(".lp-prayer");
+    await expect(panel).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    await expect(panel).toHaveCSS("background-image", /0\.68/);
+    const heroOverlap = await panel.evaluate(
+      (section) =>
+        document.querySelector(".lp-hero")!.getBoundingClientRect().bottom -
+        section.getBoundingClientRect().top,
     );
+    expect(heroOverlap).toBeGreaterThanOrEqual(24);
+    expect(heroOverlap).toBeLessThanOrEqual(56);
     await expect(
       page.locator(".lp-prayer-tile").first().locator("strong"),
     ).toHaveText(/\d{2}:\d{2} (AM|PM)/, { timeout: 20000 });
