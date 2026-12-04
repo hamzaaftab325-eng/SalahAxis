@@ -160,3 +160,19 @@ this connector has been established. No claim of native 4K. The existing
 first-viewport, ring clearance, native data, shared-shell, accessibility and
 performance assertions remain required. Verify the exact candidate through
 preflight and full CI; visual acceptance requires actual rendered evidence.
+
+## Workflow 201: browser admission-budget isolation
+
+Preflight, candidate and 119 unit tests passed; 164 of 166 browser tests
+passed. Desktop Lahore acceptance received a native 429 on its initial
+weekly calendar request. The subsequent screenshot test timed out with
+unresolved timings; its HTTP status was not captured in that failure log.
+The mobile project passed both tests. The existing per-instance policy
+allows 600 weighted units per minute and charges eight units per calendar
+request, including requests served from cache. Keep all production limits
+and all existing assertions intact. Extract the shared native schedule
+assertions and run the two additional premium scenarios on dedicated local
+server instances for desktop and mobile. Existing projects exclude only
+that new spec; the premium projects include only that spec. The expected
+total remains 166 browser tests. No production server or deployment is
+added. Exact candidate CI remains necessary.
