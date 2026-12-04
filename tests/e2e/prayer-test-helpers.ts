@@ -1,6 +1,13 @@
 import { expect, type Page } from "@playwright/test";
 
-export const names = ["Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"] as const;
+export const names = [
+  "Fajr",
+  "Sunrise",
+  "Dhuhr",
+  "Asr",
+  "Maghrib",
+  "Isha",
+] as const;
 export type ApiEvent = {
   status: string;
   epochMs: number;
