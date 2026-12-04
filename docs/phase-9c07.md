@@ -33,3 +33,14 @@ and owner authorization.
 The presentation tests cover real-event-field arithmetic with synthetic unit
 fixtures, next-day Fajr, missing intervals, and native browser loading and
 ring clearance. Existing first-viewport and screenshot tests remain intact.
+
+## Workflow 193 follow-up
+
+The browser suite passed 156/158 tests. Both failures were the same
+first-viewport countdown assertion; the calculation and performance checks
+passed. Move the redundant settings shortcut after the applied-settings
+summary and compact the narrow phone layout. Keep location controls side by
+side when closed and stack them when the city chooser is open. Preserve the
+44px control minimum, ring clearance assertion, original viewport matrix,
+hero CTA, and full settings access. The corrected layout requires exact
+candidate browser validation; no full-page rendering is claimed locally.

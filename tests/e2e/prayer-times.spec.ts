@@ -507,7 +507,10 @@ test("first viewport and honest calendar destinations", async ({
     await expect(
       page.getByRole("button", { name: /Change city:/ }),
     ).toBeInViewport();
-    await expect(page.locator(".pt-countdown time")).toBeInViewport();
+    await expect(
+      page.locator(".pt-countdown time"),
+      `Countdown must be visible without scrolling at ${width} × ${height}`,
+    ).toBeInViewport();
     await expect(page.locator(".pt-countdown-dial")).toBeVisible();
     const fits = await page.locator(".pt-countdown-dial").evaluate((node) => {
       const circle = node.querySelector<SVGCircleElement>(".pt-dial-track")!;

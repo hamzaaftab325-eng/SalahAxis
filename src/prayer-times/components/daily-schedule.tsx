@@ -69,7 +69,6 @@ export function DailySchedule({
             Local Salah times, calculated for your location and preferences.
           </p>
         </div>
-        <a href="#preferences">Calculation settings</a>
       </div>
       <div className="pt-location-row">
         <LocationPicker
@@ -209,6 +208,9 @@ export function DailySchedule({
           </span>
         </a>
       </div>
+      <a className="pt-timetable-link" href="#preferences">
+        Calculation settings
+      </a>
       {error ? (
         <Feedback tone="error" retry={refresh}>
           {error}
