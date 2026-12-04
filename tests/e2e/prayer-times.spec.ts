@@ -497,6 +497,11 @@ test("first viewport and honest calendar destinations", async ({
     [1440, 900],
   ] as const) {
     await page.setViewportSize({ width, height });
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      window.scrollTo(0, 0);
+    });
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
     await expect(page.locator(".pt-countdown time")).toHaveText(
       /\d{2}:\d{2}:\d{2}/,
       { timeout: 20000 },
@@ -512,9 +517,34 @@ test("first viewport and honest calendar destinations", async ({
       expect(bounds!.height).toBeGreaterThanOrEqual(44);
       expect(bounds!.height).toBeLessThanOrEqual(96);
     }
+    const geometry = await page.evaluate(() =>
+      Object.fromEntries(
+        [
+          ".sa-site-header",
+          ".pt-hero",
+          ".pt-heading",
+          ".pt-location-row",
+          ".pt-countdown",
+          ".pt-countdown time",
+          ".pt-schedule",
+        ].map((selector) => {
+          const bounds = document
+            .querySelector(selector)!
+            .getBoundingClientRect();
+          return [
+            selector,
+            { top: bounds.top, bottom: bounds.bottom, height: bounds.height },
+          ];
+        }),
+      ),
+    );
+    await testInfo.attach(`first-screen-geometry-${width}`, {
+      body: JSON.stringify(geometry, null, 2),
+      contentType: "application/json",
+    });
     await expect(
       page.locator(".pt-countdown time"),
-      `Countdown must be visible without scrolling at ${width} × ${height}`,
+      `Countdown must be visible without scrolling at ${width} × ${height}: ${JSON.stringify(geometry)}`,
     ).toBeInViewport();
     await expect(page.locator(".pt-countdown-dial")).toBeVisible();
     const fits = await page.locator(".pt-countdown-dial").evaluate((node) => {

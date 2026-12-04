@@ -1009,7 +1009,52 @@
   max-width: 62ch;
   margin-inline: auto;
 }
-@media (min-width: 1180px) {
+@media screen and (min-width: 1180px) {
+  /* Give the first-screen planner a compact, content-driven desktop layout. */
+  .pt-shell .pt-hero-copy {
+    padding-block: var(--sa-space-4) var(--sa-space-10);
+  }
+  .pt-shell .pt-hero h1 {
+    max-width: 640px;
+    font-size: clamp(2.5rem, 3.4vw, 3.25rem);
+  }
+  .pt-shell .pt-hero h1 em {
+    display: block;
+  }
+  .pt-shell .pt-hero-trust {
+    max-width: 640px;
+  }
+  .pt-shell .pt-today {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--sa-space-5);
+  }
+  .pt-shell .pt-today > * {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+  .pt-shell .pt-today > .pt-heading {
+    grid-column: 1;
+    align-self: center;
+    margin-bottom: var(--sa-space-4);
+  }
+  .pt-shell .pt-today > .pt-location-row {
+    grid-column: 2;
+    align-self: center;
+    margin-bottom: var(--sa-space-4);
+  }
+  .pt-shell .pt-today:has(.lp-location-inline:not([hidden])) > .pt-heading,
+  .pt-shell .pt-today:has(.lp-location-inline:not([hidden])) > .pt-location-row {
+    grid-column: 1 / -1;
+  }
+  .pt-shell .pt-today-grid {
+    align-items: start;
+  }
+  .pt-shell .pt-countdown {
+    justify-content: flex-start;
+    gap: var(--sa-space-2);
+    padding: var(--sa-space-5);
+  }
   .pt-shell .pt-schedule {
     display: grid;
     align-content: center;

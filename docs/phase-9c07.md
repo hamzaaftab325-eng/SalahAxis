@@ -62,3 +62,17 @@ name, loading stability and ring-clearance checks. Add a default-city
 control height regression assertion at narrow widths. The earlier
 side-by-side phone control layout is superseded by this correction.
 Exact candidate CI and full-page review remain mandatory.
+
+## Workflow 195 follow-up
+
+The first-screen test advanced through 320, 390 and 768 px, then failed at
+1440 x 900 in both browser projects. The desktop correction widens the
+hero headline, places dashboard heading and location controls in one row,
+and makes countdown height independent of adjacent schedule content.
+Expanded location selection retains a full-width row. All changes are
+scoped to the existing desktop breakpoint. The first-screen test now
+explicitly resets to scroll position zero after resizing and waits for
+fonts, then records actual element bounds at each required width. All
+existing viewport, ring clearance, keyboard, location and navigation
+assertions remain. Exact candidate validation is required; no full-page
+local reproduction is claimed for this desktop failure.
