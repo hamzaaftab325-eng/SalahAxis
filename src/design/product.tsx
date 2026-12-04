@@ -18,6 +18,7 @@ export function Countdown({
   variant = "circle",
   loading = false,
   circleCaption,
+  circleLabel,
 }: {
   prayer: PrayerName | null;
   remainingSeconds: number | null;
@@ -25,6 +26,7 @@ export function Countdown({
   variant?: "circle" | "compact" | "detailed";
   loading?: boolean;
   circleCaption?: string;
+  circleLabel?: string;
 }) {
   const ready =
     prayer !== null &&
@@ -80,7 +82,7 @@ export function Countdown({
       </svg>
       <div className="sa-countdown-content">
         <Icon name="mosque" />
-        <span>Next prayer</span>
+        <span>{circleLabel ?? "Next prayer"}</span>
         <strong>{label}</strong>
         <time>{value}</time>
         <small>
@@ -200,7 +202,7 @@ export function SolarJourney({
 }: {
   sunrise: string | null;
   sunset: string | null;
-  solarNoon: string | null;
+  solarNoon?: string | null;
   daylightMinutes: number | null;
   progress: number | null;
 }) {
@@ -244,7 +246,7 @@ export function SolarJourney({
       <div className="sa-solar-times">
         {[
           ["Sunrise", sunrise],
-          ["Solar noon", solarNoon],
+          ...(solarNoon === undefined ? [] : [["Solar noon", solarNoon]]),
           ["Sunset", sunset],
         ].map(([label, value]) => (
           <div key={label}>

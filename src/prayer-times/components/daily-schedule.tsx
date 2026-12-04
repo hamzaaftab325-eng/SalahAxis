@@ -45,11 +45,10 @@ export function DailySchedule({
           hour12: settings.clock === "12",
         }).format(now)
       : "—";
-  const { locating, locationError, setLocationError, locate } =
-    useDeviceLocation(
-      changeLocation,
-      "Device location is unavailable. Choose a city.",
-    );
+  const { locating, locationError, chooseManually, locate } = useDeviceLocation(
+    changeLocation,
+    "Device location is unavailable. Choose a city.",
+  );
   return (
     <section
       className="pt-today sa-schedule-panel"
@@ -67,10 +66,7 @@ export function DailySchedule({
         <LocationPicker
           location={location}
           actionLabel="Change city"
-          onChoose={(v) => {
-            changeLocation(v);
-            setLocationError("");
-          }}
+          onChoose={chooseManually}
         />
         <Button onClick={locate} disabled={locating}>
           <Icon name="locate" />

@@ -268,6 +268,7 @@ export function LocationPicker({
                 latitude: chosen.latitude,
                 longitude: chosen.longitude,
                 city: chosen.name,
+                cityId: chosen.id,
                 country,
               });
               close();

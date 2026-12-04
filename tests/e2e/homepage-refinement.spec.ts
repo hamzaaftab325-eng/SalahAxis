@@ -15,8 +15,28 @@ test("homepage tiles align and remain legible at required widths", async ({
   await expect(
     page.locator(".lp-prayer-status").filter({ hasText: /\d{2}:\d{2}:\d{2}/ }),
   ).toHaveCount(0);
-  for (const width of [1440, 768, 390]) {
+  for (const width of [1440, 1151, 1150, 901, 900, 768, 641, 640, 390, 320]) {
     await page.setViewportSize({ width, height: 900 });
+    if (width <= 640) {
+      const settings = page.getByRole("button", {
+        name: /Calculation settings/,
+      });
+      await expect(settings).toHaveAttribute("aria-expanded", "false");
+      await expect(page.getByLabel("Calculation method")).toBeHidden();
+      if (width === 390) {
+        const distance = await tiles
+          .first()
+          .evaluate(
+            (node) =>
+              node.getBoundingClientRect().top -
+              document
+                .querySelector("#lp-prayer-title")!
+                .getBoundingClientRect().top,
+          );
+        expect(distance).toBeLessThanOrEqual(450);
+      }
+      await settings.click();
+    }
     await expect(page.getByLabel("Calculation method")).toBeVisible();
     await expect(page.getByLabel("Asr convention")).toBeVisible();
     await expect(
@@ -37,6 +57,10 @@ test("homepage tiles align and remain legible at required widths", async ({
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     ).toBeTruthy();
+    if (width <= 640) {
+      await page.getByRole("button", { name: /Calculation settings/ }).click();
+    }
+    if (![1440, 768, 390].includes(width)) continue;
     await page.screenshot({
       path: info.outputPath("homepage-refinement-" + width + ".png"),
       fullPage: true,
@@ -53,7 +77,7 @@ test("loading and failure have distinct states and retry retrieves native data",
   const gate = new Promise<void>((resolve) => {
     release = resolve;
   });
-  await page.route("**/v1/nextPrayerByCity?**", async (route) => {
+  await page.route("**/v1/timingsByCity/**", async (route) => {
     if (!fail) return route.continue();
     await gate;
     await route.abort("failed");
@@ -66,14 +90,12 @@ test("loading and failure have distinct states and retry retrieves native data",
   await expect(
     page.locator('.lp-prayer-tile[data-state="loading"]'),
   ).toHaveCount(6);
-  await expect(
-    page.getByRole("button", { name: "Retry calculation" }),
-  ).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Retry" })).toHaveCount(0);
   release();
   await expect(page.locator('.lp-prayer-tile[data-state="error"]')).toHaveCount(
     6,
   );
-  const retry = page.getByRole("button", { name: "Retry calculation" });
+  const retry = page.getByRole("button", { name: "Retry" });
   await expect(retry).toBeVisible();
   fail = false;
   await retry.click();
@@ -103,6 +125,10 @@ test("native next prayer after Isha identifies next-day Fajr", async ({
     /Next day: \d{2}:\d{2} AM/,
   );
   await expect(page.locator(".sa-countdown-content strong")).toHaveText("Fajr");
+  await expect(page.locator(".sa-countdown-content span")).toHaveText(
+    "Next · Tomorrow",
+  );
+  await expect(fajr.locator("strong")).toHaveText(/\d{2}:\d{2} AM/);
   await expect(page.locator('.lp-prayer-tile[data-state="next"]')).toHaveCount(
     0,
   );

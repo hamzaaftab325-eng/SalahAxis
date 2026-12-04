@@ -15,7 +15,10 @@ test("reference-led homepage renders native data and all responsive sections", a
   await expect(page.locator(".lp-prayer-tile")).toHaveCount(6);
   await expect(
     page.getByRole("link", { name: "Open Prayer Times planner" }),
-  ).toHaveAttribute("href", "/prayer-times#timetable");
+  ).toHaveAttribute(
+    "href",
+    /^\/prayer-times\?method=3&school=0&city=Islamabad&country=PK#timetable$/,
+  );
   await expect(
     page.locator(".lp-prayer-tile").filter({
       has: page.getByRole("heading", { name: "Sunrise", exact: true }),
@@ -27,6 +30,8 @@ test("reference-led homepage renders native data and all responsive sections", a
   await expect(
     page.getByRole("link", { name: "View monthly timetable JSON" }),
   ).toHaveAttribute("href", /calendarByCity/);
+  const settings = page.getByRole("button", { name: /Calculation settings/ });
+  if (await settings.isVisible()) await settings.click();
   await page.getByLabel("Calculation method").selectOption("1");
   await expect(
     page.getByRole("link", { name: "View monthly timetable JSON" }),

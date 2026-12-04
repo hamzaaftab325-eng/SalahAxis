@@ -6,7 +6,6 @@ export function Faq() {
     <FaqSection
       items={faq}
       description="Clear answers to common questions about prayer times, Qibla and the Islamic calendar."
-      methodologyHref="#about"
     />
   );
 }

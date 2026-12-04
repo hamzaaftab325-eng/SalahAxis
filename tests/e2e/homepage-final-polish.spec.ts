@@ -73,9 +73,13 @@ test("homepage countdown and intentional footer fit in both themes", async ({
     await expect(ring.locator("small")).toHaveText("Time remaining");
     await page.evaluate(() => document.fonts.ready);
 
-    for (const width of [1440, 1151, 768, 390]) {
+    for (const width of [1440, 1151, 1150, 901, 768, 641, 640, 390, 320]) {
       await page.setViewportSize({ width, height: 900 });
-      await expect.poll(() => ringClearance(ring)).toBeGreaterThan(2);
+      await expect
+        .poll(() => ringClearance(ring), {
+          message: `ring clearance at ${width}px`,
+        })
+        .toBeGreaterThan(2);
       expect(
         await page.evaluate(
           () => document.documentElement.scrollWidth <= innerWidth,
@@ -148,11 +152,36 @@ test("pending countdown caption remains inside the ring", async ({ page }) => {
     await expect(ring).toHaveAttribute("data-state", "loading");
     await expect(ring.locator("small")).toHaveText("Time remaining");
     await page.evaluate(() => document.fonts.ready);
-    for (const width of [1440, 1151, 768, 390]) {
+    for (const width of [1440, 1151, 1150, 901, 768, 641, 640, 390, 320]) {
       await page.setViewportSize({ width, height: 900 });
-      await expect.poll(() => ringClearance(ring)).toBeGreaterThan(2);
+      await expect
+        .poll(() => ringClearance(ring), {
+          message: `ring clearance at ${width}px`,
+        })
+        .toBeGreaterThan(2);
     }
   } finally {
     release();
+  }
+});
+
+test("unavailable countdown remains inside the ring", async ({ page }) => {
+  await page.route("**/v1/nextPrayerByCity?**", (route) =>
+    route.abort("failed"),
+  );
+  await page.goto("/");
+  const ring = page.locator(".lp-prayer .sa-countdown");
+  await expect(ring).toHaveAttribute("data-state", "unavailable");
+  await expect(page.locator(".lp-prayer-tile strong").first()).toHaveText(
+    /\d{2}:\d{2}/,
+  );
+  await page.evaluate(() => document.fonts.ready);
+  for (const width of [1440, 1151, 1150, 901, 768, 641, 640, 390, 320]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect
+      .poll(() => ringClearance(ring), {
+        message: `ring clearance at ${width}px`,
+      })
+      .toBeGreaterThan(2);
   }
 });

@@ -31,6 +31,7 @@ export function Timetable({
   requestKey,
   calculationError,
   retryCalculation,
+  hijriMonthly,
 }: {
   data: Snapshot | null;
   location: Location;
@@ -39,9 +40,12 @@ export function Timetable({
   requestKey: string;
   calculationError: string;
   retryCalculation: () => void;
+  hijriMonthly: boolean;
 }) {
-  const [period, setPeriod] = useState<Period>("Weekly");
-  const [hijri, setHijri] = useState(false);
+  const [period, setPeriod] = useState<Period>(
+    hijriMonthly ? "Monthly" : "Weekly",
+  );
+  const [hijri, setHijri] = useState(hijriMonthly);
   const [selected, setSelected] = useState<string | null>(null);
   const [until, setUntil] = useState<string | null>(null);
   const [hy, setHy] = useState<string | null>(null);

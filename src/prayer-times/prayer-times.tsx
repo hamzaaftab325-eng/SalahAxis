@@ -1,6 +1,12 @@
 "use client";
 
-import { memo, useCallback, useState, type ReactNode } from "react";
+import {
+  memo,
+  useCallback,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from "react";
 import {
   ProductShell,
   ProductHeader,
@@ -9,13 +15,12 @@ import {
 } from "@/design/site-shell";
 import { useSiteMotion, useSiteTheme } from "@/design/site-theme";
 import { Container } from "@/design/layouts";
-import type { Location } from "@/product/location";
 import {
-  defaults,
-  initialLocation,
-  parameters,
-  type Settings,
-} from "@/prayer-times/data";
+  decodePlannerDevice,
+  readPlannerDevice,
+} from "@/product/planner-handoff";
+import type { Location } from "@/product/location";
+import { parameters, type Settings } from "@/prayer-times/data";
 import { useSnapshot } from "./use-snapshot";
 import { Timetable } from "./components/timetable";
 import { Preferences } from "./components/preferences";
@@ -36,23 +41,59 @@ const StablePreferences = memo(Preferences);
 const StableTimetable = memo(Timetable);
 const footerPreferences = <SitePreferences />;
 
-export function PrayerTimes({
-  year,
-  hero,
-  education,
-  faq,
-  closing,
-}: {
+type PlannerProps = {
   year: number;
   hero: ReactNode;
   education: ReactNode;
   faq: ReactNode;
   closing: ReactNode;
-}) {
+  initialLocation: Location;
+  initialSettings: Settings;
+  hijriMonthly: boolean;
+};
+
+const subscribe = () => () => {};
+const deviceServerSnapshot = () => null;
+
+function DevicePlanner(props: PlannerProps) {
+  const stored = useSyncExternalStore(
+    subscribe,
+    readPlannerDevice,
+    deviceServerSnapshot,
+  );
+  if (stored === null) return props.hero;
+  const location = decodePlannerDevice(stored);
+  return (
+    <PrayerTimes
+      {...props}
+      initialLocation={location ?? props.initialLocation}
+      missingDevice={!location}
+    />
+  );
+}
+
+export function PrayerTimesEntry({
+  device,
+  ...props
+}: PlannerProps & { device: boolean }) {
+  return device ? <DevicePlanner {...props} /> : <PrayerTimes {...props} />;
+}
+
+function PrayerTimes({
+  year,
+  hero,
+  education,
+  faq,
+  closing,
+  initialLocation,
+  initialSettings,
+  hijriMonthly,
+  missingDevice = false,
+}: PlannerProps & { missingDevice?: boolean }) {
   const { dark, toggleTheme } = useSiteTheme();
   const { motion } = useSiteMotion();
   const [location, setLocation] = useState<Location>(initialLocation);
-  const [settings, setSettings] = useState<Settings>(defaults);
+  const [settings, setSettings] = useState<Settings>(initialSettings);
   const { data, now, query, requestKey, error, refresh } = useSnapshot(
     location,
     settings,
@@ -88,6 +129,12 @@ export function PrayerTimes({
     >
       {hero}
       <Container className="pt-main">
+        {missingDevice && (
+          <p role="status">
+            Device location is unavailable in this tab. Choose a city or detect
+            your location below. The default location is Islamabad.
+          </p>
+        )}
         <DailySchedule
           data={data}
           now={now}
@@ -100,6 +147,7 @@ export function PrayerTimes({
         <StablePreferences settings={settings} onApply={changeSettings} />
         <StableSolarJourney data={data} clock={settings.clock} />
         <StableTimetable
+          hijriMonthly={hijriMonthly}
           data={data}
           location={location}
           settings={settings}

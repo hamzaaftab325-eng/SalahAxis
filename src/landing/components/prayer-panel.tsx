@@ -1,14 +1,16 @@
 "use client";
 
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { Button, Select } from "@/design/components";
 import { Icon, type IconName } from "@/design/product-icons";
 import { LocationPicker } from "@/product/location-picker";
 import { useDeviceLocation } from "@/product/use-device-location";
-import { Feedback } from "@/design/site-primitives";
+import { plannerHref, rememberPlannerDevice } from "@/product/planner-handoff";
 import { Stack } from "@/design/layouts";
 import { Countdown } from "@/design/product";
 import {
+  dateInZone,
   iso,
   queryFor,
   hijriLabel,
@@ -31,11 +33,26 @@ const schedule: readonly {
   { name: "Isha", icon: "moon" },
 ];
 
+const methods = [
+  ["3", "Muslim World League"],
+  ["1", "Karachi"],
+  ["2", "ISNA"],
+  ["5", "Egyptian"],
+] as const;
+const schools = [
+  ["0", "Standard (Shafi’i)"],
+  ["1", "Hanafi"],
+] as const;
+
 export function PrayerPanel({
   data,
   now,
   error,
   refresh,
+  loading,
+  updating,
+  stale,
+  defaultCity,
   location,
   setLocation,
   method,
@@ -47,6 +64,10 @@ export function PrayerPanel({
   now: number;
   error: string;
   refresh: () => void;
+  loading: boolean;
+  updating: boolean;
+  stale: boolean;
+  defaultCity: boolean;
   location: Location;
   setLocation: (value: Location) => void;
   method: string;
@@ -54,12 +75,25 @@ export function PrayerPanel({
   school: string;
   setSchool: (value: string) => void;
 }) {
-  const { locating, locationError, setLocationError, locate } =
-    useDeviceLocation(
-      setLocation,
-      "Location is not available in this browser.",
-    );
-  const loading = !data && !error;
+  const { locating, locationError, chooseManually, locate } = useDeviceLocation(
+    setLocation,
+    "Location is not available in this browser.",
+  );
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const settingsButton = useRef<HTMLButtonElement>(null);
+  const methodLabel = methods.find(([value]) => value === method)?.[1];
+  const schoolLabel = schools.find(([value]) => value === school)?.[1];
+  const detected = location.kind === "coordinates" && !location.city;
+  const tomorrowFajr =
+    data?.next?.prayer === "Fajr" &&
+    iso(dateInZone(data.next.event.epochMs, data.zone)) > iso(data.date);
+  const status = error
+    ? error + (stale ? " Showing the last available local schedule." : "")
+    : loading
+      ? "Calculating local prayer times…"
+      : updating
+        ? "Updating local prayer times…"
+        : "";
   const monthly = data
     ? "/v1/calendar" +
       (location.kind === "city" ? "ByCity" : "") +
@@ -88,10 +122,6 @@ export function PrayerPanel({
         <div>
           <p className="lp-eyebrow">Your day at a glance</p>
           <h2 id="lp-prayer-title">Today’s Prayer Times</h2>
-          <p>
-            Find your daily prayer schedule based on your location and preferred
-            calculation method.
-          </p>
         </div>
         <div className="lp-dates">
           <span>
@@ -103,62 +133,98 @@ export function PrayerPanel({
             {loading ? "—" : hijriLabel(data?.hijri ?? null)}
             {data?.hijri && <small>Calculated</small>}
           </span>
+          <small className="lp-prayer-context">
+            {defaultCity
+              ? "Default city"
+              : detected
+                ? "Detected location"
+                : "Selected city"}
+            {data && " · " + data.zone}
+          </small>
         </div>
       </div>
       <div className="lp-selectors">
-        <LocationPicker
-          location={location}
-          onChoose={(value) => {
-            setLocationError("");
-            setLocation(value);
-          }}
-        />
-        <label className="lp-select">
-          <span className="lp-visually-hidden">Calculation method</span>
-          <Select
-            value={method}
-            onChange={(event) => setMethod(event.target.value)}
-          >
-            <option value="3">Method: Muslim World League</option>
-            <option value="1">Method: Karachi</option>
-            <option value="2">Method: ISNA</option>
-            <option value="5">Method: Egyptian</option>
-          </Select>
-        </label>
-        <label className="lp-select">
-          <span className="lp-visually-hidden">Asr convention</span>
-          <Select
-            value={school}
-            onChange={(event) => setSchool(event.target.value)}
-          >
-            <option value="0">Asr: Standard (Shafi’i)</option>
-            <option value="1">Asr: Hanafi</option>
-          </Select>
-        </label>
+        <LocationPicker location={location} onChoose={chooseManually} />
         <Button className="lp-outline" disabled={locating} onClick={locate}>
           <Icon name="locate" />
           {locating ? "Locating…" : "Detect my location"}
         </Button>
+        <div
+          className="lp-calculation-settings"
+          data-open={settingsOpen}
+          onKeyDown={(event) => {
+            if (
+              event.key === "Escape" &&
+              settingsOpen &&
+              settingsButton.current?.getClientRects().length
+            ) {
+              event.preventDefault();
+              setSettingsOpen(false);
+              settingsButton.current.focus();
+            }
+          }}
+        >
+          <Button
+            ref={settingsButton}
+            className="lp-settings-toggle"
+            aria-expanded={settingsOpen}
+            aria-controls="lp-calculation-controls"
+            onClick={() => setSettingsOpen((open) => !open)}
+          >
+            <span>
+              <strong>Calculation settings</strong>
+              <small>
+                {methodLabel} · {schoolLabel}
+              </small>
+            </span>
+            <Icon name="chevron" />
+          </Button>
+          <div className="lp-calculation-controls" id="lp-calculation-controls">
+            <label className="lp-select">
+              <span className="lp-visually-hidden">Calculation method</span>
+              <Select
+                value={method}
+                onChange={(event) => setMethod(event.target.value)}
+              >
+                {methods.map(([value, name]) => (
+                  <option key={value} value={value}>
+                    Method: {name}
+                  </option>
+                ))}
+              </Select>
+            </label>
+            <label className="lp-select">
+              <span className="lp-visually-hidden">Asr convention</span>
+              <Select
+                value={school}
+                onChange={(event) => setSchool(event.target.value)}
+              >
+                {schools.map(([value, name]) => (
+                  <option key={value} value={value}>
+                    Asr: {name}
+                  </option>
+                ))}
+              </Select>
+            </label>
+          </div>
+        </div>
       </div>
-      {locationError && (
-        <p className="lp-feedback" role="status">
-          {locationError}
-        </p>
-      )}
-      {error ? (
-        <Feedback tone="error" retry={refresh}>
-          Calculation unavailable. Check your selected location and settings.
-        </Feedback>
-      ) : loading ? (
-        <Feedback>Calculating local prayer times…</Feedback>
-      ) : null}
+      <div className="lp-prayer-feedback">
+        <p role="status">{[locationError, status].filter(Boolean).join(" ")}</p>
+        {error && (
+          <Button variant="ghost" onClick={refresh}>
+            Retry
+          </Button>
+        )}
+      </div>
       <div className="lp-prayer-body">
         <div className="lp-prayer-instrument">
           <Countdown
             prayer={data?.next?.prayer ?? null}
             remainingSeconds={remainingSeconds(data, now)}
             intervalSeconds={intervalSeconds(data, now)}
-            loading={loading}
+            loading={loading || (updating && !data?.next)}
+            circleLabel={tomorrowFajr ? "Next · Tomorrow" : "Next prayer"}
             circleCaption="Time remaining"
           />
         </div>
@@ -199,13 +265,26 @@ export function PrayerPanel({
               </span>
             </p>
             <Stack gap="compact">
-              <Link href="/prayer-times#timetable">
+              <Link
+                href={plannerHref(location, method, school)}
+                onClick={() => rememberPlannerDevice(location)}
+              >
                 Open Prayer Times planner
                 <Icon name="arrow" />
               </Link>
-              {monthly && (
-                <Link href={viewer(monthly)}>View monthly timetable JSON</Link>
-              )}
+              {monthly &&
+                (detected ? (
+                  <Button
+                    variant="ghost"
+                    onClick={() => window.location.assign(viewer(monthly))}
+                  >
+                    View monthly timetable JSON
+                  </Button>
+                ) : (
+                  <Link href={viewer(monthly)}>
+                    View monthly timetable JSON
+                  </Link>
+                ))}
             </Stack>
           </div>
         </div>

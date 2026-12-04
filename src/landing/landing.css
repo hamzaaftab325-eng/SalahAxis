@@ -245,12 +245,6 @@
   font-weight: 800;
   min-height: 44px;
 }
-.lp-feedback {
-  padding: 8px 12px;
-  margin-bottom: 12px !important;
-  border: 1px solid var(--lp-border);
-  border-radius: 8px;
-}
 .lp-tools {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(
@@ -1305,9 +1299,6 @@
 .lp-home .lp-prayer-foot {
   align-items: start;
 }
-.lp-home .lp-prayer .sa-site-feedback {
-  margin-bottom: var(--sa-space-3);
-}
 .lp-home .lp-tools-intro {
   grid-template-columns: minmax(0, 1fr);
   gap: 0;
@@ -1478,4 +1469,197 @@
     font-size: var(--sa-text-label);
     line-height: 1.2;
   }
+}
+
+.lp-home .lp-selectors {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr) minmax(0, 2fr);
+  margin-block: var(--sa-space-3) 0;
+}
+.lp-calculation-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: var(--sa-space-3);
+}
+.lp-selectors .lp-settings-toggle {
+  display: none;
+}
+.lp-prayer-context {
+  flex-basis: 100%;
+}
+.lp-home .lp-dates {
+  gap: var(--sa-space-1) var(--sa-space-4);
+}
+.lp-prayer-feedback {
+  display: flex;
+  align-items: center;
+  gap: var(--sa-space-2);
+  min-block-size: 1.5rem;
+  margin-block: var(--sa-space-1);
+  color: var(--lp-muted);
+  font-size: var(--sa-text-sm);
+}
+.lp-prayer-feedback > p {
+  margin: 0;
+}
+.lp-home .lp-prayer-tile strong {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.lp-home .lp-prayer-tile[data-state="next"] {
+  border-width: 2px;
+  padding: calc(var(--sa-space-3) - 1px);
+}
+@media (min-width: 641px) and (max-width: 1150px) {
+  .lp-home .lp-prayer-body {
+    grid-template-columns: minmax(176px, 0.75fr) minmax(0, 2.6fr);
+    gap: var(--sa-space-4);
+    align-items: start;
+  }
+  .lp-home .lp-prayer-instrument {
+    padding: 0;
+    border: 0;
+  }
+  .lp-home .lp-prayer-instrument .sa-countdown {
+    width: min(100%, 200px);
+  }
+  .lp-home .lp-prayer-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .lp-home .lp-prayer-tile {
+    min-height: 120px;
+  }
+}
+@media (max-width: 1150px) {
+  .lp-home .lp-selectors {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lp-calculation-settings {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 640px) {
+  .lp-home .lp-prayer-heading {
+    gap: var(--sa-space-1);
+  }
+  .lp-prayer-feedback {
+    margin-block: 0;
+  }
+  .lp-home .lp-dates {
+    column-gap: var(--sa-space-2);
+  }
+  .lp-home .lp-selectors {
+    gap: var(--sa-space-2);
+  }
+  .lp-selectors > .lp-outline {
+    white-space: normal;
+    line-height: 1.2;
+    padding-inline: var(--sa-space-2);
+  }
+  .lp-selectors > .lp-outline .sa-icon {
+    flex: 0 0 16px;
+  }
+  .lp-selectors .lp-settings-toggle {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 44px;
+    padding: var(--sa-space-1) var(--sa-space-3);
+    color: var(--lp-ink);
+    background: var(--lp-panel);
+    border: 1px solid var(--sa-control-border);
+    text-align: start;
+  }
+  .lp-settings-toggle > span {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 var(--sa-space-2);
+    font-size: var(--sa-text-sm);
+  }
+  .lp-settings-toggle small {
+    color: var(--lp-muted);
+    font-size: var(--sa-text-label);
+  }
+  .lp-calculation-controls {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sa-space-2);
+    margin-top: var(--sa-space-2);
+  }
+  .lp-calculation-settings[data-open="false"] .lp-calculation-controls {
+    display: none;
+  }
+  .lp-home .lp-prayer-body {
+    gap: var(--sa-space-3);
+  }
+  .lp-home .lp-prayer-instrument {
+    border: 0;
+    padding: 0;
+  }
+  .lp-home .lp-prayer-instrument .sa-countdown {
+    width: min(100%, 176px);
+  }
+  .lp-home .lp-prayer-tile strong {
+    justify-self: end;
+  }
+  .lp-home .lp-prayer-tile:not([data-state="next"]) {
+    padding: var(--sa-space-3);
+  }
+}
+
+@media (max-width: 1150px) {
+  .lp-home .lp-prayer-instrument .sa-countdown-content {
+    gap: 0;
+    line-height: 1.2;
+  }
+  .lp-home .lp-prayer-instrument .sa-countdown-content .sa-icon {
+    width: 16px;
+    height: 16px;
+  }
+  .lp-home .lp-prayer-instrument .sa-countdown-content small {
+    line-height: 1.2;
+  }
+}
+
+.lp-home .lp-feature {
+  align-self: start;
+}
+.lp-qibla-details summary {
+  display: list-item;
+  min-height: 44px;
+  padding-block: var(--sa-space-3);
+  color: var(--sa-action);
+  font-size: var(--sa-text-sm);
+  font-weight: 750;
+  cursor: pointer;
+}
+.lp-qibla-details .sa-bearing {
+  max-width: 160px;
+  margin-inline: auto;
+}
+.lp-home .lp-solar-details .sa-solar-times {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.lp-home .lp-mini-tool.lp-hijri-result {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+.lp-hijri-result a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--sa-action);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.lp-home .lp-tools-intro h2,
+.lp-home .sa-faq-intro h2,
+.lp-home .lp-closing h2 {
+  text-wrap: balance;
+}
+.lp-home .lp-trust,
+.lp-home .lp-closing {
+  padding-block: var(--sa-site-section-compact);
+}
+.lp-home .lp-developers,
+.lp-home #faq {
+  gap: clamp(var(--sa-space-4), 3vw, var(--sa-space-8));
 }

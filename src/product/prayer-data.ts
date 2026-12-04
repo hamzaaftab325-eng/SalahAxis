@@ -100,6 +100,7 @@ export function queryFor(location: Location, method: string, school: string) {
   if (location.kind === "city") {
     p.set("city", location.city);
     p.set("country", location.country);
+    if (location.cityId !== undefined) p.set("cityId", String(location.cityId));
   } else {
     p.set("latitude", String(location.latitude));
     p.set("longitude", String(location.longitude));

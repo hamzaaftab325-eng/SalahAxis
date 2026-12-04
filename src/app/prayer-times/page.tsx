@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
-import { PrayerTimes } from "@/prayer-times/prayer-times";
+import { defaultLocation } from "@/product/location";
+import { decodePlannerLocation } from "@/product/planner-handoff";
+import { defaults, validSettings } from "@/prayer-times/data";
+import { PrayerTimesEntry } from "@/prayer-times/prayer-times";
 import { Hero } from "@/prayer-times/components/hero";
 import { Education } from "@/prayer-times/components/education";
 import { Faq } from "@/prayer-times/components/faq";
@@ -28,9 +31,38 @@ export const metadata: Metadata = {
   },
   robots: { index: false, follow: false },
 };
-export default function PrayerTimesPage() {
+export default async function PrayerTimesPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const params = await searchParams;
+  const get = (key: string) =>
+    typeof params[key] === "string" ? params[key] : undefined;
+  const requested = {
+    ...defaults,
+    method: get("method") ?? defaults.method,
+    school: get("school") ?? defaults.school,
+  };
+  const location = decodePlannerLocation(
+    get("city"),
+    get("country"),
+    get("cityId"),
+  );
+  const device = get("location") === "device" && !location;
   return (
-    <PrayerTimes
+    <PrayerTimesEntry
+      key={JSON.stringify([
+        location,
+        device,
+        requested.method,
+        requested.school,
+        get("view"),
+      ])}
+      initialLocation={location ?? defaultLocation}
+      initialSettings={validSettings(requested) ? requested : defaults}
+      device={device}
+      hijriMonthly={get("view") === "hijri-monthly"}
       year={new Date().getUTCFullYear()}
       hero={<Hero />}
       education={<Education />}

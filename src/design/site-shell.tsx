@@ -608,7 +608,7 @@ export function FaqSection({
 }: {
   items: readonly { q: string; a: string }[];
   description: string;
-  methodologyHref: string;
+  methodologyHref?: string;
 }) {
   return (
     <section
@@ -623,9 +623,11 @@ export function FaqSection({
         title="Frequently Asked Questions"
         description={description}
         action={
-          <Link className="sa-faq-method" href={methodologyHref}>
-            Explore our methodology <Icon name="arrow" />
-          </Link>
+          methodologyHref && (
+            <Link className="sa-faq-method" href={methodologyHref}>
+              Explore our methodology <Icon name="arrow" />
+            </Link>
+          )
         }
       />
       <FaqList items={items} />

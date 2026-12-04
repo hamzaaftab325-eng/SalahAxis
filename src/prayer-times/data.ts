@@ -12,6 +12,7 @@ import {
   type Event,
   type Location,
 } from "@/product/prayer-data";
+import { defaultPrayerConventions } from "@/product/location";
 import {
   timingFields,
   tuneOrder,
@@ -46,8 +47,7 @@ export type Settings = {
   clock: string;
 };
 export const defaults: Settings = {
-  method: "3",
-  school: "0",
+  ...defaultPrayerConventions,
   high: "3",
   midnight: "default",
   rounding: "nearest",
@@ -63,11 +63,6 @@ export const defaults: Settings = {
   maghrib: "0",
   tune: tuneOrder.map(() => "0"),
   clock: "12",
-};
-export const initialLocation: Location = {
-  kind: "city",
-  city: "Islamabad",
-  country: "PK",
 };
 const integer = (s: string, min: number, max: number) =>
   /^-?\d+$/.test(s) && Number(s) >= min && Number(s) <= max;

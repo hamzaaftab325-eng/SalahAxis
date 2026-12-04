@@ -564,9 +564,9 @@ test("first viewport and honest calendar destinations", async ({
   await page.goto("/");
   await expect(page.locator("#calendar")).toHaveAttribute(
     "href",
-    "/prayer-times#timetable",
+    /\/prayer-times\?.*view=hijri-monthly.*#timetable$/,
   );
-  await expect(page.locator("#converter")).toHaveAttribute(
+  await expect(page.locator("#converter a")).toHaveAttribute(
     "href",
     /\/api-viewer\?request=%2Fv1%2FgToH%2F/,
   );

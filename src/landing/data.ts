@@ -37,22 +37,34 @@ export type Dashboard = {
   raw: unknown;
 };
 
-export async function loadDashboard(
+const requestTimeout = 8000;
+
+export async function loadDaily(
   location: Location,
   method: string,
   school: string,
   signal: AbortSignal,
-): Promise<Dashboard> {
+): Promise<Omit<Dashboard, "next">> {
   const suffix = location.kind === "city" ? "ByCity" : "";
   const query = queryFor(location, method, school);
-  const result = await requestPrayerJson(
-    "/v1/nextPrayer" + suffix + "?" + query,
+  const bounded = AbortSignal.any([
     signal,
-  );
-  const upcoming = record(result.body);
-  if (!result.ok || upcoming.status !== "calculated")
-    throw Error(String(upcoming.reason ?? "Next prayer unavailable"));
-  const place = record(record(upcoming.metadata).location);
+    AbortSignal.timeout(requestTimeout),
+  ]);
+  const requestDay = async (date: Civil) => {
+    const path = "/v1/timings" + suffix + "/" + iso(date) + "?" + query;
+    const result = await requestPrayerJson(path, bounded);
+    const data = record(result.body);
+    if (!result.ok || data.status !== "calculated")
+      throw Error("Prayer times unavailable");
+    return { path, data, raw: result.body };
+  };
+
+  // Resolve the timezone from the daily endpoint itself so countdown outages
+  // cannot prevent the schedule from loading.
+  const seedDate = dateInZone(Date.now(), "UTC");
+  const seed = await requestDay(seedDate);
+  const place = record(record(seed.data.metadata).location);
   const coords = record(place.coordinates);
   if (
     typeof place.timeZone !== "string" ||
@@ -60,29 +72,45 @@ export async function loadDashboard(
     !finite(coords.longitude)
   )
     throw Error("Location unavailable");
-  const asOf =
-    typeof upcoming.asOf === "string" ? Date.parse(upcoming.asOf) : NaN;
-  if (!Number.isFinite(asOf)) throw Error("Clock unavailable");
-  const date = dateInZone(asOf, place.timeZone);
-  const path = "/v1/timings" + suffix + "/" + iso(date) + "?" + query;
-  const daily = await requestPrayerJson(path, signal);
-  const data = record(daily.body);
-  if (!daily.ok || data.status !== "calculated")
-    throw Error(String(data.reason ?? "Prayer times unavailable"));
+  const date = dateInZone(Date.now(), place.timeZone);
+  const { path, data, raw } =
+    iso(date) === iso(seedDate) ? seed : await requestDay(date);
+  const returnedDate = civil(data.date);
+  if (
+    !returnedDate ||
+    iso(returnedDate) !== iso(dateInZone(Date.now(), place.timeZone))
+  )
+    throw Error("Local date changed during calculation");
   const rawTimings = record(data.timings);
   const timings = Object.fromEntries(
     fields.map((name) => [name, event(rawTimings[name])]),
   ) as Dashboard["timings"];
-  const nextEvent = event(upcoming.event);
-  const nextName = prayers.find((p) => p === upcoming.prayer);
   return {
-    date,
+    date: returnedDate,
     hijri: civil(record(data.hijri).date),
     zone: place.timeZone,
     coordinates: { latitude: coords.latitude, longitude: coords.longitude },
     timings,
-    next: nextEvent && nextName ? { prayer: nextName, event: nextEvent } : null,
     path,
-    raw: daily.body,
+    raw,
   };
+}
+
+export async function loadNext(
+  location: Location,
+  method: string,
+  school: string,
+  signal: AbortSignal,
+): Promise<Dashboard["next"]> {
+  const suffix = location.kind === "city" ? "ByCity" : "";
+  const result = await requestPrayerJson(
+    "/v1/nextPrayer" + suffix + "?" + queryFor(location, method, school),
+    AbortSignal.any([signal, AbortSignal.timeout(requestTimeout)]),
+  );
+  const upcoming = record(result.body);
+  const nextEvent = event(upcoming.event);
+  const nextName = prayers.find((p) => p === upcoming.prayer);
+  if (!result.ok || upcoming.status !== "calculated" || !nextEvent || !nextName)
+    throw Error("Next prayer unavailable");
+  return { prayer: nextName, event: nextEvent };
 }
