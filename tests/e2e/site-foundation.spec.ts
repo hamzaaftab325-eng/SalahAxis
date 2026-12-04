@@ -79,7 +79,12 @@ test("shared shell follows system and retains explicit theme across routes", asy
           const faq = style(".sa-site-faq summary");
           return {
             panelWidth: panel.width,
-            panelPadding: panel.padding,
+            panelPadding: [
+              panel.paddingRight,
+              panel.paddingBottom,
+              panel.paddingLeft,
+            ],
+            panelPaddingTop: panel.paddingTop,
             panelRadius: panel.borderRadius,
             headerColor: header.backgroundColor,
             headerWidth: style(".sa-site-nav-row").width,
@@ -117,8 +122,22 @@ test("shared shell follows system and retains explicit theme across routes", asy
         );
         expect(new Set(sectionRhythm).size).toBe(1);
         const key = theme + ":" + width;
-        const { sectionPadding, faqPadding, closingPadding, ...shared } =
-          geometry;
+        const {
+          sectionPadding,
+          faqPadding,
+          closingPadding,
+          panelPaddingTop,
+          ...shared
+        } = geometry;
+        // The homepage overlaps the hero and reserves extra top inset.
+        // All other schedule padding and shared shell geometry stay equal.
+        const schedulePadding = Math.min(40, Math.max(16, width * 0.03));
+        for (const value of shared.panelPadding)
+          expect(parseFloat(value)).toBeCloseTo(schedulePadding, 1);
+        expect(parseFloat(panelPaddingTop)).toBeCloseTo(
+          route === "/" ? Math.max(schedulePadding, 24) : schedulePadding,
+          1,
+        );
         const padding =
           route === "/"
             ? Math.min(48, Math.max(24, width * 0.03))
