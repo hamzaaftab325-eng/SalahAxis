@@ -8,20 +8,14 @@ import { useDeviceLocation } from "@/product/use-device-location";
 import { Feedback } from "@/design/site-primitives";
 import { Stack } from "@/design/layouts";
 import { Countdown } from "@/design/product";
-import {
-  iso,
-  queryFor,
-  hijriLabel,
-  localTime,
-  countdown,
-  type Location,
-} from "@/product/prayer-data";
+import { iso, queryFor, hijriLabel, type Location } from "@/product/prayer-data";
 import { type Dashboard } from "@/landing/data";
 import { intervalSeconds, remainingSeconds } from "@/landing/dashboard";
 import { viewer } from "@/product/api-link";
+import { prayerTileState, type TileName } from "../prayer-tile-state";
 
 const schedule: readonly {
-  name: "Fajr" | "Sunrise" | "Dhuhr" | "Asr" | "Maghrib" | "Isha";
+  name: TileName;
   icon: IconName;
 }[] = [
   { name: "Fajr", icon: "dawn" },
@@ -60,6 +54,7 @@ export function PrayerPanel({
       setLocation,
       "Location is not available in this browser.",
     );
+  const loading = !data && !error;
   const monthly = data
     ? "/v1/calendar" +
       (location.kind === "city" ? "ByCity" : "") +
@@ -75,7 +70,9 @@ export function PrayerPanel({
         dateStyle: "full",
         timeZone: "UTC",
       }).format(new Date(iso(data.date) + "T00:00:00Z"))
-    : "Local date unavailable";
+    : loading
+      ? "—"
+      : "Local date unavailable";
   return (
     <section
       id="prayer-times"
@@ -98,7 +95,7 @@ export function PrayerPanel({
           </span>
           <span>
             <Icon name="moon" />
-            {hijriLabel(data?.hijri ?? null)}
+            {loading ? "—" : hijriLabel(data?.hijri ?? null)}
             {data?.hijri && <small>Calculated</small>}
           </span>
         </div>
@@ -147,7 +144,7 @@ export function PrayerPanel({
         <Feedback tone="error" retry={refresh}>
           Calculation unavailable. Check your selected location and settings.
         </Feedback>
-      ) : !data ? (
+      ) : loading ? (
         <Feedback>Calculating local prayer times…</Feedback>
       ) : null}
       <div className="lp-prayer-body">
@@ -156,32 +153,22 @@ export function PrayerPanel({
             prayer={data?.next?.prayer ?? null}
             remainingSeconds={remainingSeconds(data, now)}
             intervalSeconds={intervalSeconds(data, now)}
-            loading={!data && !error}
+            loading={loading}
           />
         </div>
         <div className="lp-prayer-schedule">
           <div
             className="lp-prayer-row"
             aria-label="Daily prayer schedule"
-            aria-busy={!data && !error}
+            aria-busy={loading}
           >
             {schedule.map(({ name, icon }) => {
-              const event = data?.timings[name] ?? null;
-              const next =
-                data?.next?.prayer === name &&
-                data.next.event.epochMs === event?.epochMs;
-              const nextDay =
-                data?.next?.prayer === name &&
-                !!event &&
-                data.next.event.epochMs > event.epochMs;
-              const past = !!event && now > 0 && event.epochMs < now;
-              const state = next
-                ? "next"
-                : past
-                  ? "past"
-                  : event
-                    ? "upcoming"
-                    : "unavailable";
+              const { state, status, time } = prayerTileState(
+                name,
+                data,
+                now,
+                error,
+              );
               return (
                 <article
                   key={name}
@@ -189,27 +176,9 @@ export function PrayerPanel({
                   data-state={state}
                 >
                   <Icon name={icon} />
-                  {next && <span className="lp-next">Next</span>}
-                  {nextDay && <span className="lp-next-day">Next day</span>}
                   <h3>{name}</h3>
-                  <strong
-                    className={!data && !error ? "lp-skeleton-time" : undefined}
-                  >
-                    {localTime(event)}
-                  </strong>
-                  <span className="lp-prayer-status">
-                    {next && now && data?.next
-                      ? "in " + countdown(data.next.event.epochMs - now)
-                      : nextDay && data?.next
-                        ? "Next: " + localTime(data.next.event)
-                        : name === "Sunrise" && event
-                          ? "Solar event"
-                          : past
-                            ? "Time passed"
-                            : event
-                              ? "Upcoming"
-                              : "Unavailable"}
-                  </span>
+                  <strong>{time}</strong>
+                  <span className="lp-prayer-status">{status}</span>
                 </article>
               );
             })}

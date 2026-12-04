@@ -220,14 +220,6 @@
 .lp-prayer-tile[data-state="past"] {
   box-shadow: none;
 }
-.lp-next {
-  font-size: var(--sa-text-label);
-  font-weight: 800;
-  color: #102d29;
-  background: #f3c56d;
-  border-radius: 999px;
-  padding: 1px 12px;
-}
 .lp-prayer-foot {
   display: flex;
   justify-content: space-between;
@@ -254,12 +246,6 @@
   margin-bottom: 12px !important;
   border: 1px solid var(--lp-border);
   border-radius: 8px;
-}
-.lp-skeleton-time {
-  background: var(--lp-border);
-  color: transparent;
-  border-radius: 4px;
-  min-width: 70px;
 }
 .lp-tools {
   display: grid;
@@ -376,7 +362,7 @@
   min-height: 180px;
   align-self: stretch;
 }
-.lp-trust-art img {
+.lp-trust-art svg {
   object-fit: cover;
   object-position: center;
 }
@@ -419,57 +405,8 @@
 .lp-developers .sa-button {
   margin-top: var(--sa-space-4);
 }
-.lp-code-panels {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  background: #79938a33;
-}
-.lp-code-window {
-  background: #14222b;
-  color: #f7f6f0;
-  min-width: 0;
-  overflow: hidden;
-}
-.lp-code-head {
-  display: flex;
-  align-items: center;
-  gap: var(--sa-space-2);
-  background: #274047;
-  min-height: 44px;
-}
-.lp-code-head > span {
-  color: #a1bbb4;
-  letter-spacing: 2px;
-}
-.lp-code-head strong {
-  flex: 1;
-}
-.lp-shell .lp-copy {
-  border-color: #92b5a4;
-  background: #214f43;
-  color: #fffaf0;
-  margin: 0;
-  min-height: 44px;
-  border-radius: 8px;
-}
-.lp-code-window pre {
-  margin: 0;
-  font: 0.8125rem/1.65 var(--sa-font-mono);
-  overflow: auto;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-.lp-code-string {
-  color: #e9c6f0;
-}
 .lp-code-literal {
   color: #f3c56d;
-}
-.lp-code-status {
-  display: block;
-  padding: 8px 12px;
-  font-size: var(--sa-text-label);
-  color: #d5e6de;
 }
 .lp-closing {
   position: relative;
@@ -690,10 +627,6 @@
     grid-column: 1;
     grid-row: 1 / span 2;
   }
-  .lp-prayer-tile .lp-next {
-    grid-column: 2;
-    grid-row: 2;
-  }
   .lp-prayer-status {
     grid-column: 3;
     grid-row: 2;
@@ -725,9 +658,6 @@
   }
   .lp-pillar {
     padding-inline-start: var(--sa-space-4);
-  }
-  .lp-code-panels {
-    grid-template-columns: minmax(0, 1fr);
   }
 }
 @media (max-width: 360px) {
@@ -774,16 +704,6 @@
   color: #f7f6f0;
 }
 
-.lp-request-parameter {
-  color: #d6e9ca;
-}
-
-.lp-next-day {
-  color: var(--lp-gold-text);
-  font-size: var(--sa-text-label);
-  font-weight: 750;
-}
-
 .lp-trust-art {
   border-radius: 12px;
   isolation: isolate;
@@ -817,13 +737,6 @@
     #fff4dff5 72%,
     #f7e9d244 100%
   );
-}
-
-@media (max-width: 540px) {
-  .lp-next-day {
-    grid-column: 2;
-    grid-row: 2;
-  }
 }
 
 /* Phase 09: spacious, reference-led editorial composition. */
@@ -991,66 +904,12 @@
   gap: var(--sa-space-10);
   align-items: center;
 }
-.lp-developer-meta {
-  display: grid;
-  gap: var(--sa-space-3);
-  margin-block: var(--sa-space-6);
-}
-.lp-developer-meta span {
-  display: flex;
-  align-items: center;
-  gap: var(--sa-space-3);
-  font-size: var(--sa-text-sm);
-  font-weight: 700;
-}
-.lp-developer-meta .sa-icon {
-  color: var(--sa-action);
-  width: 20px;
-  height: 20px;
-}
 .lp-developer-console {
   min-width: 0;
   background: #14222b;
   color: #f7f6f0;
   border: 1px solid #506b69;
   box-shadow: 0 16px 40px #102d2926;
-}
-.lp-console-top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--sa-space-3);
-  font-size: var(--sa-text-sm);
-}
-.lp-console-top span:first-child {
-  display: flex;
-  align-items: center;
-  gap: var(--sa-space-2);
-  font-weight: 750;
-}
-.lp-console-top span:last-child {
-  color: #c4e1cc;
-  font-size: var(--sa-text-label);
-}
-.lp-code-panels {
-  background: #0e191f;
-  padding: 0;
-  overflow: hidden;
-}
-.lp-code-window {
-  border-radius: 0;
-  background: #11232b;
-  border: 1px solid #345151;
-}
-.lp-code-head {
-  font-size: var(--sa-text-sm);
-  flex-wrap: wrap;
-}
-.lp-code-window pre {
-  height: 272px;
-  font-size: var(--sa-text-sm);
-  padding: var(--sa-space-5);
 }
 .lp-closing {
   display: grid;
@@ -1163,11 +1022,6 @@
     grid-column: 1;
     grid-row: 1 / span 2;
   }
-  .lp-prayer-tile .lp-next,
-  .lp-prayer-tile .lp-next-day {
-    grid-column: 2;
-    grid-row: 2;
-  }
   .lp-prayer-status {
     grid-column: 3;
     grid-row: 2;
@@ -1197,13 +1051,6 @@
   }
   .lp-pillar {
     padding: var(--sa-space-6);
-  }
-  .lp-code-panels {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .lp-code-window pre {
-    height: 220px;
-    padding: var(--sa-space-4);
   }
   .lp-closing::after {
     background: #fff4dfe8;
@@ -1334,7 +1181,7 @@
   border-radius: 16px;
   background: #082f28;
 }
-.lp-trust-art img {
+.lp-trust-art svg {
   object-fit: contain;
 }
 .lp-pillar-grid {
@@ -1382,24 +1229,6 @@
   border-radius: 16px;
   box-shadow: none;
 }
-.lp-console-top {
-  padding: 16px 20px;
-  border-bottom: 1px solid #506b69;
-}
-.lp-code-panels {
-  gap: 0;
-  border-radius: 0;
-}
-.lp-code-window {
-  border: 0;
-}
-.lp-code-window + .lp-code-window {
-  border-inline-start: 1px solid #506b69;
-}
-.lp-code-head {
-  background: #1c3438;
-  padding: 12px 16px;
-}
 @media (max-width: 900px) {
   .lp-mini-tools {
     grid-template-columns: minmax(0, 1fr);
@@ -1434,8 +1263,193 @@
     height: auto;
     aspect-ratio: 3 / 2;
   }
-  .lp-code-window + .lp-code-window {
+}
+
+/* Phase 09C.06: homepage-only editorial density and schedule alignment. */
+.lp-home .lp-prayer {
+  margin-top: var(--sa-space-4);
+  backdrop-filter: none;
+}
+.lp-home .lp-prayer-tile {
+  grid-template-rows: 28px 1.4em 1.6em minmax(2.75em, auto);
+  align-content: start;
+  row-gap: var(--sa-space-2);
+  box-shadow: none;
+}
+.lp-home .lp-prayer-tile h3 {
+  font-size: var(--sa-text-lg);
+}
+.lp-home .lp-prayer-tile strong {
+  font-size: clamp(0.9375rem, 1.25vw, 1.25rem);
+}
+.lp-home .lp-prayer-status {
+  min-width: 0;
+  font-size: var(--sa-text-xs);
+  line-height: 1.35;
+}
+.lp-home .lp-prayer-tile[data-state="next"] {
+  background: var(--sa-site-green);
+  color: var(--sa-site-on-dark);
+}
+.lp-home .lp-prayer-tile[data-state="next-day"] {
+  border-color: var(--sa-action);
+}
+.lp-home .lp-prayer-tile[data-state="next-day"] .lp-prayer-status {
+  color: var(--sa-action);
+  font-weight: 750;
+}
+.lp-home .lp-prayer-foot {
+  align-items: start;
+}
+.lp-home .lp-prayer .sa-site-feedback {
+  margin-bottom: var(--sa-space-3);
+}
+.lp-home .lp-tools-intro {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+.lp-home .lp-tools-intro h2 {
+  max-width: 23ch;
+}
+.lp-home .lp-feature-copy {
+  padding: var(--sa-space-5);
+}
+.lp-home .lp-feature > img {
+  height: clamp(180px, 19vw, 280px);
+}
+.lp-home .lp-mini-tool {
+  padding: var(--sa-space-4);
+  min-height: 96px;
+}
+.lp-home .lp-mini-tool strong {
+  font-size: var(--sa-text-base);
+}
+.lp-home .lp-trust {
+  background: var(--sa-site-green);
+  color: var(--sa-site-on-dark);
+}
+.lp-home .lp-trust-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--sa-space-6) var(--sa-space-12);
+}
+.lp-home .lp-trust-copy p:not(.lp-eyebrow) {
+  margin-top: var(--sa-space-3);
+  max-width: 38ch;
+}
+.lp-home .lp-trust-art {
+  grid-row: 1;
+  aspect-ratio: 2 / 1;
+  height: auto;
+  background: transparent;
+  color: var(--sa-gold);
+}
+.lp-home .lp-trust-art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.lp-home .lp-methodology-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sa-space-2);
+  min-height: var(--sa-control-height);
+  color: var(--sa-site-accent);
+  font-weight: 750;
+}
+.lp-home .lp-methodology-link .sa-icon {
+  width: 18px;
+  height: 18px;
+}
+.lp-home .lp-pillar-grid {
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid #71978a;
+}
+.lp-home .lp-pillar {
+  padding: var(--sa-space-5);
+  border-bottom: 0;
+}
+.lp-home .lp-pillar + .lp-pillar {
+  border-inline-start: 1px solid #71978a;
+}
+.lp-home .lp-pillar h3 {
+  font-size: var(--sa-text-subheading);
+}
+.lp-home .lp-pillar p {
+  font-size: var(--sa-text-sm);
+}
+.lp-home .lp-developers {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: var(--sa-space-8);
+}
+.lp-home .lp-developer-console {
+  padding: var(--sa-space-6);
+  background: var(--sa-site-navy);
+  color: var(--sa-site-on-dark);
+}
+.lp-home .lp-developer-console code {
+  font: var(--sa-text-lg)/1.6 var(--sa-font-mono);
+  overflow-wrap: anywhere;
+}
+.lp-home .lp-developer-console p {
+  color: var(--sa-site-muted-on-dark);
+  margin-top: var(--sa-space-2);
+}
+.lp-home #faq {
+  padding-block: var(--sa-site-section-compact);
+}
+.lp-home .sa-site-faq summary:focus-visible {
+  outline-offset: -3px;
+}
+.lp-home .lp-closing::after {
+  content: none;
+}
+.lp-home .lp-closing .sa-container {
+  max-width: var(--sa-site-max);
+}
+.lp-home .lp-closing .lp-actions {
+  margin-top: var(--sa-space-4);
+}
+@media (max-width: 900px) {
+  .lp-home .lp-trust-grid,
+  .lp-home .lp-pillar-grid,
+  .lp-home .lp-developers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lp-home .lp-trust-art {
+    grid-row: auto;
+  }
+  .lp-home .lp-pillar {
+    padding-inline: 0;
+  }
+  .lp-home .lp-pillar + .lp-pillar {
     border-inline-start: 0;
-    border-top: 1px solid #506b69;
+    border-top: 1px solid #71978a;
+  }
+}
+@media (max-width: 640px) {
+  .lp-home .lp-prayer-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lp-home .lp-prayer-tile {
+    grid-template-columns: 28px minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: minmax(1.6em, auto) minmax(1.4em, auto);
+    align-items: center;
+    padding: var(--sa-space-3);
+  }
+  .lp-home .lp-prayer-tile[data-state="next"] {
+    order: 0;
+  }
+  .lp-home .lp-prayer-tile strong {
+    font-size: var(--sa-text-base);
+  }
+  .lp-home .lp-prayer-status {
+    grid-column: 2 / -1;
+    grid-row: 2;
+    text-align: end;
+  }
+  .lp-home .lp-feature > img {
+    height: auto;
   }
 }

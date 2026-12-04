@@ -117,8 +117,16 @@ test("shared shell follows system and retains explicit theme across routes", asy
         );
         expect(new Set(sectionRhythm).size).toBe(1);
         const key = theme + ":" + width;
-        if (route === "/") sharedGeometry.set(key, geometry);
-        else expect(geometry).toEqual(sharedGeometry.get(key));
+        const { sectionPadding, faqPadding, closingPadding, ...shared } =
+          geometry;
+        const padding =
+          route === "/"
+            ? Math.min(48, Math.max(24, width * 0.03))
+            : Math.min(72, Math.max(40, width * 0.05));
+        for (const value of [sectionPadding, faqPadding, closingPadding])
+          expect(parseFloat(value)).toBeCloseTo(padding, 1);
+        if (route === "/") sharedGeometry.set(key, shared);
+        else expect(shared).toEqual(sharedGeometry.get(key));
         if (width === 390 || width === 1440) {
           await page.locator("#faq").screenshot({
             path: testInfo.outputPath(

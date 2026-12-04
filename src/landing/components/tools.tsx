@@ -23,6 +23,7 @@ export function Tools({ data }: { data: Dashboard | null }) {
       : null;
   return (
     <Section
+      density="compact"
       className="sa-container lp-tools"
       id="tools"
       aria-labelledby="lp-tools-title"
@@ -40,6 +41,7 @@ export function Tools({ data }: { data: Dashboard | null }) {
           src="/landing/qibla-art.webp"
           width={1536}
           height={1024}
+          sizes="(max-width: 640px) 100vw, (max-width: 1440px) 57vw, 720px"
           alt=""
         />
         <div className="lp-feature-copy">
@@ -98,20 +100,22 @@ export function Tools({ data }: { data: Dashboard | null }) {
           </span>
           <Icon name="arrow" />
         </Link>
-        {date && (
-          <Link
-            className="lp-mini-tool"
-            id="converter"
-            href={viewer("/v1/gToH/" + date)}
-          >
-            <Icon name="convert" />
+        <Link
+          className="lp-mini-tool"
+          id="converter"
+          href={date ? viewer("/v1/gToH/" + date) : "#prayer-times"}
+        >
+          <Icon name="convert" />
+          <span>
+            <strong>Hijri conversion</strong>
             <span>
-              <strong>Hijri conversion (API preview)</strong>
-              <span>Inspect the calculated conversion of your local date.</span>
+              {date
+                ? "Inspect the calculated conversion of your local date."
+                : "Choose your location to convert your local date."}
             </span>
-            <Icon name="arrow" />
-          </Link>
-        )}
+          </span>
+          <Icon name="arrow" />
+        </Link>
         <Link className="lp-mini-tool" href="/api-viewer">
           <Icon name="code" />
           <span>

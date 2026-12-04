@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@/design/product-icons";
 import { Container, Section } from "@/design/layouts";
@@ -6,7 +5,12 @@ import { viewer } from "@/product/api-link";
 
 export function Methodology() {
   return (
-    <Section className="lp-trust" id="about" aria-labelledby="lp-about-title">
+    <Section
+      density="compact"
+      className="lp-trust"
+      id="about"
+      aria-labelledby="lp-about-title"
+    >
       <Container className="lp-trust-grid">
         <div className="lp-trust-copy">
           <p className="lp-eyebrow">Built on transparency</p>
@@ -14,19 +18,34 @@ export function Methodology() {
             Independent <em>by design.</em>
           </h2>
           <p>
-            SalahAxis is an independent Islamic technology platform. Our mission
-            is to make Islamic time, direction and knowledge more accessible
-            through documented mathematics, transparent settings and thoughtful
-            design.
+            SalahAxis uses its own calculation engine and makes its methods
+            visible.
           </p>
+          <Link className="lp-methodology-link" href="/data-notices">
+            Read our methodology <Icon name="arrow" />
+          </Link>
         </div>
-        <div className="lp-trust-art">
-          <Image
-            src="/landing/trust-art.webp"
-            fill
-            sizes="(max-width: 900px) 100vw, 45vw"
-            alt=""
-          />
+        <div className="lp-trust-art" aria-hidden="true">
+          <svg viewBox="0 0 520 250" fill="none" focusable="false">
+            <g stroke="currentColor" strokeWidth="1" opacity=".48">
+              <path d="M75 210 A185 185 0 0 1 445 210" />
+              <path d="M125 210 A135 135 0 0 1 395 210" />
+              <path d="M175 210 A85 85 0 0 1 345 210" />
+              <path d="M260 16 V210 M62 170 H458 M102 116 H418" />
+              <path d="M100 210 L400 65 M260 210 L445 210" />
+            </g>
+            <path
+              d="M14 234 Q260 150 506 234 M90 210 C210 211 375 168 398 61"
+              stroke="currentColor"
+              strokeWidth="1.5"
+            />
+            <g fill="currentColor">
+              <circle cx="260" cy="210" r="5" />
+              <circle cx="398" cy="61" r="3" />
+              <circle cx="126" cy="116" r="2" />
+              <circle cx="445" cy="210" r="2" />
+            </g>
+          </svg>
         </div>
         <div className="lp-pillar-grid">
           {(

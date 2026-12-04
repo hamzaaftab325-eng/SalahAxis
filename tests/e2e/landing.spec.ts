@@ -31,10 +31,15 @@ test("reference-led homepage renders native data and all responsive sections", a
   await expect(
     page.getByRole("link", { name: "View monthly timetable JSON" }),
   ).toHaveAttribute("href", /method%3D1/);
-  await expect(page.getByLabel("API request")).toContainText("method=1");
-  await expect(page.getByLabel("API response preview")).toContainText(
-    "timings",
+  await expect(page.getByLabel("API request").locator("code")).toHaveText(
+    "GET /v1/methods",
   );
+  await expect(
+    page.getByRole("link", { name: "Open API Explorer", exact: true }),
+  ).toHaveAttribute("href", "/api-viewer?request=%2Fv1%2Fmethods");
+  await expect(
+    page.locator(".lp-prayer-tile").first().locator("strong"),
+  ).toHaveText(/\d{2}:\d{2} (AM|PM)/);
   await expect(page.locator(".lp-hero-image img")).toHaveJSProperty(
     "complete",
     true,
@@ -278,12 +283,9 @@ test("country directory searches actual cities and recalculates the selected coo
   await expect(
     page.getByLabel("Change location: London, United Kingdom"),
   ).toBeFocused();
-  await expect(page.getByLabel("API request")).toContainText("latitude=", {
-    timeout: 20000,
-  });
-  await expect(page.getByLabel("API response preview")).toContainText(
-    "timings",
-  );
+  await expect(
+    page.getByRole("link", { name: "View monthly timetable JSON" }),
+  ).toHaveAttribute("href", /latitude%3D/, { timeout: 20000 });
   await expect(
     page.locator(".lp-prayer-tile").first().locator("strong"),
   ).toHaveText(/\d{2}:\d{2} (AM|PM)/);

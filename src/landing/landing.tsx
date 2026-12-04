@@ -48,7 +48,7 @@ export function Landing({
   const dashboard = usePrayerDashboard(location, method, school);
   return (
     <ProductShell
-      className="lp-shell"
+      className="lp-shell lp-home"
       dark={dark}
       motion={motion}
       skipTo="#lp-title"
@@ -77,7 +77,7 @@ export function Landing({
       </Reveal>
       {methodology}
       <Reveal>
-        <StableDevelopers data={dashboard.data} />
+        <StableDevelopers />
       </Reveal>
       {faq}
       {closing}
