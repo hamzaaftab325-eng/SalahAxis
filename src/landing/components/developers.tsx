@@ -19,7 +19,11 @@ export function Developers() {
           Open API Explorer <Icon name="arrow" />
         </ButtonLink>
       </div>
-      <div className="lp-developer-console" role="group" aria-label="API request">
+      <div
+        className="lp-developer-console"
+        role="group"
+        aria-label="API request"
+      >
         <code>
           <span className="lp-code-literal">GET</span> /v1/methods
         </code>

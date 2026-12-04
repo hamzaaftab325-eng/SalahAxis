@@ -103,5 +103,7 @@ test("native next prayer after Isha identifies next-day Fajr", async ({
     /Next day: \d{2}:\d{2} AM/,
   );
   await expect(page.locator(".sa-countdown-content strong")).toHaveText("Fajr");
-  await expect(page.locator('.lp-prayer-tile[data-state="next"]')).toHaveCount(0);
+  await expect(page.locator('.lp-prayer-tile[data-state="next"]')).toHaveCount(
+    0,
+  );
 });

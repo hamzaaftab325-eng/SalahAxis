@@ -1,7 +1,13 @@
 import { localTime } from "@/product/prayer-data";
 import type { Dashboard } from "./data";
 
-export type TileName = "Fajr" | "Sunrise" | "Dhuhr" | "Asr" | "Maghrib" | "Isha";
+export type TileName =
+  | "Fajr"
+  | "Sunrise"
+  | "Dhuhr"
+  | "Asr"
+  | "Maghrib"
+  | "Isha";
 
 export function prayerTileState(
   name: TileName,
@@ -24,7 +30,8 @@ export function prayerTileState(
       status: "Next day: " + localTime(next),
       time,
     };
-  if (name === "Sunrise") return { state: "solar", status: "Solar event", time };
+  if (name === "Sunrise")
+    return { state: "solar", status: "Solar event", time };
   return now > 0 && event.epochMs < now
     ? { state: "past", status: "Time passed", time }
     : { state: "upcoming", status: "Upcoming", time };

@@ -8,7 +8,12 @@ import { useDeviceLocation } from "@/product/use-device-location";
 import { Feedback } from "@/design/site-primitives";
 import { Stack } from "@/design/layouts";
 import { Countdown } from "@/design/product";
-import { iso, queryFor, hijriLabel, type Location } from "@/product/prayer-data";
+import {
+  iso,
+  queryFor,
+  hijriLabel,
+  type Location,
+} from "@/product/prayer-data";
 import { type Dashboard } from "@/landing/data";
 import { intervalSeconds, remainingSeconds } from "@/landing/dashboard";
 import { viewer } from "@/product/api-link";
