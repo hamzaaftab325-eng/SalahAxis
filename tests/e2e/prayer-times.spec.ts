@@ -858,9 +858,14 @@ test("premium planner captures the complete page and arrived footer in both them
   );
   for (const theme of ["light", "dark"] as const) {
     if (theme === "dark") {
-      await page.getByRole("button", { name: "Dark mode", exact: true }).click();
+      await page
+        .getByRole("button", { name: "Dark mode", exact: true })
+        .click();
     }
-    await expect(page.locator(".pt-shell")).toHaveAttribute("data-theme", theme);
+    await expect(page.locator(".pt-shell")).toHaveAttribute(
+      "data-theme",
+      theme,
+    );
     for (const width of [320, 390, 768, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       await page.locator(".pt-education-art img").scrollIntoViewIfNeeded();
