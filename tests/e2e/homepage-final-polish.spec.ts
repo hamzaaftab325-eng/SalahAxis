@@ -55,7 +55,9 @@ test("homepage countdown and intentional footer fit in both themes", async ({
   await page.route("**/v1/nextPrayerByCity?**", async (route) => {
     const url = new URL(route.request().url());
     url.searchParams.set("at", instant.toISOString());
-    await route.fulfill({ response: await route.fetch({ url: url.toString() }) });
+    await route.fulfill({
+      response: await route.fetch({ url: url.toString() }),
+    });
   });
 
   for (const theme of ["light", "dark"] as const) {
@@ -81,7 +83,9 @@ test("homepage countdown and intentional footer fit in both themes", async ({
       ).toBeTruthy();
       await expect(footer.locator(".sa-footer-paper")).toBeVisible();
       await expect(footer.locator(".sa-footer-sheet")).toBeAttached();
-      await expect(footer.locator(".sa-footer-wordmark")).toHaveText("SalahAxis");
+      await expect(footer.locator(".sa-footer-wordmark")).toHaveText(
+        "SalahAxis",
+      );
       await expect(footer.locator(".sa-site-legal")).toContainText(
         "All rights reserved.",
       );
