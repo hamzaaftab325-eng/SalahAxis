@@ -69,9 +69,7 @@ export function Methodology({
           >
             Inspect native API <Icon name="arrow" />
           </ButtonLink>
-          <ButtonLink href="/data-notices">
-            Data and source notices
-          </ButtonLink>
+          <ButtonLink href="/data-notices">Data and source notices</ButtonLink>
         </div>
       </div>
     </section>

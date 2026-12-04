@@ -56,7 +56,10 @@ export function PrayerPanel({
   setSchool: (value: string) => void;
 }) {
   const { locating, locationError, setLocationError, locate } =
-    useDeviceLocation(setLocation, "Location is not available in this browser.");
+    useDeviceLocation(
+      setLocation,
+      "Location is not available in this browser.",
+    );
   const monthly = data
     ? "/v1/calendar" +
       (location.kind === "city" ? "ByCity" : "") +

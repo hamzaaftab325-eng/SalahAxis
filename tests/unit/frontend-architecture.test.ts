@@ -75,12 +75,8 @@ for (const path of modules) {
       packages.add(specifier);
       continue;
     }
-    const resolved = ts.resolveModuleName(
-      specifier,
-      path,
-      options,
-      ts.sys,
-    ).resolvedModule?.resolvedFileName;
+    const resolved = ts.resolveModuleName(specifier, path, options, ts.sys)
+      .resolvedModule?.resolvedFileName;
     if (resolved && modules.includes(resolved)) edges.push(resolved);
   }
   graph.set(path, edges);

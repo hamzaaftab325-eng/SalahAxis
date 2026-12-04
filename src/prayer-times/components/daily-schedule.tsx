@@ -79,10 +79,7 @@ export function DailySchedule({
       </div>
       {locationError && <p role="status">{locationError}</p>}
       <div className="pt-today-grid">
-        <article
-          className="pt-countdown"
-          aria-label="Next prayer countdown"
-        >
+        <article className="pt-countdown" aria-label="Next prayer countdown">
           <div className="pt-countdown-top">
             <span>
               <Icon name="clock" /> Next obligatory prayer
@@ -94,10 +91,7 @@ export function DailySchedule({
             prayer={upcoming?.prayer ?? null}
             remainingSeconds={
               upcoming
-                ? Math.max(
-                    0,
-                    Math.ceil((upcoming.event.epochMs - now) / 1000),
-                  )
+                ? Math.max(0, Math.ceil((upcoming.event.epochMs - now) / 1000))
                 : null
             }
             intervalSeconds={null}
@@ -140,11 +134,7 @@ export function DailySchedule({
                 upcoming.event.epochMs > value.epochMs;
               const passed = !!value && now > 0 && value.epochMs < now;
               return (
-                <div
-                  key={p.name}
-                  className="pt-prayer-row"
-                  data-next={isNext}
-                >
+                <div key={p.name} className="pt-prayer-row" data-next={isNext}>
                   <Icon name={p.icon} />
                   <span>
                     <strong>{p.name}</strong>{" "}
@@ -184,17 +174,16 @@ export function DailySchedule({
       ) : !data.row || !data.next ? (
         <div role="status">
           <p>
-            Some calculated events or the next prayer are unavailable for
-            this location and convention.
+            Some calculated events or the next prayer are unavailable for this
+            location and convention.
           </p>
           <Button onClick={refresh}>Retry calculation</Button>
         </div>
       ) : null}
       <p className="pt-notice">
         <Icon name="info" />
-        Calculated guidance is not a substitute for local religious
-        authority confirmation. Follow your local masjid’s timetable when
-        appropriate.
+        Calculated guidance is not a substitute for local religious authority
+        confirmation. Follow your local masjid’s timetable when appropriate.
       </p>
     </section>
   );

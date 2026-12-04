@@ -31,16 +31,16 @@ location privacy and existing quality gates are protected. No new dependencies.
 
 ## Acceptance checklist
 
-| Part | Candidate evidence | Acceptance |
-| --- | --- | --- |
-| Repository audit | Automated source graph, CSS and image inventory | Review output and investigate candidates |
-| Homepage | Extracted feature components | CI and screenshot comparison |
-| Prayer Times | Extracted major components and hook | CI and screenshot comparison |
-| Shared logic | Shared product helpers and hooks | Unit, functional and accuracy tests |
-| CSS | Conservative duplicate removal and inventory | Review cascade and dynamic selectors |
-| React/Next | Stable callbacks and memoized subtrees | Measure render and bundle behavior |
-| Assets/performance | Browser metrics and image inventory | Establish baseline, review assets and budgets |
-| Final certification | Existing full quality gates plus new checks | Owner visual review and production authorization |
+| Part                | Candidate evidence                              | Acceptance                                       |
+| ------------------- | ----------------------------------------------- | ------------------------------------------------ |
+| Repository audit    | Automated source graph, CSS and image inventory | Review output and investigate candidates         |
+| Homepage            | Extracted feature components                    | CI and screenshot comparison                     |
+| Prayer Times        | Extracted major components and hook             | CI and screenshot comparison                     |
+| Shared logic        | Shared product helpers and hooks                | Unit, functional and accuracy tests              |
+| CSS                 | Conservative duplicate removal and inventory    | Review cascade and dynamic selectors             |
+| React/Next          | Stable callbacks and memoized subtrees          | Measure render and bundle behavior               |
+| Assets/performance  | Browser metrics and image inventory             | Establish baseline, review assets and budgets    |
+| Final certification | Existing full quality gates plus new checks     | Owner visual review and production authorization |
 
 ## Limitations and next checks
 

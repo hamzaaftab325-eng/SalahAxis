@@ -21,9 +21,7 @@ export function SolarJourney({
           <h2 id="pt-journey-title">
             From first light to the stillness of night.
           </h2>
-          <p>
-            Each prayer has its appointed place in the rhythm of your day.
-          </p>
+          <p>Each prayer has its appointed place in the rhythm of your day.</p>
         </div>
       </div>
       <div className="pt-journey">
@@ -53,10 +51,7 @@ export function SolarJourney({
               <Icon name={p.icon} />
               <strong>{p.name}</strong>
               <span>
-                {formatTime(
-                  data?.row?.timings[p.name] ?? null,
-                  clock,
-                )}
+                {formatTime(data?.row?.timings[p.name] ?? null, clock)}
               </span>
             </div>
           ))}

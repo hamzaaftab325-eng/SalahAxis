@@ -27,10 +27,7 @@ export function AdditionalEvents({
               <p>{p.text}</p>
             </div>
             <strong>
-              {formatTime(
-                data?.row?.timings[p.name] ?? null,
-                settings.clock,
-              )}
+              {formatTime(data?.row?.timings[p.name] ?? null, settings.clock)}
             </strong>
           </article>
         ))}
