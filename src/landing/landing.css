@@ -79,10 +79,6 @@
   width: 26px;
   height: 26px;
 }
-.lp-hero-instrument {
-  display: grid;
-  justify-items: center;
-}
 .lp-prayer-instrument .sa-countdown {
   max-width: 275px;
   border: 1px solid #a9c3b1;

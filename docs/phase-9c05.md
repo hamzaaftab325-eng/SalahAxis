@@ -61,3 +61,25 @@ must remain null. Establish repeatable budgets after reviewing the first
 samples, not by inventing scores. No asset deletion or re-encoding until
 references and image fidelity are verified. Full visual comparison and
 production acceptance are pending.
+
+## Workflow 179 review
+
+The validated cleanup revision 9024537 passed all four candidate jobs,
+21 unit suites (113 tests in the quality job) and 122 browser tests.
+The source audit reported 161 files, 146 TypeScript modules, 13 stylesheets,
+zero detected runtime import cycles and zero exact repeated unconditional
+declarations. These results are limited to the implemented audit scope.
+
+Follow-up: remove two retired page-specific hero selectors, retain the shared
+button, badge, layout and surface variants that generate class names at runtime,
+and account for CSS references when inventorying images. The four footer
+artwork assets are CSS consumers, not unused files. Keep the other brand
+variants as a public design asset collection; absence of a literal source
+reference is not sufficient grounds to remove them. Other unconfirmed shared
+specimen selectors remain review candidates.
+
+Enforce the existing zero-cycle and zero-repeat baseline in the audit. Emit
+performance samples into the workflow log as well as the browser report so
+they can be reviewed independently without unpacking the large quality artifact.
+Do not interpret the observed layout-shift sum as field CLS, or single-run
+samples as a proven improvement. No asset or font re-encoding in this increment.

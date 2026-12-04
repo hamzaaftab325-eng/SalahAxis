@@ -66,6 +66,10 @@ for (const route of ["/", "/prayer-times"]) {
           .reduce((sum, entry) => sum + entry.decodedBodySize, 0),
       };
     });
+    console.log(
+      "FRONTEND_PERFORMANCE " +
+        JSON.stringify({ route, project: info.project.name, ...evidence }),
+    );
     await info.attach("frontend-performance", {
       body: JSON.stringify(evidence, null, 2),
       contentType: "application/json",

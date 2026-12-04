@@ -127,6 +127,21 @@ test("report source inventory, runtime dependency cycles and CSS review candidat
   const sourceText = modules
     .map((path) => readFileSync(path, "utf8"))
     .join("\n");
+  // These families are emitted by the shared components and layout primitives.
+  const dynamicSelectors = new Set([
+    "sa-button-danger",
+    "sa-button-ghost",
+    "sa-chip-danger",
+    "sa-chip-success",
+    "sa-chip-warning",
+    "sa-gap-compact",
+    "sa-gap-relaxed",
+    "sa-grid-2",
+    "sa-grid-3",
+    "sa-grid-4",
+    "sa-surface-brand",
+    "sa-surface-quiet",
+  ]);
   const unconfirmedSelectors = new Set<string>();
   const repeats: string[] = [];
   for (const path of styles) {
@@ -135,7 +150,8 @@ test("report source inventory, runtime dependency cycles and CSS review candidat
     css.walkRules((rule) => {
       for (const match of rule.selector.matchAll(/\.([a-zA-Z_][\w-]*)/g)) {
         const name = match[1]!;
-        if (!sourceText.includes(name)) unconfirmedSelectors.add(name);
+        if (!sourceText.includes(name) && !dynamicSelectors.has(name))
+          unconfirmedSelectors.add(name);
       }
       if (rule.parent?.type !== "root") return;
       rule.walkDecls((declaration) => {
@@ -150,12 +166,16 @@ test("report source inventory, runtime dependency cycles and CSS review candidat
       });
     });
   }
+  const assetReferences = [
+    sourceText,
+    ...styles.map((path) => readFileSync(path, "utf8")),
+  ].join("\n");
   const images = filesIn(resolve(root, "public"))
     .filter((path) => /\.(webp|png|jpe?g|svg|avif)$/i.test(path))
     .map((path) => ({
       path: display(path),
       bytes: statSync(path).size,
-      referenced: sourceText.includes(
+      referenced: assetReferences.includes(
         "/" + relative(resolve(root, "public"), path),
       ),
     }));
@@ -167,11 +187,14 @@ test("report source inventory, runtime dependency cycles and CSS review candidat
         styles: styles.length,
         externalImports: [...packages].sort(),
         cycles,
+        dynamicSelectors: [...dynamicSelectors].sort(),
         repeatedDeclarations: repeats,
         unconfirmedSelectors: [...unconfirmedSelectors].sort(),
         images,
       }),
   );
+  expect(cycles).toEqual([]);
+  expect(repeats).toEqual([]);
   expect(modules.length).toBeGreaterThan(0);
   expect(styles.length).toBeGreaterThan(0);
 });
