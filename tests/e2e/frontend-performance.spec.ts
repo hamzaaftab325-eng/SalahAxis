@@ -58,7 +58,9 @@ for (const route of ["/", "/prayer-times"] as const) {
                 return {
                   element:
                     node instanceof Element
-                      ? node.tagName + "." + Array.from(node.classList).join(".")
+                      ? node.tagName +
+                        "." +
+                        Array.from(node.classList).join(".")
                       : (node?.nodeName ?? "unknown"),
                   previous: source.previousRect,
                   current: source.currentRect,

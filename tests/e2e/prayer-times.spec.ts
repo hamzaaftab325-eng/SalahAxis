@@ -492,17 +492,19 @@ test("desktop planner geometry stays stable when native timings arrive", async (
   let before: Awaited<ReturnType<typeof measure>>;
   try {
     await page.goto("/prayer-times");
-    await expect(
-      page.locator(".pt-today .sa-site-feedback"),
-    ).toHaveAttribute("data-tone", "loading");
+    await expect(page.locator(".pt-today .sa-site-feedback")).toHaveAttribute(
+      "data-tone",
+      "loading",
+    );
     await page.evaluate(() => document.fonts.ready);
     before = await measure();
   } finally {
     resume();
   }
-  await expect(
-    page.locator(".pt-today .sa-site-feedback"),
-  ).toHaveAttribute("data-tone", "success");
+  await expect(page.locator(".pt-today .sa-site-feedback")).toHaveAttribute(
+    "data-tone",
+    "success",
+  );
   await expect(page.locator(".pt-countdown time")).toHaveText(
     /\d{2}:\d{2}:\d{2}/,
   );
