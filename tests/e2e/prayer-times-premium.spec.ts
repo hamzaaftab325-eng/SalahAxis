@@ -19,8 +19,15 @@ test("Lahore Hanafi 24-hour Hijri monthly export uses native timings", async ({
     page.getByRole("button", { name: /Change city: Islamabad/ }),
   ).toBeVisible();
 
-  await page.getByLabel("Asr calculation").selectOption("1");
-  await page.getByLabel("Time format").selectOption("24");
+  await page.locator("#preferences > summary").click();
+  await page
+    .getByRole("group", { name: "Asr calculation" })
+    .getByRole("button", { name: "Hanafi" })
+    .click();
+  await page
+    .getByRole("group", { name: "Time format" })
+    .getByRole("button", { name: "24-hour", exact: true })
+    .click();
   const adjusted = captureSchedule(page);
   await page.getByRole("button", { name: "Apply settings" }).click();
   await assertSchedule(page, adjusted, "Asia/Karachi", "24");
@@ -32,13 +39,10 @@ test("Lahore Hanafi 24-hour Hijri monthly export uses native timings", async ({
     timeout: 20000,
   });
   await picker.getByLabel("Search city").fill("Lahore");
-  const city = picker.getByLabel("City", { exact: true });
-  const value = await city
-    .getByRole("option", { name: /^Lahore\b/ })
-    .first()
-    .getAttribute("value");
-  if (!value) throw Error("Lahore missing");
-  await city.selectOption(value);
+  const city = picker.getByRole("radio", { name: /^Lahore\b/ }).first();
+  await expect(city).toBeEnabled();
+  await city.check();
+  await expect(city).toBeChecked();
   const lahore = captureSchedule(page);
   await picker.getByRole("button", { name: "Apply location" }).click();
   await expect(

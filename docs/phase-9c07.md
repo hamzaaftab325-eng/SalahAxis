@@ -229,3 +229,24 @@ assertions; strengthen minimum hero height acceptance. No calculation
 changes, homepage edits, or new assets. Actual rendered geometry requires
 CI confirmation; production API probing through the connected fetcher
 was blocked by its injected share parameter, not evidence of an app error.
+
+### Five owner-approved mobile refinements
+
+Workflow 206 passed all four gates on bd94b8c. Preserve that taller hero
+and the existing countdown geometry. Replace the misleading schematic arc
+with a native local-clock daylight strip and five obligatory milestones;
+retain separate sunrise and sunset labels, elapsed daylight duration, and
+additional time markers. Use existing landscape art. Opt Prayer Times into
+radio-based city search results using the reviewed directory; homepage keeps
+its existing select. Move calculation preferences into a default-collapsed
+panel directly inside the daily dashboard with two segmented choices and
+separate saved/reset disclosure. Preserve all advanced controls and native
+settings, explicit storage consent, and local religious caveats. Use compact
+methodology cards and expandable technical links. Provide four honest tool
+cards: Qibla, Hijri timetable (existing calendar controls), Hijri conversion
+(API preview), API viewer. Remove the narrow FAQ heading restriction on
+mobile without changing shared shell components. Existing regression tests
+exercise new controls and retain native-response, rollover, geometry and
+performance assertions. No new dependencies, services or images. Run exact
+candidate preflight and full CI before production; no visual certification
+until genuine rendering is inspected.

@@ -85,7 +85,6 @@ export function Methodology({
             </Link>
           </div>
         </details>
-
       </div>
     </section>
   );

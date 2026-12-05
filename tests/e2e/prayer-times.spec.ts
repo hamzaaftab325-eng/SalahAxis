@@ -27,6 +27,14 @@ test("dedicated prayer page renders live timings and calendar controls", async (
     /\d{2}:\d{2}:\d{2}/,
   );
   await expect(page.locator(".pt-prayer-row")).toHaveCount(6);
+  await expect(page.locator("#preferences")).toHaveJSProperty("open", false);
+  await expect(page.locator(".pt-solar-prayers li")).toHaveCount(5);
+  await expect(page.locator(".pt-solar-track svg")).toBeVisible();
+  await expect(page.locator(".pt-method-disclosure")).toHaveJSProperty(
+    "open",
+    false,
+  );
+  await expect(page.locator(".pt-tools-grid .pt-tool")).toHaveCount(4);
   const extra = page.locator("#additional");
   await expect(extra).toHaveJSProperty("open", false);
   await extra.getByText("Additional time markers", { exact: true }).click();
@@ -57,7 +65,11 @@ test("dedicated prayer page renders live timings and calendar controls", async (
   await page.getByRole("button", { name: "Gregorian", exact: true }).click();
   await page.getByRole("button", { name: "Weekly", exact: true }).click();
   await expect(page.locator(".pt-table-scroll tbody tr")).toHaveCount(7);
-  await page.getByLabel("Time format").selectOption("24");
+  await page.locator("#preferences > summary").click();
+  await page
+    .getByRole("group", { name: "Time format" })
+    .getByRole("button", { name: "24-hour", exact: true })
+    .click();
   await page.getByRole("button", { name: "Apply settings" }).click();
   await expect(
     page.locator(".pt-prayer-row").first().locator("time"),
@@ -68,13 +80,18 @@ test("dedicated prayer page renders live timings and calendar controls", async (
   expect((await download).suggestedFilename()).toMatch(
     /^salahaxis-prayer-times-/,
   );
+  await page.getByText("Saved preferences and reset", { exact: true }).click();
   await page.getByRole("button", { name: "Save preferences" }).click();
   await expect(
     page.getByText("Preferences saved on this device", { exact: false }),
   ).toBeVisible();
   await page.getByRole("button", { name: "Reset to defaults" }).click();
   await page.getByRole("button", { name: "Load saved preferences" }).click();
-  await expect(page.getByLabel("Time format")).toHaveValue("24");
+  await expect(
+    page
+      .getByRole("group", { name: "Time format" })
+      .getByRole("button", { name: "24-hour", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("button", { name: /Change city:/ }).click();
   const picker = page.getByRole("region", { name: "Choose your location" });
   await expect(picker.getByLabel("Country or territory")).toBeEnabled({
@@ -85,14 +102,10 @@ test("dedicated prayer page renders live timings and calendar controls", async (
     timeout: 20000,
   });
   await picker.getByLabel("Search city").fill("London");
-  const city = picker.getByLabel("City", { exact: true });
+  const city = picker.getByRole("radio", { name: /^London\b/ }).first();
   await expect(city).toBeEnabled();
-  const value = await city
-    .getByRole("option", { name: /^London\b/ })
-    .first()
-    .getAttribute("value");
-  if (!value) throw Error("London missing");
-  await city.selectOption(value);
+  await city.check();
+  await expect(city).toBeChecked();
   await picker.getByRole("button", { name: "Apply location" }).click();
   await expect(
     page.getByRole("button", { name: "Change city: London, United Kingdom" }),
@@ -247,7 +260,11 @@ test("native daily, weekly, Asr, location, Ramadan and CSV remain consistent", a
   const initial = captureSchedule(page);
   await page.goto("/prayer-times");
   const standard = await assertSchedule(page, initial, "Asia/Karachi");
-  await page.getByLabel("Asr calculation").selectOption("1");
+  await page.locator("#preferences > summary").click();
+  await page
+    .getByRole("group", { name: "Asr calculation" })
+    .getByRole("button", { name: "Hanafi" })
+    .click();
   const resumeMethod = await pauseNextPrayer(page);
   const hanafi = captureSchedule(page);
   try {
@@ -277,14 +294,10 @@ test("native daily, weekly, Asr, location, Ramadan and CSV remain consistent", a
     timeout: 20000,
   });
   await picker.getByLabel("Search city").fill("London");
-  const city = picker.getByLabel("City", { exact: true });
+  const city = picker.getByRole("radio", { name: /^London\b/ }).first();
   await expect(city).toBeEnabled();
-  const value = await city
-    .getByRole("option", { name: /^London\b/ })
-    .first()
-    .getAttribute("value");
-  if (!value) throw Error("London missing");
-  await city.selectOption(value);
+  await city.check();
+  await expect(city).toBeChecked();
   const resumeCity = await pauseNextPrayer(page);
   const london = captureSchedule(page);
   try {
