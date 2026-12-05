@@ -13,114 +13,107 @@ export function SolarJourney({
   clock: string;
 }) {
   const duration = daylightDuration(data);
+  const sunrise = data?.row?.timings.Sunrise ?? null;
+  const sunset = data?.row?.timings.Sunset ?? null;
+  const rise = sunrise ? sunrise.hour * 60 + sunrise.minute : null;
+  const set = sunset ? sunset.hour * 60 + sunset.minute : null;
+  const interval =
+    duration !== null && rise !== null && set !== null && set > rise
+      ? { start: rise, length: set - rise }
+      : null;
   return (
     <section
       className="sa-page-section"
       id="journey"
       aria-labelledby="pt-journey-title"
     >
-      <div className="pt-journey">
-        <Image
-          className="pt-journey-art"
-          src="/landing/solar-art.webp"
-          fill
-          sizes="(max-width: 760px) 100vw, 1280px"
-          alt=""
-        />
-        <div className="pt-journey-layout">
-          <div className="pt-journey-copy">
+      <div className="pt-solar-panel">
+        <div className="pt-solar-visual">
+          <Image
+            src="/landing/solar-art.webp"
+            fill
+            sizes="(max-width: 760px) 100vw, 1280px"
+            alt=""
+          />
+          <div className="pt-solar-copy">
             <p className="lp-eyebrow">The rhythm of your day</p>
             <h2 id="pt-journey-title">
               The <em>Solar Journey</em>
             </h2>
-            <p>
-              From the first light of dawn to the stillness of night, explore
-              the calculated times of Salah.
-            </p>
-            <div className="pt-daylight">
-              <div>
-                <Icon name="sun" />
-                <small>Daylight duration</small>
-                <strong>
-                  {duration === null
-                    ? "—"
-                    : Math.floor(duration / 60) +
-                      "h " +
-                      String(duration % 60).padStart(2, "0") +
-                      "m"}
-                </strong>
-              </div>
-              <div>
-                <Icon name="sunrise" />
-                <small>Sunrise</small>
-                <strong>
-                  {formatTime(data?.row?.timings.Sunrise ?? null, clock)}
-                </strong>
-              </div>
-              <div>
-                <Icon name="sunset" />
-                <small>Sunset</small>
-                <strong>
-                  {formatTime(data?.row?.timings.Sunset ?? null, clock)}
-                </strong>
-              </div>
+            <p>From dawn to night, discover the rhythm of Salah.</p>
+          </div>
+          <div className="pt-solar-daylight">
+            <Icon name="sun" />
+            <span>Daylight duration</span>
+            <strong>
+              {duration === null
+                ? "—"
+                : Math.floor(duration / 60) +
+                  "h " +
+                  String(duration % 60).padStart(2, "0") +
+                  "m"}
+            </strong>
+          </div>
+        </div>
+        <div className="pt-solar-body">
+          <div className="pt-solar-boundaries">
+            <div>
+              <Icon name="sunrise" />
+              <span>Sunrise</span>
+              <time>{formatTime(sunrise, clock)}</time>
+            </div>
+            <div>
+              <Icon name="sunset" />
+              <span>Sunset</span>
+              <time>{formatTime(sunset, clock)}</time>
             </div>
           </div>
-          <div>
-            <div className="pt-horizon" aria-hidden="true">
-              <svg viewBox="0 0 600 160" preserveAspectRatio="none">
-                <defs>
-                  <radialGradient id="pt-sun-halo">
-                    <stop offset="0%" stopColor="#ffe9b4" stopOpacity=".8" />
-                    <stop offset="100%" stopColor="#f5ca81" stopOpacity="0" />
-                  </radialGradient>
-                </defs>
-                <path
-                  d="M0 133 75 107 120 123 205 92 260 116 325 90 400 122 480 102 600 139V160H0Z"
-                  fill="#143e39"
-                  opacity=".64"
+          {interval ? (
+            <div className="pt-solar-track">
+              <svg
+                viewBox="0 0 1440 24"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <rect width="1440" height="24" rx="8" fill="#173d48" />
+                <rect
+                  x={interval.start}
+                  width={interval.length}
+                  height="24"
+                  fill="#efc477"
                 />
-                <path
-                  d="M0 145 85 128 160 143 235 120 310 145 420 119 510 143 600 132V160H0Z"
-                  fill="#062b25"
-                />
-                <path
-                  d="M50 138 Q300 -62 550 138"
-                  fill="none"
-                  stroke="#f5ca81"
-                  strokeWidth="1.5"
-                  strokeDasharray="3 4"
-                />
-                <circle cx="300" cy="38" r="37" fill="url(#pt-sun-halo)" />
-                <circle cx="300" cy="38" r="9" fill="#ffe0a0" />
-                <g stroke="#f5ca81" strokeWidth="1" opacity=".8">
-                  <path d="M50 138V151 M150 74V151 M250 42V151 M350 42V151 M450 74V151 M550 138V151" />
-                </g>
-                <g fill="#f5ca81">
-                  {[50, 150, 250, 350, 450, 550].map((x) => (
-                    <circle key={x} cx={x} cy="151" r="3" />
-                  ))}
-                </g>
               </svg>
+              <div>
+                <span>{clock === "24" ? "00:00" : "12 AM"}</span>
+                <span>{clock === "24" ? "12:00" : "12 PM"}</span>
+                <span>{clock === "24" ? "24:00" : "12 AM"}</span>
+              </div>
+              <small>Daylight on the local civil clock</small>
             </div>
-            <div className="pt-journey-events">
-              {labels.map((p) => (
-                <div key={p.name}>
+          ) : (
+            <p className="pt-solar-unavailable">
+              Daylight interval {data ? "unavailable." : "is loading…"}
+            </p>
+          )}
+          <ol className="pt-solar-prayers" aria-label="Daily obligatory prayers">
+            {labels
+              .filter((p) => p.name !== "Sunrise")
+              .map((p) => (
+                <li key={p.name}>
                   <Icon name={p.icon} />
                   <strong>{p.name}</strong>
-                  <span>
+                  <time>
                     {formatTime(data?.row?.timings[p.name] ?? null, clock)}
-                  </span>
-                </div>
+                  </time>
+                </li>
               ))}
-            </div>
-          </div>
+          </ol>
         </div>
       </div>
       <p className="pt-note">
-        Illustrative day-to-night graphic; the displayed times are native
-        calculated events, not plotted solar elevation. Dhuhr is not a
-        solar-noon measurement.
+        The daylight strip uses local clock times, not solar elevation or
+        elapsed hours on a clock-change day. Dhuhr is not a solar-noon
+        measurement. Sunrise is a solar event, not an obligatory prayer.
       </p>
       <AdditionalEvents data={data} clock={clock} />
     </section>

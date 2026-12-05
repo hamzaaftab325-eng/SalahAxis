@@ -75,10 +75,12 @@ export function LocationPicker({
   location,
   onChoose,
   actionLabel,
+  searchResults = false,
 }: {
   location: Location;
   onChoose: (location: Location) => void;
   actionLabel?: string;
+  searchResults?: boolean;
 }) {
   const opener = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
@@ -226,38 +228,72 @@ export function LocationPicker({
               disabled={!current || current.error}
             />
           </label>
-          <label>
-            <span id="lp-city-label">City</span>
-            <Select
-              aria-labelledby="lp-city-label"
-              value={chosen ? String(chosen.id) : ""}
-              disabled={!shown.length || !!current?.error || countryError}
-              onChange={(event) => {
-                setChosen(
-                  shown.find(
-                    (city) => String(city.id) === event.target.value,
-                  ) ?? null,
-                );
-              }}
+          {searchResults ? (
+            <fieldset
+              className="pt-city-results"
+              disabled={!!current?.error || countryError}
             >
-              <option value="">Select a city</option>
-              {shown.map((city) => (
-                <option key={city.id} value={city.id}>
-                  {city.name}
-                  {shown.some(
-                    (other) => other.id !== city.id && other.name === city.name,
-                  )
-                    ? " · " +
-                      (city.admin1 ? city.admin1 + " · " : "") +
-                      city.latitude.toFixed(2) +
-                      "°, " +
-                      city.longitude.toFixed(2) +
-                      "°"
-                    : ""}
-                </option>
-              ))}
-            </Select>
-          </label>
+              <legend>City search results</legend>
+              <div className="pt-city-options">
+                {shown.map((city) => (
+                  <label key={city.id}>
+                    <input
+                      type="radio"
+                      name="pt-city-result"
+                      checked={chosen?.id === city.id}
+                      onChange={() => setChosen(city)}
+                    />
+                    <span>
+                      <strong>{city.name}</strong>
+                      {city.admin1 && <small>{city.admin1}</small>}
+                      {shown.some(
+                        (other) =>
+                          other.id !== city.id && other.name === city.name,
+                      ) && (
+                        <small>
+                          {city.latitude.toFixed(2)}°,{" "}
+                          {city.longitude.toFixed(2)}°
+                        </small>
+                      )}
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          ) : (
+            <label>
+              <span id="lp-city-label">City</span>
+              <Select
+                aria-labelledby="lp-city-label"
+                value={chosen ? String(chosen.id) : ""}
+                disabled={!shown.length || !!current?.error || countryError}
+                onChange={(event) => {
+                  setChosen(
+                    shown.find(
+                      (city) => String(city.id) === event.target.value,
+                    ) ?? null,
+                  );
+                }}
+              >
+                <option value="">Select a city</option>
+                {shown.map((city) => (
+                  <option key={city.id} value={city.id}>
+                    {city.name}
+                    {shown.some(
+                      (other) => other.id !== city.id && other.name === city.name,
+                    )
+                      ? " · " +
+                        (city.admin1 ? city.admin1 + " · " : "") +
+                        city.latitude.toFixed(2) +
+                        "°, " +
+                        city.longitude.toFixed(2) +
+                        "°"
+                      : ""}
+                  </option>
+                ))}
+              </Select>
+            </label>
+          )}
           <Button
             className="lp-gold lp-apply-location"
             disabled={!chosen}
