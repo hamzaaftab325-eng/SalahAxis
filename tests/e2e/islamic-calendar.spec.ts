@@ -15,7 +15,7 @@ test("calendar: native dates, navigation, selection, conversion and layout", asy
   });
   await page.getByLabel("Calendar method").selectOption("MATHEMATICAL");
   await expect(grid).toBeVisible();
-  await page.getByLabel("Hijri month").selectOption("9");
+  await page.getByLabel("Hijri month", { exact: true }).selectOption("9");
   await page.getByLabel("Hijri year").fill("1445");
   await workspace.getByRole("button", { name: "Go", exact: true }).click();
   await expect(
@@ -69,7 +69,7 @@ test("calendar: native dates, navigation, selection, conversion and layout", asy
       });
     }
   }
-  await page.getByLabel("Hijri month").selectOption("12");
+  await page.getByLabel("Hijri month", { exact: true }).selectOption("12");
   await workspace.getByRole("button", { name: "Go", exact: true }).click();
   await expect(
     grid.getByRole("button", { name: /^10 Dhu al-Hijjah 1445 AH,/ }),
