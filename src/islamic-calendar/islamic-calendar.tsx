@@ -38,18 +38,18 @@ function MonthJump({
   period,
   onChange,
 }: {
-  period: Period;
+  period: Period | null;
   onChange: (period: Period) => void;
 }) {
-  const [month, setMonth] = useState(period.month);
-  const [year, setYear] = useState(String(period.year));
+  const [month, setMonth] = useState(period?.month ?? 0);
+  const [year, setYear] = useState(period ? String(period.year) : "");
   return (
     <form
       className="ic-jump"
       onSubmit={(event) => {
         event.preventDefault();
         const value = Number(year);
-        if (Number.isInteger(value) && value >= 1 && value <= 9998)
+        if (month >= 1 && month <= 12 && Number.isInteger(value) && value >= 1 && value <= 9998)
           onChange({ month, year: value });
       }}
     >
@@ -57,8 +57,10 @@ function MonthJump({
         <Select
           id="ic-month"
           value={month}
+          required
           onChange={(event) => setMonth(Number(event.target.value))}
         >
+          <option value={0} disabled>Choose month</option>
           {months.map((name, index) => (
             <option key={name} value={index + 1}>
               {name}
@@ -200,13 +202,11 @@ export function IslamicCalendar({ year }: { year: number }) {
               </div>
             </div>
             <div className="ic-controls">
-              {period && (
-                <MonthJump
-                  key={period.year + "/" + period.month}
-                  period={period}
-                  onChange={navigate}
-                />
-              )}
+              <MonthJump
+                key={period ? period.year + "/" + period.month : "current"}
+                period={period}
+                onChange={navigate}
+              />
               <Field id="ic-method" label="Calendar method">
                 <Select
                   id="ic-method"
@@ -218,7 +218,7 @@ export function IslamicCalendar({ year }: { year: number }) {
                         event.target.value === "MATHEMATICAL"
                           ? "MATHEMATICAL"
                           : "UAQ",
-                      period: null,
+                      period: period ?? null,
                     }))
                   }
                 >

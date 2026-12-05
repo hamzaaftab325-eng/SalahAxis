@@ -26,3 +26,9 @@ dependencies. Exact candidate preflight, production build, browser checks and
 rendered screenshots must be obtained through CI. Before screenshots of a
 dedicated calendar cannot exist because the route was absent. Existing
 homepage and Prayer Times regression suites remain unchanged.
+
+Browser acceptance covers the requested four widths in both appearances,
+real native dates and events, year/month rollover, Today, keyboard movement,
+bidirectional conversion and explicit loading/empty/unavailable UI. The
+existing CI uploads screenshots in test-results. Test-only responses exercise
+failure states; no fixture dates are rendered by production code.

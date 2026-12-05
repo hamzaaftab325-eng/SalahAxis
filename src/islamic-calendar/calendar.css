@@ -133,6 +133,9 @@
   border-radius: 50%;
   background: var(--lp-gold-text);
 }
+.ic-shell .ic-day[aria-current="date"][aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px var(--lp-gold);
+}
 .ic-shell .ic-day[aria-pressed="true"] .ic-event-dot {
   background: var(--lp-gold);
 }
