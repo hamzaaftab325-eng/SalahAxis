@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { Button } from "@/design/components";
 import { Icon } from "@/design/product-icons";
 import { LocationPicker } from "@/product/location-picker";
@@ -8,7 +9,7 @@ import { Feedback } from "@/design/site-primitives";
 import { formatCountdown } from "@/product/countdown";
 import { iso, hijriLabel, type Location } from "@/product/prayer-data";
 import { formatTime, type Settings, type Snapshot } from "@/prayer-times/data";
-import { labels, methodDefaults } from "@/prayer-times/content";
+import { labels } from "@/prayer-times/content";
 import { dailyEventState, countdownProgress } from "../presentation";
 
 export function DailySchedule({
@@ -19,6 +20,7 @@ export function DailySchedule({
   error,
   refresh,
   changeLocation,
+  preferences,
 }: {
   data: Snapshot | null;
   now: number;
@@ -27,6 +29,7 @@ export function DailySchedule({
   error: string;
   refresh: () => void;
   changeLocation: (location: Location) => void;
+  preferences: ReactNode;
 }) {
   const dateLabel = data
     ? new Intl.DateTimeFormat("en-GB", {
@@ -217,35 +220,7 @@ export function DailySchedule({
           </a>
         </article>
       </div>
-      <div
-        className="pt-applied-settings"
-        aria-label="Applied calculation preferences"
-      >
-        <a href="#pt-method">
-          <Icon name="settings" />
-          <span>
-            <small>Calculation method</small>
-            <strong>
-              {methodDefaults.find((method) => method.id === settings.method)
-                ?.name ?? "Method " + settings.method}
-            </strong>
-          </span>
-        </a>
-        <a href="#pt-school">
-          <Icon name="clock" />
-          <span>
-            <small>Asr convention</small>
-            <strong>{settings.school === "1" ? "Hanafi" : "Standard"}</strong>
-          </span>
-        </a>
-        <a href="#pt-clock">
-          <Icon name="calendar" />
-          <span>
-            <small>Time format</small>
-            <strong>{settings.clock}-hour</strong>
-          </span>
-        </a>
-      </div>
+      {preferences}
       {error ? (
         <Feedback tone="error" retry={refresh}>
           {error}

@@ -141,6 +141,9 @@ function PrayerTimes({
           error={error}
           refresh={refresh}
           changeLocation={changeLocation}
+          preferences={
+            <StablePreferences settings={settings} onApply={changeSettings} />
+          }
         />
         <StableSolarJourney data={data} clock={settings.clock} />
         <StableTimetable
@@ -153,7 +156,6 @@ function PrayerTimes({
           calculationError={error}
           retryCalculation={refresh}
         />
-        <StablePreferences settings={settings} onApply={changeSettings} />
         {education}
         <StableMethodology data={data} settings={settings} />
         <StableTools data={data} settings={settings} />

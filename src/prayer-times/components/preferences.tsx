@@ -72,6 +72,28 @@ export function Preferences({
       </Field>
     );
   }
+  function segments(
+    key: "school" | "clock",
+    label: string,
+    options: readonly (readonly [string, string])[],
+  ) {
+    return (
+      <fieldset className="pt-setting-segments" id={"pt-" + key}>
+        <legend>{label}</legend>
+        <div className="pt-segments">
+          {options.map(([value, text]) => (
+            <Button
+              key={value}
+              aria-pressed={draft[key] === value}
+              onClick={() => change(key, value)}
+            >
+              {text}
+            </Button>
+          ))}
+        </div>
+      </fieldset>
+    );
+  }
   function input(
     key: Exclude<keyof Settings, "tune">,
     label: string,
@@ -102,30 +124,22 @@ export function Preferences({
     setMessage("Settings applied to your daily schedule and timetable.");
   }
   return (
-    <section
-      className="sa-page-section"
-      id="preferences"
-      aria-labelledby="pt-preferences-title"
-    >
-      <div className="pt-heading">
-        <div>
-          <p className="lp-eyebrow">Your practice, your preferences</p>
-          <h2 id="pt-preferences-title">Personalize your prayer times</h2>
-          <p>
-            Customize your Salah times using established Islamic calculation
-            conventions appropriate to your location and practice.
-          </p>
-        </div>
-        <a href="#today">Change location ↑</a>
-      </div>
+    <details className="pt-applied-settings pt-settings-panel" id="preferences">
+      <summary>
+        <Icon name="settings" />
+        <span>
+          <strong>Calculation settings</strong>
+          <small>
+            {methods.find((m) => m.id === settings.method)?.name ??
+              "Method " + settings.method}{" "}
+            · {settings.school === "1" ? "Hanafi" : "Standard"} ·{" "}
+            {settings.clock}-hour
+          </small>
+        </span>
+        <span className="pt-settings-edit">Edit</span>
+        <Icon name="chevron" />
+      </summary>
       <div className="sa-site-card pt-card pt-preferences">
-        <p className="pt-applied-summary">
-          Applied:{" "}
-          {methods.find((m) => m.id === settings.method)?.name ??
-            "Method " + settings.method}{" "}
-          · {settings.school === "1" ? "Hanafi" : "Standard"} · {settings.clock}
-          -hour
-        </p>
         <div className="pt-fields">
           <Field label="Calculation method" id="pt-method">
             <Select
@@ -140,11 +154,11 @@ export function Preferences({
               ))}
             </Select>
           </Field>
-          {field("school", "Asr calculation", [
+          {segments("school", "Asr calculation", [
             ["0", "Standard"],
             ["1", "Hanafi"],
           ])}
-          {field("clock", "Time format", [
+          {segments("clock", "Time format", [
             ["12", "12-hour (AM/PM)"],
             ["24", "24-hour"],
           ])}
@@ -250,58 +264,63 @@ export function Preferences({
           <Button variant="primary" onClick={apply}>
             Apply settings <Icon name="check" />
           </Button>
-          <Button
-            onClick={() => {
-              setDraft(defaults);
-              onApply(defaults);
-              setMessage("Default settings restored.");
-            }}
-          >
-            Reset to defaults
-          </Button>
-          <Button
-            onClick={() => {
-              try {
-                if (!validSettings(draft)) throw Error();
-                localStorage.setItem(
-                  "salahaxis-prayer-preferences-v1",
-                  JSON.stringify(draft),
-                );
-                setMessage(
-                  "Preferences saved on this device; location was not stored.",
-                );
-              } catch {
-                setMessage("Preferences could not be saved.");
-              }
-            }}
-          >
-            Save preferences
-          </Button>
-          <Button
-            onClick={() => {
-              try {
-                const raw = localStorage.getItem(
-                  "salahaxis-prayer-preferences-v1",
-                );
-                const value = raw ? decodeSettings(JSON.parse(raw)) : null;
-                if (!value) throw Error();
-                setDraft(value);
-                onApply(value);
-                setMessage("Saved preferences applied.");
-              } catch {
-                setMessage("No valid saved preferences found.");
-              }
-            }}
-          >
-            Load saved preferences
-          </Button>
         </div>
+        <details className="pt-saved-settings">
+          <summary>Saved preferences and reset</summary>
+          <div className="pt-actions">
+            <Button
+              onClick={() => {
+                setDraft(defaults);
+                onApply(defaults);
+                setMessage("Default settings restored.");
+              }}
+            >
+              Reset to defaults
+            </Button>
+            <Button
+              onClick={() => {
+                try {
+                  if (!validSettings(draft)) throw Error();
+                  localStorage.setItem(
+                    "salahaxis-prayer-preferences-v1",
+                    JSON.stringify(draft),
+                  );
+                  setMessage(
+                    "Preferences saved on this device; location was not stored.",
+                  );
+                } catch {
+                  setMessage("Preferences could not be saved.");
+                }
+              }}
+            >
+              Save preferences
+            </Button>
+            <Button
+              onClick={() => {
+                try {
+                  const raw = localStorage.getItem(
+                    "salahaxis-prayer-preferences-v1",
+                  );
+                  const value = raw ? decodeSettings(JSON.parse(raw)) : null;
+                  if (!value) throw Error();
+                  setDraft(value);
+                  onApply(value);
+                  setMessage("Saved preferences applied.");
+                } catch {
+                  setMessage("No valid saved preferences found.");
+                }
+              }}
+            >
+              Load saved preferences
+            </Button>
+          </div>
+        </details>
         <p role="status">{message}</p>
         <small>
           Only explicitly saved calculation preferences are stored on this
           device. Your precise location is not persisted by this page.
         </small>
       </div>
-    </section>
+    </details>
   );
 }

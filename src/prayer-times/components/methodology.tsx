@@ -18,29 +18,29 @@ export function Methodology({
         <Heading
           eyebrow="Our methodology"
           title="Independent by design."
-          text="Native astronomical calculations. Established Islamic conventions. Transparent settings, without an external prayer-times API."
+          text="Built on astronomy. Guided by Islamic tradition."
         />
         <div className="pt-method-grid">
           {[
             {
               icon: "layers",
               title: "Native calculations",
-              text: "Original TypeScript engines, without an external prayer times API.",
+              text: "Independent native engine.",
             },
             {
               icon: "compass",
-              title: "Astronomical foundations",
-              text: "Geographic coordinates, solar position, twilight and shadow lengths.",
+              title: "Astronomy",
+              text: "Solar position, twilight and shadows.",
             },
             {
               icon: "settings",
-              title: "Transparent settings",
-              text: "Select your convention and inspect the schedule that results.",
+              title: "Your preferences",
+              text: "Choose your calculation convention.",
             },
             {
               icon: "shield",
-              title: "Respect for tradition",
-              text: "Established differences in practice are respected; follow trusted local guidance.",
+              title: "Islamic tradition",
+              text: "Follow trusted local religious guidance.",
             },
           ].map((p) => (
             <article key={p.title}>
@@ -50,31 +50,42 @@ export function Methodology({
             </article>
           ))}
         </div>
-        <div className="pt-method-links">
-          <Link href="/status">
-            Service status <Icon name="arrow" />
-          </Link>
-          <Link
-            href={
-              data
-                ? viewer(
-                    "/v1/timings/" +
-                      iso(data.date) +
-                      "?" +
-                      parameters(
-                        { kind: "coordinates", ...data.coordinates },
-                        settings,
-                      ),
-                  )
-                : "/api-viewer"
-            }
-          >
-            Inspect native API <Icon name="arrow" />
-          </Link>
-          <Link href="/data-notices">
-            Data and source notices <Icon name="arrow" />
-          </Link>
-        </div>
+        <details className="pt-method-disclosure">
+          <summary>
+            Explore our methodology <Icon name="chevron" />
+          </summary>
+          <p>
+            Original TypeScript engines calculate times using geographic
+            coordinates and established conventions, without an external prayer
+            times API. Differences in local practice are respected.
+          </p>
+          <div className="pt-method-links">
+            <Link href="/status">
+              Service status <Icon name="arrow" />
+            </Link>
+            <Link
+              href={
+                data
+                  ? viewer(
+                      "/v1/timings/" +
+                        iso(data.date) +
+                        "?" +
+                        parameters(
+                          { kind: "coordinates", ...data.coordinates },
+                          settings,
+                        ),
+                    )
+                  : "/api-viewer"
+              }
+            >
+              Inspect native API <Icon name="arrow" />
+            </Link>
+            <Link href="/data-notices">
+              Data and source notices <Icon name="arrow" />
+            </Link>
+          </div>
+        </details>
+
       </div>
     </section>
   );
