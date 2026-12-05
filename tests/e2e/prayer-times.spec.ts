@@ -340,11 +340,13 @@ test("native daily, weekly, Asr, location, Ramadan and CSV remain consistent", a
     (r) =>
       /\/v1\/hijriCalendar(?:ByCity)?\/\d{4}\/9$/.test(
         new URL(r.url()).pathname,
-      ) && r.ok(),
+      ),
   );
   await page.getByRole("button", { name: "Hijri", exact: true }).click();
   await page.getByLabel("Hijri month").selectOption("9");
-  const calculated: { rows: ApiRow[] } = await (await ramadan).json();
+  const ramadanResponse = await ramadan;
+  expect(ramadanResponse.status(), "Ramadan timetable response").toBe(200);
+  const calculated: { rows: ApiRow[] } = await ramadanResponse.json();
   expect(calculated.rows.length).toBeGreaterThanOrEqual(29);
   expect(calculated.rows.length).toBeLessThanOrEqual(30);
   await expect(page.locator(".pt-table-scroll tbody tr")).toHaveCount(
