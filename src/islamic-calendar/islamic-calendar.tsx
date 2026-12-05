@@ -288,7 +288,9 @@ export function IslamicCalendar({ year }: { year: number }) {
             </div>
             <div className="ic-legend">
               <span>✓ Selected day</span>
-              <span><u>Today</u></span>
+              <span>
+                <u>Today</u>
+              </span>
               <span>
                 <i className="ic-event-dot" aria-hidden="true" /> Event
               </span>
@@ -332,7 +334,11 @@ export function IslamicCalendar({ year }: { year: number }) {
             </Surface>
             <Surface
               variant="product"
-              className={events.length ? "ic-events-panel" : "ic-events-panel ic-events-empty"}
+              className={
+                events.length
+                  ? "ic-events-panel"
+                  : "ic-events-panel ic-events-empty"
+              }
             >
               <h3>Events this month</h3>
               {ready && events.length ? (

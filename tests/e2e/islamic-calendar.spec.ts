@@ -194,12 +194,16 @@ test("calendar: last-week Today is visible on initial mobile viewport", async ({
         await expect(control).toBeInViewport();
       }
       await page.screenshot({
-        path: testInfo.outputPath("initial-" + colorScheme + "-" + viewport.width + ".png"),
+        path: testInfo.outputPath(
+          "initial-" + colorScheme + "-" + viewport.width + ".png",
+        ),
         animations: "disabled",
       });
       await filters.click();
       await expect(page.getByLabel("Calendar method")).toBeVisible();
-      await expect(page.getByLabel("Hijri month", { exact: true })).toBeVisible();
+      await expect(
+        page.getByLabel("Hijri month", { exact: true }),
+      ).toBeVisible();
       await expect(page.getByLabel("Hijri year")).toBeVisible();
       expect(
         await page.evaluate(
@@ -207,7 +211,9 @@ test("calendar: last-week Today is visible on initial mobile viewport", async ({
         ),
       ).toBe(true);
       await page.screenshot({
-        path: testInfo.outputPath("filters-" + colorScheme + "-" + viewport.width + ".png"),
+        path: testInfo.outputPath(
+          "filters-" + colorScheme + "-" + viewport.width + ".png",
+        ),
         animations: "disabled",
       });
       await filters.click();
