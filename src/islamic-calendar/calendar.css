@@ -151,7 +151,8 @@
   gap: var(--sa-space-3);
 }
 .ic-shell .ic-lunar-art {
-  background: var(--sa-site-green) url("/islamic-calendar/lunar.svg") center / cover no-repeat;
+  background: var(--sa-site-green) url("/islamic-calendar/lunar.svg") center /
+    cover no-repeat;
   height: 108px;
   border-radius: var(--sa-radius-lg);
   margin-bottom: var(--sa-space-4);
@@ -224,7 +225,8 @@
 .ic-shell .ic-phases-art {
   min-height: 220px;
   border-radius: var(--sa-radius-xl);
-  background: var(--sa-site-green) url("/islamic-calendar/phases.svg") center / cover no-repeat;
+  background: var(--sa-site-green) url("/islamic-calendar/phases.svg") center /
+    cover no-repeat;
 }
 .ic-shell .ic-related {
   display: flex;

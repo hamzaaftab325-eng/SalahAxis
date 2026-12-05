@@ -83,8 +83,12 @@ export async function convertDate(
   signal: AbortSignal,
 ): Promise<Calculated> {
   const response = await fetch(
-    "/v1/" + direction + "/" + encodeURIComponent(date) +
-      "?calendarMethod=" + method,
+    "/v1/" +
+      direction +
+      "/" +
+      encodeURIComponent(date) +
+      "?calendarMethod=" +
+      method,
     { signal },
   );
   const result = (await response.json()) as CalendarResult;
@@ -99,8 +103,12 @@ export async function loadMonth(
   signal: AbortSignal,
 ): Promise<CalendarRow[]> {
   const response = await fetch(
-    "/v1/hToGCalendar/" + period.month + "/" + period.year +
-      "?calendarMethod=" + method,
+    "/v1/hToGCalendar/" +
+      period.month +
+      "/" +
+      period.year +
+      "?calendarMethod=" +
+      method,
     { signal },
   );
   const result = (await response.json()) as {

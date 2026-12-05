@@ -49,7 +49,13 @@ function MonthJump({
       onSubmit={(event) => {
         event.preventDefault();
         const value = Number(year);
-        if (month >= 1 && month <= 12 && Number.isInteger(value) && value >= 1 && value <= 9998)
+        if (
+          month >= 1 &&
+          month <= 12 &&
+          Number.isInteger(value) &&
+          value >= 1 &&
+          value <= 9998
+        )
           onChange({ month, year: value });
       }}
     >
@@ -60,7 +66,9 @@ function MonthJump({
           required
           onChange={(event) => setMonth(Number(event.target.value))}
         >
-          <option value={0} disabled>Choose month</option>
+          <option value={0} disabled>
+            Choose month
+          </option>
           {months.map((name, index) => (
             <option key={name} value={index + 1}>
               {name}
@@ -109,8 +117,7 @@ export function IslamicCalendar({ year }: { year: number }) {
           (await convertDate("gToH", today, query.method, controller.signal))
             .date;
         const rows = await loadMonth(period, query.method, controller.signal);
-        if (!controller.signal.aborted)
-          setLoad({ query, rows, period, today });
+        if (!controller.signal.aborted) setLoad({ query, rows, period, today });
       } catch {
         if (!controller.signal.aborted)
           setLoad({
@@ -131,7 +138,9 @@ export function IslamicCalendar({ year }: { year: number }) {
   const last = rows.at(-1);
   const todayRow = rows.find((row) => iso(row.gregorian) === ready?.today);
   const day =
-    selection?.query === query ? selection.day : todayRow?.hijri.date.day ?? 1;
+    selection?.query === query
+      ? selection.day
+      : (todayRow?.hijri.date.day ?? 1);
   const selected = rows[day - 1];
   const events = rows.filter((row) => row.events.length > 0);
   function navigate(next: Period | null) {
@@ -235,7 +244,9 @@ export function IslamicCalendar({ year }: { year: number }) {
                 </Feedback>
               )}
               {ready && !rows.length && (
-                <Feedback tone="empty">No dates returned for this month.</Feedback>
+                <Feedback tone="empty">
+                  No dates returned for this month.
+                </Feedback>
               )}
               {ready && rows.length > 0 && (
                 <MonthGrid
@@ -264,7 +275,9 @@ export function IslamicCalendar({ year }: { year: number }) {
                   <>
                     <h2>{hijriLabel(selected.hijri.date)}</h2>
                     <p>{gregorianLabel(selected.gregorian)}</p>
-                    <p className="ic-status">Calculated · not locally confirmed</p>
+                    <p className="ic-status">
+                      Calculated · not locally confirmed
+                    </p>
                     <h3>Events on this day</h3>
                     {selected.events.length ? (
                       <ul>
@@ -294,13 +307,17 @@ export function IslamicCalendar({ year }: { year: number }) {
                         }
                       >
                         <strong>{row.hijri.date.day}</strong>
-                        <span>{row.events.map((event) => event.name).join(", ")}</span>
+                        <span>
+                          {row.events.map((event) => event.name).join(", ")}
+                        </span>
                       </Button>
                     </li>
                   ))}
                 </ul>
               ) : (
-                <p>{ready ? "No listed events this month." : "Dates pending."}</p>
+                <p>
+                  {ready ? "No listed events this month." : "Dates pending."}
+                </p>
               )}
             </Surface>
           </aside>

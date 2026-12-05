@@ -76,10 +76,12 @@ export function MonthGrid({
                     variant="ghost"
                     className="ic-day"
                     aria-label={
-                      hijriLabel(row.hijri.date) + ", " +
+                      hijriLabel(row.hijri.date) +
+                      ", " +
                       gregorianLabel(row.gregorian) +
                       (row.events.length
-                        ? ", " + row.events.map((event) => event.name).join(", ")
+                        ? ", " +
+                          row.events.map((event) => event.name).join(", ")
                         : "")
                     }
                     aria-current={current ? "date" : undefined}
