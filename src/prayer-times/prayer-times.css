@@ -315,42 +315,6 @@
 .pt-preferences > p[role="status"] {
   margin-top: var(--sa-space-2);
 }
-.pt-journey {
-  overflow: hidden;
-  border-radius: var(--pt-radius);
-  border: 1px solid var(--lp-border);
-  color: #fffaf0;
-  background: #102f3a;
-}
-.pt-horizon {
-  min-height: 130px;
-  display: flex;
-  align-items: flex-end;
-}
-.pt-horizon svg {
-  width: 100%;
-  height: 140px;
-  position: relative;
-}
-.pt-journey-events {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  padding: 22px 12px;
-  gap: 10px;
-}
-.pt-journey-events > div {
-  display: grid;
-  place-items: center;
-  text-align: center;
-  gap: var(--sa-space-1);
-}
-.pt-journey-events .sa-icon {
-  color: var(--pt-gold);
-}
-.pt-journey-events span {
-  color: #dcebe8;
-  font-size: var(--sa-text-xs);
-}
 .pt-note {
   color: var(--lp-muted);
   font-size: var(--sa-text-xs);
@@ -705,10 +669,6 @@
     gap: var(--sa-space-2);
     margin-bottom: var(--sa-space-3);
   }
-  .pt-journey-events {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--sa-space-5);
-  }
 }
 @media (max-width: 480px) {
   .pt-countdown-top {
@@ -1032,86 +992,6 @@
   color: var(--lp-muted);
   font-size: var(--sa-text-sm);
 }
-.pt-shell .pt-journey {
-  position: relative;
-  isolation: isolate;
-  background: var(--sa-site-green);
-}
-.pt-journey-art {
-  object-fit: cover;
-  object-position: center 55%;
-  z-index: -2;
-}
-.pt-shell .pt-journey::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(
-    90deg,
-    #062b25fa,
-    #062b25e6 28%,
-    #062b2566 60%,
-    #062b2566
-  );
-}
-.pt-journey-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
-  gap: var(--sa-space-5);
-  align-items: center;
-  padding: var(--sa-site-card-padding);
-}
-.pt-journey-copy h2 {
-  color: var(--sa-site-on-dark);
-  margin-block: var(--sa-space-2);
-}
-.pt-journey-copy h2 em,
-.pt-journey-copy .lp-eyebrow {
-  color: var(--pt-gold);
-}
-.pt-journey-copy p:not(.lp-eyebrow) {
-  color: var(--sa-site-muted-on-dark);
-}
-.pt-daylight {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--sa-space-2);
-  margin-top: var(--sa-space-4);
-}
-.pt-daylight > div {
-  display: grid;
-  gap: var(--sa-space-1);
-  justify-items: start;
-  padding: var(--sa-space-3);
-  border: 1px solid #ffffff40;
-  border-radius: var(--sa-radius-md);
-  background: #062b25d9;
-}
-.pt-daylight .sa-icon {
-  color: var(--pt-gold);
-}
-.pt-daylight small {
-  font-size: var(--sa-text-label);
-  color: var(--sa-site-muted-on-dark);
-}
-.pt-daylight strong {
-  font-size: var(--sa-text-sm);
-  font-variant-numeric: tabular-nums;
-  overflow-wrap: anywhere;
-}
-.pt-shell .pt-journey-events {
-  padding: var(--sa-space-2) 0 0;
-  gap: var(--sa-space-2);
-  background: #062b25d9;
-  border-radius: var(--sa-radius-md);
-}
-.pt-shell .pt-journey-events > div {
-  min-width: 0;
-  gap: 2px;
-  padding-block: var(--sa-space-2);
-  overflow-wrap: anywhere;
-}
 .pt-shell .pt-table-card,
 .pt-shell .pt-preferences {
   box-shadow: none;
@@ -1316,11 +1196,6 @@
     text-align: center;
   }
 }
-@media screen and (max-width: 1000px) {
-  .pt-journey-layout {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
 @media screen and (max-width: 760px) {
   .pt-shell .pt-hero {
     min-height: clamp(292px, 86vw, 420px);
@@ -1385,12 +1260,6 @@
   }
   .pt-applied-settings a {
     border-top: 0;
-  }
-  .pt-daylight > div {
-    padding: var(--sa-space-2);
-  }
-  .pt-shell .pt-journey-events {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .pt-shell .pt-tools-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -1676,16 +1545,6 @@
   }
   .pt-shell .pt-applied-settings > a:first-child {
     grid-column: 1 / -1;
-  }
-  .pt-shell .pt-journey-layout {
-    gap: var(--sa-space-3);
-    padding: var(--sa-space-4);
-  }
-  .pt-shell .pt-daylight {
-    gap: var(--sa-space-1);
-  }
-  .pt-shell .pt-horizon svg {
-    height: 132px;
   }
   .pt-shell .pt-table-toolbar {
     display: grid;
@@ -2186,13 +2045,13 @@
   width: 28px;
   height: 28px;
 }
-.pt-shell .pt-tool > .sa-icon:last-child {
+.pt-shell .pt-tools-grid .pt-tool > .sa-icon:last-child {
   justify-self: end;
 }
-.pt-shell .pt-tool h3 {
+.pt-shell .pt-tools-grid .pt-tool h3 {
   overflow-wrap: anywhere;
 }
-.pt-shell .pt-tool p {
+.pt-shell .pt-tools-grid .pt-tool p {
   line-height: 1.5;
 }
 @media screen and (max-width: 1000px) {

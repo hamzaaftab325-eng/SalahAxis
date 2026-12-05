@@ -38,6 +38,12 @@ test("Lahore Hanafi 24-hour Hijri monthly export uses native timings", async ({
   await expect(picker.getByLabel("Search city")).toBeEnabled({
     timeout: 20000,
   });
+  await expect(
+    picker.getByRole("combobox", { name: "City", exact: true }),
+  ).toHaveCount(0);
+  await expect(
+    picker.getByRole("button", { name: "Apply location" }),
+  ).toBeDisabled();
   await picker.getByLabel("Search city").fill("Lahore");
   const city = picker.getByRole("radio", { name: /^Lahore\b/ }).first();
   await expect(city).toBeEnabled();

@@ -296,9 +296,9 @@ export function LocationPicker({
           )}
           <Button
             className="lp-gold lp-apply-location"
-            disabled={!chosen}
+            disabled={!chosen || !!current?.error || countryError}
             onClick={() => {
-              if (!chosen) return;
+              if (!chosen || current?.error || countryError) return;
               onChoose({
                 kind: "coordinates",
                 latitude: chosen.latitude,

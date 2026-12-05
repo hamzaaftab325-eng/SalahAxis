@@ -136,7 +136,9 @@ export function Preferences({
             {settings.clock}-hour
           </small>
         </span>
-        <span className="pt-settings-edit">Edit</span>
+        <span className="pt-settings-edit" aria-hidden="true">
+          Edit
+        </span>
         <Icon name="chevron" />
       </summary>
       <div className="sa-site-card pt-card pt-preferences">
