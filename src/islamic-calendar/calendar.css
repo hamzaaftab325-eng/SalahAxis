@@ -12,6 +12,10 @@
 .ic-shell .ic-intro a {
   flex-shrink: 0;
 }
+.ic-shell .ic-intro-art,
+.ic-shell .ic-filter-toggle {
+  display: none;
+}
 .ic-shell .ic-workspace {
   display: grid;
   grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
@@ -121,6 +125,24 @@
 .ic-shell .ic-day[aria-current="date"] {
   border: 2px solid var(--lp-gold-text);
 }
+.ic-shell .ic-day[aria-current="date"] strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ic-shell .ic-selected-mark {
+  position: absolute;
+  inset-block-start: 2px;
+  inset-inline-start: 3px;
+  font-size: var(--sa-text-label);
+  font-style: normal;
+  font-weight: 800;
+  line-height: 1;
+}
+.ic-shell .ic-day .ic-event-dot {
+  position: absolute;
+  inset-block-end: 3px;
+  inset-inline-end: 3px;
+}
 .ic-shell .ic-day[aria-pressed="true"] {
   background: var(--sa-site-green);
   color: var(--sa-site-on-dark);
@@ -151,9 +173,12 @@
   gap: var(--sa-space-3);
 }
 .ic-shell .ic-lunar-art {
-  background: var(--sa-site-green) url("/islamic-calendar/lunar.svg") center /
-    cover no-repeat;
+  display: block;
+  width: 100%;
   height: 108px;
+  object-fit: cover;
+  object-position: 35% 53%;
+  background: var(--sa-site-green);
   border-radius: var(--sa-radius-lg);
   margin-bottom: var(--sa-space-4);
 }
@@ -223,10 +248,13 @@
   margin-block: var(--sa-space-3);
 }
 .ic-shell .ic-phases-art {
-  min-height: 220px;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
   border-radius: var(--sa-radius-xl);
-  background: var(--sa-site-green) url("/islamic-calendar/phases.svg") center /
-    cover no-repeat;
+  background: var(--sa-site-green);
 }
 .ic-shell .ic-related {
   display: flex;
@@ -250,13 +278,66 @@
   }
 }
 @media (max-width: 540px) {
-  .ic-shell .ic-intro,
+  .ic-shell .ic-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sa-space-1);
+    align-items: center;
+    padding-block: var(--sa-space-2);
+  }
+  .ic-shell .ic-intro .lp-eyebrow,
+  .ic-shell .ic-intro p:not(.lp-eyebrow) {
+    display: none;
+  }
+  .ic-shell .ic-intro h1 {
+    font-size: clamp(2rem, 6vw, 2.5rem);
+  }
+  .ic-shell .ic-intro a {
+    font-size: var(--sa-text-sm);
+  }
   .ic-shell .ic-month-heading {
     flex-direction: column;
-    align-items: start;
+    align-items: stretch;
+    gap: var(--sa-space-2);
+  }
+  .ic-shell .ic-month-heading .lp-eyebrow {
+    margin-bottom: 0 !important;
+  }
+  .ic-shell .ic-month-heading h2 {
+    overflow-wrap: anywhere;
+  }
+  .ic-shell .ic-month-heading p:not(.lp-eyebrow) {
+    font-size: var(--sa-text-sm);
+  }
+  .ic-shell .ic-navigation {
+    justify-content: space-between;
   }
   .ic-shell .ic-month-panel {
     padding: var(--sa-space-2);
+  }
+  .ic-shell .ic-filter-toggle {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    gap: var(--sa-space-2);
+    text-align: start;
+    margin-block: var(--sa-space-2);
+    padding-inline: var(--sa-space-2);
+  }
+  .ic-shell .ic-filter-toggle span:last-child {
+    text-align: end;
+  }
+  .ic-shell .ic-controls {
+    margin-block: var(--sa-space-2);
+  }
+  .ic-shell .ic-controls[data-expanded="false"] {
+    display: none;
+  }
+  .ic-shell .ic-jump {
+    flex-basis: 100%;
+  }
+  .ic-shell .ic-grid th {
+    padding-block: var(--sa-space-1);
   }
   .ic-shell .ic-side {
     grid-template-columns: minmax(0, 1fr);
@@ -272,11 +353,34 @@
   }
   .ic-shell .ic-day span {
     font-size: var(--sa-text-label);
+    white-space: normal;
   }
-  .ic-shell .ic-lunar-art {
+  .ic-shell .ic-lunar-art,
+  .ic-shell .ic-events-empty {
     display: none;
   }
-  .ic-shell .ic-phases-art {
-    min-height: 150px;
+  .ic-shell .ic-event-heading {
+    margin-top: var(--sa-space-2);
+    font-family: inherit;
+    font-size: var(--sa-text-sm);
+  }
+  .ic-shell .ic-day-panel ul {
+    margin-block: var(--sa-space-1);
+  }
+}
+@media (min-width: 360px) and (max-width: 540px) {
+  .ic-shell .ic-intro {
+    grid-template-columns: minmax(0, 1fr) 72px;
+    column-gap: var(--sa-space-2);
+  }
+  .ic-shell .ic-intro-art {
+    display: block;
+    grid-column: 2;
+    grid-row: 1 / 3;
+    width: 72px;
+    height: 56px;
+    object-fit: cover;
+    object-position: 25% center;
+    border-radius: var(--sa-radius-md);
   }
 }

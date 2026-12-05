@@ -90,6 +90,9 @@ export function MonthGrid({
                     onClick={() => onSelect(day)}
                     onKeyDown={(event) => move(event, day)}
                   >
+                    {selected === day && (
+                      <i className="ic-selected-mark" aria-hidden="true">✓</i>
+                    )}
                     <strong>{day}</strong>
                     <span>{gregorianLabel(row.gregorian, true)}</span>
                     {row.events.length > 0 && (

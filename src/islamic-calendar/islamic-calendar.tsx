@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   ProductHeader,
   ProductShell,
@@ -102,6 +103,7 @@ export function IslamicCalendar({ year }: { year: number }) {
     revision: 0,
   });
   const [load, setLoad] = useState<Load | null>(null);
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [selection, setSelection] = useState<{
     query: Query;
     day: number;
@@ -174,6 +176,14 @@ export function IslamicCalendar({ year }: { year: number }) {
             <p>Explore the lunar months, important dates and daily context.</p>
           </div>
           <a href="#date-converter">Convert a date ↓</a>
+          <Image
+            className="ic-intro-art"
+            src="/islamic-calendar/crescent.avif"
+            alt=""
+            width={640}
+            height={360}
+            sizes="(min-width: 360px) and (max-width: 540px) 72px, 1px"
+          />
         </section>
         <section className="ic-workspace" aria-label="Calendar workspace">
           <Surface variant="product" className="ic-month-panel">
@@ -210,11 +220,30 @@ export function IslamicCalendar({ year }: { year: number }) {
                 </Button>
               </div>
             </div>
-            <div className="ic-controls">
+            <Button
+              className="ic-filter-toggle"
+              aria-expanded={filtersOpen}
+              aria-controls="ic-filters"
+              onClick={() => setFiltersOpen((value) => !value)}
+            >
+              <span>Month &amp; method</span>
+              <span>
+                {query.method === "UAQ" ? "Umm al-Qura" : "Mathematical Hijri"}{" "}
+                {filtersOpen ? "▴" : "▾"}
+              </span>
+            </Button>
+            <div
+              id="ic-filters"
+              className="ic-controls"
+              data-expanded={filtersOpen}
+            >
               <MonthJump
                 key={period ? period.year + "/" + period.month : "current"}
                 period={period}
-                onChange={navigate}
+                onChange={(value) => {
+                  navigate(value);
+                  setFiltersOpen(false);
+                }}
               />
               <Field id="ic-method" label="Calendar method">
                 <Select
@@ -258,8 +287,8 @@ export function IslamicCalendar({ year }: { year: number }) {
               )}
             </div>
             <div className="ic-legend">
-              <span>● Selected day</span>
-              <span>◯ Today</span>
+              <span>✓ Selected day</span>
+              <span><u>Today</u></span>
               <span>
                 <i className="ic-event-dot" aria-hidden="true" /> Event
               </span>
@@ -268,7 +297,14 @@ export function IslamicCalendar({ year }: { year: number }) {
           </Surface>
           <aside className="ic-side" aria-label="Selected day and events">
             <Surface variant="product" className="ic-day-panel">
-              <div className="ic-lunar-art" aria-hidden="true" />
+              <Image
+                className="ic-lunar-art"
+                src="/islamic-calendar/crescent.avif"
+                alt=""
+                width={640}
+                height={360}
+                sizes="(max-width: 540px) 1px, (max-width: 900px) 45vw, 400px"
+              />
               <p className="lp-eyebrow">Selected day</p>
               <div aria-live="polite">
                 {selected ? (
@@ -278,7 +314,7 @@ export function IslamicCalendar({ year }: { year: number }) {
                     <p className="ic-status">
                       Calculated · not locally confirmed
                     </p>
-                    <h3>Events on this day</h3>
+                    <h3 className="ic-event-heading">Events on this day</h3>
                     {selected.events.length ? (
                       <ul>
                         {selected.events.map((event) => (
@@ -294,7 +330,10 @@ export function IslamicCalendar({ year }: { year: number }) {
                 )}
               </div>
             </Surface>
-            <Surface variant="product" className="ic-events-panel">
+            <Surface
+              variant="product"
+              className={events.length ? "ic-events-panel" : "ic-events-panel ic-events-empty"}
+            >
               <h3>Events this month</h3>
               {ready && events.length ? (
                 <ul>
@@ -329,7 +368,15 @@ export function IslamicCalendar({ year }: { year: number }) {
           <CalendarNotice />
         </Section>
         <Section density="compact" className="ic-education">
-          <div className="ic-phases-art" aria-hidden="true" />
+          <Image
+            className="ic-phases-art"
+            src="/islamic-calendar/moon-phases.avif"
+            alt=""
+            width={768}
+            height={432}
+            sizes="(max-width: 900px) 92vw, 520px"
+            loading="lazy"
+          />
           <div>
             <p className="lp-eyebrow">Understanding the Hijri calendar</p>
             <h2>Time, guided by the moon.</h2>

@@ -13,6 +13,8 @@ test("calendar: native dates, navigation, selection, conversion and layout", asy
   const details = page.getByRole("complementary", {
     name: "Selected day and events",
   });
+  const filters = page.getByRole("button", { name: /Month & method/ });
+  if (await filters.isVisible()) await filters.click();
   await page.getByLabel("Calendar method").selectOption("MATHEMATICAL");
   await expect(grid).toBeVisible();
   await page.getByLabel("Hijri month", { exact: true }).selectOption("9");
@@ -139,4 +141,77 @@ test("calendar: explicit loading, empty and unavailable responses", async ({
   await expect(
     page.getByRole("table", { name: "Hijri month dates" }),
   ).toHaveCount(0);
+});
+
+test("calendar: last-week Today is visible on initial mobile viewport", async ({
+  page,
+  request,
+}, testInfo) => {
+  test.setTimeout(90_000);
+  const response = await request.get(
+    "/v1/hToGCalendar/6/1446?calendarMethod=UAQ",
+  );
+  expect(response.ok()).toBe(true);
+  const data = await response.json();
+  const last = data.rows.at(-1).gregorian;
+  const date = [last.year, last.month, last.day]
+    .map((value: number) => String(value).padStart(2, "0"))
+    .join("-");
+  await page.clock.setFixedTime(new Date(date + "T12:00:00Z"));
+  for (const colorScheme of ["light", "dark"] as const) {
+    await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+    for (const viewport of [
+      { width: 390, height: 844 },
+      { width: 320, height: 720 },
+    ]) {
+      await page.setViewportSize(viewport);
+      await page.goto("/islamic-calendar");
+      const grid = page.getByRole("table", { name: "Hijri month dates" });
+      const today = grid.locator('[aria-current="date"]');
+      await expect(today).toHaveAttribute("aria-pressed", "true");
+      const filters = page.getByRole("button", { name: /Month & method/ });
+      await expect(filters).toHaveAttribute("aria-expanded", "false");
+      await expect(filters).toContainText("Umm al-Qura");
+      await expect(page.getByLabel("Calendar method")).toBeHidden();
+      expect(await page.evaluate(() => scrollY)).toBe(0);
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+      ).toBe(true);
+      const bounds = await today.boundingBox();
+      if (viewport.width === 390) {
+        expect(bounds!.y + bounds!.height).toBeLessThanOrEqual(viewport.height);
+      } else {
+        const fullRows = grid.locator("tbody tr").filter({
+          has: page.getByRole("button"),
+        });
+        const second = await fullRows.nth(1).boundingBox();
+        expect(second!.y + second!.height).toBeLessThanOrEqual(viewport.height);
+      }
+      for (const name of ["Previous month", "Today", "Next month"]) {
+        const control = page.getByRole("button", { name, exact: true });
+        await expect(control).toBeInViewport();
+      }
+      await page.screenshot({
+        path: testInfo.outputPath("initial-" + colorScheme + "-" + viewport.width + ".png"),
+        animations: "disabled",
+      });
+      await filters.click();
+      await expect(page.getByLabel("Calendar method")).toBeVisible();
+      await expect(page.getByLabel("Hijri month", { exact: true })).toBeVisible();
+      await expect(page.getByLabel("Hijri year")).toBeVisible();
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+      ).toBe(true);
+      await page.screenshot({
+        path: testInfo.outputPath("filters-" + colorScheme + "-" + viewport.width + ".png"),
+        animations: "disabled",
+      });
+      await filters.click();
+      await expect(page.locator(".ic-events-empty")).toBeHidden();
+    }
+  }
 });
