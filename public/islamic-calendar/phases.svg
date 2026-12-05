@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="330" viewBox="0 0 760 330">
+  <defs>
+    <linearGradient id="paper" x2="1" y2="1">
+      <stop stop-color="#103d33"/>
+      <stop offset="1" stop-color="#061f1b"/>
+    </linearGradient>
+  </defs>
+  <rect width="760" height="330" rx="24" fill="url(#paper)"/>
+  <g fill="none" stroke="#cdb17a" stroke-opacity=".32">
+    <ellipse cx="380" cy="165" rx="330" ry="113" stroke-dasharray="2 7"/>
+    <ellipse cx="380" cy="165" rx="300" ry="90"/>
+    <path d="M56 165h648M380 35v260"/>
+  </g>
+  <g fill="#f7e8c7" stroke="#cdb17a">
+    <circle cx="380" cy="165" r="59"/>
+    <path d="M174 127a38 38 0 0 0 0 76 48 48 0 0 1 0-76Z"/>
+    <path d="M276 127a38 38 0 0 0 0 76Z"/>
+    <path d="M484 127a38 38 0 0 1 0 76Z"/>
+    <path d="M586 127a38 38 0 0 1 0 76 48 48 0 0 0 0-76Z"/>
+  </g>
+  <g fill="none" stroke="#cdb17a" stroke-opacity=".5">
+    <circle cx="174" cy="165" r="38"/>
+    <circle cx="276" cy="165" r="38"/>
+    <circle cx="484" cy="165" r="38"/>
+    <circle cx="586" cy="165" r="38"/>
+    <circle cx="380" cy="165" r="70"/>
+  </g>
+  <g fill="#d8bc81">
+    <circle cx="110" cy="95" r="2"/>
+    <circle cx="655" cy="110" r="2"/>
+    <circle cx="220" cy="245" r="2"/>
+    <circle cx="540" cy="75" r="2"/>
+  </g>
+</svg>

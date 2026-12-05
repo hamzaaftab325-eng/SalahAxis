@@ -1,0 +1,277 @@
+/* Calendar-only composition; shared controls, palette and shell are unchanged. */
+.ic-shell .ic-intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: var(--sa-space-4);
+  padding-block: var(--sa-space-5);
+}
+.ic-shell .ic-intro h1 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+}
+.ic-shell .ic-intro a {
+  flex-shrink: 0;
+}
+.ic-shell .ic-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+  gap: var(--sa-space-4);
+  align-items: start;
+}
+.ic-shell .ic-month-panel,
+.ic-shell .ic-day-panel,
+.ic-shell .ic-events-panel,
+.ic-shell .ic-converter {
+  min-width: 0;
+  background: var(--lp-panel);
+  border: 1px solid var(--lp-border);
+  border-radius: var(--sa-radius-xl);
+  padding: var(--sa-space-5);
+  box-shadow: var(--lp-shadow);
+}
+.ic-shell .ic-month-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--sa-space-3);
+}
+.ic-shell .ic-month-heading h2 {
+  font-size: clamp(1.5rem, 3vw, 2.4rem);
+}
+.ic-shell .ic-month-heading p,
+.ic-shell .ic-intro p,
+.ic-shell .ic-education p,
+.ic-shell .ic-converter p,
+.ic-shell .ic-legend {
+  color: var(--lp-muted);
+}
+.ic-shell .ic-navigation {
+  display: flex;
+  gap: var(--sa-space-2);
+}
+.ic-shell .ic-navigation button {
+  min-width: 44px;
+}
+.ic-shell .ic-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--sa-space-3);
+  margin-block: var(--sa-space-4);
+}
+.ic-shell .ic-jump {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.7fr) auto;
+  align-items: end;
+  gap: var(--sa-space-2);
+  flex: 1 1 320px;
+  min-width: 0;
+}
+.ic-shell .ic-controls .sa-input,
+.ic-shell .ic-converter .sa-input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+}
+.ic-shell .ic-controls .sa-field {
+  min-width: 0;
+}
+.ic-shell .ic-grid-frame {
+  min-height: 260px;
+}
+.ic-shell .ic-grid {
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 4px;
+  width: 100%;
+}
+.ic-shell .ic-grid th {
+  text-align: center;
+  font-size: var(--sa-text-label);
+  color: var(--lp-muted);
+  padding-block: var(--sa-space-2);
+}
+.ic-shell .ic-grid td {
+  padding: 0;
+  vertical-align: top;
+}
+.ic-shell .ic-day {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  width: 100%;
+  min-height: 68px;
+  padding: 4px 0;
+  border: 1px solid var(--lp-border);
+  border-radius: var(--sa-radius-md);
+  background: var(--lp-cream);
+  color: var(--lp-ink);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+.ic-shell .ic-day strong {
+  font-size: var(--sa-text-xl);
+}
+.ic-shell .ic-day span {
+  font-size: var(--sa-text-label);
+}
+.ic-shell .ic-day[aria-current="date"] {
+  border: 2px solid var(--lp-gold-text);
+}
+.ic-shell .ic-day[aria-pressed="true"] {
+  background: var(--sa-site-green);
+  color: var(--sa-site-on-dark);
+  border-color: var(--lp-gold);
+}
+.ic-shell .ic-event-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--lp-gold-text);
+}
+.ic-shell .ic-day[aria-pressed="true"] .ic-event-dot {
+  background: var(--lp-gold);
+}
+.ic-shell .ic-legend {
+  display: flex;
+  gap: var(--sa-space-3);
+  flex-wrap: wrap;
+  font-size: var(--sa-text-label);
+  margin-top: var(--sa-space-3);
+}
+.ic-shell .ic-side {
+  display: grid;
+  gap: var(--sa-space-3);
+}
+.ic-shell .ic-lunar-art {
+  background: var(--sa-site-green) url("/islamic-calendar/lunar.svg") center / cover no-repeat;
+  height: 108px;
+  border-radius: var(--sa-radius-lg);
+  margin-bottom: var(--sa-space-4);
+}
+.ic-shell .ic-day-panel h2 {
+  font-size: var(--sa-text-title);
+}
+.ic-shell .ic-day-panel h3 {
+  margin-top: var(--sa-space-4);
+}
+.ic-shell .ic-status {
+  color: var(--lp-gold-text);
+  font-size: var(--sa-text-sm);
+  font-weight: 700;
+  margin-top: var(--sa-space-3);
+}
+.ic-shell .ic-events-panel ul,
+.ic-shell .ic-day-panel ul {
+  list-style: none;
+  padding: 0;
+  margin: var(--sa-space-2) 0;
+}
+.ic-shell .ic-events-panel button {
+  width: 100%;
+  justify-content: start;
+  text-align: start;
+  gap: var(--sa-space-3);
+}
+.ic-shell .ic-events-panel p {
+  color: var(--lp-muted);
+}
+.ic-shell .ic-support {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sa-space-4);
+  align-items: start;
+}
+.ic-shell .ic-support .calendar-notice {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sa-space-3);
+  background: var(--lp-panel);
+  color: var(--lp-ink);
+  border: 1px solid var(--lp-border);
+  border-radius: var(--sa-radius-xl);
+  padding: var(--sa-space-5);
+}
+.ic-shell .ic-support .calendar-notice p {
+  color: var(--lp-muted);
+}
+.ic-shell .ic-converter form {
+  display: grid;
+  gap: var(--sa-space-3);
+  margin-block: var(--sa-space-4);
+}
+.ic-shell .ic-conversion-result {
+  background: var(--lp-cream);
+  border-radius: var(--sa-radius-md);
+  padding: var(--sa-space-3);
+}
+.ic-shell .ic-education {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  align-items: center;
+  gap: var(--sa-space-6);
+}
+.ic-shell .ic-education p {
+  margin-block: var(--sa-space-3);
+}
+.ic-shell .ic-phases-art {
+  min-height: 220px;
+  border-radius: var(--sa-radius-xl);
+  background: var(--sa-site-green) url("/islamic-calendar/phases.svg") center / cover no-repeat;
+}
+.ic-shell .ic-related {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sa-space-4);
+  border-top: 1px solid var(--lp-border);
+}
+.ic-shell .ic-related h2 {
+  font-size: var(--sa-text-title);
+  flex-basis: 100%;
+}
+@media (max-width: 900px) {
+  .ic-shell .ic-workspace,
+  .ic-shell .ic-support,
+  .ic-shell .ic-education {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ic-shell .ic-side {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 540px) {
+  .ic-shell .ic-intro,
+  .ic-shell .ic-month-heading {
+    flex-direction: column;
+    align-items: start;
+  }
+  .ic-shell .ic-month-panel {
+    padding: var(--sa-space-2);
+  }
+  .ic-shell .ic-side {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ic-shell .ic-grid {
+    border-spacing: 2px;
+  }
+  .ic-shell .ic-day {
+    min-height: 56px;
+  }
+  .ic-shell .ic-day strong {
+    font-size: var(--sa-text-lg);
+  }
+  .ic-shell .ic-day span {
+    font-size: var(--sa-text-label);
+  }
+  .ic-shell .ic-lunar-art {
+    display: none;
+  }
+  .ic-shell .ic-phases-art {
+    min-height: 150px;
+  }
+}

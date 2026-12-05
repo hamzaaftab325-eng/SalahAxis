@@ -19,6 +19,7 @@ export const siteLinks = {
   qibla: { label: "Qibla Finder", href: "/#qibla" },
   solar: { label: "Solar Journey", href: "/#solar" },
   hijri: { label: "Hijri prayer timetable", href: "/prayer-times#timetable" },
+  calendar: { label: "Islamic Calendar", href: "/islamic-calendar" },
   developers: { label: "Developer platform", href: "/#developers" },
   api: { label: "API Explorer", href: "/api-viewer" },
   status: { label: "Service Status", href: "/status" },
@@ -52,6 +53,12 @@ const tools: readonly SiteNavEntry[] = [
     label: "Hijri timetable",
     description: "Calculated Hijri prayer dates",
     icon: "calendar",
+  },
+  {
+    ...siteLinks.calendar,
+    description: "Explore Hijri months and convert dates",
+    icon: "calendar",
+    image: "/islamic-calendar/lunar.svg",
   },
   {
     ...siteLinks.today,
@@ -156,6 +163,7 @@ export const siteFooterGroups = [
       { ...siteLinks.planner, label: "Prayer Times" },
       siteLinks.qibla,
       siteLinks.hijri,
+      siteLinks.calendar,
       siteLinks.solar,
     ],
   },

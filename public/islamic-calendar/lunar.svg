@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="260" viewBox="0 0 720 260">
+  <defs>
+    <linearGradient id="night" x2="1" y2="1">
+      <stop stop-color="#052722"/>
+      <stop offset="1" stop-color="#164a3d"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#e3c789" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#e3c789" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="geometry" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M32 0 64 32 32 64 0 32Z M0 0 64 64 M64 0 0 64" fill="none" stroke="#d4b576" stroke-opacity=".12"/>
+    </pattern>
+  </defs>
+  <path fill="url(#night)" d="M0 0h720v260H0z"/>
+  <path fill="url(#geometry)" d="M0 0h720v260H0z"/>
+  <circle cx="360" cy="130" r="126" fill="url(#glow)"/>
+  <g fill="none" stroke="#c7ac70" stroke-opacity=".35">
+    <circle cx="360" cy="130" r="99"/>
+    <circle cx="360" cy="130" r="108" stroke-dasharray="2 10"/>
+    <path d="M40 130h200m240 0h200M360 0v16m0 228v16"/>
+  </g>
+  <path d="M387 57a77 77 0 1 0 0 146 84 84 0 0 1 0-146Z" fill="#fff2d4"/>
+  <g fill="#d8bc81">
+    <path d="m419 84 3 9 9 3-9 3-3 9-3-9-9-3 9-3Z"/>
+    <circle cx="193" cy="67" r="2"/>
+    <circle cx="530" cy="185" r="2"/>
+    <circle cx="489" cy="55" r="2"/>
+  </g>
+</svg>
