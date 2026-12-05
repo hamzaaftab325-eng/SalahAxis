@@ -336,11 +336,8 @@ test("native daily, weekly, Asr, location, Ramadan and CSV remain consistent", a
   await expect(page.locator(".pt-table-scroll tbody tr")).toHaveCount(
     month.rows.length,
   );
-  const ramadan = page.waitForResponse(
-    (r) =>
-      /\/v1\/hijriCalendar(?:ByCity)?\/\d{4}\/9$/.test(
-        new URL(r.url()).pathname,
-      ),
+  const ramadan = page.waitForResponse((r) =>
+    /\/v1\/hijriCalendar(?:ByCity)?\/\d{4}\/9$/.test(new URL(r.url()).pathname),
   );
   await page.getByRole("button", { name: "Hijri", exact: true }).click();
   await page.getByLabel("Hijri month").selectOption("9");
