@@ -512,6 +512,12 @@ test("first viewport and honest calendar destinations", async ({
       `Countdown must be visible without scrolling at ${width} × ${height}: ${JSON.stringify(geometry)}`,
     ).toBeInViewport();
     await expect(page.locator(".pt-countdown-dial")).toBeVisible();
+    if (width <= 390) {
+      expect(geometry[".pt-hero"]!.height).toBeGreaterThanOrEqual(280);
+      await expect(
+        page.getByRole("button", { name: "Detect my location" }),
+      ).toBeInViewport();
+    }
     if (width === 390) {
       const firstRow = await page
         .locator(".pt-prayer-row")

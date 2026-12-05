@@ -138,8 +138,11 @@ test("shared shell follows system and retains explicit theme across routes", asy
           route === "/" ? Math.max(schedulePadding, 24) : schedulePadding,
           1,
         );
-        // Both pages now use the approved compact section rhythm.
-        const padding = Math.min(48, Math.max(24, width * 0.03));
+        // Prayer Times has a tighter editorial rhythm; the homepage is frozen.
+        const padding =
+          route === "/"
+            ? Math.min(48, Math.max(24, width * 0.03))
+            : Math.min(28, Math.max(16, width * 0.02));
         for (const value of [sectionPadding, faqPadding, closingPadding])
           expect(parseFloat(value)).toBeCloseTo(padding, 1);
         if (route === "/") sharedGeometry.set(key, shared);

@@ -89,9 +89,20 @@ export function DailySchedule({
           actionLabel="Change city"
           onChoose={chooseManually}
         />
-        <Button onClick={locate} disabled={locating}>
+        <Button
+          className="pt-detect"
+          onClick={locate}
+          disabled={locating}
+          aria-label={locating ? "Locating…" : "Detect my location"}
+          title="Detect my location"
+        >
           <Icon name="locate" />
-          {locating ? "Locating…" : "Detect my location"}
+          <span className="pt-detect-label">
+            {locating ? "Locating…" : "Detect my location"}
+          </span>
+          <span className="pt-detect-short" aria-hidden="true">
+            {locating ? "Wait…" : "Detect"}
+          </span>
         </Button>
       </div>
       {locationError && <p role="status">{locationError}</p>}

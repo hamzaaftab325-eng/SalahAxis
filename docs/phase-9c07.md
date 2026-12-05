@@ -176,3 +176,24 @@ server instances for desktop and mobile. Existing projects exclude only
 that new spec; the premium projects include only that spec. The expected
 total remains 166 browser tests. No production server or deployment is
 added. Exact candidate CI remains necessary.
+
+## Mobile-first visual polish
+
+Owner requests a taller mobile hero and full-page visual refinement. Use
+280–380px responsive minimum hero height at up to 760px, bottom-aligned
+copy and a vertical emerald overlay to reveal more of the architecture.
+Use a compact accessible Detect button alongside the city trigger on narrow
+screens; expand the location picker to full width when opened. Keep all
+existing countdown, first prayer row, loading geometry and performance
+assertions. Add an explicit mobile hero height and Detect visibility check.
+The Prayer Times section rhythm is now 16–28px per side (32–56px combined),
+while homepage spacing and shared shell geometry remain unchanged. Refine
+prayer rows, applied settings, Solar Journey, timetable controls, settings
+buttons, education artwork proportions, methodology, connected tools, FAQ
+and closing CTA through page-scoped CSS. No native calculation changes, new
+libraries or image substitutions. Existing original 1648 x 927 WebP remains
+in use; separate higher-resolution artwork is still not integrated.
+
+Local full-project preflight and live screenshot rendering remain blocked
+by missing dependencies and network resolution. Verify the exact candidate
+in CI before any production promotion; visual approval remains separate.
