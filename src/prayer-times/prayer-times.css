@@ -985,13 +985,6 @@
   color: var(--lp-muted);
   background: var(--lp-panel);
 }
-.pt-applied-summary {
-  margin-bottom: var(--sa-space-4);
-  padding-bottom: var(--sa-space-3);
-  border-bottom: 1px solid var(--lp-border);
-  color: var(--lp-muted);
-  font-size: var(--sa-text-sm);
-}
 .pt-shell .pt-table-card,
 .pt-shell .pt-preferences {
   box-shadow: none;
