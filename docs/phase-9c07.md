@@ -210,3 +210,22 @@ from 12px to 8px, countdown vertical padding from 12px to 8px per side,
 and date bottom margin from 8px to 4px. These changes recover an expected
 16px without affecting desktop or the hero. Actual geometry must be verified
 by the new exact candidate CI; no threshold relaxation or production push.
+
+### Mobile screenshot follow-up
+
+The supplied phone screenshot has the old stacked location buttons and
+short hero. Confirmed production c33d349 is READY and its live HTML and
+CSS include the newer compact Detect button and 280–380px hero. Owner
+requests a further height and padding improvement. Target mobile hero
+minimum height 292–420px with 86vw interpolation, a 4px extra inline inset,
+more breathing room above the CTA and a stronger lower text gradient.
+The overlapping dashboard has a 16px overlap at narrow widths. Place the
+next-prayer name, Arabic label and native event/date/zone in a left column,
+with the existing full-size ring spanning the adjacent rows. This uses
+otherwise empty countdown space and preserves actual timing data. Add
+aria-busy to the countdown and assert it on arrival of native data. Keep
+the existing first-row, ring clearance, viewport, stability and performance
+assertions; strengthen minimum hero height acceptance. No calculation
+changes, homepage edits, or new assets. Actual rendered geometry requires
+CI confirmation; production API probing through the connected fetcher
+was blocked by its injected share parameter, not evidence of an app error.

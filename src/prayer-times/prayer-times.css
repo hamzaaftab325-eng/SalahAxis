@@ -1323,23 +1323,24 @@
 }
 @media screen and (max-width: 760px) {
   .pt-shell .pt-hero {
-    min-height: clamp(280px, 76vw, 380px);
+    min-height: clamp(292px, 86vw, 420px);
     align-items: end;
   }
   .pt-shell .pt-hero-art {
-    object-position: 72% 42%;
+    object-position: 72% 36%;
   }
   .pt-shell .pt-hero::after {
     background: linear-gradient(
       0deg,
       #062b25 0%,
-      #062b25ed 38%,
-      #062b25b3 72%,
-      #062b2526 100%
+      #062b25f5 36%,
+      #062b25bf 68%,
+      #062b251a 100%
     );
   }
   .pt-shell .pt-hero-copy {
-    padding-block: var(--sa-space-8) var(--sa-space-6);
+    padding-block: var(--sa-space-10) var(--sa-space-8);
+    padding-inline: var(--sa-space-1);
   }
   .pt-shell .pt-hero h1 {
     max-width: min(100%, 24ch);
@@ -1402,10 +1403,10 @@
   .pt-shell .pt-hero h1 {
     font-size: clamp(1.625rem, 7.2vw, 1.875rem);
     max-width: none;
-    margin-block: var(--sa-space-1) var(--sa-space-2);
+    margin-block: var(--sa-space-2) var(--sa-space-3);
   }
   .pt-shell .pt-hero-copy .pt-actions {
-    margin-top: var(--sa-space-2);
+    margin-top: var(--sa-space-3);
   }
   .pt-shell .pt-today .pt-heading {
     margin-bottom: var(--sa-space-2);
@@ -1780,11 +1781,57 @@
   .pt-detect-short {
     display: inline;
   }
+  .pt-shell .pt-today {
+    margin-top: calc(-1 * var(--sa-space-4));
+  }
   .pt-shell .pt-today-grid {
     gap: var(--sa-space-2);
   }
   .pt-shell .pt-countdown {
-    padding-block: var(--sa-space-2);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 132px;
+    grid-template-rows: auto auto auto;
+    align-items: center;
+    gap: var(--sa-space-1) var(--sa-space-2);
+    padding: var(--sa-space-3);
+  }
+  .pt-shell .pt-countdown-top {
+    grid-column: 1 / -1;
+  }
+  .pt-shell .pt-countdown-body {
+    display: contents;
+  }
+  .pt-next-prayer {
+    grid-column: 1;
+    grid-row: 2;
+    align-content: start;
+  }
+  .pt-shell .pt-next-name {
+    margin: 0;
+    min-height: 2.4em;
+    font-size: var(--sa-text-xl);
+    line-height: 1.2;
+  }
+  .pt-next-arabic {
+    min-height: 1.4em;
+    font-size: var(--sa-text-base);
+    line-height: 1.4;
+  }
+  .pt-shell .pt-countdown-dial {
+    grid-column: 2;
+    grid-row: 2 / 4;
+    align-self: center;
+  }
+  .pt-shell .pt-countdown-bottom {
+    grid-column: 1;
+    grid-row: 3;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 4.5em;
+    gap: 2px;
+    align-self: start;
+  }
+  .pt-next-event {
+    overflow-wrap: anywhere;
   }
   .pt-shell .pt-date {
     min-height: 2.9em;
@@ -1794,5 +1841,13 @@
   .pt-shell .pt-preferences .pt-fields {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--sa-space-3);
+  }
+}
+@media screen and (max-width: 359px) {
+  .pt-shell .pt-countdown-bottom {
+    min-height: 6em;
+  }
+  .pt-shell .pt-next-name {
+    font-size: var(--sa-text-lg);
   }
 }

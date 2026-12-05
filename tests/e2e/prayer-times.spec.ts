@@ -363,6 +363,10 @@ test("the mobile countdown reserves room for the local clock while loading", asy
   try {
     await page.goto("/prayer-times");
     await expect(clock).toHaveText("— · local time");
+    await expect(page.locator(".pt-countdown")).toHaveAttribute(
+      "aria-busy",
+      "true",
+    );
     await expect(
       page.locator('.pt-prayer-row[data-state="loading"]'),
     ).toHaveCount(6);
@@ -375,6 +379,10 @@ test("the mobile countdown reserves room for the local clock while loading", asy
     resume();
   }
   await expect(clock).toHaveText(/\d{2}:\d{2}:\d{2}/);
+  await expect(page.locator(".pt-countdown")).toHaveAttribute(
+    "aria-busy",
+    "false",
+  );
   await expect(page.locator(".pt-prayer-row time").first()).toHaveText(
     /\d{2}:\d{2}/,
   );
@@ -513,7 +521,9 @@ test("first viewport and honest calendar destinations", async ({
     ).toBeInViewport();
     await expect(page.locator(".pt-countdown-dial")).toBeVisible();
     if (width <= 390) {
-      expect(geometry[".pt-hero"]!.height).toBeGreaterThanOrEqual(280);
+      expect(geometry[".pt-hero"]!.height).toBeGreaterThanOrEqual(
+        Math.max(292, width * 0.86) - 1,
+      );
       await expect(
         page.getByRole("button", { name: "Detect my location" }),
       ).toBeInViewport();

@@ -107,7 +107,11 @@ export function DailySchedule({
       </div>
       {locationError && <p role="status">{locationError}</p>}
       <div className="pt-today-grid">
-        <article className="pt-countdown" aria-label="Next prayer countdown">
+        <article
+          className="pt-countdown"
+          aria-label="Next prayer countdown"
+          aria-busy={loading}
+        >
           <div className="pt-countdown-top">
             <span>
               <Icon name="clock" /> Next obligatory prayer
