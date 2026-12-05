@@ -197,3 +197,16 @@ in use; separate higher-resolution artwork is still not integrated.
 Local full-project preflight and live screenshot rendering remain blocked
 by missing dependencies and network resolution. Verify the exact candidate
 in CI before any production promotion; visual approval remains separate.
+
+### Workflow 204: narrow-screen spacing correction
+
+All preflight and candidate checks, 119 unit tests, and 164 of 166 browser
+tests passed. Both failed viewport tests measured the first prayer row at
+820.40625px at 390px width, exceeding the unchanged 818px threshold by
+2.40625px. Desktop and mobile performance checks passed. Retain the taller
+hero, full-size location controls, countdown ring, typography and all
+existing assertions. At widths up to 480px, reduce the dashboard grid gap
+from 12px to 8px, countdown vertical padding from 12px to 8px per side,
+and date bottom margin from 8px to 4px. These changes recover an expected
+16px without affecting desktop or the hero. Actual geometry must be verified
+by the new exact candidate CI; no threshold relaxation or production push.

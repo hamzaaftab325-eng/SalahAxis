@@ -1780,9 +1780,16 @@
   .pt-detect-short {
     display: inline;
   }
+  .pt-shell .pt-today-grid {
+    gap: var(--sa-space-2);
+  }
+  .pt-shell .pt-countdown {
+    padding-block: var(--sa-space-2);
+  }
   .pt-shell .pt-date {
     min-height: 2.9em;
     line-height: 1.35;
+    margin-bottom: var(--sa-space-1);
   }
   .pt-shell .pt-preferences .pt-fields {
     grid-template-columns: minmax(0, 1fr);
