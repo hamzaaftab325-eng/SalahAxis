@@ -280,7 +280,8 @@ export function LocationPicker({
                   <option key={city.id} value={city.id}>
                     {city.name}
                     {shown.some(
-                      (other) => other.id !== city.id && other.name === city.name,
+                      (other) =>
+                        other.id !== city.id && other.name === city.name,
                     )
                       ? " · " +
                         (city.admin1 ? city.admin1 + " · " : "") +

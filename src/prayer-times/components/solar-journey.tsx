@@ -95,7 +95,10 @@ export function SolarJourney({
               Daylight interval {data ? "unavailable." : "is loading…"}
             </p>
           )}
-          <ol className="pt-solar-prayers" aria-label="Daily obligatory prayers">
+          <ol
+            className="pt-solar-prayers"
+            aria-label="Daily obligatory prayers"
+          >
             {labels
               .filter((p) => p.name !== "Sunrise")
               .map((p) => (
