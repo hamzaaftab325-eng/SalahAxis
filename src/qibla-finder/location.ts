@@ -39,5 +39,7 @@ export async function resolveDefaultCity(
 export function coordinateLabel(point: CoordinateLocation) {
   const label = (value: number, positive: string, negative: string) =>
     Math.abs(value).toFixed(4) + "° " + (value < 0 ? negative : positive);
-  return label(point.latitude, "N", "S") + " · " + label(point.longitude, "E", "W");
+  return (
+    label(point.latitude, "N", "S") + " · " + label(point.longitude, "E", "W")
+  );
 }

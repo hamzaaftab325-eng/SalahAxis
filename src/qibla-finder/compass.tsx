@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { Button, Field, Slider } from "@/design/components";
 
 export function shortestRotation(from: number, to: number) {
-  return ((to - from + 540) % 360 + 360) % 360 - 180;
+  return ((((to - from + 540) % 360) + 360) % 360) - 180;
 }
 
 function Needle({
@@ -65,13 +65,32 @@ function Needle({
       data-bearing={bearing}
       transform={"rotate(" + bearing + " 200 200)"}
     >
-      <path d="M200 64 220 201 200 228 180 201Z" fill="#0b1c15" opacity=".65" transform="translate(2 5)" />
-      <path d="M200 64 219 200 200 218 181 200Z" fill={metal} stroke="#f7d99b" strokeWidth="1.2" />
+      <path
+        d="M200 64 220 201 200 228 180 201Z"
+        fill="#0b1c15"
+        opacity=".65"
+        transform="translate(2 5)"
+      />
+      <path
+        d="M200 64 219 200 200 218 181 200Z"
+        fill={metal}
+        stroke="#f7d99b"
+        strokeWidth="1.2"
+      />
       <path d="M200 64 200 218 181 200Z" fill="#ffe6a8" opacity=".76" />
-      <path d="M200 329 181 200 200 182 219 200Z" fill={ivory} stroke="#d9c499" />
+      <path
+        d="M200 329 181 200 200 182 219 200Z"
+        fill={ivory}
+        stroke="#d9c499"
+      />
       <path d="M200 329 200 182 219 200Z" fill="#ac9b77" />
       <g transform="translate(200 59)">
-        <path d="M0-22 21-11 21 12 0 23-21 12-21-11Z" fill="#f9dc9c" stroke="#9b6a24" strokeWidth="2" />
+        <path
+          d="M0-22 21-11 21 12 0 23-21 12-21-11Z"
+          fill="#f9dc9c"
+          stroke="#9b6a24"
+          strokeWidth="2"
+        />
         <path d="M-13-7 0-13 13-7 13 9 0 15-13 9Z" fill="#102b24" />
         <path d="M-13-3 0 3 13-3M0 3v12" stroke="#c9a352" strokeWidth="2" />
       </g>
@@ -103,7 +122,9 @@ export function Compass({
         aria-label={
           bearing === null
             ? "Compass awaiting a calculated bearing"
-            : "Calculated Qibla bearing " + bearing.toFixed(1) + " degrees clockwise from true north"
+            : "Calculated Qibla bearing " +
+              bearing.toFixed(1) +
+              " degrees clockwise from true north"
         }
       >
         <defs>
@@ -131,9 +152,30 @@ export function Compass({
         </defs>
         <circle cx="200" cy="210" r="188" fill={paint(rim)} />
         <circle cx="200" cy="200" r="188" fill={paint(gold)} stroke="#80521a" />
-        <circle cx="200" cy="200" r="178" fill="none" stroke="#ffefc3" strokeWidth="2" />
-        <circle cx="200" cy="200" r="173" fill={paint(green)} stroke="#3f2a10" strokeWidth="4" />
-        <circle cx="200" cy="200" r="163" fill="none" stroke="#d7b36a" strokeWidth="1" />
+        <circle
+          cx="200"
+          cy="200"
+          r="178"
+          fill="none"
+          stroke="#ffefc3"
+          strokeWidth="2"
+        />
+        <circle
+          cx="200"
+          cy="200"
+          r="173"
+          fill={paint(green)}
+          stroke="#3f2a10"
+          strokeWidth="4"
+        />
+        <circle
+          cx="200"
+          cy="200"
+          r="163"
+          fill="none"
+          stroke="#d7b36a"
+          strokeWidth="1"
+        />
         <g transform={"rotate(" + -heading + " 200 200)"}>
           {Array.from({ length: 72 }, (_, index) => (
             <path
@@ -156,25 +198,50 @@ export function Compass({
             ))}
           </g>
           <g className="qf-dial-labels" textAnchor="middle" fill="#fff2d0">
-            <text x="200" y="78">N</text>
-            <text x="332" y="209">E</text>
-            <text x="200" y="339">S</text>
-            <text x="68" y="209">W</text>
+            <text x="200" y="78">
+              N
+            </text>
+            <text x="332" y="209">
+              E
+            </text>
+            <text x="200" y="339">
+              S
+            </text>
+            <text x="68" y="209">
+              W
+            </text>
           </g>
           {bearing !== null && (
-            <Needle bearing={bearing} motion={motion} metal={paint(gold)} ivory={paint(silver)} />
+            <Needle
+              bearing={bearing}
+              motion={motion}
+              metal={paint(gold)}
+              ivory={paint(silver)}
+            />
           )}
         </g>
         <circle cx="200" cy="200" r="15" fill={paint(gold)} stroke="#ffedba" />
         <circle cx="200" cy="200" r="10" fill={paint(green)} stroke="#d4b46c" />
-        <path d="M70 117A155 155 0 0 1 247 52" fill="none" stroke="#fff7db" strokeOpacity=".14" strokeWidth="5" strokeLinecap="round" />
+        <path
+          d="M70 117A155 155 0 0 1 247 52"
+          fill="none"
+          stroke="#fff7db"
+          strokeOpacity=".14"
+          strokeWidth="5"
+          strokeLinecap="round"
+        />
       </svg>
       <p className="qf-dial-caption">
-        {heading === 0 ? "True north at the top" : "Manual view rotation: " + heading + "°"}
+        {heading === 0
+          ? "True north at the top"
+          : "Manual view rotation: " + heading + "°"}
       </p>
       <details className="qf-rotate">
         <summary>Rotate compass view</summary>
-        <Field id="qf-heading" label="Illustrative rotation (not device heading)">
+        <Field
+          id="qf-heading"
+          label="Illustrative rotation (not device heading)"
+        >
           <Slider
             id="qf-heading"
             min={0}
@@ -183,7 +250,9 @@ export function Compass({
             onChange={(event) => setHeading(Number(event.target.value))}
           />
         </Field>
-        <Button variant="ghost" onClick={() => setHeading(0)}>Reset north</Button>
+        <Button variant="ghost" onClick={() => setHeading(0)}>
+          Reset north
+        </Button>
       </details>
     </div>
   );

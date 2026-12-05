@@ -13,7 +13,9 @@ test("Qibla finder uses real native bearings, location selection and responsive 
   const directory = await request.get("/location-index/PK.json");
   expect(directory.ok()).toBe(true);
   const cities = await directory.json();
-  const islamabad = cities.find((city: { name: string }) => city.name === "Islamabad");
+  const islamabad = cities.find(
+    (city: { name: string }) => city.name === "Islamabad",
+  );
   const response = await request.get(
     "/v1/qibla/" + islamabad.latitude + "/" + islamabad.longitude,
   );
@@ -21,11 +23,19 @@ test("Qibla finder uses real native bearings, location selection and responsive 
   const result = await response.json();
   expect(result.northReference).toBe("true");
   await expect(bearing).toHaveText(result.direction.toFixed(1) + "°");
-  await expect(needle).toHaveAttribute("data-bearing", String(result.direction));
-  await expect(needle).toHaveAttribute("transform", "rotate(" + result.direction + " 200 200)");
+  await expect(needle).toHaveAttribute(
+    "data-bearing",
+    String(result.direction),
+  );
+  await expect(needle).toHaveAttribute(
+    "transform",
+    "rotate(" + result.direction + " 200 200)",
+  );
   await expect(page.getByText("Default city · not detected")).toBeVisible();
   await page.getByText("Rotate compass view", { exact: true }).click();
-  await page.getByLabel("Illustrative rotation (not device heading)").fill("90");
+  await page
+    .getByLabel("Illustrative rotation (not device heading)")
+    .fill("90");
   await expect(page.getByText("Manual view rotation: 90°")).toBeVisible();
   await expect(bearing).toHaveText(result.direction.toFixed(1) + "°");
   await page.getByRole("button", { name: "Reset north" }).click();
@@ -34,9 +44,13 @@ test("Qibla finder uses real native bearings, location selection and responsive 
 
   await page.getByRole("button", { name: /Choose city/ }).click();
   const picker = page.getByRole("region", { name: "Choose your location" });
-  await expect(picker.getByLabel("Country or territory")).toBeEnabled({ timeout: 20000 });
+  await expect(picker.getByLabel("Country or territory")).toBeEnabled({
+    timeout: 20000,
+  });
   await picker.getByLabel("Country or territory").selectOption("GB");
-  await expect(picker.getByLabel("Search city")).toBeEnabled({ timeout: 20000 });
+  await expect(picker.getByLabel("Search city")).toBeEnabled({
+    timeout: 20000,
+  });
   await picker.getByLabel("Search city").fill("London");
   const city = picker.getByLabel("City", { exact: true });
   await expect(city).toBeEnabled();
@@ -45,26 +59,43 @@ test("Qibla finder uses real native bearings, location selection and responsive 
   expect(cityId).toBeTruthy();
   await city.selectOption(cityId!);
   await picker.getByRole("button", { name: "Apply location" }).click();
-  await expect(page.locator(".qf-location")).toContainText("London, United Kingdom");
+  await expect(page.locator(".qf-location")).toContainText(
+    "London, United Kingdom",
+  );
   await expect(bearing).not.toHaveText(result.direction.toFixed(1) + "°");
   await expect(picker).toBeHidden();
 
   for (const colorScheme of ["light", "dark"] as const) {
     await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
-    await expect(page.locator(".qf-shell")).toHaveAttribute("data-theme", colorScheme);
+    await expect(page.locator(".qf-shell")).toHaveAttribute(
+      "data-theme",
+      colorScheme,
+    );
     for (const width of [320, 390, 768, 1440]) {
       await page.setViewportSize({ width, height: 900 });
-      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-      await expect(page.getByRole("button", { name: "Use my current location" })).toBeVisible();
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+      ).toBe(true);
+      await expect(
+        page.getByRole("button", { name: "Use my current location" }),
+      ).toBeVisible();
       await expect(page.locator(".qf-dial")).toBeVisible();
       await expect(page.locator(".qf-dial [style]")).toHaveCount(0);
       await page.locator(".qf-globe-art").scrollIntoViewIfNeeded();
-      await page.locator(".qf-globe-art").evaluate((img: HTMLImageElement) => img.decode());
+      await page
+        .locator(".qf-globe-art")
+        .evaluate((img: HTMLImageElement) => img.decode());
       await page.locator(".qf-sanctuary-art").scrollIntoViewIfNeeded();
-      await page.locator(".qf-sanctuary-art").evaluate((img: HTMLImageElement) => img.decode());
+      await page
+        .locator(".qf-sanctuary-art")
+        .evaluate((img: HTMLImageElement) => img.decode());
       await page.evaluate(() => scrollTo(0, 0));
       await page.screenshot({
-        path: testInfo.outputPath("qibla-" + colorScheme + "-" + width + ".png"),
+        path: testInfo.outputPath(
+          "qibla-" + colorScheme + "-" + width + ".png",
+        ),
         fullPage: true,
         animations: "disabled",
       });
@@ -72,7 +103,10 @@ test("Qibla finder uses real native bearings, location selection and responsive 
   }
 });
 
-test("Qibla compass handles permissions, motion and undefined directions", async ({ page, context }) => {
+test("Qibla compass handles permissions, motion and undefined directions", async ({
+  page,
+  context,
+}) => {
   await context.grantPermissions(["geolocation"]);
   await context.setGeolocation({ latitude: 33.6844, longitude: 73.0479 });
   await page.goto("/qibla-finder");
@@ -80,11 +114,16 @@ test("Qibla compass handles permissions, motion and undefined directions", async
   await expect(bearing).toHaveText(/\d+\.\d°/);
   await page.getByRole("button", { name: "Use my current location" }).click();
   await expect(bearing).toHaveText("255.9°");
-  await expect(page.getByTestId("qibla-needle")).toHaveAttribute("transform", /^rotate\(255\.9122[0-9]* 200 200\)$/);
+  await expect(page.getByTestId("qibla-needle")).toHaveAttribute(
+    "transform",
+    /^rotate\(255\.9122[0-9]* 200 200\)$/,
+  );
   await context.setGeolocation({ latitude: 90, longitude: 0 });
   await page.reload();
   await page.getByRole("button", { name: "Use my current location" }).click();
-  await expect(page.getByText("A unique bearing is unavailable at these coordinates.")).toBeVisible();
+  await expect(
+    page.getByText("A unique bearing is unavailable at these coordinates."),
+  ).toBeVisible();
   await expect(bearing).toHaveText("—");
   await expect(page.getByTestId("qibla-needle")).toHaveCount(0);
 });

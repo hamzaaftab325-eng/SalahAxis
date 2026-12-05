@@ -1,7 +1,10 @@
 /* Route-scoped premium compass composition. No inline CSS. */
 .qf-shell .qf-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.08fr) minmax(0, 1fr) minmax(0, 0.64fr);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.08fr) minmax(
+      0,
+      1fr
+    ) minmax(0, 0.64fr);
   align-items: center;
   gap: var(--sa-space-4);
   padding-block: var(--sa-space-10) var(--sa-space-6);
