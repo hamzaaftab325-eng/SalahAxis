@@ -67,42 +67,7 @@ export function SolarJourney({
             </div>
           </div>
           <div>
-            <div className="pt-horizon" aria-hidden="true">
-              <svg viewBox="0 0 600 160" preserveAspectRatio="none">
-                <defs>
-                  <radialGradient id="pt-sun-halo">
-                    <stop offset="0%" stopColor="#ffe9b4" stopOpacity=".8" />
-                    <stop offset="100%" stopColor="#f5ca81" stopOpacity="0" />
-                  </radialGradient>
-                </defs>
-                <path
-                  d="M0 133 75 107 120 123 205 92 260 116 325 90 400 122 480 102 600 139V160H0Z"
-                  fill="#143e39"
-                  opacity=".64"
-                />
-                <path
-                  d="M0 145 85 128 160 143 235 120 310 145 420 119 510 143 600 132V160H0Z"
-                  fill="#062b25"
-                />
-                <path
-                  d="M50 138 Q300 -62 550 138"
-                  fill="none"
-                  stroke="#f5ca81"
-                  strokeWidth="1.5"
-                  strokeDasharray="3 4"
-                />
-                <circle cx="300" cy="38" r="37" fill="url(#pt-sun-halo)" />
-                <circle cx="300" cy="38" r="9" fill="#ffe0a0" />
-                <g stroke="#f5ca81" strokeWidth="1" opacity=".8">
-                  <path d="M50 138V151 M150 74V151 M250 42V151 M350 42V151 M450 74V151 M550 138V151" />
-                </g>
-                <g fill="#f5ca81">
-                  {[50, 150, 250, 350, 450, 550].map((x) => (
-                    <circle key={x} cx={x} cy="151" r="3" />
-                  ))}
-                </g>
-              </svg>
-            </div>
+            <p className="pt-journey-label">Calculated events · local time</p>
             <div className="pt-journey-events">
               {labels.map((p) => (
                 <div key={p.name}>
@@ -118,9 +83,8 @@ export function SolarJourney({
         </div>
       </div>
       <p className="pt-note">
-        Illustrative day-to-night graphic; the displayed times are native
-        calculated events, not plotted solar elevation. Dhuhr is not a
-        solar-noon measurement.
+        Times are calculated for your selected location and conventions. Sunrise
+        is a solar event, not an obligatory prayer.
       </p>
       <AdditionalEvents data={data} clock={clock} />
     </section>

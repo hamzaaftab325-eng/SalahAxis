@@ -39,8 +39,20 @@ export function Tools({
                 "&adjustment=" +
                 settings.adjustment,
             )
-          : "",
+          : "/#converter",
         text: "Inspect the calculated conversion of your local date in the API viewer.",
+      },
+      {
+        name: "Hijri prayer timetable",
+        icon: "calendar",
+        href: "/#calendar",
+        text: "Plan your prayers using the calculated Islamic calendar.",
+      },
+      {
+        name: "Developer API",
+        icon: "code",
+        href: "/api-viewer",
+        text: "Explore native Islamic calculation endpoints and JSON responses.",
       },
     ];
   return (
@@ -48,7 +60,7 @@ export function Tools({
       <Heading
         eyebrow="Connected Islamic tools"
         title="Explore more with SalahAxis"
-        text="Find Qibla direction or inspect Gregorian-to-Hijri date conversion."
+        text="Explore connected tools for prayer planning, direction, Islamic dates and developers."
       />
       <div className="pt-tools-grid">
         {tools

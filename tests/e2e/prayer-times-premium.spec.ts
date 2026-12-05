@@ -32,13 +32,8 @@ test("Lahore Hanafi 24-hour Hijri monthly export uses native timings", async ({
     timeout: 20000,
   });
   await picker.getByLabel("Search city").fill("Lahore");
-  const city = picker.getByLabel("City", { exact: true });
-  const value = await city
-    .getByRole("option", { name: /^Lahore\b/ })
-    .first()
-    .getAttribute("value");
-  if (!value) throw Error("Lahore missing");
-  await city.selectOption(value);
+  await expect(picker.getByLabel("City", { exact: true })).toHaveCount(0);
+  await picker.getByRole("radio", { name: /^Lahore\b/ }).first().check();
   const lahore = captureSchedule(page);
   await picker.getByRole("button", { name: "Apply location" }).click();
   await expect(

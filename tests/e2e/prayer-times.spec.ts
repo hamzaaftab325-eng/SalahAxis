@@ -85,14 +85,8 @@ test("dedicated prayer page renders live timings and calendar controls", async (
     timeout: 20000,
   });
   await picker.getByLabel("Search city").fill("London");
-  const city = picker.getByLabel("City", { exact: true });
-  await expect(city).toBeEnabled();
-  const value = await city
-    .getByRole("option", { name: /^London\b/ })
-    .first()
-    .getAttribute("value");
-  if (!value) throw Error("London missing");
-  await city.selectOption(value);
+  await expect(picker.getByLabel("City", { exact: true })).toHaveCount(0);
+  await picker.getByRole("radio", { name: /^London\b/ }).first().check();
   await picker.getByRole("button", { name: "Apply location" }).click();
   await expect(
     page.getByRole("button", { name: "Change city: London, United Kingdom" }),
@@ -277,14 +271,8 @@ test("native daily, weekly, Asr, location, Ramadan and CSV remain consistent", a
     timeout: 20000,
   });
   await picker.getByLabel("Search city").fill("London");
-  const city = picker.getByLabel("City", { exact: true });
-  await expect(city).toBeEnabled();
-  const value = await city
-    .getByRole("option", { name: /^London\b/ })
-    .first()
-    .getAttribute("value");
-  if (!value) throw Error("London missing");
-  await city.selectOption(value);
+  await expect(picker.getByLabel("City", { exact: true })).toHaveCount(0);
+  await picker.getByRole("radio", { name: /^London\b/ }).first().check();
   const resumeCity = await pauseNextPrayer(page);
   const london = captureSchedule(page);
   try {
