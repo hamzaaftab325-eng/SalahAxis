@@ -87,6 +87,7 @@ export function DailySchedule({
         <LocationPicker
           location={location}
           actionLabel="Change city"
+          directResults
           onChoose={chooseManually}
         />
         <Button
