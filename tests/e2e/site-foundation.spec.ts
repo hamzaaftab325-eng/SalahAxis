@@ -458,7 +458,7 @@ test("Horizon menu previews follow pointer and keyboard on both routes", async (
     await expect(preview).toHaveAttribute("data-preview-title", "Qibla Finder");
     await expect(
       preview.getByRole("link", { name: "Explore" }),
-    ).toHaveAttribute("href", "/#qibla");
+    ).toHaveAttribute("href", "/qibla-finder");
     await nav.getByRole("link", { name: /Solar Journey/ }).focus();
     await expect(preview).toHaveAttribute(
       "data-preview-title",

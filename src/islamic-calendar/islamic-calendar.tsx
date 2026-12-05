@@ -402,7 +402,7 @@ export function IslamicCalendar({ year }: { year: number }) {
         <Section density="compact" className="ic-related">
           <h2>Continue your daily practice</h2>
           <Link href="/prayer-times">Prayer Times planner →</Link>
-          <Link href="/#qibla">Qibla Finder →</Link>
+          <Link href="/qibla-finder">Qibla Finder →</Link>
           <Link href="/api-viewer">Developer API →</Link>
         </Section>
       </Container>

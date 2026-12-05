@@ -1,0 +1,422 @@
+/* Route-scoped premium compass composition. No inline CSS. */
+.qf-shell .qf-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.08fr) minmax(0, 1fr) minmax(0, 0.64fr);
+  align-items: center;
+  gap: var(--sa-space-4);
+  padding-block: var(--sa-space-10) var(--sa-space-6);
+}
+.qf-shell .qf-intro h1 {
+  font-size: clamp(2.2rem, 3.7vw, 3.6rem);
+  margin-block-end: var(--sa-space-4);
+}
+.qf-shell em {
+  color: var(--lp-gold-text);
+  font-weight: 500;
+}
+.qf-shell .qf-intro > p:not(.lp-eyebrow),
+.qf-shell .qf-feature p,
+.qf-shell .qf-learning p,
+.qf-shell .qf-accuracy p,
+.qf-shell .qf-faq p {
+  color: var(--lp-muted);
+}
+.qf-shell .qf-benefits,
+.qf-shell .qf-principles,
+.qf-shell .qf-step-list {
+  list-style: none;
+  padding: 0;
+  margin: var(--sa-space-6) 0 0;
+}
+.qf-shell .qf-benefits,
+.qf-shell .qf-principles {
+  display: grid;
+  gap: var(--sa-space-3);
+}
+.qf-shell .qf-benefits li,
+.qf-shell .qf-principles li,
+.qf-shell .qf-feature,
+.qf-shell .qf-location,
+.qf-shell .qf-bearing-box {
+  display: flex;
+  align-items: center;
+  gap: var(--sa-space-3);
+  min-width: 0;
+}
+.qf-shell .qf-benefits p,
+.qf-shell .qf-principles p,
+.qf-shell .qf-feature p {
+  font-size: var(--sa-text-sm);
+}
+.qf-shell .qf-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--sa-radius-lg);
+  background: var(--sa-site-accent-fill);
+  color: #51360f;
+}
+.qf-shell .qf-instrument {
+  position: relative;
+  min-width: 0;
+  text-align: center;
+  isolation: isolate;
+  perspective: 900px;
+  padding-top: var(--sa-space-10);
+}
+.qf-shell .qf-arch {
+  position: absolute;
+  z-index: -1;
+  inset: 0 8% 18%;
+  border: 3px solid var(--sa-site-accent-border);
+  border-radius: 50% 50% 16px 16px / 34% 34% 16px 16px;
+  background:
+    repeating-linear-gradient(45deg, #caa86715 0 1px, transparent 1px 22px),
+    repeating-linear-gradient(-45deg, #caa86715 0 1px, transparent 1px 22px),
+    linear-gradient(#164d3d, var(--sa-site-green));
+  box-shadow: 0 12px 32px #09271c26;
+}
+.qf-shell .qf-dial {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 14px 10px #10271d45);
+  transform: rotateX(4deg);
+  transition: transform 450ms ease;
+}
+@media (hover: hover) {
+  .qf-shell[data-motion="on"] .qf-instrument:hover .qf-dial {
+    transform: rotateX(0deg);
+  }
+}
+.qf-shell .qf-dial-labels {
+  font-family: var(--sa-font-serif);
+  font-size: 25px;
+  font-weight: 600;
+}
+.qf-shell .qf-dial-caption {
+  font-size: var(--sa-text-sm);
+  font-weight: 700;
+  color: var(--lp-muted);
+}
+.qf-shell .qf-rotate {
+  text-align: start;
+  font-size: var(--sa-text-sm);
+  padding: var(--sa-space-2);
+}
+.qf-shell .qf-rotate summary {
+  cursor: pointer;
+  min-height: 44px;
+  line-height: 44px;
+  text-align: center;
+  font-weight: 700;
+}
+.qf-shell .qf-rotate .sa-field {
+  text-align: start;
+}
+.qf-shell .qf-result {
+  display: grid;
+  gap: var(--sa-space-3);
+  padding: var(--sa-space-4);
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 14px 30px #102d2926;
+}
+.qf-shell .qf-bearing-box {
+  padding: var(--sa-space-3);
+  border-radius: var(--sa-radius-lg);
+  border: 1px solid var(--lp-border);
+  background: var(--lp-cream);
+}
+.qf-shell .qf-bearing-box h2 {
+  font-size: var(--sa-text-lg);
+}
+.qf-shell .qf-bearing-box strong {
+  display: block;
+  font: 600 clamp(2rem, 3.5vw, 3.3rem)/1.2 var(--sa-font-serif);
+  font-variant-numeric: tabular-nums;
+}
+.qf-shell .qf-bearing-box p,
+.qf-shell .qf-location p,
+.qf-shell .qf-location small,
+.qf-shell .qf-reference {
+  color: var(--lp-muted);
+  font-size: var(--sa-text-sm);
+}
+.qf-shell .qf-location {
+  padding-block: var(--sa-space-3);
+  border-bottom: 1px solid var(--lp-border);
+}
+.qf-shell .qf-location > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.qf-shell .qf-coordinates {
+  font-variant-numeric: tabular-nums;
+}
+.qf-shell .qf-locate {
+  width: 100%;
+  background: var(--sa-site-green);
+  color: var(--sa-site-on-dark);
+  border: 1px solid var(--sa-site-accent-border);
+  border-radius: var(--sa-radius-md);
+}
+.qf-shell .qf-result .lp-location-fields {
+  grid-template-columns: minmax(0, 1fr);
+}
+.qf-shell .qf-result .lp-location-heading h2 {
+  font-size: var(--sa-text-sm);
+}
+.qf-shell .qf-hero-art {
+  align-self: stretch;
+  min-width: 0;
+  margin-inline-start: -32px;
+  overflow: hidden;
+  border-radius: 48% 12px 12px 12px / 16% 12px 12px 12px;
+  border: 2px solid var(--sa-site-accent-border);
+  background: var(--sa-site-green);
+}
+.qf-shell .qf-hero-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.qf-shell .qf-feature-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sa-space-4);
+  padding: var(--sa-space-4);
+}
+.qf-shell .qf-feature + .qf-feature {
+  border-inline-start: 1px solid var(--lp-border);
+  padding-inline-start: var(--sa-space-4);
+}
+.qf-shell .qf-feature h3,
+.qf-shell .qf-principles h3,
+.qf-shell .qf-step-list h3 {
+  font-size: var(--sa-text-lg);
+}
+.qf-shell .qf-meaning {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--sa-space-5);
+  padding: 0 var(--sa-space-5) 0 0;
+  margin-block: var(--sa-space-4);
+  border-radius: var(--sa-radius-xl);
+  background: var(--sa-site-green);
+  color: var(--sa-site-on-dark);
+  overflow: hidden;
+}
+.qf-shell .qf-globe-art {
+  width: 100%;
+  height: 100%;
+  min-height: 190px;
+  object-fit: cover;
+  display: block;
+}
+.qf-shell .qf-meaning-copy {
+  padding-block: var(--sa-space-5);
+}
+.qf-shell .qf-meaning-copy .lp-eyebrow,
+.qf-shell .qf-meaning-copy em,
+.qf-shell .qf-meaning-icon {
+  color: var(--sa-site-accent);
+}
+.qf-shell .qf-meaning-copy p:not(.lp-eyebrow) {
+  margin-block: var(--sa-space-2);
+}
+.qf-shell .qf-meaning-copy small {
+  color: var(--sa-site-muted-on-dark);
+  font-size: var(--sa-text-label);
+}
+.qf-shell .qf-meaning-icon {
+  width: 60px;
+  height: 60px;
+}
+.qf-shell .qf-learning {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sa-space-4);
+  padding-block: 0 var(--sa-space-6);
+}
+.qf-shell .qf-learning h2 {
+  font-size: clamp(1.65rem, 2.5vw, 2.2rem);
+  margin-bottom: var(--sa-space-2);
+}
+.qf-shell .qf-step-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sa-space-4);
+  text-align: center;
+}
+.qf-shell .qf-step-list .qf-icon {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  margin: 0 auto var(--sa-space-4);
+}
+.qf-shell .qf-step-list b {
+  position: absolute;
+  right: -6px;
+  top: -6px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  color: var(--sa-site-on-dark);
+  background: #805213;
+  font-size: var(--sa-text-label);
+}
+.qf-shell .qf-step-list p {
+  font-size: var(--sa-text-sm);
+  margin-top: var(--sa-space-2);
+}
+.qf-shell .qf-understand {
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--sa-space-4);
+}
+.qf-shell .qf-sanctuary-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 50% 50% 14px 14px / 28% 28% 14px 14px;
+  border: 2px solid var(--sa-site-accent-border);
+}
+.qf-shell .qf-accuracy {
+  max-width: 78ch;
+}
+.qf-shell .qf-accuracy p:not(.lp-eyebrow) {
+  margin-block: var(--sa-space-3);
+}
+.qf-shell .qf-faq details {
+  border-bottom: 1px solid var(--lp-border);
+  padding-block: var(--sa-space-3);
+}
+.qf-shell .qf-faq summary {
+  cursor: pointer;
+  font-weight: 750;
+  min-height: 44px;
+  padding-block: var(--sa-space-2);
+}
+.qf-shell .qf-faq details p {
+  max-width: 74ch;
+  padding-bottom: var(--sa-space-2);
+}
+.qf-shell .qf-related {
+  border-top: 1px solid var(--lp-border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sa-space-4);
+}
+.qf-shell .qf-related h2 {
+  flex-basis: 100%;
+  font-size: var(--sa-text-title);
+}
+@media (max-width: 1100px) {
+  .qf-shell .qf-hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .qf-shell .qf-hero-art {
+    display: none;
+  }
+  .qf-shell .qf-learning {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 900px) {
+  .qf-shell .qf-hero {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-block: var(--sa-space-6);
+  }
+  .qf-shell .qf-intro {
+    grid-column: 1 / -1;
+  }
+  .qf-shell .qf-benefits {
+    display: none;
+  }
+  .qf-shell .qf-feature-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .qf-shell .qf-feature + .qf-feature {
+    border-inline-start: 0;
+    padding-inline-start: 0;
+  }
+  .qf-shell .qf-meaning {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .qf-shell .qf-meaning-icon {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .qf-shell .qf-hero,
+  .qf-shell .qf-meaning,
+  .qf-shell .qf-understand {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .qf-shell .qf-hero {
+    gap: var(--sa-space-3);
+    padding-block: var(--sa-space-4);
+  }
+  .qf-shell .qf-intro h1 {
+    font-size: clamp(2.1rem, 8vw, 2.75rem);
+    margin-block-end: var(--sa-space-2);
+  }
+  .qf-shell .qf-instrument {
+    width: min(100%, 360px);
+    margin-inline: auto;
+    padding-top: var(--sa-space-6);
+  }
+  .qf-shell .qf-result {
+    padding: var(--sa-space-4);
+  }
+  .qf-shell .qf-feature-strip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .qf-shell .qf-meaning {
+    padding: 0;
+    gap: 0;
+  }
+  .qf-shell .qf-globe-art {
+    min-height: 0;
+    aspect-ratio: 3 / 1;
+  }
+  .qf-shell .qf-meaning-copy {
+    padding: var(--sa-space-4);
+  }
+  .qf-shell .qf-step-list {
+    grid-template-columns: minmax(0, 1fr);
+    text-align: start;
+  }
+  .qf-shell .qf-step-list li {
+    display: grid;
+    grid-template-columns: 58px minmax(0, 1fr);
+    gap: var(--sa-space-2) var(--sa-space-3);
+    align-items: center;
+  }
+  .qf-shell .qf-step-list .qf-icon {
+    grid-row: span 2;
+    margin: 0;
+  }
+  .qf-shell .qf-step-list p {
+    margin: 0;
+  }
+  .qf-shell .qf-sanctuary-art {
+    max-width: 220px;
+    margin-inline: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .qf-shell .qf-dial {
+    transform: none;
+  }
+}

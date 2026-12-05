@@ -16,7 +16,7 @@ export const siteLinks = {
   home: { label: "Home", href: "/" },
   planner: { label: "Prayer Times planner", href: "/prayer-times" },
   today: { label: "Today's prayer times", href: "/#prayer-times" },
-  qibla: { label: "Qibla Finder", href: "/#qibla" },
+  qibla: { label: "Qibla Finder", href: "/qibla-finder" },
   solar: { label: "Solar Journey", href: "/#solar" },
   hijri: { label: "Hijri prayer timetable", href: "/prayer-times#timetable" },
   calendar: { label: "Islamic Calendar", href: "/islamic-calendar" },
