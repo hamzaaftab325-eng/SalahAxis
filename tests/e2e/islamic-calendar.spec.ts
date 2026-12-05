@@ -21,7 +21,7 @@ test("calendar: native dates, navigation, selection, conversion and layout", asy
   await page.getByLabel("Hijri year").fill("1445");
   await workspace.getByRole("button", { name: "Go", exact: true }).click();
   await expect(
-    workspace.getByRole("heading", { name: "Ramadan 1445 AH" }),
+    workspace.getByRole("heading", { name: "Ramadan 1445 AH", exact: true }),
   ).toBeVisible();
   await expect(grid.getByRole("button")).toHaveCount(30);
   const first = grid.getByRole("button", { name: /^1 Ramadan 1445 AH,/ });
