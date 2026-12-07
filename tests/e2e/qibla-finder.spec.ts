@@ -7,6 +7,14 @@ test("Qibla finder uses real native bearings, location selection and responsive 
   test.setTimeout(90_000);
   await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
   await page.goto("/qibla-finder");
+  await expect(page.locator("main section").first()).toHaveClass("qf-hero");
+  await expect(page.locator("#qibla-about")).toBeVisible();
+  await expect(page.locator("#qibla-compass")).toBeVisible();
+  expect(await page.locator("#qibla-about").evaluate((element) =>
+    Boolean(element.compareDocumentPosition(document.getElementById("qibla-compass")!) & Node.DOCUMENT_POSITION_FOLLOWING),
+  )).toBe(true);
+  await page.getByRole("link", { name: "Open compass" }).click();
+  await expect(page).toHaveURL(/#qibla-compass$/);
   const bearing = page.getByTestId("qibla-bearing");
   const needle = page.getByTestId("qibla-needle");
   await expect(bearing).toHaveText(/\d+\.\d°/, { timeout: 20000 });
@@ -23,6 +31,7 @@ test("Qibla finder uses real native bearings, location selection and responsive 
   const result = await response.json();
   expect(result.northReference).toBe("true");
   await expect(bearing).toHaveText(result.direction.toFixed(1) + "°");
+  await expect(page.getByText("Distance to Kaaba", { exact: true }).locator("..")).toContainText(/3,\d{3} km/);
   await expect(needle).toHaveAttribute(
     "data-bearing",
     String(result.direction),
@@ -83,6 +92,7 @@ test("Qibla finder uses real native bearings, location selection and responsive 
       ).toBeVisible();
       await expect(page.locator(".qf-dial")).toBeVisible();
       await expect(page.locator(".qf-dial [style]")).toHaveCount(0);
+      await page.locator(".qf-hero-art img").evaluate((img: HTMLImageElement) => img.decode());
       await page.locator(".qf-globe-art").scrollIntoViewIfNeeded();
       await page
         .locator(".qf-globe-art")

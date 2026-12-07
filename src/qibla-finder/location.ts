@@ -1,3 +1,4 @@
+import { KAABA, type QiblaPoint } from "@/engines/qibla";
 import { defaultLocation, type Location } from "@/product/location";
 
 export type CoordinateLocation = Extract<Location, { kind: "coordinates" }>;
@@ -42,4 +43,14 @@ export function coordinateLabel(point: CoordinateLocation) {
   return (
     label(point.latitude, "N", "S") + " · " + label(point.longitude, "E", "W")
   );
+}
+
+/** Approximate surface distance on the same spherical geographic model. */
+export function distanceToKaaba(point: QiblaPoint) {
+  const rad = Math.PI / 180;
+  const a = point.latitude * rad;
+  const b = KAABA.latitude * rad;
+  const delta = (KAABA.longitude - point.longitude) * rad;
+  const hav = Math.sin((b - a) / 2) ** 2 + Math.cos(a) * Math.cos(b) * Math.sin(delta / 2) ** 2;
+  return 6371.0088 * 2 * Math.asin(Math.sqrt(Math.max(0, Math.min(1, hav))));
 }

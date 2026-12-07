@@ -31,3 +31,22 @@ CSS in the new route. Preserve indexing restrictions.
 Candidate branch only. The local environment cannot resolve GitHub or
 install/run the project dependencies, so the exact CI preflight, full
 browser suite and screenshot review are required before production.
+
+## Part 2 — owner-approved simplified visual redesign
+
+Replace the crowded hero instrument with a dark green introduction and
+separate architectural artwork. The second section explains Qibla in
+search-friendly language; the third section contains the functional SVG
+compass, shared location picker and calculated metrics. Follow with steps,
+benefits, global illustration, methodology and FAQs. The approved hero
+artwork is cropped from the 1024 x 1536 generated design (349 x 321 AVIF);
+existing educational assets are retained. No compass imagery, 3D renderer,
+new library or unverified device sensor claim. Retain true-north manual
+orientation and reduced-motion behavior. Approximate distance uses the
+mean Earth radius (6371.0088 km) and the native Kaaba reference. Correct
+sample design figures rather than hardcoding them. SEO copy and metadata
+are improved; the existing noindex release gate is unchanged.
+
+Validate the precise branch revision, semantic section order, working
+anchor, native bearing, geographic distance, location selection, responsive
+screenshots and existing regressions before production approval.

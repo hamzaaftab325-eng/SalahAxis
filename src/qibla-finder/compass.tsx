@@ -114,10 +114,9 @@ export function Compass({
   const paint = (name: string) => "url(#" + name + ")";
   return (
     <div className="qf-instrument">
-      <div className="qf-arch" aria-hidden="true" />
       <svg
         className="qf-dial"
-        viewBox="0 0 400 420"
+        viewBox="0 0 400 400"
         role="img"
         aria-label={
           bearing === null
@@ -150,7 +149,7 @@ export function Compass({
             <stop offset="1" stopColor="#b3a283" />
           </linearGradient>
         </defs>
-        <circle cx="200" cy="210" r="188" fill={paint(rim)} />
+        <circle cx="200" cy="200" r="192" fill={paint(rim)} />
         <circle cx="200" cy="200" r="188" fill={paint(gold)} stroke="#80521a" />
         <circle
           cx="200"
@@ -186,7 +185,7 @@ export function Compass({
               strokeWidth={index % 6 === 0 ? 2.3 : 1}
             />
           ))}
-          <g fill="none" stroke="#d0b675" opacity=".28">
+          <g fill="none" stroke="#d0b675" opacity=".18">
             <circle cx="200" cy="200" r="98" />
             <circle cx="200" cy="200" r="84" />
             {Array.from({ length: 8 }, (_, index) => (
@@ -210,6 +209,11 @@ export function Compass({
             <text x="68" y="209">
               W
             </text>
+          </g>
+          <g className="qf-degree-labels" textAnchor="middle" fill="#f8dfaa">
+            {[30, 60, 120, 150, 210, 240, 300, 330].map((angle) => (
+              <text key={angle} x={200 + Math.sin(angle * Math.PI / 180) * 132} y={205 - Math.cos(angle * Math.PI / 180) * 132}>{angle}°</text>
+            ))}
           </g>
           {bearing !== null && (
             <Needle
