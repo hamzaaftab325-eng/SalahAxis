@@ -88,7 +88,9 @@ export function useLiveHeading(motion: boolean) {
       // Relative-only events must not interrupt a valid absolute stream.
       if (!value) {
         const hasAbsoluteSignal =
-          (event.absolute && event.alpha !== null && Number.isFinite(event.alpha)) ||
+          (event.absolute &&
+            event.alpha !== null &&
+            Number.isFinite(event.alpha)) ||
           ("webkitCompassHeading" in event &&
             typeof event.webkitCompassHeading === "number" &&
             Number.isFinite(event.webkitCompassHeading));

@@ -360,10 +360,7 @@ export function Compass({
         </p>
       )}
       {live.enabled && !sensorActive && (
-        <Button
-          className="qf-manual-button"
-          onClick={() => live.stop()}
-        >
+        <Button className="qf-manual-button" onClick={() => live.stop()}>
           Use manual compass instead
         </Button>
       )}
@@ -395,7 +392,8 @@ export function Compass({
           Reset north
         </Button>
         <p>
-          Drag the dial with a mouse or finger, or use the slider. Manual rotation is not a sensor reading.
+          Drag the dial with a mouse or finger, or use the slider. Manual
+          rotation is not a sensor reading.
         </p>
       </details>
     </div>
