@@ -81,80 +81,112 @@ export function QiblaFinder({ year }: { year: number }) {
         <Container className="qf-hero-grid">
           <div className="qf-intro">
             <p className="lp-eyebrow">Qibla Finder</p>
-            <h1 id="qf-title">Find the direction of <em>Qibla</em> with clarity.</h1>
-            <p>Find the calculated direction of the Kaaba in Makkah from your location. A simple, independent compass for daily prayer, wherever life takes you.</p>
+            <h1 id="qf-title">
+              Find the direction of <em>Qibla</em> with clarity.
+            </h1>
+            <p>
+              Find the calculated direction of the Kaaba in Makkah from your
+              location. A simple, independent compass for daily prayer, wherever
+              life takes you.
+            </p>
             <div className="qf-hero-actions">
-              <ButtonLink href="#qibla-compass" className="lp-gold">Open compass <Icon name="arrow" /></ButtonLink>
-              <ButtonLink href="#qibla-how" className="qf-hero-secondary" variant="ghost">How it works</ButtonLink>
+              <ButtonLink href="#qibla-compass" className="lp-gold">
+                Open compass <Icon name="arrow" />
+              </ButtonLink>
+              <ButtonLink
+                href="#qibla-how"
+                className="qf-hero-secondary"
+                variant="ghost"
+              >
+                How it works
+              </ButtonLink>
             </div>
           </div>
           <div className="qf-hero-art">
-            <Image src="/qibla-finder/direction-hero.avif" alt="Illustration of the Kaaba in Makkah framed by an Islamic arch" width={349} height={321} sizes="(max-width: 640px) 90vw, 44vw" priority />
+            <Image
+              src="/qibla-finder/direction-hero.avif"
+              alt="Illustration of the Kaaba in Makkah framed by an Islamic arch"
+              width={349}
+              height={321}
+              sizes="(max-width: 640px) 90vw, 44vw"
+              priority
+            />
           </div>
         </Container>
       </section>
       <Container className="qf-body">
         <QiblaAbout />
-        <section id="qibla-compass" className="qf-workspace" aria-labelledby="qf-compass-title">
+        <section
+          id="qibla-compass"
+          className="qf-workspace"
+          aria-labelledby="qf-compass-title"
+        >
           <div className="qf-workspace-copy">
             <p className="lp-eyebrow">Interactive compass</p>
-            <h2 id="qf-compass-title"><em>Qibla</em> Compass</h2>
-            <p>Choose a location to calculate your Qibla direction. The gold needle points towards the Kaaba relative to true north.</p>
-          <div className="qf-result">
-            <div className="qf-location" aria-live="polite">
-              <span className="qf-icon">
-                <Icon name="location" />
-              </span>
-              <div>
-                <p>Your selected location</p>
-                <strong>{locationLabel(location)}</strong>
-                {point && (
-                  <p className="qf-coordinates">{coordinateLabel(point)}</p>
-                )}
-                {location.kind === "city" && (
-                  <small>Default city · not detected</small>
-                )}
-              </div>
-            </div>
-            {!point && !defaultError && (
-              <Feedback>Loading default location…</Feedback>
-            )}
-            {!point && defaultError && (
-              <Feedback
-                tone="error"
-                retry={() => {
-                  setDefaultError(false);
-                  setRetry((value) => value + 1);
-                }}
-              >
-                Default location unavailable. Select a city or retry.
-              </Feedback>
-            )}
-            {result?.status === "unavailable" && (
-              <Feedback tone="empty">
-                A unique bearing is unavailable at these coordinates.
-              </Feedback>
-            )}
-            <Button
-              className="qf-locate"
-              variant="primary"
-              onClick={locate}
-              disabled={locating}
-            >
-              <Icon name="locate" />{" "}
-              {locating ? "Detecting location…" : "Use my current location"}
-            </Button>
-            <LocationPicker
-              location={location}
-              onChoose={chooseManually}
-              actionLabel="Choose city"
-            />
-            {locationError && <Feedback tone="error">{locationError}</Feedback>}
-            <p className="qf-reference">
-              Calculated bearing, not a live magnetic compass. Align the top of
-              the diagram with true north.
+            <h2 id="qf-compass-title">
+              <em>Qibla</em> Compass
+            </h2>
+            <p>
+              Choose a location to calculate your Qibla direction. The gold
+              needle points towards the Kaaba relative to true north.
             </p>
-          </div>
+            <div className="qf-result">
+              <div className="qf-location" aria-live="polite">
+                <span className="qf-icon">
+                  <Icon name="location" />
+                </span>
+                <div>
+                  <p>Your selected location</p>
+                  <strong>{locationLabel(location)}</strong>
+                  {point && (
+                    <p className="qf-coordinates">{coordinateLabel(point)}</p>
+                  )}
+                  {location.kind === "city" && (
+                    <small>Default city · not detected</small>
+                  )}
+                </div>
+              </div>
+              {!point && !defaultError && (
+                <Feedback>Loading default location…</Feedback>
+              )}
+              {!point && defaultError && (
+                <Feedback
+                  tone="error"
+                  retry={() => {
+                    setDefaultError(false);
+                    setRetry((value) => value + 1);
+                  }}
+                >
+                  Default location unavailable. Select a city or retry.
+                </Feedback>
+              )}
+              {result?.status === "unavailable" && (
+                <Feedback tone="empty">
+                  A unique bearing is unavailable at these coordinates.
+                </Feedback>
+              )}
+              <Button
+                className="qf-locate"
+                variant="primary"
+                onClick={locate}
+                disabled={locating}
+              >
+                <Icon name="locate" />{" "}
+                {locating ? "Detecting location…" : "Use my current location"}
+              </Button>
+              <LocationPicker
+                location={location}
+                onChoose={chooseManually}
+                actionLabel="Choose city"
+              />
+              {locationError && (
+                <Feedback tone="error">{locationError}</Feedback>
+              )}
+              <p className="qf-reference">
+                Calculated bearing, not a live magnetic compass. Align the top
+                of the diagram with true north.
+              </p>
+            </div>
           </div>
           <Compass bearing={bearing} motion={motion} />
           <div className="qf-metrics">
@@ -172,12 +204,29 @@ export function QiblaFinder({ year }: { year: number }) {
             </div>
 
             <div className="qf-metric">
-              <span className="qf-icon"><Icon name="location" /></span>
-              <div><h3>Distance to Kaaba</h3><strong>{distance === null ? "—" : Math.round(distance).toLocaleString("en") + " km"}</strong><p>Approximate surface distance</p></div>
+              <span className="qf-icon">
+                <Icon name="location" />
+              </span>
+              <div>
+                <h3>Distance to Kaaba</h3>
+                <strong>
+                  {distance === null
+                    ? "—"
+                    : Math.round(distance).toLocaleString("en") + " km"}
+                </strong>
+                <p>Approximate surface distance</p>
+              </div>
             </div>
             <div className="qf-metric">
-              <span className="qf-icon"><Icon name="mosque" /></span>
-              <div><h3>Kaaba coordinates</h3><strong>{KAABA.latitude.toFixed(4)}° N</strong><strong>{KAABA.longitude.toFixed(4)}° E</strong><p>Reference point in Makkah</p></div>
+              <span className="qf-icon">
+                <Icon name="mosque" />
+              </span>
+              <div>
+                <h3>Kaaba coordinates</h3>
+                <strong>{KAABA.latitude.toFixed(4)}° N</strong>
+                <strong>{KAABA.longitude.toFixed(4)}° E</strong>
+                <p>Reference point in Makkah</p>
+              </div>
             </div>
           </div>
         </section>

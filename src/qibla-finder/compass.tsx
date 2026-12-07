@@ -212,7 +212,13 @@ export function Compass({
           </g>
           <g className="qf-degree-labels" textAnchor="middle" fill="#f8dfaa">
             {[30, 60, 120, 150, 210, 240, 300, 330].map((angle) => (
-              <text key={angle} x={200 + Math.sin(angle * Math.PI / 180) * 132} y={205 - Math.cos(angle * Math.PI / 180) * 132}>{angle}°</text>
+              <text
+                key={angle}
+                x={200 + Math.sin((angle * Math.PI) / 180) * 132}
+                y={205 - Math.cos((angle * Math.PI) / 180) * 132}
+              >
+                {angle}°
+              </text>
             ))}
           </g>
           {bearing !== null && (

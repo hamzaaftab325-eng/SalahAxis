@@ -8,7 +8,12 @@
 .qf-shell .qf-hero,
 .qf-shell .qf-workspace,
 .qf-shell .qf-global {
-  background: radial-gradient(ellipse at 78% 65%, #20634d 0, #0b392e 42%, #062b25 75%);
+  background: radial-gradient(
+    ellipse at 78% 65%,
+    #20634d 0,
+    #0b392e 42%,
+    #062b25 75%
+  );
   color: var(--qf-light);
 }
 .qf-shell .qf-hero {

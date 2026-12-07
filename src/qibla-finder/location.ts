@@ -51,6 +51,8 @@ export function distanceToKaaba(point: QiblaPoint) {
   const a = point.latitude * rad;
   const b = KAABA.latitude * rad;
   const delta = (KAABA.longitude - point.longitude) * rad;
-  const hav = Math.sin((b - a) / 2) ** 2 + Math.cos(a) * Math.cos(b) * Math.sin(delta / 2) ** 2;
+  const hav =
+    Math.sin((b - a) / 2) ** 2 +
+    Math.cos(a) * Math.cos(b) * Math.sin(delta / 2) ** 2;
   return 6371.0088 * 2 * Math.asin(Math.sqrt(Math.max(0, Math.min(1, hav))));
 }
