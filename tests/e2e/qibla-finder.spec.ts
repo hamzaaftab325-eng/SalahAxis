@@ -158,6 +158,22 @@ test("live Qibla compass handles sensor heading, calibration and fallback", asyn
       configurable: true,
       value: async () => "granted",
     });
+    // Explicitly emulate a flat device in its natural screen orientation.
+    // Headless browsers may otherwise report a rotated display or dispatch
+    // trusted null-sensor events concurrently with our synthetic samples.
+    Object.defineProperty(screen.orientation, "angle", {
+      configurable: true,
+      get: () => 0,
+    });
+    for (const type of ["deviceorientation", "deviceorientationabsolute"]) {
+      window.addEventListener(
+        type,
+        (event) => {
+          if (event.isTrusted) event.stopImmediatePropagation();
+        },
+        true,
+      );
+    }
   });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/qibla-finder");
@@ -204,6 +220,22 @@ test("live Qibla compass handles sensor heading, calibration and fallback", asyn
   await send(180, 60);
   await expect(status).toContainText("Calibration cleared");
   await expect(page.getByTestId("qibla-alignment")).toHaveCount(0);
+  await expect(page.getByTestId("qibla-dial-rotation")).toHaveAttribute(
+    "transform",
+    "rotate(0 200 200)",
+  );
+  // A valid sample must recover live mode without restoring calibration.
+  await send(270);
+  await expect(status).toContainText("north reference unverified");
+  await expect(page.getByTestId("qibla-alignment")).toHaveCount(0);
+  await expect(page.getByTestId("qibla-dial-rotation")).toHaveAttribute(
+    "transform",
+    "rotate(-90 200 200)",
+  );
+  // A stopped sensor stream must fall back, not leave a stale heading.
+  await expect(status).toContainText("No usable heading received", {
+    timeout: 8000,
+  });
   await expect(page.getByTestId("qibla-dial-rotation")).toHaveAttribute(
     "transform",
     "rotate(0 200 200)",
