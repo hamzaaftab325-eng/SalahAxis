@@ -291,7 +291,6 @@ export function Compass({
           if (live.enabled) {
             live.stop();
           } else {
-            setManualHeading(0);
             void live.start();
           }
         }}
