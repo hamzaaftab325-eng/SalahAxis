@@ -107,6 +107,8 @@ export function Compass({
     pointer: number;
     angle: number;
     heading: number;
+    centerX: number;
+    centerY: number;
   } | null>(null);
   const face = id + "-face";
   const green = id + "-green";
@@ -115,36 +117,41 @@ export function Compass({
   const relative = bearing === null ? null : shortestRotation(heading, bearing);
   const aligned =
     live.calibrated && relative !== null && Math.abs(relative) <= 5;
-  function pointerAngle(event: PointerEvent<SVGSVGElement>) {
-    const rect = event.currentTarget.getBoundingClientRect();
+  function pointerAngle(
+    event: PointerEvent<SVGSVGElement>,
+    centerX: number,
+    centerY: number,
+  ) {
     return (
-      (Math.atan2(
-        event.clientX - rect.left - rect.width / 2,
-        -(event.clientY - rect.top - rect.height / 2),
-      ) *
-        180) /
+      (Math.atan2(event.clientX - centerX, -(event.clientY - centerY)) * 180) /
       Math.PI
     );
   }
   function begin(event: PointerEvent<SVGSVGElement>) {
     if (sensorActive || event.button !== 0) return;
     event.preventDefault();
-    if (live.enabled) live.stop();
+    const rect = event.currentTarget.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+    // Switching out of live mode can move the card. Keep this gesture
+    // anchored to the original center until the pointer is released.
     drag.current = {
       pointer: event.pointerId,
-      angle: pointerAngle(event),
+      angle: pointerAngle(event, centerX, centerY),
       heading: manualHeading,
+      centerX,
+      centerY,
     };
     event.currentTarget.setPointerCapture(event.pointerId);
+    if (live.enabled) live.stop();
   }
   function move(event: PointerEvent<SVGSVGElement>) {
     const start = drag.current;
     if (!start || start.pointer !== event.pointerId || sensorActive) return;
+    const angle = pointerAngle(event, start.centerX, start.centerY);
     setManualHeading(
       Math.round(
-        normalizeHeading(
-          start.heading - shortestRotation(start.angle, pointerAngle(event)),
-        ),
+        normalizeHeading(start.heading - shortestRotation(start.angle, angle)),
       ) % 360,
     );
   }
