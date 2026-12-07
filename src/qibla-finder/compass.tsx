@@ -376,10 +376,7 @@ export function Compass({
           </dd>
           <dt>WebKit heading / accuracy</dt>
           <dd>
-            {[
-              live.diagnostic?.webkit,
-              live.diagnostic?.accuracy,
-            ]
+            {[live.diagnostic?.webkit, live.diagnostic?.accuracy]
               .map((angle) =>
                 typeof angle === "number" && Number.isFinite(angle)
                   ? angle.toFixed(1) + "°"
@@ -389,9 +386,7 @@ export function Compass({
           </dd>
           <dt>Screen orientation</dt>
           <dd>
-            {live.diagnostic
-              ? live.diagnostic.screenAngle + "°"
-              : "Unknown"}
+            {live.diagnostic ? live.diagnostic.screenAngle + "°" : "Unknown"}
           </dd>
           <dt>Latest sample decision</dt>
           <dd>{live.diagnostic?.reason ?? "No sensor event received"}</dd>
