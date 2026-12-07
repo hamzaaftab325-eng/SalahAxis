@@ -68,3 +68,13 @@ https://developer.mozilla.org/en-US/docs/Web/API/DeviceOrientationEvent
 and https://www.w3.org/TR/orientation-event/ for browser behavior.
 Synthetic browser tests are not physical hardware validation. Separate
 high-resolution artwork replacement is not included in this section task.
+
+### Part 3 follow-up — unsupported device interaction
+
+Owner reported a desktop stuck in north-up fallback with selected SVG
+labels. A null-only absolute event is not evidence of device tilt. Retain
+the sensor timeout and do not claim a physical heading on unsupported
+hardware. Manual pointer or slider input can exit a pending or unavailable
+live session immediately. Disable dial text selection and allow direct
+touch dragging while in manual mode. Browser automation covers no-sensor
+fallback and actual pointer movement; physical hardware remains unverified.

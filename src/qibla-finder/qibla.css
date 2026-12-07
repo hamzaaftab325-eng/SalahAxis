@@ -256,9 +256,15 @@
   height: auto;
   filter: drop-shadow(0 9px 10px #24392e22);
   cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.qf-shell .qf-dial[data-live="true"] {
+  cursor: default;
   touch-action: pan-y;
 }
-.qf-shell .qf-dial:active {
+.qf-shell .qf-dial[data-live="false"]:active {
   cursor: grabbing;
 }
 .qf-shell .qf-dial-labels {
@@ -546,4 +552,10 @@
     min-height: 0;
     aspect-ratio: 3 / 1;
   }
+}
+
+.qf-shell .qf-manual-button {
+  width: 100%;
+  margin-top: var(--sa-space-3);
+  min-height: 44px;
 }

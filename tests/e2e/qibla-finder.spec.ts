@@ -265,3 +265,53 @@ test("live Qibla compass preserves manual fallback on permission denial", async 
     .fill("180");
   await expect(page.getByText("Manual view rotation: 180°")).toBeVisible();
 });
+
+test("no hardware heading leaves the compass draggable without selecting labels", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(DeviceOrientationEvent, "requestPermission", {
+      configurable: true,
+      value: async () => "granted",
+    });
+    for (const type of ["deviceorientation", "deviceorientationabsolute"]) {
+      window.addEventListener(
+        type,
+        (event) => {
+          if (event.isTrusted) event.stopImmediatePropagation();
+        },
+        true,
+      );
+    }
+  });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/qibla-finder");
+  const bearing = page.getByTestId("qibla-bearing");
+  await expect(bearing).toHaveText(/\d+\.\d°/);
+  const original = await bearing.innerText();
+  await page.getByRole("button", { name: "Enable live compass" }).click();
+  const status = page.getByTestId("qibla-sensor-status");
+  await expect(status).toContainText("Waiting");
+  await page.evaluate(() => {
+    window.dispatchEvent(new DeviceOrientationEvent("deviceorientationabsolute", {
+      absolute: true,
+    }));
+  });
+  await expect(status).toContainText("Waiting");
+  await expect(status).toContainText("No usable heading received", { timeout: 8000 });
+  await expect(page.getByRole("button", { name: "Use manual compass instead" })).toBeVisible();
+  const dial = page.locator(".qf-dial");
+  await dial.scrollIntoViewIfNeeded();
+  const box = await dial.boundingBox();
+  if (!box) throw Error("Compass geometry unavailable");
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height * 0.14);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width * 0.86, box.y + box.height / 2, { steps: 12 });
+  await page.mouse.up();
+  await expect(page.getByTestId("qibla-dial-rotation")).toHaveAttribute("transform", "rotate(-270 200 200)");
+  await expect(page.getByText("Manual view rotation: 270°")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Enable live compass" })).toBeVisible();
+  expect(await page.evaluate(() => window.getSelection()?.toString())).toBe("");
+  await expect(bearing).toHaveText(original);
+  await page.getByText("Rotate compass view", { exact: true }).click();
+  await page.getByRole("button", { name: "Reset north" }).click();
+  await expect(page.getByText("True north at the top")).toBeVisible();
+});

@@ -87,7 +87,14 @@ export function useLiveHeading(motion: boolean) {
       );
       // Relative-only events must not interrupt a valid absolute stream.
       if (!value) {
-        if (event.absolute || "webkitCompassHeading" in event)
+        const hasAbsoluteSignal =
+          (event.absolute && event.alpha !== null && Number.isFinite(event.alpha)) ||
+          ("webkitCompassHeading" in event &&
+            typeof event.webkitCompassHeading === "number" &&
+            Number.isFinite(event.webkitCompassHeading));
+        // Null-only events commonly occur on desktops without a compass.
+        // Keep waiting for a real sample rather than reporting a tilted device.
+        if (hasAbsoluteSignal || (event.absolute && previous !== null))
           invalidate("paused");
         return;
       }

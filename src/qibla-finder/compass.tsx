@@ -101,7 +101,8 @@ export function Compass({
   const id = useId();
   const [manualHeading, setManualHeading] = useState(0);
   const live = useLiveHeading(motion);
-  const heading = live.enabled ? (live.heading ?? 0) : manualHeading;
+  const sensorActive = live.enabled && live.heading !== null;
+  const heading = live.heading ?? manualHeading;
   const drag = useRef<{
     pointer: number;
     angle: number;
@@ -126,7 +127,9 @@ export function Compass({
     );
   }
   function begin(event: PointerEvent<SVGSVGElement>) {
-    if (live.enabled || event.button !== 0) return;
+    if (sensorActive || event.button !== 0) return;
+    event.preventDefault();
+    if (live.enabled) live.stop();
     drag.current = {
       pointer: event.pointerId,
       angle: pointerAngle(event),
@@ -136,7 +139,7 @@ export function Compass({
   }
   function move(event: PointerEvent<SVGSVGElement>) {
     const start = drag.current;
-    if (!start || start.pointer !== event.pointerId || live.enabled) return;
+    if (!start || start.pointer !== event.pointerId || sensorActive) return;
     setManualHeading(
       Math.round(
         normalizeHeading(
@@ -153,17 +156,18 @@ export function Compass({
       ? "User-calibrated heading — estimate only."
       : "Live sensor heading · north reference unverified.",
     unavailable:
-      "No usable heading received. Stop live mode to rotate manually.",
+      "No usable heading received. This device or browser may not support a compass. Drag the dial or use manual rotation.",
     denied:
       "Motion permission was denied. Use manual rotation or change browser permissions.",
     paused:
-      "Keep the screen face-up and in its natural orientation. Calibration cleared.",
+      "Keep the screen face-up and in its natural orientation. Calibration cleared. Manual rotation is available.",
   }[live.status];
 
   return (
     <div className="qf-instrument">
       <svg
         className="qf-dial"
+        data-live={sensorActive}
         viewBox="0 0 400 400"
         role="img"
         aria-label={
@@ -309,7 +313,10 @@ export function Compass({
           if (live.enabled) {
             live.stop();
             setManualHeading(0);
-          } else void live.start();
+          } else {
+            setManualHeading(0);
+            void live.start();
+          }
         }}
       >
         <Icon name="compass" />{" "}
@@ -352,6 +359,14 @@ export function Compass({
           · estimated
         </p>
       )}
+      {live.enabled && !sensorActive && (
+        <Button
+          className="qf-manual-button"
+          onClick={() => live.stop()}
+        >
+          Use manual compass instead
+        </Button>
+      )}
       <details className="qf-rotate">
         <summary>Rotate compass view</summary>
         <Field
@@ -363,8 +378,11 @@ export function Compass({
             min={0}
             max={359}
             value={manualHeading}
-            disabled={live.enabled}
-            onChange={(event) => setManualHeading(Number(event.target.value))}
+            disabled={sensorActive}
+            onChange={(event) => {
+              if (live.enabled) live.stop();
+              setManualHeading(Number(event.target.value));
+            }}
           />
         </Field>
         <Button
@@ -377,8 +395,7 @@ export function Compass({
           Reset north
         </Button>
         <p>
-          Drag the dial with a mouse, or use the slider. Manual rotation is not
-          a sensor reading.
+          Drag the dial with a mouse or finger, or use the slider. Manual rotation is not a sensor reading.
         </p>
       </details>
     </div>
