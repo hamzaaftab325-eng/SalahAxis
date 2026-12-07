@@ -127,7 +127,9 @@ export function QiblaFinder({ year }: { year: number }) {
               <em>Qibla</em> Compass
             </h2>
             <p>
-              Find the direction towards the Kaaba from your location using native great-circle calculations. The green needle and Kaaba marker indicate your Qibla bearing.
+              Find the direction towards the Kaaba from your location using
+              native great-circle calculations. The green needle and Kaaba
+              marker indicate your Qibla bearing.
             </p>
             <div className="qf-result">
               {!point && !defaultError && (
@@ -167,7 +169,8 @@ export function QiblaFinder({ year }: { year: number }) {
                 <Feedback tone="error">{locationError}</Feedback>
               )}
               <p className="qf-reference">
-                Use north-up view or opt in to experimental live heading. For physical alignment, use a reliable true-north reference.
+                Use north-up view or opt in to experimental live heading. For
+                physical alignment, use a reliable true-north reference.
               </p>
             </div>
           </div>
@@ -200,21 +203,21 @@ export function QiblaFinder({ year }: { year: number }) {
                 <p>Approximate surface distance</p>
               </div>
             </div>
-              <div className="qf-location" aria-live="polite">
-                <span className="qf-icon">
-                  <Icon name="location" />
-                </span>
-                <div>
-                  <p>Your selected location</p>
-                  <strong>{locationLabel(location)}</strong>
-                  {point && (
-                    <p className="qf-coordinates">{coordinateLabel(point)}</p>
-                  )}
-                  {location.kind === "city" && (
-                    <small>Default city · not detected</small>
-                  )}
-                </div>
+            <div className="qf-location" aria-live="polite">
+              <span className="qf-icon">
+                <Icon name="location" />
+              </span>
+              <div>
+                <p>Your selected location</p>
+                <strong>{locationLabel(location)}</strong>
+                {point && (
+                  <p className="qf-coordinates">{coordinateLabel(point)}</p>
+                )}
+                {location.kind === "city" && (
+                  <small>Default city · not detected</small>
+                )}
               </div>
+            </div>
             <div className="qf-metric">
               <span className="qf-icon">
                 <Icon name="mosque" />

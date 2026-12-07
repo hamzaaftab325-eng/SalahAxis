@@ -1,9 +1,21 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { normalizeHeading, readHeading, shortestRotation, type HeadingSample } from "./orientation";
+import {
+  normalizeHeading,
+  readHeading,
+  shortestRotation,
+  type HeadingSample,
+} from "./orientation";
 
-type Status = "off" | "requesting" | "waiting" | "live" | "unavailable" | "denied" | "paused";
+type Status =
+  | "off"
+  | "requesting"
+  | "waiting"
+  | "live"
+  | "unavailable"
+  | "denied"
+  | "paused";
 type PermissionConstructor = typeof DeviceOrientationEvent & {
   requestPermission?: (absolute?: boolean) => Promise<"granted" | "denied">;
 };
@@ -24,8 +36,12 @@ export function useLiveHeading(motion: boolean) {
     }
     setStatus("requesting");
     try {
-      const constructor = window.DeviceOrientationEvent as PermissionConstructor;
-      if (constructor.requestPermission && (await constructor.requestPermission(true)) !== "granted") {
+      const constructor =
+        window.DeviceOrientationEvent as PermissionConstructor;
+      if (
+        constructor.requestPermission &&
+        (await constructor.requestPermission(true)) !== "granted"
+      ) {
         setStatus("denied");
         return;
       }
@@ -65,10 +81,14 @@ export function useLiveHeading(motion: boolean) {
     };
     const receive = (event: DeviceOrientationEvent) => {
       if (document.hidden) return;
-      const value = readHeading(event, window.screen.orientation?.angle ?? window.orientation ?? 0);
+      const value = readHeading(
+        event,
+        window.screen.orientation?.angle ?? window.orientation ?? 0,
+      );
       // Relative-only events must not interrupt a valid absolute stream.
       if (!value) {
-        if (event.absolute || "webkitCompassHeading" in event) invalidate("paused");
+        if (event.absolute || "webkitCompassHeading" in event)
+          invalidate("paused");
         return;
       }
       expire();
@@ -79,14 +99,20 @@ export function useLiveHeading(motion: boolean) {
       const smoothing = motion && !preference.matches ? 0.75 : 1;
       pending = {
         source: value.source,
-        heading: previous ? normalizeHeading(previous.heading + shortestRotation(previous.heading, value.heading) * smoothing) : value.heading,
+        heading: previous
+          ? normalizeHeading(
+              previous.heading +
+                shortestRotation(previous.heading, value.heading) * smoothing,
+            )
+          : value.heading,
       };
       previous = pending;
-      if (!frame) frame = requestAnimationFrame(() => {
-        frame = 0;
-        setSample(pending);
-        setStatus("live");
-      });
+      if (!frame)
+        frame = requestAnimationFrame(() => {
+          frame = 0;
+          setSample(pending);
+          setStatus("live");
+        });
     };
     const visibility = () => {
       invalidate(document.hidden ? "paused" : "waiting");
@@ -118,7 +144,9 @@ export function useLiveHeading(motion: boolean) {
     status,
     sample,
     calibrated: sample !== null && calibration !== null,
-    heading: sample ? normalizeHeading(sample.heading + (calibration ?? 0)) : null,
+    heading: sample
+      ? normalizeHeading(sample.heading + (calibration ?? 0))
+      : null,
     start,
     stop,
     calibrate: () => {

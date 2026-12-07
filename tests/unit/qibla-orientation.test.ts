@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { normalizeHeading, readHeading, shortestRotation } from "../../src/qibla-finder/orientation";
+import {
+  normalizeHeading,
+  readHeading,
+  shortestRotation,
+} from "../../src/qibla-finder/orientation";
 
 describe("Qibla orientation", () => {
   it("normalizes wraparound and uses the shortest arc", () => {
@@ -14,7 +18,17 @@ describe("Qibla orientation", () => {
     expect(readHeading({ ...event, beta: 90 }, 0)).toBeNull();
     expect(readHeading(event, 90)).toBeNull();
     expect(readHeading({ ...event, alpha: NaN }, 0)).toBeNull();
-    expect(readHeading({ ...event, webkitCompassHeading: 90, webkitCompassAccuracy: -1 }, 0)).toBeNull();
-    expect(readHeading({ ...event, webkitCompassHeading: 90, webkitCompassAccuracy: 10 }, 0)).toEqual({ heading: 90, source: "webkit" });
+    expect(
+      readHeading(
+        { ...event, webkitCompassHeading: 90, webkitCompassAccuracy: -1 },
+        0,
+      ),
+    ).toBeNull();
+    expect(
+      readHeading(
+        { ...event, webkitCompassHeading: 90, webkitCompassAccuracy: 10 },
+        0,
+      ),
+    ).toEqual({ heading: 90, source: "webkit" });
   });
 });

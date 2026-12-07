@@ -67,7 +67,12 @@ function Needle({
       data-bearing={bearing}
       transform={"rotate(" + bearing + " 200 200)"}
     >
-      <path d="M200 79 219 200 200 214 181 200Z" fill="#123e31" opacity=".12" transform="translate(2 4)" />
+      <path
+        d="M200 79 219 200 200 214 181 200Z"
+        fill="#123e31"
+        opacity=".12"
+        transform="translate(2 4)"
+      />
       <path d="M200 79 220 200 200 214 180 200Z" fill={green} />
       <path d="M200 79 200 214 180 200Z" fill="#31856b" />
       <path d="M200 311 180 200 200 187 220 200Z" fill={tail} />
@@ -75,46 +80,84 @@ function Needle({
         <circle r="22" fill="#fffaf0" stroke="#bd9552" strokeWidth="2" />
         <path d="M-12-7 0-13 12-7 12 8 0 14-12 8Z" fill="#222724" />
         <path d="M0-1 12-7 12 8 0 14Z" fill="#111715" />
-        <path d="M-12-3 0 3 12-3" stroke="#cfa34f" strokeWidth="3" fill="none" />
+        <path
+          d="M-12-3 0 3 12-3"
+          stroke="#cfa34f"
+          strokeWidth="3"
+          fill="none"
+        />
       </g>
     </g>
   );
 }
 
-export function Compass({ bearing, motion }: { bearing: number | null; motion: boolean }) {
+export function Compass({
+  bearing,
+  motion,
+}: {
+  bearing: number | null;
+  motion: boolean;
+}) {
   const id = useId();
   const [manualHeading, setManualHeading] = useState(0);
   const live = useLiveHeading(motion);
-  const heading = live.enabled ? live.heading ?? 0 : manualHeading;
-  const drag = useRef<{ pointer: number; angle: number; heading: number } | null>(null);
+  const heading = live.enabled ? (live.heading ?? 0) : manualHeading;
+  const drag = useRef<{
+    pointer: number;
+    angle: number;
+    heading: number;
+  } | null>(null);
   const face = id + "-face";
   const green = id + "-green";
   const tail = id + "-tail";
   const paint = (name: string) => "url(#" + name + ")";
   const relative = bearing === null ? null : shortestRotation(heading, bearing);
-  const aligned = live.calibrated && relative !== null && Math.abs(relative) <= 5;
+  const aligned =
+    live.calibrated && relative !== null && Math.abs(relative) <= 5;
   function pointerAngle(event: PointerEvent<SVGSVGElement>) {
     const rect = event.currentTarget.getBoundingClientRect();
-    return Math.atan2(event.clientX - rect.left - rect.width / 2, -(event.clientY - rect.top - rect.height / 2)) * 180 / Math.PI;
+    return (
+      (Math.atan2(
+        event.clientX - rect.left - rect.width / 2,
+        -(event.clientY - rect.top - rect.height / 2),
+      ) *
+        180) /
+      Math.PI
+    );
   }
   function begin(event: PointerEvent<SVGSVGElement>) {
     if (live.enabled || event.button !== 0) return;
-    drag.current = { pointer: event.pointerId, angle: pointerAngle(event), heading: manualHeading };
+    drag.current = {
+      pointer: event.pointerId,
+      angle: pointerAngle(event),
+      heading: manualHeading,
+    };
     event.currentTarget.setPointerCapture(event.pointerId);
   }
   function move(event: PointerEvent<SVGSVGElement>) {
     const start = drag.current;
     if (!start || start.pointer !== event.pointerId || live.enabled) return;
-    setManualHeading(Math.round(normalizeHeading(start.heading - shortestRotation(start.angle, pointerAngle(event)))) % 360);
+    setManualHeading(
+      Math.round(
+        normalizeHeading(
+          start.heading - shortestRotation(start.angle, pointerAngle(event)),
+        ),
+      ) % 360,
+    );
   }
   const statusText = {
     off: "North-up or manual view. Enable live compass on a supported device.",
     requesting: "Requesting motion permission…",
     waiting: "Waiting for a usable device heading. Keep the screen flat.",
-    live: live.calibrated ? "User-calibrated heading — estimate only." : "Live sensor heading · north reference unverified.",
-    unavailable: "No usable heading received. Stop live mode to rotate manually.",
-    denied: "Motion permission was denied. Use manual rotation or change browser permissions.",
-    paused: "Keep the screen face-up and in its natural orientation. Calibration cleared.",
+    live: live.calibrated
+      ? "User-calibrated heading — estimate only."
+      : "Live sensor heading · north reference unverified.",
+    unavailable:
+      "No usable heading received. Stop live mode to rotate manually.",
+    denied:
+      "Motion permission was denied. Use manual rotation or change browser permissions.",
+    paused:
+      "Keep the screen face-up and in its natural orientation. Calibration cleared.",
   }[live.status];
 
   return (
@@ -123,61 +166,220 @@ export function Compass({ bearing, motion }: { bearing: number | null; motion: b
         className="qf-dial"
         viewBox="0 0 400 400"
         role="img"
-        aria-label={bearing === null ? "Compass awaiting a calculated bearing" : "Calculated Qibla bearing " + bearing.toFixed(1) + " degrees clockwise from true north"}
+        aria-label={
+          bearing === null
+            ? "Compass awaiting a calculated bearing"
+            : "Calculated Qibla bearing " +
+              bearing.toFixed(1) +
+              " degrees clockwise from true north"
+        }
         onPointerDown={begin}
         onPointerMove={move}
-        onPointerUp={() => { drag.current = null; }}
-        onPointerCancel={() => { drag.current = null; }}
-        onLostPointerCapture={() => { drag.current = null; }}
+        onPointerUp={() => {
+          drag.current = null;
+        }}
+        onPointerCancel={() => {
+          drag.current = null;
+        }}
+        onLostPointerCapture={() => {
+          drag.current = null;
+        }}
       >
         <defs>
-          <radialGradient id={face}><stop stopColor="#fffdfa" /><stop offset="1" stopColor="#f4f0e7" /></radialGradient>
-          <linearGradient id={green} x1="0" y1="0" x2="1" y2="1"><stop stopColor="#207a61" /><stop offset="1" stopColor="#063d31" /></linearGradient>
-          <linearGradient id={tail} x1="0" y1="0" x2="1" y2="1"><stop stopColor="#e0e6e0" /><stop offset="1" stopColor="#aebdb2" /></linearGradient>
+          <radialGradient id={face}>
+            <stop stopColor="#fffdfa" />
+            <stop offset="1" stopColor="#f4f0e7" />
+          </radialGradient>
+          <linearGradient id={green} x1="0" y1="0" x2="1" y2="1">
+            <stop stopColor="#207a61" />
+            <stop offset="1" stopColor="#063d31" />
+          </linearGradient>
+          <linearGradient id={tail} x1="0" y1="0" x2="1" y2="1">
+            <stop stopColor="#e0e6e0" />
+            <stop offset="1" stopColor="#aebdb2" />
+          </linearGradient>
         </defs>
-        <circle cx="200" cy="200" r="191" fill="#fffdf8" stroke="#e3ded3" strokeWidth="2" />
-        <circle cx="200" cy="200" r="181" fill={paint(face)} stroke="#c6cec4" strokeWidth="3" />
+        <circle
+          cx="200"
+          cy="200"
+          r="191"
+          fill="#fffdf8"
+          stroke="#e3ded3"
+          strokeWidth="2"
+        />
+        <circle
+          cx="200"
+          cy="200"
+          r="181"
+          fill={paint(face)}
+          stroke="#c6cec4"
+          strokeWidth="3"
+        />
         <circle cx="200" cy="200" r="118" fill="none" stroke="#dedfd6" />
-        <g data-testid="qibla-dial-rotation" transform={"rotate(" + -heading + " 200 200)"}>
+        <g
+          data-testid="qibla-dial-rotation"
+          transform={"rotate(" + -heading + " 200 200)"}
+        >
           {Array.from({ length: 36 }, (_, index) => (
-            <path key={index} d={index % 9 === 0 ? "M200 26v13" : "M200 30v6"} transform={"rotate(" + index * 10 + " 200 200)"} stroke="#637569" strokeWidth={index % 9 === 0 ? 2.5 : 1.2} strokeLinecap="round" />
+            <path
+              key={index}
+              d={index % 9 === 0 ? "M200 26v13" : "M200 30v6"}
+              transform={"rotate(" + index * 10 + " 200 200)"}
+              stroke="#637569"
+              strokeWidth={index % 9 === 0 ? 2.5 : 1.2}
+              strokeLinecap="round"
+            />
           ))}
-          {[{ angle: 0, label: "N" }, { angle: 90, label: "E" }, { angle: 180, label: "S" }, { angle: 270, label: "W" }].map(({ angle, label }) => {
-            const x = 200 + Math.sin(angle * Math.PI / 180) * 144;
-            const y = 200 - Math.cos(angle * Math.PI / 180) * 144;
-            return <text key={label} className="qf-dial-labels" x={x} y={y} dominantBaseline="central" textAnchor="middle" fill="#123e31" transform={"rotate(" + heading + " " + x + " " + y + ")"}>{label}</text>;
+          {[
+            { angle: 0, label: "N" },
+            { angle: 90, label: "E" },
+            { angle: 180, label: "S" },
+            { angle: 270, label: "W" },
+          ].map(({ angle, label }) => {
+            const x = 200 + Math.sin((angle * Math.PI) / 180) * 144;
+            const y = 200 - Math.cos((angle * Math.PI) / 180) * 144;
+            return (
+              <text
+                key={label}
+                className="qf-dial-labels"
+                x={x}
+                y={y}
+                dominantBaseline="central"
+                textAnchor="middle"
+                fill="#123e31"
+                transform={"rotate(" + heading + " " + x + " " + y + ")"}
+              >
+                {label}
+              </text>
+            );
           })}
-          {bearing !== null && <Needle bearing={bearing} motion={motion} green={paint(green)} tail={paint(tail)} />}
+          {bearing !== null && (
+            <Needle
+              bearing={bearing}
+              motion={motion}
+              green={paint(green)}
+              tail={paint(tail)}
+            />
+          )}
         </g>
-        <circle cx="200" cy="200" r="23" fill="#fffaf0" stroke="#ddd6c6" strokeWidth="2" />
-        <path d="M200 185a11 11 0 0 0-11 11c0 8 11 17 11 17s11-9 11-17a11 11 0 0 0-11-11Z" fill="#0e513e" />
+        <circle
+          cx="200"
+          cy="200"
+          r="23"
+          fill="#fffaf0"
+          stroke="#ddd6c6"
+          strokeWidth="2"
+        />
+        <path
+          d="M200 185a11 11 0 0 0-11 11c0 8 11 17 11 17s11-9 11-17a11 11 0 0 0-11-11Z"
+          fill="#0e513e"
+        />
         <circle cx="200" cy="196" r="4" fill="#fffaf0" />
       </svg>
       <div className="qf-center-reading">
-        <svg viewBox="0 0 32 32" aria-hidden="true" className="qf-kaaba-icon"><path d="M3 8 16 2 29 8 29 23 16 30 3 23Z" fill="#222724" /><path d="M16 15 29 8 29 23 16 30Z" fill="#111715" /><path d="M3 12 16 19 29 12" stroke="#cfa34f" strokeWidth="3" fill="none" /></svg>
-        <div><span>Qibla direction</span><strong>{bearing === null ? "—" : bearing.toFixed(1) + "°"}</strong></div>
+        <svg viewBox="0 0 32 32" aria-hidden="true" className="qf-kaaba-icon">
+          <path d="M3 8 16 2 29 8 29 23 16 30 3 23Z" fill="#222724" />
+          <path d="M16 15 29 8 29 23 16 30Z" fill="#111715" />
+          <path
+            d="M3 12 16 19 29 12"
+            stroke="#cfa34f"
+            strokeWidth="3"
+            fill="none"
+          />
+        </svg>
+        <div>
+          <span>Qibla direction</span>
+          <strong>{bearing === null ? "—" : bearing.toFixed(1) + "°"}</strong>
+        </div>
       </div>
-      <p className="qf-dial-caption">{live.enabled ? (live.heading === null ? "North-up fallback" : "Device heading: " + Math.round(live.heading) % 360 + "°") : manualHeading === 0 ? "True north at the top" : "Manual view rotation: " + manualHeading + "°"}</p>
-      <Button className="qf-live-button" variant="primary" disabled={live.status === "requesting"} onClick={() => { if (live.enabled) { live.stop(); setManualHeading(0); } else void live.start(); }}>
-        <Icon name="compass" /> {live.enabled ? "Stop live compass" : "Enable live compass"}
+      <p className="qf-dial-caption">
+        {live.enabled
+          ? live.heading === null
+            ? "North-up fallback"
+            : "Device heading: " + (Math.round(live.heading) % 360) + "°"
+          : manualHeading === 0
+            ? "True north at the top"
+            : "Manual view rotation: " + manualHeading + "°"}
+      </p>
+      <Button
+        className="qf-live-button"
+        variant="primary"
+        disabled={live.status === "requesting"}
+        onClick={() => {
+          if (live.enabled) {
+            live.stop();
+            setManualHeading(0);
+          } else void live.start();
+        }}
+      >
+        <Icon name="compass" />{" "}
+        {live.enabled ? "Stop live compass" : "Enable live compass"}
       </Button>
-      <p className="qf-sensor-status" role="status" data-testid="qibla-sensor-status">{statusText}</p>
+      <p
+        className="qf-sensor-status"
+        role="status"
+        data-testid="qibla-sensor-status"
+      >
+        {statusText}
+      </p>
       {live.enabled && live.sample && (
         <details className="qf-calibration">
           <summary>Calibrate to true north</summary>
-          <p>Keep your device flat and away from metal. Use an independent, reliable true-north reference to point the top of your device north before confirming. This does not certify sensor accuracy.</p>
+          <p>
+            Keep your device flat and away from metal. Use an independent,
+            reliable true-north reference to point the top of your device north
+            before confirming. This does not certify sensor accuracy.
+          </p>
           <Button onClick={live.calibrate}>Confirm true north</Button>
-          {live.calibrated && <Button variant="ghost" onClick={live.clearCalibration}>Clear calibration</Button>}
+          {live.calibrated && (
+            <Button variant="ghost" onClick={live.clearCalibration}>
+              Clear calibration
+            </Button>
+          )}
         </details>
       )}
-      {live.calibrated && relative !== null && <p className="qf-alignment" data-aligned={aligned} data-testid="qibla-alignment">{aligned ? "Approximately aligned" : (relative > 0 ? "Turn right " : "Turn left ") + Math.round(Math.abs(relative)) + "°"} · estimated</p>}
+      {live.calibrated && relative !== null && (
+        <p
+          className="qf-alignment"
+          data-aligned={aligned}
+          data-testid="qibla-alignment"
+        >
+          {aligned
+            ? "Approximately aligned"
+            : (relative > 0 ? "Turn right " : "Turn left ") +
+              Math.round(Math.abs(relative)) +
+              "°"}{" "}
+          · estimated
+        </p>
+      )}
       <details className="qf-rotate">
         <summary>Rotate compass view</summary>
-        <Field id="qf-heading" label="Illustrative rotation (not device heading)">
-          <Slider id="qf-heading" min={0} max={359} value={manualHeading} disabled={live.enabled} onChange={(event) => setManualHeading(Number(event.target.value))} />
+        <Field
+          id="qf-heading"
+          label="Illustrative rotation (not device heading)"
+        >
+          <Slider
+            id="qf-heading"
+            min={0}
+            max={359}
+            value={manualHeading}
+            disabled={live.enabled}
+            onChange={(event) => setManualHeading(Number(event.target.value))}
+          />
         </Field>
-        <Button variant="ghost" onClick={() => { live.stop(); setManualHeading(0); }}>Reset north</Button>
-        <p>Drag the dial with a mouse, or use the slider. Manual rotation is not a sensor reading.</p>
+        <Button
+          variant="ghost"
+          onClick={() => {
+            live.stop();
+            setManualHeading(0);
+          }}
+        >
+          Reset north
+        </Button>
+        <p>
+          Drag the dial with a mouse, or use the slider. Manual rotation is not
+          a sensor reading.
+        </p>
       </details>
     </div>
   );
