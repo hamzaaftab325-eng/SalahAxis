@@ -24,7 +24,7 @@ test("Qibla finder uses real native bearings, location selection and responsive 
   await page.getByRole("link", { name: "Open compass" }).click();
   await expect(page).toHaveURL(/#qibla-compass$/);
   const bearing = page.getByTestId("qibla-bearing");
-  const needle = page.getByTestId("qibla-needle");
+  const needle = page.getByTestId("qibla-map-arrow");
   await expect(bearing).toHaveText(/\d+\.\d°/, { timeout: 20000 });
   const directory = await request.get("/location-index/PK.json");
   expect(directory.ok()).toBe(true);
@@ -51,15 +51,8 @@ test("Qibla finder uses real native bearings, location selection and responsive 
     "rotate(" + result.direction + " 200 200)",
   );
   await expect(page.getByText("Default city · not detected")).toBeVisible();
-  await page.getByText("Rotate compass view", { exact: true }).click();
-  await page
-    .getByLabel("Illustrative rotation (not device heading)")
-    .fill("90");
-  await expect(page.getByText("Manual view rotation: 90°")).toBeVisible();
-  await expect(bearing).toHaveText(result.direction.toFixed(1) + "°");
-  await page.getByRole("button", { name: "Reset north" }).click();
-  await expect(page.getByText("True north at the top")).toBeVisible();
-  await page.getByText("Rotate compass view", { exact: true }).click();
+  await expect(page.getByTestId("qibla-north-map")).toBeVisible();
+  await expect(page.getByTestId("qibla-needle")).toHaveCount(0);
 
   await page.getByRole("button", { name: /Choose city/ }).click();
   const picker = page.getByRole("region", { name: "Choose your location" });
@@ -136,7 +129,7 @@ test("Qibla compass handles permissions, motion and undefined directions", async
   await expect(bearing).toHaveText(/\d+\.\d°/);
   await page.getByRole("button", { name: "Use my current location" }).click();
   await expect(bearing).toHaveText("255.9°");
-  await expect(page.getByTestId("qibla-needle")).toHaveAttribute(
+  await expect(page.getByTestId("qibla-map-arrow")).toHaveAttribute(
     "transform",
     /^rotate\(255\.9122[0-9]* 200 200\)$/,
   );
@@ -148,6 +141,7 @@ test("Qibla compass handles permissions, motion and undefined directions", async
   ).toBeVisible();
   await expect(bearing).toHaveText("—");
   await expect(page.getByTestId("qibla-needle")).toHaveCount(0);
+  await expect(page.getByTestId("qibla-map-arrow")).toHaveCount(0);
 });
 
 test("live Qibla compass handles sensor heading, calibration and fallback", async ({
@@ -220,35 +214,56 @@ test("live Qibla compass handles sensor heading, calibration and fallback", asyn
     "transform",
     "rotate(-90 200 200)",
   );
-  await send(180, 60);
-  await expect(status).toContainText("Calibration cleared");
-  await expect(page.getByTestId("qibla-alignment")).toHaveCount(0);
+  // A 60-degree tilt is now a valid handheld pose, not a rejection.
+  await send(270, 60);
   await expect(page.getByTestId("qibla-dial-rotation")).toHaveAttribute(
     "transform",
     "rotate(0 200 200)",
   );
-  // A valid sample must recover live mode without restoring calibration.
-  await send(270);
-  await expect(status).toContainText("north reference unverified");
-  await expect(page.getByTestId("qibla-alignment")).toHaveCount(0);
+  await expect(status).toContainText("User-calibrated");
+  await send(180, 60);
   await expect(page.getByTestId("qibla-dial-rotation")).toHaveAttribute(
     "transform",
     "rotate(-90 200 200)",
   );
-  // A stopped sensor stream must fall back, not leave a stale heading.
+  await expect(bearing).toHaveText(value);
+  // Near-vertical top edge has no stable horizontal heading.
+  await send(180, 90);
+  await expect(status).toContainText("Calibration cleared");
+  await expect(page.getByTestId("qibla-alignment")).toHaveCount(0);
+  await expect(page.getByTestId("qibla-north-map")).toBeVisible();
+  await expect(page.getByTestId("qibla-needle")).toHaveCount(0);
+  await page.getByRole("button", { name: "Point phone forward" }).click();
+  await expect(status).toContainText("Waiting");
+  await send(270, 90);
+  await expect(status).toContainText("north reference unverified");
+  await expect(page.getByTestId("qibla-dial-rotation")).toHaveAttribute(
+    "transform",
+    "rotate(-90 200 200)",
+  );
+  const angle = await page.getByTestId("qibla-live-dial").getAttribute("data-screen-angle");
+  await send(180, 90);
+  await expect(page.getByTestId("qibla-dial-rotation")).toHaveAttribute(
+    "transform",
+    "rotate(-180 200 200)",
+  );
+  await expect(page.getByTestId("qibla-live-dial")).not.toHaveAttribute(
+    "data-screen-angle",
+    angle!,
+  );
+  await expect(bearing).toHaveText(value);
+  await expect(page.getByTestId("qibla-alignment")).toHaveCount(0);
   await expect(status).toContainText("No usable heading received", {
     timeout: 8000,
   });
-  await expect(page.getByTestId("qibla-dial-rotation")).toHaveAttribute(
-    "transform",
-    "rotate(0 200 200)",
-  );
+  await expect(page.getByTestId("qibla-north-map")).toBeVisible();
+  await expect(page.getByTestId("qibla-needle")).toHaveCount(0);
   await page.getByRole("button", { name: "Stop live compass" }).click();
-  await expect(page.getByText("True north at the top")).toBeVisible();
+  await expect(page.getByText("North-up map · not a live compass")).toBeVisible();
   await expect(bearing).toHaveText(value);
 });
 
-test("live Qibla compass preserves manual fallback on permission denial", async ({
+test("live Qibla compass preserves north-up map on permission denial", async ({
   page,
 }) => {
   await page.addInitScript(() => {
@@ -262,14 +277,11 @@ test("live Qibla compass preserves manual fallback on permission denial", async 
   await expect(page.getByTestId("qibla-sensor-status")).toContainText(
     "permission was denied",
   );
-  await page.getByText("Rotate compass view", { exact: true }).click();
-  await page
-    .getByLabel("Illustrative rotation (not device heading)")
-    .fill("180");
-  await expect(page.getByText("Manual view rotation: 180°")).toBeVisible();
+  await expect(page.getByTestId("qibla-north-map")).toBeVisible();
+  await expect(page.getByTestId("qibla-needle")).toHaveCount(0);
 });
 
-test("no hardware heading leaves the compass draggable without selecting labels", async ({
+test("no hardware heading leaves a fixed north-up map with a real Qibla arrow", async ({
   page,
 }) => {
   await page.addInitScript(() => {
@@ -306,30 +318,22 @@ test("no hardware heading leaves the compass draggable without selecting labels"
   await expect(status).toContainText("No usable heading received", {
     timeout: 8000,
   });
-  await expect(
-    page.getByRole("button", { name: "Use manual compass instead" }),
-  ).toBeVisible();
-  const dial = page.locator(".qf-dial");
-  await dial.scrollIntoViewIfNeeded();
-  const box = await dial.boundingBox();
-  if (!box) throw Error("Compass geometry unavailable");
+  const map = page.getByTestId("qibla-north-map");
+  const arrow = page.getByTestId("qibla-map-arrow");
+  await expect(map).toBeVisible();
+  await expect(page.getByTestId("qibla-needle")).toHaveCount(0);
+  const transform = await arrow.getAttribute("transform");
+  expect(transform).toBeTruthy();
+  await map.scrollIntoViewIfNeeded();
+  const box = await map.boundingBox();
+  if (!box) throw Error("Map geometry unavailable");
   await page.mouse.move(box.x + box.width / 2, box.y + box.height * 0.14);
   await page.mouse.down();
   await page.mouse.move(box.x + box.width * 0.86, box.y + box.height / 2, {
     steps: 12,
   });
   await page.mouse.up();
-  await expect(page.getByTestId("qibla-dial-rotation")).toHaveAttribute(
-    "transform",
-    "rotate(-270 200 200)",
-  );
-  await expect(page.getByText("Manual view rotation: 270°")).toBeVisible();
-  await expect(
-    page.getByRole("button", { name: "Enable live compass" }),
-  ).toBeVisible();
-  expect(await page.evaluate(() => window.getSelection()?.toString())).toBe("");
+  await expect(arrow).toHaveAttribute("transform", transform!);
   await expect(bearing).toHaveText(original);
-  await page.getByText("Rotate compass view", { exact: true }).click();
-  await page.getByRole("button", { name: "Reset north" }).click();
-  await expect(page.getByText("True north at the top")).toBeVisible();
+  await expect(page.getByText("North-up map · not a live compass")).toBeVisible();
 });

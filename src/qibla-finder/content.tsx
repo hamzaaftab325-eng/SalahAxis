@@ -69,7 +69,7 @@ const questions = [
   ],
   [
     "Is the animated compass a live phone compass?",
-    "The default view shows a calculated bearing. Experimental live mode uses supported absolute device-heading readings. A reliable independent true-north reference is required for user calibration and estimated alignment. Manual rotation remains available on unsupported devices.",
+    "The default north-up map shows the calculated geographic bearing. On supported devices, live mode projects absolute orientation onto the horizontal plane. Choose the top-edge mode for a flat or tilted phone, or Point phone forward for an upright phone. A reliable independent true-north reference is required for user calibration and estimated alignment. Unsupported devices retain the north-up map.",
   ],
   [
     "What is the difference between true north and magnetic north?",

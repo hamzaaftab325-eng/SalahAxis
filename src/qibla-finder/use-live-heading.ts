@@ -2,11 +2,11 @@
 
 import { useEffect, useState } from "react";
 import {
-  headingRejection,
+  decideHeading,
   normalizeHeading,
-  readHeading,
   shortestRotation,
   type HeadingSample,
+  type HeadingMode,
 } from "./orientation";
 
 type Status =
@@ -36,6 +36,7 @@ type PermissionConstructor = typeof DeviceOrientationEvent & {
 };
 
 export function useLiveHeading(motion: boolean) {
+  const [mode, setMode] = useState<HeadingMode>("top");
   const [enabled, setEnabled] = useState(false);
   const [status, setStatus] = useState<Status>("off");
   const [sample, setSample] = useState<HeadingSample | null>(null);
@@ -67,6 +68,15 @@ export function useLiveHeading(motion: boolean) {
     } catch {
       setStatus("denied");
     }
+  }
+
+  function chooseMode(next: HeadingMode) {
+    if (next === mode) return;
+    setSample(null);
+    setCalibration(null);
+    setDiagnostic(null);
+    if (enabled) setStatus("waiting");
+    setMode(next);
   }
 
   function stop() {
@@ -103,7 +113,8 @@ export function useLiveHeading(motion: boolean) {
       if (document.hidden) return;
       const screenAngle =
         window.screen.orientation?.angle ?? window.orientation ?? 0;
-      const value = readHeading(event, screenAngle);
+      const decision = decideHeading(event, screenAngle, mode);
+      const value = decision.sample;
       count += 1;
       if (value) accepted += 1;
       const now = performance.now();
@@ -124,7 +135,7 @@ export function useLiveHeading(motion: boolean) {
           webkit: webkit.webkitCompassHeading ?? null,
           accuracy: webkit.webkitCompassAccuracy ?? null,
           screenAngle,
-          reason: headingRejection(event, screenAngle),
+          reason: decision.reason,
         });
       }
       // Relative-only events must not interrupt a valid absolute stream.
@@ -188,10 +199,12 @@ export function useLiveHeading(motion: boolean) {
       window.screen.orientation?.removeEventListener("change", orientation);
       window.removeEventListener("orientationchange", orientation);
     };
-  }, [enabled, motion]);
+  }, [enabled, motion, mode]);
 
   return {
     enabled,
+    mode,
+    chooseMode,
     status,
     sample,
     diagnostic,

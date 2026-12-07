@@ -78,3 +78,25 @@ hardware. Manual pointer or slider input can exit a pending or unavailable
 live session immediately. Disable dial text selection and allow direct
 touch dragging while in manual mode. Browser automation covers no-sensor
 fallback and actual pointer movement; physical hardware remains unverified.
+
+### Handheld absolute orientation candidate — 2026-12-08
+
+Owner confirmed real Android flat-phone motion works on the preceding
+production revision. Preserve flat absolute headings. Replace the 20-degree
+absolute tilt cutoff with W3C Z-X-Y rotation and horizontal projection of
+the displayed top-edge vector, or the negative device z axis in the explicit
+Point phone forward mode. A projection length below 0.2 is ill-conditioned.
+Do not infer north from relative orientation. Legacy scalar WebKit headings
+retain their original flat-use envelope and accuracy gate only.
+Reference: https://www.w3.org/TR/orientation-event/ and
+https://www.w3.org/TR/screen-orientation/.
+
+When no valid heading is available, render a fixed north-up azimuthal
+equidistant geographic grid centred at the selected coordinates, with the
+calculated Qibla arrow and projected Kaaba marker. No map tile service,
+invented roads or coastlines, no mock live needle or manual dial rotation.
+Mode changes clear calibration. No camera or additional permissions.
+Sensor simulation tests check screen angle changes while the geographic
+bearing stays invariant; real Android handheld, forward, and laptop
+acceptance remain open until physical device evidence is recorded.
+Owner explicitly requires testing branch only until production approval.

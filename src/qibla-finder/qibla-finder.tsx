@@ -169,12 +169,11 @@ export function QiblaFinder({ year }: { year: number }) {
                 <Feedback tone="error">{locationError}</Feedback>
               )}
               <p className="qf-reference">
-                Use north-up view or opt in to experimental live heading. For
-                physical alignment, use a reliable true-north reference.
+                Use the north-up map or select a live pointing mode. For physical alignment, use a reliable true-north reference.
               </p>
             </div>
           </div>
-          <Compass bearing={bearing} motion={motion} />
+          <Compass bearing={bearing} motion={motion} point={point} />
           <div className="qf-metrics">
             <div className="qf-bearing-box" aria-live="polite">
               <span className="qf-icon">
