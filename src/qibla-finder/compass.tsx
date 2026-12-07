@@ -129,15 +129,23 @@ export function Compass({
 
   return (
     <div className="qf-instrument">
-      <div className="qf-heading-modes" role="group" aria-label="Phone pointing mode">
-        <Button variant={live.mode === "top" ? "primary" : "subtle"}
+      <div
+        className="qf-heading-modes"
+        role="group"
+        aria-label="Phone pointing mode"
+      >
+        <Button
+          variant={live.mode === "top" ? "primary" : "subtle"}
           aria-pressed={live.mode === "top"}
-          onClick={() => live.chooseMode("top")}>
+          onClick={() => live.chooseMode("top")}
+        >
           Flat or tilted
         </Button>
-        <Button variant={live.mode === "forward" ? "primary" : "subtle"}
+        <Button
+          variant={live.mode === "forward" ? "primary" : "subtle"}
           aria-pressed={live.mode === "forward"}
-          onClick={() => live.chooseMode("forward")}>
+          onClick={() => live.chooseMode("forward")}
+        >
           Point phone forward
         </Button>
       </div>
@@ -151,7 +159,9 @@ export function Compass({
           className="qf-dial"
           data-live="true"
           data-testid="qibla-live-dial"
-          data-screen-angle={bearing === null ? undefined : normalizeHeading(bearing - heading)}
+          data-screen-angle={
+            bearing === null ? undefined : normalizeHeading(bearing - heading)
+          }
           viewBox="0 0 400 400"
           role="img"
           aria-label={
@@ -253,7 +263,7 @@ export function Compass({
           />
           <circle cx="200" cy="196" r="4" fill="#fffaf0" />
         </svg>
-        ) : (
+      ) : (
         <NorthUpMap point={point} bearing={bearing} />
       )}
       <div className="qf-center-reading">
@@ -308,9 +318,9 @@ export function Compass({
       <details className="qf-rotate qf-diagnostics">
         <summary>Sensor diagnostics</summary>
         <p>
-          Enable live compass and rotate in the selected pointing mode.
-          These readings stay in your browser. A relative reading is not a
-          verified north heading.
+          Enable live compass and rotate in the selected pointing mode. These
+          readings stay in your browser. A relative reading is not a verified
+          north heading.
         </p>
         <dl data-testid="qibla-diagnostics">
           <dt>Pointing mode</dt>
@@ -368,8 +378,8 @@ export function Compass({
           <summary>Calibrate to true north</summary>
           <p>
             Stay away from metal. Use an independent, reliable true-north
-            reference to point the selected axis north before confirming.
-            This does not certify sensor accuracy.
+            reference to point the selected axis north before confirming. This
+            does not certify sensor accuracy.
           </p>
           <Button onClick={live.calibrate}>Confirm true north</Button>
           {live.calibrated && (

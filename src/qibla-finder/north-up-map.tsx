@@ -17,8 +17,7 @@ export function projectFrom(origin: QiblaPoint, point: QiblaPoint) {
     Math.sin(a) * Math.sin(b) + Math.cos(a) * Math.cos(b) * Math.cos(delta);
   const horizontal = Math.hypot(east, north);
   const distance = Math.atan2(horizontal, up);
-  if (horizontal < 1e-12)
-    return distance < 1e-12 ? { x: 0, y: 0 } : null;
+  if (horizontal < 1e-12) return distance < 1e-12 ? { x: 0, y: 0 } : null;
   return {
     x: (east / horizontal) * distance,
     y: (-north / horizontal) * distance,
@@ -84,7 +83,10 @@ export const NorthUpMap = memo(function NorthUpMap({
     return {
       paths: gridPaths(point, range),
       target: target
-        ? { x: 200 + (target.x / range) * 158, y: 200 + (target.y / range) * 158 }
+        ? {
+            x: 200 + (target.x / range) * 158,
+            y: 200 + (target.y / range) * 158,
+          }
         : null,
     };
   }, [point]);
@@ -108,31 +110,72 @@ export const NorthUpMap = memo(function NorthUpMap({
       <rect x="9" y="9" width="382" height="382" rx="24" fill="#f6f4eb" />
       <circle cx="200" cy="200" r="158" fill="#eef1e8" stroke="#bdc9bc" />
       <g clipPath={"url(#" + id + "-map)"} fill="none" stroke="#c0cbbd">
-        {map?.paths.map((path, index) => <path key={index} d={path} />)}
+        {map?.paths.map((path, index) => (
+          <path key={index} d={path} />
+        ))}
       </g>
       <g stroke="#7d9082" fill="none" strokeDasharray="4 7">
         <path d="M200 42V358M42 200H358" />
         <circle cx="200" cy="200" r="79" />
       </g>
       <g fill="#123e31" textAnchor="middle" fontSize="17" fontWeight="700">
-        <text x="200" y="32">N</text>
-        <text x="373" y="206">E</text>
-        <text x="200" y="378">S</text>
-        <text x="27" y="206">W</text>
+        <text x="200" y="32">
+          N
+        </text>
+        <text x="373" y="206">
+          E
+        </text>
+        <text x="200" y="378">
+          S
+        </text>
+        <text x="27" y="206">
+          W
+        </text>
       </g>
       {bearing !== null && map?.target && (
         <>
-          <g data-testid="qibla-map-arrow" data-bearing={bearing}
-            transform={"rotate(" + bearing + " 200 200)"}>
-            <path d="M200 200V102M186 123 200 102 214 123" fill="none"
-              stroke="#0e513e" strokeWidth="6" strokeLinecap="round"
-              strokeLinejoin="round" />
+          <g
+            data-testid="qibla-map-arrow"
+            data-bearing={bearing}
+            transform={"rotate(" + bearing + " 200 200)"}
+          >
+            <path
+              d="M200 200V102M186 123 200 102 214 123"
+              fill="none"
+              stroke="#0e513e"
+              strokeWidth="6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
           </g>
-          <circle cx={map.target.x} cy={map.target.y} r="10" fill="#fffaf0" stroke="#b58b45" strokeWidth="2" />
-          <rect x={map.target.x - 4} y={map.target.y - 4} width="8" height="8" rx="1" fill="#153c31" />
+          <circle
+            cx={map.target.x}
+            cy={map.target.y}
+            r="10"
+            fill="#fffaf0"
+            stroke="#b58b45"
+            strokeWidth="2"
+          />
+          <rect
+            x={map.target.x - 4}
+            y={map.target.y - 4}
+            width="8"
+            height="8"
+            rx="1"
+            fill="#153c31"
+          />
         </>
       )}
-      {point && <circle cx="200" cy="200" r="8" fill="#0e513e" stroke="#fffaf0" strokeWidth="3" />}
+      {point && (
+        <circle
+          cx="200"
+          cy="200"
+          r="8"
+          fill="#0e513e"
+          stroke="#fffaf0"
+          strokeWidth="3"
+        />
+      )}
       <text x="200" y="393" textAnchor="middle" fontSize="12" fill="#47564e">
         Geographic grid · centre: selected location
       </text>

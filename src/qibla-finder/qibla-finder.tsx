@@ -169,7 +169,8 @@ export function QiblaFinder({ year }: { year: number }) {
                 <Feedback tone="error">{locationError}</Feedback>
               )}
               <p className="qf-reference">
-                Use the north-up map or select a live pointing mode. For physical alignment, use a reliable true-north reference.
+                Use the north-up map or select a live pointing mode. For
+                physical alignment, use a reliable true-north reference.
               </p>
             </div>
           </div>

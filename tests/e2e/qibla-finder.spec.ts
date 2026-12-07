@@ -241,7 +241,9 @@ test("live Qibla compass handles sensor heading, calibration and fallback", asyn
     "transform",
     "rotate(-90 200 200)",
   );
-  const angle = await page.getByTestId("qibla-live-dial").getAttribute("data-screen-angle");
+  const angle = await page
+    .getByTestId("qibla-live-dial")
+    .getAttribute("data-screen-angle");
   await send(180, 90);
   await expect(page.getByTestId("qibla-dial-rotation")).toHaveAttribute(
     "transform",
@@ -259,7 +261,9 @@ test("live Qibla compass handles sensor heading, calibration and fallback", asyn
   await expect(page.getByTestId("qibla-north-map")).toBeVisible();
   await expect(page.getByTestId("qibla-needle")).toHaveCount(0);
   await page.getByRole("button", { name: "Stop live compass" }).click();
-  await expect(page.getByText("North-up map · not a live compass")).toBeVisible();
+  await expect(
+    page.getByText("North-up map · not a live compass"),
+  ).toBeVisible();
   await expect(bearing).toHaveText(value);
 });
 
@@ -335,5 +339,7 @@ test("no hardware heading leaves a fixed north-up map with a real Qibla arrow", 
   await page.mouse.up();
   await expect(arrow).toHaveAttribute("transform", transform!);
   await expect(bearing).toHaveText(original);
-  await expect(page.getByText("North-up map · not a live compass")).toBeVisible();
+  await expect(
+    page.getByText("North-up map · not a live compass"),
+  ).toBeVisible();
 });

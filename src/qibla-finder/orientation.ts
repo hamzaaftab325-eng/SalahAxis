@@ -22,7 +22,10 @@ type Decision =
   | { sample: null; reason: string };
 
 const reject = (reason: string): Decision => ({ sample: null, reason });
-const accept = (heading: number, source: HeadingSample["source"]): Decision => ({
+const accept = (
+  heading: number,
+  source: HeadingSample["source"],
+): Decision => ({
   sample: { heading: normalizeHeading(heading), source },
   reason: "Accepted",
 });
@@ -94,10 +97,10 @@ export function decideHeading(
   const x = mode === "top" ? Math.sin(s) : 0;
   const y = mode === "top" ? Math.cos(s) : 0;
   const z = mode === "forward" ? -1 : 0;
-  const east = (ca * cg - sa * sb * sg) * x - sa * cb * y +
-    (ca * sg + sa * sb * cg) * z;
-  const north = (sa * cg + ca * sb * sg) * x + ca * cb * y +
-    (sa * sg - ca * sb * cg) * z;
+  const east =
+    (ca * cg - sa * sb * sg) * x - sa * cb * y + (ca * sg + sa * sb * cg) * z;
+  const north =
+    (sa * cg + ca * sb * sg) * x + ca * cb * y + (sa * sg - ca * sb * cg) * z;
 
   // A 0.2 horizontal projection corresponds to ~11.5° from vertical.
   if (Math.hypot(east, north) < 0.2)
