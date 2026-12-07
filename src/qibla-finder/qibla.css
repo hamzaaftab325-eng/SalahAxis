@@ -554,12 +554,6 @@
   }
 }
 
-.qf-shell .qf-manual-button {
-  width: 100%;
-  margin-top: var(--sa-space-3);
-  min-height: 44px;
-}
-
 .qf-shell .qf-diagnostics dl {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
