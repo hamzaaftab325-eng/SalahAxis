@@ -336,6 +336,67 @@ export function Compass({
       >
         {statusText}
       </p>
+      <details className="qf-rotate qf-diagnostics">
+        <summary>Sensor diagnostics</summary>
+        <p>
+          Enable live compass and rotate your device while keeping it flat.
+          These readings stay in your browser. A relative reading is not a
+          verified north heading.
+        </p>
+        <dl data-testid="qibla-diagnostics">
+          <dt>Sensor status</dt>
+          <dd>{live.status}</dd>
+          <dt>Events received</dt>
+          <dd>{live.diagnostic?.count ?? 0}</dd>
+          <dt>Accepted samples</dt>
+          <dd>{live.diagnostic?.accepted ?? 0}</dd>
+          <dt>Latest event</dt>
+          <dd>{live.diagnostic?.eventType ?? "None"}</dd>
+          <dt>Alpha / beta / gamma</dt>
+          <dd>
+            {[
+              live.diagnostic?.alpha,
+              live.diagnostic?.beta,
+              live.diagnostic?.gamma,
+            ]
+              .map((angle) =>
+                typeof angle === "number" && Number.isFinite(angle)
+                  ? angle.toFixed(1) + "°"
+                  : "Unavailable",
+              )
+              .join(" / ")}
+          </dd>
+          <dt>Absolute orientation</dt>
+          <dd>
+            {live.diagnostic
+              ? live.diagnostic.absolute
+                ? "Yes"
+                : "No"
+              : "Unknown"}
+          </dd>
+          <dt>WebKit heading / accuracy</dt>
+          <dd>
+            {[
+              live.diagnostic?.webkit,
+              live.diagnostic?.accuracy,
+            ]
+              .map((angle) =>
+                typeof angle === "number" && Number.isFinite(angle)
+                  ? angle.toFixed(1) + "°"
+                  : "Unavailable",
+              )
+              .join(" / ")}
+          </dd>
+          <dt>Screen orientation</dt>
+          <dd>
+            {live.diagnostic
+              ? live.diagnostic.screenAngle + "°"
+              : "Unknown"}
+          </dd>
+          <dt>Latest sample decision</dt>
+          <dd>{live.diagnostic?.reason ?? "No sensor event received"}</dd>
+        </dl>
+      </details>
       {live.enabled && live.sample && (
         <details className="qf-calibration">
           <summary>Calibrate to true north</summary>

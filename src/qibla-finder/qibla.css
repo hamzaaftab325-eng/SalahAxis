@@ -559,3 +559,18 @@
   margin-top: var(--sa-space-3);
   min-height: 44px;
 }
+
+.qf-shell .qf-diagnostics dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sa-space-1);
+  overflow-wrap: anywhere;
+}
+.qf-shell .qf-diagnostics dt {
+  font-weight: 700;
+}
+.qf-shell .qf-diagnostics dd {
+  margin: 0 0 var(--sa-space-2);
+  color: var(--qf-work-muted);
+  font-variant-numeric: tabular-nums;
+}

@@ -1,6 +1,6 @@
 export type HeadingSample = { heading: number; source: "webkit" | "absolute" };
 
-type OrientationSample = Pick<
+export type OrientationSample = Pick<
   DeviceOrientationEvent,
   "alpha" | "beta" | "gamma" | "absolute"
 > & {
@@ -58,4 +58,27 @@ export function readHeading(
     return { heading: normalizeHeading(-event.alpha), source: "absolute" };
   }
   return null;
+}
+
+/** Explain the same input policy used by readHeading without inventing north. */
+export function headingRejection(
+  event: OrientationSample,
+  screenAngle: number,
+): string {
+  if (readHeading(event, screenAngle)) return "Accepted";
+  if (screenAngle !== 0) return "Screen orientation is not natural";
+  if (
+    event.beta === null ||
+    event.gamma === null ||
+    !Number.isFinite(event.beta) ||
+    !Number.isFinite(event.gamma)
+  )
+    return "Tilt data missing";
+  if (Math.abs(event.beta) > 20 || Math.abs(event.gamma) > 20)
+    return "Device tilted more than 20 degrees";
+  if (typeof event.webkitCompassHeading === "number") {
+    return "WebKit compass heading or accuracy is invalid";
+  }
+  if (!event.absolute) return "Relative orientation only; no north reference";
+  return "Absolute heading missing or invalid";
 }

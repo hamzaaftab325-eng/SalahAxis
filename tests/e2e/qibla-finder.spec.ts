@@ -195,8 +195,11 @@ test("live Qibla compass handles sensor heading, calibration and fallback", asyn
       },
       { alpha, beta, absolute },
     );
+  await page.getByText("Sensor diagnostics", { exact: true }).click();
+  const diagnostics = page.getByTestId("qibla-diagnostics");
   await send(270, 0, false);
   await expect(status).toContainText("Waiting");
+  await expect(diagnostics).toContainText("Relative orientation only");
   await send(270);
   await expect(status).toContainText("north reference unverified");
   await expect(page.getByTestId("qibla-dial-rotation")).toHaveAttribute(

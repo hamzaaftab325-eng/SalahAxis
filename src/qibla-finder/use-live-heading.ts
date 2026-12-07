@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import {
+  headingRejection,
   normalizeHeading,
   readHeading,
   shortestRotation,
@@ -16,6 +17,20 @@ type Status =
   | "unavailable"
   | "denied"
   | "paused";
+export type SensorDiagnostic = {
+  count: number;
+  accepted: number;
+  eventType: string;
+  alpha: number | null;
+  beta: number | null;
+  gamma: number | null;
+  absolute: boolean;
+  webkit: number | null;
+  accuracy: number | null;
+  screenAngle: number;
+  reason: string;
+};
+
 type PermissionConstructor = typeof DeviceOrientationEvent & {
   requestPermission?: (absolute?: boolean) => Promise<"granted" | "denied">;
 };
@@ -25,11 +40,13 @@ export function useLiveHeading(motion: boolean) {
   const [status, setStatus] = useState<Status>("off");
   const [sample, setSample] = useState<HeadingSample | null>(null);
   const [calibration, setCalibration] = useState<number | null>(null);
+  const [diagnostic, setDiagnostic] = useState<SensorDiagnostic | null>(null);
 
   async function start() {
     if (enabled || status === "requesting") return;
     setCalibration(null);
     setSample(null);
+    setDiagnostic(null);
     if (!window.isSecureContext || !("DeviceOrientationEvent" in window)) {
       setStatus("unavailable");
       return;
@@ -65,6 +82,9 @@ export function useLiveHeading(motion: boolean) {
     let timeout = 0;
     let previous: HeadingSample | null = null;
     let pending: HeadingSample | null = null;
+    let count = 0;
+    let accepted = 0;
+    let lastReport = -Infinity;
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const invalidate = (next: Status) => {
       cancelAnimationFrame(frame);
@@ -81,10 +101,32 @@ export function useLiveHeading(motion: boolean) {
     };
     const receive = (event: DeviceOrientationEvent) => {
       if (document.hidden) return;
-      const value = readHeading(
-        event,
-        window.screen.orientation?.angle ?? window.orientation ?? 0,
-      );
+      const screenAngle =
+        window.screen.orientation?.angle ?? window.orientation ?? 0;
+      const value = readHeading(event, screenAngle);
+      count += 1;
+      if (value) accepted += 1;
+      const now = performance.now();
+      if (now - lastReport >= 200) {
+        lastReport = now;
+        const webkit = event as DeviceOrientationEvent & {
+          webkitCompassHeading?: number;
+          webkitCompassAccuracy?: number;
+        };
+        setDiagnostic({
+          count,
+          accepted,
+          eventType: event.type,
+          alpha: event.alpha,
+          beta: event.beta,
+          gamma: event.gamma,
+          absolute: event.absolute,
+          webkit: webkit.webkitCompassHeading ?? null,
+          accuracy: webkit.webkitCompassAccuracy ?? null,
+          screenAngle,
+          reason: headingRejection(event, screenAngle),
+        });
+      }
       // Relative-only events must not interrupt a valid absolute stream.
       if (!value) {
         const hasAbsoluteSignal =
@@ -152,6 +194,7 @@ export function useLiveHeading(motion: boolean) {
     enabled,
     status,
     sample,
+    diagnostic,
     calibrated: sample !== null && calibration !== null,
     heading: sample
       ? normalizeHeading(sample.heading + (calibration ?? 0))
