@@ -127,25 +127,9 @@ export function QiblaFinder({ year }: { year: number }) {
               <em>Qibla</em> Compass
             </h2>
             <p>
-              Choose a location to calculate your Qibla direction. The gold
-              needle points towards the Kaaba relative to true north.
+              Find the direction towards the Kaaba from your location using native great-circle calculations. The green needle and Kaaba marker indicate your Qibla bearing.
             </p>
             <div className="qf-result">
-              <div className="qf-location" aria-live="polite">
-                <span className="qf-icon">
-                  <Icon name="location" />
-                </span>
-                <div>
-                  <p>Your selected location</p>
-                  <strong>{locationLabel(location)}</strong>
-                  {point && (
-                    <p className="qf-coordinates">{coordinateLabel(point)}</p>
-                  )}
-                  {location.kind === "city" && (
-                    <small>Default city · not detected</small>
-                  )}
-                </div>
-              </div>
               {!point && !defaultError && (
                 <Feedback>Loading default location…</Feedback>
               )}
@@ -183,8 +167,7 @@ export function QiblaFinder({ year }: { year: number }) {
                 <Feedback tone="error">{locationError}</Feedback>
               )}
               <p className="qf-reference">
-                Calculated bearing, not a live magnetic compass. Align the top
-                of the diagram with true north.
+                Use north-up view or opt in to experimental live heading. For physical alignment, use a reliable true-north reference.
               </p>
             </div>
           </div>
@@ -195,7 +178,7 @@ export function QiblaFinder({ year }: { year: number }) {
                 <Icon name="mosque" />
               </span>
               <div>
-                <h2>Qibla direction</h2>
+                <h3>Qibla direction</h3>
                 <strong data-testid="qibla-bearing">
                   {bearing === null ? "—" : bearing.toFixed(1) + "°"}
                 </strong>
@@ -217,6 +200,21 @@ export function QiblaFinder({ year }: { year: number }) {
                 <p>Approximate surface distance</p>
               </div>
             </div>
+              <div className="qf-location" aria-live="polite">
+                <span className="qf-icon">
+                  <Icon name="location" />
+                </span>
+                <div>
+                  <p>Your selected location</p>
+                  <strong>{locationLabel(location)}</strong>
+                  {point && (
+                    <p className="qf-coordinates">{coordinateLabel(point)}</p>
+                  )}
+                  {location.kind === "city" && (
+                    <small>Default city · not detected</small>
+                  )}
+                </div>
+              </div>
             <div className="qf-metric">
               <span className="qf-icon">
                 <Icon name="mosque" />

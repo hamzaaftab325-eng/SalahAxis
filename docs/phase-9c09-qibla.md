@@ -50,3 +50,21 @@ are improved; the existing noindex release gate is unchanged.
 Validate the precise branch revision, semantic section order, working
 anchor, native bearing, geographic distance, location selection, responsive
 screenshots and existing regressions before production approval.
+
+## Part 3 — modern navigation compass workspace
+
+Owner approved an ivory, forest-green navigation-style instrument with
+a Kaaba marker, central location pin, live bearing and light metric cards.
+Replace only the compass workspace. Reuse native location and distance
+calculations; do not embed compass artwork or add WebGL. Use SVG geometry
+and transform attributes, no inline CSS. Keep manual drag and keyboard
+slider as fallback. Opt-in experimental sensor mode accepts only finite
+absolute orientation or usable WebKit compass readings with near-flat
+natural screen orientation. Relative-only alpha is not north. Calibration
+requires the user to confirm an independent true-north reference and is
+cleared on invalidation, timeout, screen orientation or source changes.
+Alignment is an estimate only, not a certified compass. See
+https://developer.mozilla.org/en-US/docs/Web/API/DeviceOrientationEvent
+and https://www.w3.org/TR/orientation-event/ for browser behavior.
+Synthetic browser tests are not physical hardware validation. Separate
+high-resolution artwork replacement is not included in this section task.

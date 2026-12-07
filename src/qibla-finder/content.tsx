@@ -69,7 +69,7 @@ const questions = [
   ],
   [
     "Is the animated compass a live phone compass?",
-    "No. The animated instrument displays a calculated bearing, not a device sensor reading. Its manual rotation control is an illustrative view. For physical alignment, use a reliable true-north reference.",
+    "The default view shows a calculated bearing. Experimental live mode uses supported absolute device-heading readings. A reliable independent true-north reference is required for user calibration and estimated alignment. Manual rotation remains available on unsupported devices.",
   ],
   [
     "What is the difference between true north and magnetic north?",

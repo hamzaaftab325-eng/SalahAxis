@@ -149,3 +149,52 @@ test("Qibla compass handles permissions, motion and undefined directions", async
   await expect(bearing).toHaveText("—");
   await expect(page.getByTestId("qibla-needle")).toHaveCount(0);
 });
+
+test("live Qibla compass handles sensor heading, calibration and fallback", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(DeviceOrientationEvent, "requestPermission", { configurable: true, value: async () => "granted" });
+  });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/qibla-finder");
+  const bearing = page.getByTestId("qibla-bearing");
+  await expect(bearing).toHaveText(/\d+\.\d°/);
+  const value = await bearing.innerText();
+  await page.getByRole("button", { name: "Enable live compass" }).click();
+  const status = page.getByTestId("qibla-sensor-status");
+  await expect(status).toContainText("Waiting");
+  const send = (alpha: number, beta = 0, absolute = true) => page.evaluate(({ alpha, beta, absolute }) => {
+    window.dispatchEvent(new DeviceOrientationEvent(absolute ? "deviceorientationabsolute" : "deviceorientation", { alpha, beta, gamma: 0, absolute }));
+  }, { alpha, beta, absolute });
+  await send(270, 0, false);
+  await expect(status).toContainText("Waiting");
+  await send(270);
+  await expect(status).toContainText("north reference unverified");
+  await expect(page.getByTestId("qibla-dial-rotation")).toHaveAttribute("transform", "rotate(-90 200 200)");
+  await expect(bearing).toHaveText(value);
+  await expect(page.getByTestId("qibla-alignment")).toHaveCount(0);
+  await page.getByText("Calibrate to true north", { exact: true }).click();
+  await page.getByRole("button", { name: "Confirm true north" }).click();
+  await expect(page.getByTestId("qibla-dial-rotation")).toHaveAttribute("transform", "rotate(0 200 200)");
+  await expect(page.getByTestId("qibla-alignment")).toBeVisible();
+  await send(180);
+  await expect(page.getByTestId("qibla-dial-rotation")).toHaveAttribute("transform", "rotate(-90 200 200)");
+  await send(180, 60);
+  await expect(status).toContainText("Calibration cleared");
+  await expect(page.getByTestId("qibla-alignment")).toHaveCount(0);
+  await expect(page.getByTestId("qibla-dial-rotation")).toHaveAttribute("transform", "rotate(0 200 200)");
+  await page.getByRole("button", { name: "Stop live compass" }).click();
+  await expect(page.getByText("True north at the top")).toBeVisible();
+  await expect(bearing).toHaveText(value);
+});
+
+test("live Qibla compass preserves manual fallback on permission denial", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(DeviceOrientationEvent, "requestPermission", { configurable: true, value: async () => "denied" });
+  });
+  await page.goto("/qibla-finder");
+  await page.getByRole("button", { name: "Enable live compass" }).click();
+  await expect(page.getByTestId("qibla-sensor-status")).toContainText("permission was denied");
+  await page.getByText("Rotate compass view", { exact: true }).click();
+  await page.getByLabel("Illustrative rotation (not device heading)").fill("180");
+  await expect(page.getByText("Manual view rotation: 180°")).toBeVisible();
+});
