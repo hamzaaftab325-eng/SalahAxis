@@ -134,7 +134,9 @@ export function HijriConverter({ year }: { year: number }) {
                 <span className="hc-icon">
                   <Icon name={step.icon} />
                 </span>
-                <h3>{index + 1}. {step.title}</h3>
+                <h3>
+                  {index + 1}. {step.title}
+                </h3>
                 <p>{step.text}</p>
               </li>
             ))}
@@ -202,7 +204,9 @@ export function HijriConverter({ year }: { year: number }) {
               height={2160}
               sizes="(max-width: 760px) 100vw, 48vw"
             />
-            <figcaption>Editorial illustration, not a live moon-phase observation.</figcaption>
+            <figcaption>
+              Editorial illustration, not a live moon-phase observation.
+            </figcaption>
           </figure>
         </Section>
         <Section className="hc-faq" aria-labelledby="hc-faq-title">
