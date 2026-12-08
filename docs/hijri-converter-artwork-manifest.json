@@ -1,0 +1,30 @@
+{
+  "source_resolution": "1672x941",
+  "export_resolution": "3840x2160, Lanczos upscaled, AVIF",
+  "assets": [
+    {
+      "path": "public/hijri-converter/madinah-hero.avif",
+      "width": 3840,
+      "height": 2160,
+      "bytes": 229217,
+      "sha256": "7fc97bc35ef1b00a8918bd6155761473cdf735ee8e6886217543d0644def7041",
+      "git_blob_sha": "054138f511f506b20b1e46d7cb3d038c0d1d0b6e"
+    },
+    {
+      "path": "public/hijri-converter/lunar-instrument.avif",
+      "width": 3840,
+      "height": 2160,
+      "bytes": 198061,
+      "sha256": "c711a96275f4eb094f385db4a3e8668676e14d0953c96237413d16603b08f1d5",
+      "git_blob_sha": "3f5f807c21772ee009cf782a98e42f142299835a"
+    },
+    {
+      "path": "public/hijri-converter/lunar-cycle.avif",
+      "width": 3840,
+      "height": 2160,
+      "bytes": 224453,
+      "sha256": "1ec03ea4548b25f6f45a700e887ee57ee305b5582370b240869969248515c0c2",
+      "git_blob_sha": "729bcefa4ad8ae75141df7a5a1599837fe4d0df8"
+    }
+  ]
+}
