@@ -126,9 +126,9 @@ location selection and north-up fallback logic remain unchanged. The live
 dial is still SVG rather than a raster illustration. No AR, offline guarantee,
 or interactive route claim is introduced.
 
-Four approved artwork replacements are prepared as locally upscaled
-3840 x 2160 AVIF exports from 1672 x 941 generated originals. The existing
-public/qibla-finder asset names remain in place. Binary transfer through
-the remote text-only connector is unresolved; the current repository still
-contains the legacy image files. Do not promote this redesign until those
-four replacements are committed and the final visual and quality gates pass.
+Four approved artwork replacements are locally upscaled 3840 x 2160
+AVIF exports from 1672 x 941 generated originals. The existing
+public/qibla-finder asset names remain in place. All four binary Git
+blob hashes match the prepared archive. Total image bytes: 1323272.
+The final visual and quality gates remain required before promotion.
+The images are editorial illustrations, not navigational maps.

@@ -1,0 +1,38 @@
+{
+  "source_resolution": "1672x941",
+  "export_resolution": "3840x2160, Lanczos upscaled, AVIF",
+  "assets": [
+    {
+      "path": "public/qibla-finder/direction-hero.avif",
+      "width": 3840,
+      "height": 2160,
+      "bytes": 264999,
+      "sha256": "bd940d75a7d81333b19d9ca09a537155affba52c40bf4fc87dd1ff5a28bd2521",
+      "git_blob_sha": "e7bf5f6a898817ef3746865afaf61cf23762a76e"
+    },
+    {
+      "path": "public/qibla-finder/globe.avif",
+      "width": 3840,
+      "height": 2160,
+      "bytes": 363788,
+      "sha256": "3c7f1884c0907ad98e3dd4ddeaf73e0cabeb29c1a6249d9c59ea9b0495ac2719",
+      "git_blob_sha": "32bf3550768e80dc2980beed34f48693ae072ff8"
+    },
+    {
+      "path": "public/qibla-finder/kaaba.avif",
+      "width": 3840,
+      "height": 2160,
+      "bytes": 292526,
+      "sha256": "afc3350e1141ec2d8e5bad86d2b8926960e2ff9372aa5ec699f30b138b2b6387",
+      "git_blob_sha": "d84ac83043e69cdb45677669c4657faff9a58962"
+    },
+    {
+      "path": "public/qibla-finder/sanctuary.avif",
+      "width": 3840,
+      "height": 2160,
+      "bytes": 401959,
+      "sha256": "387e6d055591008b0d5d85bc7ff366d6caed2ad86463a8f696c5123ce372a378",
+      "git_blob_sha": "657ba7ba861b09013ca132c68d3ec65ab241448c"
+    }
+  ]
+}
