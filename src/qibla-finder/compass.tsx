@@ -40,10 +40,7 @@ function Needle({
         opacity=".55"
         transform="translate(2 4)"
       />
-      <path
-        d="M200 83 218 200 200 214 182 200Z"
-        fill={dialPaint(id, "gold")}
-      />
+      <path d="M200 83 218 200 200 214 182 200Z" fill={dialPaint(id, "gold")} />
       <path d="M200 83 200 214 182 200Z" fill="#fff0c7" />
       <path
         d="M200 312 182 200 200 187 218 200Z"

@@ -205,7 +205,12 @@
   border-radius: 28px;
   padding: clamp(20px, 3.3vw, 44px);
   scroll-margin-top: 24px;
-  background: radial-gradient(ellipse at 50% 35%, #18503d, #082f26 65%, #06271f);
+  background: radial-gradient(
+    ellipse at 50% 35%,
+    #18503d,
+    #082f26 65%,
+    #06271f
+  );
   color: var(--qf-work-ink);
   box-shadow: var(--qf-card-shadow);
 }

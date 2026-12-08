@@ -1,6 +1,12 @@
 import { memo, useId, useMemo } from "react";
 import { KAABA, type QiblaPoint } from "@/engines/qibla";
-import { DialFace, DialMarkings, DialPivot, KaabaMedallion, dialPaint } from "./dial-art";
+import {
+  DialFace,
+  DialMarkings,
+  DialPivot,
+  KaabaMedallion,
+  dialPaint,
+} from "./dial-art";
 
 const radians = Math.PI / 180;
 const mapRadius = 108;
@@ -110,7 +116,14 @@ export const NorthUpMap = memo(function NorthUpMap({
         </clipPath>
       </defs>
       <DialFace id={id}>
-        <circle cx="200" cy="200" r={mapRadius} fill="#124936" stroke="#9db59a" strokeOpacity=".35" />
+        <circle
+          cx="200"
+          cy="200"
+          r={mapRadius}
+          fill="#124936"
+          stroke="#9db59a"
+          strokeOpacity=".35"
+        />
         <g
           clipPath={dialPaint(id, "map")}
           fill="none"
@@ -121,7 +134,12 @@ export const NorthUpMap = memo(function NorthUpMap({
             <path key={index} d={path} />
           ))}
         </g>
-        <g stroke="#d1b77b" fill="none" strokeOpacity=".45" strokeDasharray="3 5">
+        <g
+          stroke="#d1b77b"
+          fill="none"
+          strokeOpacity=".45"
+          strokeDasharray="3 5"
+        >
           <path d="M200 92V308M92 200H308" />
           <circle cx="200" cy="200" r={mapRadius / 2} />
         </g>
@@ -141,7 +159,9 @@ export const NorthUpMap = memo(function NorthUpMap({
             <path d="M200 80 200 210 184 200Z" fill="#fff0c7" />
           </g>
           <g
-            transform={"translate(" + map.target.x + " " + map.target.y + ") scale(.67)"}
+            transform={
+              "translate(" + map.target.x + " " + map.target.y + ") scale(.67)"
+            }
             data-testid="qibla-map-kaaba-marker"
           >
             <KaabaMedallion id={id} />

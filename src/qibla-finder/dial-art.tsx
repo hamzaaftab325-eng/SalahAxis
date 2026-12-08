@@ -170,7 +170,10 @@ export function DialOrnament() {
     <g fill="none" stroke="#d7b879" strokeOpacity=".52">
       <circle cx="200" cy="200" r="105" strokeOpacity=".18" />
       <path d="M200 102 226 151 269 131 249 174 298 200 249 226 269 269 226 249 200 298 174 249 131 269 151 226 102 200 151 174 131 131 174 151Z" />
-      <path d="M200 102 200 298M102 200H298M131 131 269 269M269 131 131 269" strokeOpacity=".17" />
+      <path
+        d="M200 102 200 298M102 200H298M131 131 269 269M269 131 131 269"
+        strokeOpacity=".17"
+      />
       <path d="M200 126 274 200 200 274 126 200Z" strokeOpacity=".23" />
     </g>
   );
