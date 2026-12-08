@@ -14,6 +14,7 @@ type Status =
   | "requesting"
   | "waiting"
   | "live"
+  | "stabilizing"
   | "unavailable"
   | "denied"
   | "paused";
@@ -90,13 +91,17 @@ export function useLiveHeading(motion: boolean) {
     if (!enabled) return;
     let frame = 0;
     let timeout = 0;
+    let invalidTimer = 0;
     let previous: HeadingSample | null = null;
     let pending: HeadingSample | null = null;
     let count = 0;
     let accepted = 0;
     let lastReport = -Infinity;
+    let lastDecision = "";
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const invalidate = (next: Status) => {
+      window.clearTimeout(invalidTimer);
+      invalidTimer = 0;
       cancelAnimationFrame(frame);
       frame = 0;
       previous = null;
@@ -118,8 +123,9 @@ export function useLiveHeading(motion: boolean) {
       count += 1;
       if (value) accepted += 1;
       const now = performance.now();
-      if (now - lastReport >= 200) {
+      if (now - lastReport >= 200 || decision.reason !== lastDecision) {
         lastReport = now;
+        lastDecision = decision.reason;
         const webkit = event as DeviceOrientationEvent & {
           webkitCompassHeading?: number;
           webkitCompassAccuracy?: number;
@@ -149,10 +155,24 @@ export function useLiveHeading(motion: boolean) {
             Number.isFinite(event.webkitCompassHeading));
         // Null-only events commonly occur on desktops without a compass.
         // Keep waiting for a real sample rather than reporting a tilted device.
-        if (hasAbsoluteSignal || (event.absolute && previous !== null))
-          invalidate("paused");
+        if (hasAbsoluteSignal || (event.absolute && previous !== null)) {
+          if (previous !== null && !invalidTimer) {
+            // Hide the needle immediately, but avoid swapping the whole
+            // instrument for a single bad frame. Never show a stale heading.
+            cancelAnimationFrame(frame);
+            frame = 0;
+            pending = null;
+            setSample(null);
+            setStatus("stabilizing");
+            invalidTimer = window.setTimeout(() => invalidate("paused"), 350);
+          } else if (previous === null) {
+            invalidate("paused");
+          }
+        }
         return;
       }
+      window.clearTimeout(invalidTimer);
+      invalidTimer = 0;
       expire();
       if (previous && previous.source !== value.source) {
         setCalibration(null);
@@ -193,6 +213,7 @@ export function useLiveHeading(motion: boolean) {
     return () => {
       cancelAnimationFrame(frame);
       clearTimeout(timeout);
+      clearTimeout(invalidTimer);
       window.removeEventListener("deviceorientationabsolute", receive);
       window.removeEventListener("deviceorientation", receive);
       document.removeEventListener("visibilitychange", visibility);

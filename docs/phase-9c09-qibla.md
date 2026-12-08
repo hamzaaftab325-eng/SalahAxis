@@ -100,3 +100,18 @@ Sensor simulation tests check screen angle changes while the geographic
 bearing stays invariant; real Android handheld, forward, and laptop
 acceptance remain open until physical device evidence is recorded.
 Owner explicitly requires testing branch only until production approval.
+
+### Live rendering consistency correction — 2026-12-08
+
+Owner screenshots show a geographic bearing of 255.8 degrees and device
+heading of 324 degrees while the needle appears near screen north. The
+correct relative direction is approximately 291.8 degrees. The previous
+needle mount animation started at zero and independently modified its SVG
+transform after render; this can produce misleading transient directions
+during sensor recovery. The candidate renders the exact geographic angle
+on every paint and leaves smoothing solely to the heading hook. A transient
+invalid sample removes the needle and numeric heading immediately but
+keeps the dial shell for up to 350 ms; persistent invalid input switches to
+the north-up map. Relative-only data remains rejected. Explicit mode,
+visibility and orientation changes still invalidate calibration.
+Physical verification of the correction remains pending.

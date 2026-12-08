@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef } from "react";
+import { useId } from "react";
 import { Button } from "@/design/components";
 import { Icon } from "@/design/product-icons";
 import { normalizeHeading, shortestRotation } from "./orientation";
@@ -12,50 +12,16 @@ export { shortestRotation } from "./orientation";
 
 function Needle({
   bearing,
-  motion,
   green,
   tail,
 }: {
   bearing: number;
-  motion: boolean;
   green: string;
   tail: string;
 }) {
-  const ref = useRef<SVGGElement>(null);
-  const previous = useRef(0);
-
-  useEffect(() => {
-    const element = ref.current;
-    if (!element) return;
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let frame = 0;
-    const setAngle = (angle: number) => {
-      previous.current = angle;
-      element.setAttribute("transform", "rotate(" + angle + " 200 200)");
-    };
-    const finish = () => {
-      cancelAnimationFrame(frame);
-      setAngle(bearing);
-    };
-    const from = previous.current;
-    const delta = shortestRotation(from, bearing);
-    const start = performance.now();
-    const step = (now: number) => {
-      const progress = Math.min(1, Math.max(0, (now - start) / 650));
-      setAngle(from + delta * (1 - (1 - progress) ** 3));
-      if (progress < 1) frame = requestAnimationFrame(step);
-      else finish();
-    };
-    if (!motion || preference.matches || Math.abs(delta) < 0.01) finish();
-    else {
-      setAngle(from);
-      frame = requestAnimationFrame(step);
-    }
-    const reduce = () => {
-      if (preference.matches) finish();
-    };
-    preference.addEventListener("change", reduce);
-    return () => {
+  // Keep the geographic bearing exact from the first paint. Device heading
+  // smoothing belongs to the sensor hook, not a second needle animation.
+  return () => {
       cancelAnimationFrame(frame);
       preference.removeEventListener("change", reduce);
     };
@@ -63,7 +29,6 @@ function Needle({
 
   return (
     <g
-      ref={ref}
       data-testid="qibla-needle"
       data-bearing={bearing}
       transform={"rotate(" + bearing + " 200 200)"}
@@ -105,6 +70,7 @@ export function Compass({
   const live = useLiveHeading(motion);
   const sensorActive = live.enabled && live.heading !== null;
   const heading = live.heading ?? 0;
+  const stabilizing = live.enabled && live.status === "stabilizing";
   const face = id + "-face";
   const green = id + "-green";
   const tail = id + "-tail";
@@ -116,6 +82,7 @@ export function Compass({
     off: "North-up map. Enable live compass on a supported device.",
     requesting: "Requesting motion permission…",
     waiting: "Waiting for a usable device heading.",
+    stabilizing: "Checking sensor heading. Hold the phone steady.",
     live: live.calibrated
       ? "User-calibrated heading — estimate only."
       : "Live sensor heading · north reference unverified.",
@@ -124,7 +91,7 @@ export function Compass({
     denied:
       "Motion permission was denied. Use the north-up map or change browser permissions.",
     paused:
-      "Selected direction unavailable. Calibration cleared. See sensor diagnostics or change pointing mode.",
+      "Selected direction unavailable. Calibration cleared. Lower the top edge or choose Point phone forward when upright.",
   }[live.status];
 
   return (
@@ -154,13 +121,15 @@ export function Compass({
           ? "Point the top edge toward Qibla. Hold the screen flat or comfortably tilted."
           : "Hold the phone upright, screen toward you, and point the back camera forward. No camera access needed."}
       </p>
-      {sensorActive ? (
+      {sensorActive || stabilizing ? (
         <svg
           className="qf-dial"
-          data-live="true"
+          data-live={sensorActive}
           data-testid="qibla-live-dial"
           data-screen-angle={
-            bearing === null ? undefined : normalizeHeading(bearing - heading)
+            !sensorActive || bearing === null
+              ? undefined
+              : normalizeHeading(bearing - heading)
           }
           viewBox="0 0 400 400"
           role="img"
@@ -240,10 +209,9 @@ export function Compass({
                 </text>
               );
             })}
-            {bearing !== null && (
+            {sensorActive && bearing !== null && (
               <Needle
                 bearing={bearing}
-                motion={motion}
                 green={paint(green)}
                 tail={paint(tail)}
               />
@@ -285,9 +253,11 @@ export function Compass({
       <p className="qf-dial-caption">
         {sensorActive && live.heading !== null
           ? "Device heading: " + (Math.round(live.heading) % 360) + "°"
-          : "North-up map · not a live compass"}
+          : stabilizing
+            ? "Checking heading · needle paused"
+            : "North-up map · not a live compass"}
       </p>
-      {!sensorActive && (
+      {!sensorActive && !stabilizing && (
         <p className="qf-mode-note">
           The arrow shows the geographic bearing from your selected location.
           Use a known true-north reference to orient yourself.

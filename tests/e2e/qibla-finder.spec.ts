@@ -227,6 +227,31 @@ test("live Qibla compass handles sensor heading, calibration and fallback", asyn
     "rotate(-90 200 200)",
   );
   await expect(bearing).toHaveText(value);
+  // A short invalid burst hides the needle without replacing the dial.
+  await page.evaluate(() => {
+    window.dispatchEvent(
+      new DeviceOrientationEvent("deviceorientationabsolute", {
+        alpha: 180,
+        beta: 90,
+        gamma: 0,
+        absolute: true,
+      }),
+    );
+    window.dispatchEvent(
+      new DeviceOrientationEvent("deviceorientationabsolute", {
+        alpha: 180,
+        beta: 60,
+        gamma: 0,
+        absolute: true,
+      }),
+    );
+  });
+  await expect(status).toContainText("User-calibrated");
+  await expect(page.getByTestId("qibla-north-map")).toHaveCount(0);
+  await expect(page.getByTestId("qibla-dial-rotation")).toHaveAttribute(
+    "transform",
+    "rotate(-90 200 200)",
+  );
   // Near-vertical top edge has no stable horizontal heading.
   await send(180, 90);
   await expect(status).toContainText("Calibration cleared");
@@ -342,4 +367,70 @@ test("no hardware heading leaves a fixed north-up map with a real Qibla arrow", 
   await expect(
     page.getByText("North-up map · not a live compass"),
   ).toBeVisible();
+});
+
+test("live needle uses exact geographic bearing on initial mount and recovery with motion enabled", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(DeviceOrientationEvent, "requestPermission", {
+      configurable: true,
+      value: async () => "granted",
+    });
+    Object.defineProperty(screen.orientation, "angle", {
+      configurable: true,
+      get: () => 0,
+    });
+    for (const type of ["deviceorientation", "deviceorientationabsolute"]) {
+      window.addEventListener(
+        type,
+        (event) => {
+          if (event.isTrusted) event.stopImmediatePropagation();
+        },
+        true,
+      );
+    }
+  });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/qibla-finder");
+  const map = page.getByTestId("qibla-map-arrow");
+  await expect(map).toHaveAttribute("data-bearing", /\d+/);
+  const geographic = await map.getAttribute("data-bearing");
+  await page.getByRole("button", { name: "Enable live compass" }).click();
+  const status = page.getByTestId("qibla-sensor-status");
+  await expect(status).toContainText("Waiting");
+  const send = (beta: number) =>
+    page.evaluate((beta) => {
+      window.dispatchEvent(
+        new DeviceOrientationEvent("deviceorientationabsolute", {
+          alpha: 36,
+          beta,
+          gamma: 0,
+          absolute: true,
+        }),
+      );
+    }, beta);
+  const checkNeedle = async () => {
+    const needle = page.getByTestId("qibla-needle");
+    await expect(needle).toBeVisible();
+    expect(await needle.getAttribute("transform")).toBe(
+      "rotate(" + geographic + " 200 200)",
+    );
+    await expect(page.getByTestId("qibla-dial-rotation")).toHaveAttribute(
+      "transform",
+      "rotate(-324 200 200)",
+    );
+    const angle = Number(
+      await page.getByTestId("qibla-live-dial").getAttribute("data-screen-angle"),
+    );
+    expect(angle).toBeCloseTo((Number(geographic) - 324 + 360) % 360);
+  };
+  await send(60);
+  await checkNeedle();
+  await send(90);
+  await expect(page.getByTestId("qibla-needle")).toHaveCount(0);
+  await expect(status).toContainText("Calibration cleared");
+  await expect(page.getByTestId("qibla-north-map")).toBeVisible();
+  await send(60);
+  await checkNeedle();
 });
