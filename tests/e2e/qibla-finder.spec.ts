@@ -421,7 +421,9 @@ test("live needle uses exact geographic bearing on initial mount and recovery wi
       "rotate(-324 200 200)",
     );
     const angle = Number(
-      await page.getByTestId("qibla-live-dial").getAttribute("data-screen-angle"),
+      await page
+        .getByTestId("qibla-live-dial")
+        .getAttribute("data-screen-angle"),
     );
     expect(angle).toBeCloseTo((Number(geographic) - 324 + 360) % 360);
   };

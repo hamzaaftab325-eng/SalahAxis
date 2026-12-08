@@ -21,12 +21,6 @@ function Needle({
 }) {
   // Keep the geographic bearing exact from the first paint. Device heading
   // smoothing belongs to the sensor hook, not a second needle animation.
-  return () => {
-      cancelAnimationFrame(frame);
-      preference.removeEventListener("change", reduce);
-    };
-  }, [bearing, motion]);
-
   return (
     <g
       data-testid="qibla-needle"
