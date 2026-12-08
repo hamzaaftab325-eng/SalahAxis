@@ -20,7 +20,12 @@ export function filterNames(
   return records
     .filter((record) => {
       const text = normalized(
-        [record.number, record.arabic, record.transliteration, record.meaningEn].join(" "),
+        [
+          record.number,
+          record.arabic,
+          record.transliteration,
+          record.meaningEn,
+        ].join(" "),
       );
       return words.every((word) => text.includes(word));
     })
@@ -36,5 +41,7 @@ export function nameSelection(
   records: readonly NameRecord[],
   selected: number | null,
 ) {
-  return records.find((record) => record.number === selected) ?? records[0] ?? null;
+  return (
+    records.find((record) => record.number === selected) ?? records[0] ?? null
+  );
 }

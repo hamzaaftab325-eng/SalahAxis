@@ -16,27 +16,43 @@ import type { NameRecord, NameSource } from "@/engines/names";
 import { NamesDirectory } from "./names-directory";
 
 const principles: { icon: IconName; title: string; description: string }[] = [
-  { icon: "book", title: "Arabic-first reading", description: "Clear Arabic text and transliteration." },
-  { icon: "shield", title: "Source transparency", description: "Review status and rights shown openly." },
-  { icon: "layers", title: "Organized learning", description: "Search, browse and study at your pace." },
+  {
+    icon: "book",
+    title: "Arabic-first reading",
+    description: "Clear Arabic text and transliteration.",
+  },
+  {
+    icon: "shield",
+    title: "Source transparency",
+    description: "Review status and rights shown openly.",
+  },
+  {
+    icon: "layers",
+    title: "Organized learning",
+    description: "Search, browse and study at your pace.",
+  },
 ];
 
 const faqs = [
   {
     question: "What does Asma ul Husna mean?",
-    answer: "Asma ul Husna refers to the beautiful names of Allah. This page is designed to help readers explore and study their meanings with care.",
+    answer:
+      "Asma ul Husna refers to the beautiful names of Allah. This page is designed to help readers explore and study their meanings with care.",
   },
   {
     question: "Why is the directory not available yet?",
-    answer: "SalahAxis requires qualified religious review and source-specific translation rights before releasing its collection. The prepared draft is not an approved source.",
+    answer:
+      "SalahAxis requires qualified religious review and source-specific translation rights before releasing its collection. The prepared draft is not an approved source.",
   },
   {
     question: "Will the numbering be universal?",
-    answer: "Numbering will identify the selected edition. It should not be treated as a universal canonical ordering.",
+    answer:
+      "Numbering will identify the selected edition. It should not be treated as a universal canonical ordering.",
   },
   {
     question: "Can I listen to the names on this page?",
-    answer: "Audio is not available. Any recordings require separate content and recording-rights review before publication.",
+    answer:
+      "Audio is not available. Any recordings require separate content and recording-rights review before publication.",
   },
 ];
 
@@ -64,7 +80,13 @@ export function NamesPage({
       dark={dark}
       motion={motion}
       skipTo="#an-title"
-      header={<ProductHeader activePath="/99-names-of-allah" dark={dark} toggleTheme={toggleTheme} />}
+      header={
+        <ProductHeader
+          activePath="/99-names-of-allah"
+          dark={dark}
+          toggleTheme={toggleTheme}
+        />
+      }
       footer={<SiteFooter year={year} preferences={<SitePreferences />} />}
     >
       <section className="an-hero" aria-labelledby="an-title">
@@ -81,11 +103,20 @@ export function NamesPage({
         <Container className="an-hero-content">
           <div className="an-hero-copy">
             <p className="lp-eyebrow">Asma ul Husna</p>
-            <h1 id="an-title">The 99 Names of <em>Allah.</em></h1>
-            <p>Discover the beautiful names of Allah through thoughtful study, clear Arabic typography and source-conscious learning.</p>
+            <h1 id="an-title">
+              The 99 Names of <em>Allah.</em>
+            </h1>
+            <p>
+              Discover the beautiful names of Allah through thoughtful study,
+              clear Arabic typography and source-conscious learning.
+            </p>
             <div className="an-actions">
-              <ButtonLink href="#names-directory" className="lp-gold"><Icon name="book" /> Browse directory</ButtonLink>
-              <ButtonLink href="#an-about" variant="ghost">Learn more <Icon name="arrow" /></ButtonLink>
+              <ButtonLink href="#names-directory" className="lp-gold">
+                <Icon name="book" /> Browse directory
+              </ButtonLink>
+              <ButtonLink href="#an-about" variant="ghost">
+                Learn more <Icon name="arrow" />
+              </ButtonLink>
             </div>
           </div>
           <div className="an-medallion" aria-hidden="true">
@@ -103,13 +134,41 @@ export function NamesPage({
                 </radialGradient>
               </defs>
               {Array.from({ length: 8 }, (_, i) => (
-                <rect key={i} x="53" y="53" width="214" height="214" rx="12" transform={"rotate(" + i * 22.5 + " 160 160)"} fill="none" stroke="url(#an-metal)" strokeWidth="2.2" />
+                <rect
+                  key={i}
+                  x="53"
+                  y="53"
+                  width="214"
+                  height="214"
+                  rx="12"
+                  transform={"rotate(" + i * 22.5 + " 160 160)"}
+                  fill="none"
+                  stroke="url(#an-metal)"
+                  strokeWidth="2.2"
+                />
               ))}
               <circle cx="160" cy="160" r="126" fill="url(#an-metal)" />
-              <circle cx="160" cy="160" r="119" fill="url(#an-face)" stroke="#fff1c6" strokeWidth="1.5" />
-              <circle cx="160" cy="160" r="107" fill="none" stroke="#d3ad67" strokeDasharray="1 5" strokeWidth="1.5" />
+              <circle
+                cx="160"
+                cy="160"
+                r="119"
+                fill="url(#an-face)"
+                stroke="#fff1c6"
+                strokeWidth="1.5"
+              />
+              <circle
+                cx="160"
+                cy="160"
+                r="107"
+                fill="none"
+                stroke="#d3ad67"
+                strokeDasharray="1 5"
+                strokeWidth="1.5"
+              />
             </svg>
-            <span lang="ar" dir="rtl">الله</span>
+            <span lang="ar" dir="rtl">
+              الله
+            </span>
           </div>
         </Container>
       </section>
@@ -118,20 +177,42 @@ export function NamesPage({
           {principles.map((item) => (
             <article key={item.title}>
               <Icon name={item.icon} />
-              <div><h2>{item.title}</h2><p>{item.description}</p></div>
+              <div>
+                <h2>{item.title}</h2>
+                <p>{item.description}</p>
+              </div>
             </article>
           ))}
         </div>
         <NamesDirectory records={records} source={source} />
-        <Section id="an-about" className="an-about" aria-labelledby="an-about-title">
+        <Section
+          id="an-about"
+          className="an-about"
+          aria-labelledby="an-about-title"
+        >
           <div className="an-about-art" aria-hidden="true">
-            <Image src="/landing/trust-art.webp" alt="" width={1024} height={576} sizes="(max-width: 760px) 100vw, 48vw" />
+            <Image
+              src="/landing/trust-art.webp"
+              alt=""
+              width={1024}
+              height={576}
+              sizes="(max-width: 760px) 100vw, 48vw"
+            />
           </div>
           <div>
             <p className="lp-eyebrow">Understanding Asma ul Husna</p>
-            <h2 id="an-about-title">Learn with <em>care and clarity.</em></h2>
-            <p>Learning the names involves more than memorizing a list. Give attention to Arabic wording, the context of its meaning and reliable teaching.</p>
-            <p>Our collection will be published only after the required religious and rights reviews are complete.</p>
+            <h2 id="an-about-title">
+              Learn with <em>care and clarity.</em>
+            </h2>
+            <p>
+              Learning the names involves more than memorizing a list. Give
+              attention to Arabic wording, the context of its meaning and
+              reliable teaching.
+            </p>
+            <p>
+              Our collection will be published only after the required religious
+              and rights reviews are complete.
+            </p>
             <Link href="/data-notices">Sources and methodology →</Link>
           </div>
         </Section>
@@ -147,10 +228,16 @@ export function NamesPage({
           </ol>
         </Section>
         <Section className="an-faq" aria-labelledby="an-faq-title">
-          <div><p className="lp-eyebrow">Questions and answers</p><h2 id="an-faq-title">Frequently asked questions</h2></div>
+          <div>
+            <p className="lp-eyebrow">Questions and answers</p>
+            <h2 id="an-faq-title">Frequently asked questions</h2>
+          </div>
           <div>
             {faqs.map(({ question, answer }) => (
-              <details key={question}><summary>{question}</summary><p>{answer}</p></details>
+              <details key={question}>
+                <summary>{question}</summary>
+                <p>{answer}</p>
+              </details>
             ))}
           </div>
         </Section>
@@ -158,7 +245,11 @@ export function NamesPage({
           <h2 id="an-related-title">Explore more with SalahAxis</h2>
           <div>
             {related.map((item) => (
-              <Link href={item.href} key={item.href}><Icon name={item.icon} /><span>{item.title}</span><Icon name="arrow" /></Link>
+              <Link href={item.href} key={item.href}>
+                <Icon name={item.icon} />
+                <span>{item.title}</span>
+                <Icon name="arrow" />
+              </Link>
             ))}
           </div>
         </Section>

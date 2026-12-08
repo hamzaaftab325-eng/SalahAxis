@@ -35,7 +35,9 @@ export function NamesDirectory({
     >
       <div className="an-directory-heading">
         <p className="lp-eyebrow">Discover and reflect</p>
-        <h2 id="an-directory-title">Browse the 99 Names of <em>Allah.</em></h2>
+        <h2 id="an-directory-title">
+          Browse the 99 Names of <em>Allah.</em>
+        </h2>
         <p>Arabic names, transliterations and English meanings in one place.</p>
       </div>
       <div className="an-toolbar">
@@ -78,7 +80,11 @@ export function NamesDirectory({
             disabled={!ready}
             value={order}
             onChange={(event) => {
-              setOrder(event.target.value === "alphabetical" ? "alphabetical" : "number");
+              setOrder(
+                event.target.value === "alphabetical"
+                  ? "alphabetical"
+                  : "number",
+              );
               setOffset(0);
               setSelected(null);
             }}
@@ -99,7 +105,9 @@ export function NamesDirectory({
                 onClick={() => setSelected(record.number)}
               >
                 <span className="an-number">{record.number}</span>
-                <span className="an-arabic" lang="ar" dir="rtl">{record.arabic}</span>
+                <span className="an-arabic" lang="ar" dir="rtl">
+                  {record.arabic}
+                </span>
                 <strong>{record.transliteration}</strong>
                 <span>{record.meaningEn}</span>
               </Button>
@@ -107,23 +115,38 @@ export function NamesDirectory({
           </div>
           {view === "cards" && filtered.length > 0 && (
             <div className="an-pagination">
-              <Button disabled={first === 0} onClick={() => setOffset(Math.max(0, first - pageSize))}>
+              <Button
+                disabled={first === 0}
+                onClick={() => setOffset(Math.max(0, first - pageSize))}
+              >
                 Previous
               </Button>
-              <p role="status">{first + 1}–{Math.min(first + pageSize, filtered.length)} of {filtered.length}</p>
-              <Button disabled={first + pageSize >= filtered.length} onClick={() => setOffset(first + pageSize)}>
+              <p role="status">
+                {first + 1}–{Math.min(first + pageSize, filtered.length)} of{" "}
+                {filtered.length}
+              </p>
+              <Button
+                disabled={first + pageSize >= filtered.length}
+                onClick={() => setOffset(first + pageSize)}
+              >
                 Next
               </Button>
             </div>
           )}
-          {!filtered.length && <p role="status">No matching names. Try another search.</p>}
+          {!filtered.length && (
+            <p role="status">No matching names. Try another search.</p>
+          )}
         </>
       ) : (
         <div className="an-review" role="status" data-testid="an-review">
           <Icon name="shield" />
           <div>
             <h3>Content review in progress</h3>
-            <p>The directory is not yet available. The Arabic collection, English meanings and source-specific rights require qualified review before publication.</p>
+            <p>
+              The directory is not yet available. The Arabic collection, English
+              meanings and source-specific rights require qualified review
+              before publication.
+            </p>
             <Link href="/data-notices">View data and licensing notices →</Link>
           </div>
         </div>
@@ -135,16 +158,32 @@ export function NamesDirectory({
         </div>
         <div className="an-detail-copy">
           <p className="lp-eyebrow">Name in focus</p>
-          <h3 id="an-detail-title">{current?.transliteration ?? "A space for reflection"}</h3>
+          <h3 id="an-detail-title">
+            {current?.transliteration ?? "A space for reflection"}
+          </h3>
           {current ? (
             <>
-              <p className="an-arabic" lang="ar" dir="rtl">{current.arabic}</p>
+              <p className="an-arabic" lang="ar" dir="rtl">
+                {current.arabic}
+              </p>
               <p>{current.meaningEn}</p>
-              <p>Number {current.number} in this edition; not a universal ordering.</p>
-              {source && <p>Source: <a href={source.sourceUrl}>{source.attribution}</a> · {source.license}</p>}
+              <p>
+                Number {current.number} in this edition; not a universal
+                ordering.
+              </p>
+              {source && (
+                <p>
+                  Source: <a href={source.sourceUrl}>{source.attribution}</a> ·{" "}
+                  {source.license}
+                </p>
+              )}
             </>
           ) : (
-            <p>Selected names and their reviewed meanings will appear here when the approved collection is available. No draft translations or audio are displayed.</p>
+            <p>
+              Selected names and their reviewed meanings will appear here when
+              the approved collection is available. No draft translations or
+              audio are displayed.
+            </p>
           )}
         </div>
       </article>
@@ -154,12 +193,18 @@ export function NamesDirectory({
           <ol>
             {records.map((record) => (
               <li key={record.number}>
-                <span lang="ar" dir="rtl">{record.arabic}</span>
-                {" · "}{record.transliteration} — {record.meaningEn}
+                <span lang="ar" dir="rtl">
+                  {record.arabic}
+                </span>
+                {" · "}
+                {record.transliteration} — {record.meaningEn}
               </li>
             ))}
           </ol>
-          <p>Edition: {source.version}. <a href={source.sourceUrl}>{source.attribution}</a></p>
+          <p>
+            Edition: {source.version}.{" "}
+            <a href={source.sourceUrl}>{source.attribution}</a>
+          </p>
         </details>
       )}
     </section>

@@ -22,18 +22,24 @@
   height: 100%;
   object-fit: cover;
   object-position: center right;
-  opacity: .65;
+  opacity: 0.65;
 }
 .an-shell .an-hero-art::after {
   position: absolute;
   inset: 0;
   content: "";
-  background: linear-gradient(90deg, #052b24 0%, #052b24e8 35%, #052b2455 72%, #052b2440);
+  background: linear-gradient(
+    90deg,
+    #052b24 0%,
+    #052b24e8 35%,
+    #052b2455 72%,
+    #052b2440
+  );
 }
 .an-shell .an-hero-content {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   align-items: center;
   min-height: clamp(460px, 40vw, 620px);
   gap: var(--sa-space-6);
@@ -140,7 +146,7 @@
 }
 .an-shell .an-toolbar {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, .42fr);
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 0.42fr);
   gap: var(--sa-space-3);
   align-items: end;
   border: 1px solid var(--lp-border);
@@ -239,7 +245,7 @@
 .an-shell .an-detail,
 .an-shell .an-about {
   display: grid;
-  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   align-items: stretch;
   gap: var(--sa-space-5);
   border-radius: 22px;
@@ -306,7 +312,7 @@
 }
 .an-shell .an-study {
   display: grid;
-  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   gap: var(--sa-space-5);
   padding: clamp(22px, 4vw, 44px);
   background: var(--an-forest);
@@ -328,7 +334,7 @@
 }
 .an-shell .an-faq {
   display: grid;
-  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   gap: var(--sa-space-5);
 }
 .an-shell .an-faq details {
