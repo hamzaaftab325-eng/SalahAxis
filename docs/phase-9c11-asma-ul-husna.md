@@ -29,3 +29,9 @@ FAQ and both appearances at four viewport widths. The available-state
 interactive UI requires additional browser acceptance with an approved
 dataset before it is enabled. Production remains gated on exact
 candidate quality validation and owner approval.
+
+## Interim reading resource
+
+Link directly to Islamic Relief Worldwide’s published names directory while
+SalahAxis content remains gated. This is an external reading resource,
+not a dataset import, affiliation claim, or approval of the SalahAxis draft.

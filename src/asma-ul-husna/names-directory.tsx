@@ -147,6 +147,15 @@ export function NamesDirectory({
               meanings and source-specific rights require qualified review
               before publication.
             </p>
+            <p>
+              Read the complete list on the Islamic Relief Worldwide website
+              while our own collection undergoes review.
+            </p>
+            <p>
+              <a href="https://islamic-relief.org/99-names-of-allah-al-asma-ul-husna/">
+                Read the 99 Names of Allah at Islamic Relief →
+              </a>
+            </p>
             <Link href="/data-notices">View data and licensing notices →</Link>
           </div>
         </div>

@@ -13,6 +13,14 @@ test("names page preserves the release gate and responsive reading layout", asyn
   );
   await expect(page.getByLabel("Search names", { exact: true })).toBeDisabled();
   await expect(page.getByLabel("Sort names", { exact: true })).toBeDisabled();
+  await expect(
+    page.getByRole("link", {
+      name: "Read the 99 Names of Allah at Islamic Relief →",
+    }),
+  ).toHaveAttribute(
+    "href",
+    "https://islamic-relief.org/99-names-of-allah-al-asma-ul-husna/",
+  );
   await expect(page.locator(".an-name-card")).toHaveCount(0);
   await expect(page.locator(".an-complete")).toHaveCount(0);
   const api = await page.request.get("/v1/asmaAlHusna");
