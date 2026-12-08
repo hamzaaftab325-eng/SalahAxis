@@ -103,7 +103,13 @@
   position: absolute;
   inset: 0;
   content: "";
-  background: linear-gradient(90deg, #062b25f5 0%, #062b25d9 25%, #062b2540 52%, #062b2500 76%);
+  background: linear-gradient(
+    90deg,
+    #062b25f5 0%,
+    #062b25d9 25%,
+    #062b2540 52%,
+    #062b2500 76%
+  );
 }
 .qf-shell .qf-body {
   display: grid;

@@ -22,15 +22,19 @@ test("Qibla finder uses real native bearings, location selection and responsive 
       ),
   ).toBe(true);
   expect(
-    await page.locator("#qibla-compass").evaluate((element) =>
-      Boolean(
-        element.compareDocumentPosition(
-          document.getElementById("qibla-about")!,
-        ) & Node.DOCUMENT_POSITION_FOLLOWING,
+    await page
+      .locator("#qibla-compass")
+      .evaluate((element) =>
+        Boolean(
+          element.compareDocumentPosition(
+            document.getElementById("qibla-about")!,
+          ) & Node.DOCUMENT_POSITION_FOLLOWING,
+        ),
       ),
-    ),
   ).toBe(true);
-  await expect(page.getByRole("heading", { name: "Hold your phone naturally." })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Hold your phone naturally." }),
+  ).toBeVisible();
   await page.getByRole("link", { name: "Open compass" }).click();
   await expect(page).toHaveURL(/#qibla-compass$/);
   const bearing = page.getByTestId("qibla-bearing");

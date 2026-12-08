@@ -85,8 +85,8 @@ export function QiblaFinder({ year }: { year: number }) {
               Find the Qibla from <em>anywhere.</em>
             </h1>
             <p>
-              Find the direction to the Kaaba in Makkah with a native
-              geographic calculation, live device compass and north-up map.
+              Find the direction to the Kaaba in Makkah with a native geographic
+              calculation, live device compass and north-up map.
             </p>
             <div className="qf-hero-actions">
               <ButtonLink href="#qibla-compass" className="lp-gold">

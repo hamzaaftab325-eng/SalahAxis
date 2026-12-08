@@ -186,8 +186,12 @@ export function QiblaContent() {
           </p>
           <ul>
             <li>Flat or tilted — point the top edge towards Qibla.</li>
-            <li>Point phone forward — use the direction the rear camera faces.</li>
-            <li>No sensor — use the north-up map and a known true-north reference.</li>
+            <li>
+              Point phone forward — use the direction the rear camera faces.
+            </li>
+            <li>
+              No sensor — use the north-up map and a known true-north reference.
+            </li>
           </ul>
           <Link href="#qibla-compass">Open direction workspace →</Link>
         </div>

@@ -148,7 +148,14 @@ export function Compass({
               stroke="#f3d18b"
               strokeWidth="3"
             />
-            <circle cx="200" cy="200" r="118" fill="none" stroke="#c6a768" opacity=".6" />
+            <circle
+              cx="200"
+              cy="200"
+              r="118"
+              fill="none"
+              stroke="#c6a768"
+              opacity=".6"
+            />
             <g fill="none" stroke="#c6a768" opacity=".36">
               {Array.from({ length: 4 }, (_, index) => (
                 <rect
