@@ -115,3 +115,20 @@ keeps the dial shell for up to 350 ms; persistent invalid input switches to
 the north-up map. Relative-only data remains rejected. Explicit mode,
 visibility and orientation changes still invalidate calibration.
 Physical verification of the correction remains pending.
+
+### Compass-led editorial redesign — 2026-12-08
+
+Owner approved the dedicated emerald-and-gold compass-led hero and companion
+illustrations. The testing candidate restructures the hero, three-step guide,
+live workspace, pointing-mode guidance, geographic illustration, educational
+content and related-tool cards. Live heading, calibration, needle mathematics,
+location selection and north-up fallback logic remain unchanged. The live
+dial is still SVG rather than a raster illustration. No AR, offline guarantee,
+or interactive route claim is introduced.
+
+Four approved artwork replacements are prepared as locally upscaled
+3840 x 2160 AVIF exports from 1672 x 941 generated originals. The existing
+public/qibla-finder asset names remain in place. Binary transfer through
+the remote text-only connector is unresolved; the current repository still
+contains the legacy image files. Do not promote this redesign until those
+four replacements are committed and the final visual and quality gates pass.

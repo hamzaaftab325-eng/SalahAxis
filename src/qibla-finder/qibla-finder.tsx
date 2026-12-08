@@ -24,7 +24,7 @@ import {
   resolveDefaultCity,
   type CoordinateLocation,
 } from "./location";
-import { QiblaAbout, QiblaContent } from "./content";
+import { QiblaContent, QiblaHow } from "./content";
 
 export function QiblaFinder({ year }: { year: number }) {
   const { dark, toggleTheme } = useSiteTheme();
@@ -82,12 +82,11 @@ export function QiblaFinder({ year }: { year: number }) {
           <div className="qf-intro">
             <p className="lp-eyebrow">Qibla Finder</p>
             <h1 id="qf-title">
-              Find the direction of <em>Qibla</em> with clarity.
+              Find the Qibla from <em>anywhere.</em>
             </h1>
             <p>
-              Find the calculated direction of the Kaaba in Makkah from your
-              location. A simple, independent compass for daily prayer, wherever
-              life takes you.
+              Find the direction to the Kaaba in Makkah with a native
+              geographic calculation, live device compass and north-up map.
             </p>
             <div className="qf-hero-actions">
               <ButtonLink href="#qibla-compass" className="lp-gold">
@@ -102,35 +101,36 @@ export function QiblaFinder({ year }: { year: number }) {
               </ButtonLink>
             </div>
           </div>
-          <div className="qf-hero-art">
-            <Image
-              src="/qibla-finder/direction-hero.avif"
-              alt="Illustration of the Kaaba in Makkah framed by an Islamic arch"
-              width={349}
-              height={321}
-              sizes="(max-width: 640px) 90vw, 44vw"
-              priority
-            />
-          </div>
         </Container>
+        <div className="qf-hero-art" aria-hidden="true">
+          <Image
+            src="/qibla-finder/direction-hero.avif"
+            alt=""
+            width={3840}
+            height={2160}
+            sizes="100vw"
+            priority
+          />
+        </div>
       </section>
       <Container className="qf-body">
-        <QiblaAbout />
+        <QiblaHow />
         <section
           id="qibla-compass"
           className="qf-workspace"
           aria-labelledby="qf-compass-title"
         >
           <div className="qf-workspace-copy">
-            <p className="lp-eyebrow">Interactive compass</p>
-            <h2 id="qf-compass-title">
-              <em>Qibla</em> Compass
-            </h2>
-            <p>
-              Find the direction towards the Kaaba from your location using
-              native great-circle calculations. The green needle and Kaaba
-              marker indicate your Qibla bearing.
-            </p>
+            <div className="qf-workspace-heading">
+              <p className="lp-eyebrow">Your direction · your location</p>
+              <h2 id="qf-compass-title">
+                Live <em>Qibla</em> Compass
+              </h2>
+              <p>
+                Find your calculated bearing, then enable the live compass on a
+                supported device or use the north-up map.
+              </p>
+            </div>
             <div className="qf-result">
               {!point && !defaultError && (
                 <Feedback>Loading default location…</Feedback>

@@ -12,7 +12,7 @@ test("Qibla finder uses real native bearings, location selection and responsive 
   await expect(page.locator("#qibla-compass")).toBeVisible();
   expect(
     await page
-      .locator("#qibla-about")
+      .locator("#qibla-how")
       .evaluate((element) =>
         Boolean(
           element.compareDocumentPosition(
@@ -21,6 +21,16 @@ test("Qibla finder uses real native bearings, location selection and responsive 
         ),
       ),
   ).toBe(true);
+  expect(
+    await page.locator("#qibla-compass").evaluate((element) =>
+      Boolean(
+        element.compareDocumentPosition(
+          document.getElementById("qibla-about")!,
+        ) & Node.DOCUMENT_POSITION_FOLLOWING,
+      ),
+    ),
+  ).toBe(true);
+  await expect(page.getByRole("heading", { name: "Hold your phone naturally." })).toBeVisible();
   await page.getByRole("link", { name: "Open compass" }).click();
   await expect(page).toHaveURL(/#qibla-compass$/);
   const bearing = page.getByTestId("qibla-bearing");
@@ -97,6 +107,10 @@ test("Qibla finder uses real native bearings, location selection and responsive 
       await expect(page.locator(".qf-dial [style]")).toHaveCount(0);
       await page
         .locator(".qf-hero-art img")
+        .evaluate((img: HTMLImageElement) => img.decode());
+      await page.locator(".qf-guidance-art img").scrollIntoViewIfNeeded();
+      await page
+        .locator(".qf-guidance-art img")
         .evaluate((img: HTMLImageElement) => img.decode());
       await page.locator(".qf-globe-art").scrollIntoViewIfNeeded();
       await page

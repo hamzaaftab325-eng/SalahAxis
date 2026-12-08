@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Icon, type IconName } from "@/design/product-icons";
-import { Section, Surface } from "@/design/layouts";
+import { Section } from "@/design/layouts";
 
 const principles: { title: string; text: string; icon: IconName }[] = [
   {
@@ -96,10 +96,10 @@ export function QiblaAbout() {
       <Image
         src="/qibla-finder/sanctuary.avif"
         className="qf-sanctuary-art"
-        alt="Illustration of the Kaaba at Masjid al-Haram"
-        width={220}
-        height={220}
-        sizes="(max-width: 640px) 180px, 220px"
+        alt="Editorial illustration of a geographic direction instrument pointing toward Makkah"
+        width={3840}
+        height={2160}
+        sizes="(max-width: 760px) 90vw, 36vw"
       />
       <div className="qf-meaning-copy">
         <p className="lp-eyebrow">About Qibla</p>
@@ -134,32 +134,73 @@ export function QiblaAbout() {
   );
 }
 
+export function QiblaHow() {
+  return (
+    <Section
+      density="compact"
+      id="qibla-how"
+      className="qf-learning"
+      aria-labelledby="qf-how-title"
+    >
+      <div className="qf-how-copy">
+        <p className="lp-eyebrow">How it works</p>
+        <h2 id="qf-how-title">
+          A simple way to find the <em>Qibla.</em>
+        </h2>
+        <p>Three steps to a calculated direction from your location.</p>
+      </div>
+      <ol className="qf-step-list">
+        {steps.map((item, index) => (
+          <li key={item.title}>
+            <span className="qf-icon">
+              <Icon name={item.icon} />
+              <b>{index + 1}</b>
+            </span>
+            <div>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </Section>
+  );
+}
+
 export function QiblaContent() {
   return (
     <>
       <Section
         density="compact"
-        id="qibla-how"
-        className="qf-learning"
-        aria-labelledby="qf-how-title"
+        className="qf-guidance"
+        aria-labelledby="qf-guidance-title"
       >
-        <h2 id="qf-how-title">
-          How the <em>Qibla</em> Finder works
-        </h2>
-        <ol className="qf-step-list">
-          {steps.map((item, index) => (
-            <li key={item.title}>
-              <span className="qf-icon">
-                <Icon name={item.icon} />
-                <b>{index + 1}</b>
-              </span>
-              <div>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
+        <div className="qf-guidance-copy">
+          <p className="lp-eyebrow">Two ways to point</p>
+          <h2 id="qf-guidance-title">
+            Hold your phone <em>naturally.</em>
+          </h2>
+          <p>
+            Choose the top edge for a flat or tilted phone, or point the rear
+            camera forward when holding it upright. Camera access is not needed.
+          </p>
+          <ul>
+            <li>Flat or tilted — point the top edge towards Qibla.</li>
+            <li>Point phone forward — use the direction the rear camera faces.</li>
+            <li>No sensor — use the north-up map and a known true-north reference.</li>
+          </ul>
+          <Link href="#qibla-compass">Open direction workspace →</Link>
+        </div>
+        <figure className="qf-guidance-art">
+          <Image
+            src="/qibla-finder/kaaba.avif"
+            alt="Illustration of flat, tilted and upright phone orientations"
+            width={3840}
+            height={2160}
+            sizes="(max-width: 760px) 90vw, 48vw"
+          />
+          <figcaption>Illustration of phone pointing modes.</figcaption>
+        </figure>
       </Section>
       <Section
         density="compact"
@@ -171,13 +212,13 @@ export function QiblaContent() {
         </h2>
         <div className="qf-feature-strip">
           {features.map((item) => (
-            <Surface variant="product" className="qf-feature" key={item.title}>
+            <article className="qf-feature" key={item.title}>
               <span className="qf-icon">
                 <Icon name={item.icon} />
               </span>
               <h3>{item.title}</h3>
               <p>{item.text}</p>
-            </Surface>
+            </article>
           ))}
         </div>
       </Section>
@@ -190,9 +231,9 @@ export function QiblaContent() {
           src="/qibla-finder/globe.avif"
           className="qf-globe-art"
           alt=""
-          width={560}
-          height={126}
-          sizes="(max-width: 640px) 100vw, 48vw"
+          width={3840}
+          height={2160}
+          sizes="(max-width: 760px) 90vw, 56vw"
         />
         <div className="qf-global-copy">
           <p className="lp-eyebrow">A global direction</p>
@@ -203,9 +244,11 @@ export function QiblaContent() {
             At home or traveling, find your calculated direction towards the
             Kaaba. One sacred destination, many starting points.
           </p>
+          <Link href="#qibla-compass">Find your own direction →</Link>
           <small>Editorial illustration, not a calculated route.</small>
         </div>
       </Section>
+      <QiblaAbout />
       <Section
         density="compact"
         className="qf-accuracy"
@@ -240,10 +283,22 @@ export function QiblaContent() {
         ))}
       </Section>
       <Section density="compact" className="qf-related">
-        <h2>Continue your daily practice</h2>
-        <Link href="/prayer-times">Prayer Times →</Link>
-        <Link href="/islamic-calendar">Islamic Calendar →</Link>
-        <Link href="/api-viewer">Developer API →</Link>
+        <h2>Explore more with SalahAxis</h2>
+        <Link href="/prayer-times">
+          <Icon name="dawn" />
+          <span>Prayer Times</span>
+          <Icon name="arrow" />
+        </Link>
+        <Link href="/islamic-calendar">
+          <Icon name="location" />
+          <span>Islamic Calendar</span>
+          <Icon name="arrow" />
+        </Link>
+        <Link href="/api-viewer">
+          <Icon name="layers" />
+          <span>Developer API</span>
+          <Icon name="arrow" />
+        </Link>
       </Section>
     </>
   );
