@@ -6,8 +6,12 @@ test("dedicated converter uses native methods, reverses dates and fits the viewp
   test.setTimeout(90_000);
   await page.goto("/hijri-converter");
   const result = page.getByTestId("hc-result");
+  const method = page.getByRole("combobox", {
+    name: "Calendar method",
+    exact: true,
+  });
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  await page.getByLabel("Calendar method").selectOption("MATHEMATICAL");
+  await method.selectOption("MATHEMATICAL");
   await page.getByLabel("Gregorian date", { exact: true }).fill("2024-03-11");
   await page.getByRole("button", { name: "Convert date", exact: true }).click();
   await expect(result).toContainText("1 Ramadan 1445 AH");
@@ -18,7 +22,7 @@ test("dedicated converter uses native methods, reverses dates and fits the viewp
   await expect(page.getByLabel("Hijri day")).toHaveValue("1");
   await page.getByRole("button", { name: "Convert date", exact: true }).click();
   await expect(result).toContainText("11 March 2024");
-  await page.getByLabel("Calendar method").selectOption("UAQ");
+  await method.selectOption("UAQ");
   await expect(result).not.toContainText("11 March 2024");
   await page.getByLabel("Hijri year (AH)").fill("1000");
   await page.getByRole("button", { name: "Convert date", exact: true }).click();
