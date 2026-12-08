@@ -21,6 +21,7 @@ export const siteLinks = {
   hijri: { label: "Hijri prayer timetable", href: "/prayer-times#timetable" },
   calendar: { label: "Islamic Calendar", href: "/islamic-calendar" },
   converter: { label: "Hijri Date Converter", href: "/hijri-converter" },
+  names: { label: "99 Names of Allah", href: "/99-names-of-allah" },
   developers: { label: "Developer platform", href: "/#developers" },
   api: { label: "API Explorer", href: "/api-viewer" },
   status: { label: "Service Status", href: "/status" },
@@ -66,6 +67,11 @@ const tools: readonly SiteNavEntry[] = [
     description: "Convert Gregorian and Hijri civil dates",
     icon: "calendar",
     image: "/hijri-converter/lunar-cycle.avif",
+  },
+  {
+    ...siteLinks.names,
+    description: "Asma ul Husna learning and content review status",
+    icon: "book",
   },
   {
     ...siteLinks.today,
@@ -172,6 +178,7 @@ export const siteFooterGroups = [
       siteLinks.hijri,
       siteLinks.calendar,
       siteLinks.converter,
+      siteLinks.names,
       siteLinks.solar,
     ],
   },
