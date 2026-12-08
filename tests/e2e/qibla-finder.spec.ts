@@ -66,6 +66,8 @@ test("Qibla finder uses real native bearings, location selection and responsive 
   );
   await expect(page.getByText("Default city · not detected")).toBeVisible();
   await expect(page.getByTestId("qibla-north-map")).toBeVisible();
+  await expect(page.getByTestId("qibla-map-kaaba-marker")).toBeVisible();
+  await expect(page.getByTestId("qibla-bearing")).toHaveCount(1);
   await expect(page.getByTestId("qibla-needle")).toHaveCount(0);
 
   await page.getByRole("button", { name: /Choose city/ }).click();
@@ -108,6 +110,11 @@ test("Qibla finder uses real native bearings, location selection and responsive 
         page.getByRole("button", { name: "Use my current location" }),
       ).toBeVisible();
       await expect(page.locator(".qf-dial")).toBeVisible();
+      await expect(page.locator(".qf-dial-labels")).toHaveCount(4);
+      await expect(page.locator(".qf-dial radialGradient")).toHaveCount(2);
+      await expect(page.getByTestId("qibla-bearing")).toBeVisible();
+      const dial = await page.locator(".qf-dial").boundingBox();
+      expect(dial?.width).toBeGreaterThan(200);
       await expect(page.locator(".qf-dial [style]")).toHaveCount(0);
       await page
         .locator(".qf-hero-art img")

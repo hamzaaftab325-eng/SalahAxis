@@ -1,7 +1,9 @@
 import { memo, useId, useMemo } from "react";
 import { KAABA, type QiblaPoint } from "@/engines/qibla";
+import { DialFace, DialMarkings, DialPivot, KaabaMedallion, dialPaint } from "./dial-art";
 
 const radians = Math.PI / 180;
+const mapRadius = 108;
 
 /** Spherical azimuthal equidistant map centred on the selected coordinates.
  * Distances and directions from its centre are preserved. No external tiles.
@@ -26,7 +28,7 @@ export function projectFrom(origin: QiblaPoint, point: QiblaPoint) {
 
 function gridPaths(origin: QiblaPoint, range: number) {
   const step = range < 0.6 ? 10 : 30;
-  const scale = 158 / range;
+  const scale = mapRadius / range;
   function line(points: QiblaPoint[]) {
     let previous: { x: number; y: number } | null = null;
     return points
@@ -84,8 +86,8 @@ export const NorthUpMap = memo(function NorthUpMap({
       paths: gridPaths(point, range),
       target: target
         ? {
-            x: 200 + (target.x / range) * 158,
-            y: 200 + (target.y / range) * 158,
+            x: 200 + (target.x / range) * mapRadius,
+            y: 200 + (target.y / range) * mapRadius,
           }
         : null,
     };
@@ -104,34 +106,27 @@ export const NorthUpMap = memo(function NorthUpMap({
     >
       <defs>
         <clipPath id={id + "-map"}>
-          <circle cx="200" cy="200" r="158" />
+          <circle cx="200" cy="200" r={mapRadius} />
         </clipPath>
       </defs>
-      <rect x="9" y="9" width="382" height="382" rx="24" fill="#f6f4eb" />
-      <circle cx="200" cy="200" r="158" fill="#eef1e8" stroke="#bdc9bc" />
-      <g clipPath={"url(#" + id + "-map)"} fill="none" stroke="#c0cbbd">
-        {map?.paths.map((path, index) => (
-          <path key={index} d={path} />
-        ))}
-      </g>
-      <g stroke="#7d9082" fill="none" strokeDasharray="4 7">
-        <path d="M200 42V358M42 200H358" />
-        <circle cx="200" cy="200" r="79" />
-      </g>
-      <g fill="#123e31" textAnchor="middle" fontSize="17" fontWeight="700">
-        <text x="200" y="32">
-          N
-        </text>
-        <text x="373" y="206">
-          E
-        </text>
-        <text x="200" y="378">
-          S
-        </text>
-        <text x="27" y="206">
-          W
-        </text>
-      </g>
+      <DialFace id={id}>
+        <circle cx="200" cy="200" r={mapRadius} fill="#124936" stroke="#9db59a" strokeOpacity=".35" />
+        <g
+          clipPath={dialPaint(id, "map")}
+          fill="none"
+          stroke="#b2c7a4"
+          strokeOpacity=".32"
+        >
+          {map?.paths.map((path, index) => (
+            <path key={index} d={path} />
+          ))}
+        </g>
+        <g stroke="#d1b77b" fill="none" strokeOpacity=".45" strokeDasharray="3 5">
+          <path d="M200 92V308M92 200H308" />
+          <circle cx="200" cy="200" r={mapRadius / 2} />
+        </g>
+      </DialFace>
+      <DialMarkings heading={0} />
       {bearing !== null && map?.target && (
         <>
           <g
@@ -140,45 +135,20 @@ export const NorthUpMap = memo(function NorthUpMap({
             transform={"rotate(" + bearing + " 200 200)"}
           >
             <path
-              d="M200 200V102M186 123 200 102 214 123"
-              fill="none"
-              stroke="#0e513e"
-              strokeWidth="6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
+              d="M200 80 216 200 200 210 184 200Z"
+              fill={dialPaint(id, "gold")}
             />
+            <path d="M200 80 200 210 184 200Z" fill="#fff0c7" />
           </g>
-          <circle
-            cx={map.target.x}
-            cy={map.target.y}
-            r="10"
-            fill="#fffaf0"
-            stroke="#b58b45"
-            strokeWidth="2"
-          />
-          <rect
-            x={map.target.x - 4}
-            y={map.target.y - 4}
-            width="8"
-            height="8"
-            rx="1"
-            fill="#153c31"
-          />
+          <g
+            transform={"translate(" + map.target.x + " " + map.target.y + ") scale(.67)"}
+            data-testid="qibla-map-kaaba-marker"
+          >
+            <KaabaMedallion id={id} />
+          </g>
         </>
       )}
-      {point && (
-        <circle
-          cx="200"
-          cy="200"
-          r="8"
-          fill="#0e513e"
-          stroke="#fffaf0"
-          strokeWidth="3"
-        />
-      )}
-      <text x="200" y="393" textAnchor="middle" fontSize="12" fill="#47564e">
-        Geographic grid · centre: selected location
-      </text>
+      {point && <DialPivot id={id} />}
     </svg>
   );
 });

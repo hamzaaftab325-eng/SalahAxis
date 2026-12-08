@@ -190,6 +190,12 @@
   font-size: var(--sa-text-sm);
 }
 .qf-shell .qf-workspace {
+  --qf-card: #103d32;
+  --qf-work-bg: #082f26;
+  --qf-work-ink: #fff6e2;
+  --qf-work-muted: #e0e9dd;
+  --qf-work-line: #bda779;
+  --qf-card-shadow: 0 16px 44px #06281f26;
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.3fr) minmax(0, 0.95fr);
   grid-template-areas: "heading heading heading" "controls dial metrics";
@@ -199,7 +205,7 @@
   border-radius: 28px;
   padding: clamp(20px, 3.3vw, 44px);
   scroll-margin-top: 24px;
-  background: var(--qf-work-bg);
+  background: radial-gradient(ellipse at 50% 35%, #18503d, #082f26 65%, #06271f);
   color: var(--qf-work-ink);
   box-shadow: var(--qf-card-shadow);
 }
@@ -209,25 +215,20 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
   gap: var(--sa-space-5);
   align-items: start;
-  padding-bottom: var(--sa-space-5);
-  border-bottom: 1px solid var(--qf-work-line);
+  padding-bottom: var(--sa-space-3);
+  border-bottom: 1px solid #d9c49640;
 }
 .qf-shell .qf-workspace-heading h2 {
   font-size: clamp(2rem, 3.8vw, 3.4rem);
   line-height: 1.08;
   margin-block: var(--sa-space-2);
 }
-.qf-shell .qf-workspace-heading > p:not(.lp-eyebrow) {
-  color: var(--qf-work-muted);
-  max-width: 54ch;
-}
 .qf-shell .qf-result {
   display: grid;
   gap: var(--sa-space-3);
 }
 .qf-shell .qf-location > div,
-.qf-shell .qf-metric > div,
-.qf-shell .qf-bearing-box > div {
+.qf-shell .qf-metric > div {
   min-width: 0;
   overflow-wrap: anywhere;
 }
@@ -247,7 +248,7 @@
   background: #0e513e;
   border: 1px solid #28674f;
   min-height: 48px;
-  border-radius: 13px;
+  border-radius: 999px;
 }
 .qf-shell .qf-result .lp-location-fields {
   grid-template-columns: minmax(0, 1fr);
@@ -258,6 +259,8 @@
 .qf-shell .qf-result .lp-location-trigger {
   min-height: 48px;
   border-color: var(--qf-work-line);
+  color: var(--qf-light);
+  background: #082f26;
 }
 .qf-shell .qf-instrument {
   display: contents;
@@ -266,15 +269,15 @@
   grid-area: dial;
   min-width: 0;
   width: 100%;
-  max-width: 470px;
+  max-width: 520px;
   margin-inline: auto;
   text-align: center;
 }
 .qf-shell .qf-control-panel {
   grid-area: controls;
   min-width: 0;
-  background: var(--qf-card);
-  border: 1px solid var(--qf-work-line);
+  background: #ffffff06;
+  border: 1px solid #d9c49640;
   border-radius: 20px;
   padding: var(--sa-space-4);
 }
@@ -286,9 +289,12 @@
 }
 .qf-shell .qf-heading-modes .sa-button {
   min-height: 48px;
-  border-radius: 12px;
+  border-radius: 999px;
   white-space: normal;
   line-height: 1.4;
+  color: var(--qf-light);
+  background: transparent;
+  border: 1px solid var(--qf-work-line);
 }
 .qf-shell .qf-mode-note {
   margin-block: var(--sa-space-2) var(--sa-space-3);
@@ -297,18 +303,18 @@
   display: block;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 12px 14px #24392e26);
+  filter: drop-shadow(0 12px 12px #031c1780);
   cursor: default;
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
 }
 .qf-shell .qf-north-map {
-  filter: none;
+  filter: drop-shadow(0 12px 12px #031c1780);
 }
 .qf-shell .qf-dial-labels {
   font-family: var(--sa-font-serif);
-  font-size: 27px;
+  font-size: 26px;
   font-weight: 600;
 }
 .qf-shell .qf-center-reading {
@@ -316,11 +322,11 @@
   align-items: center;
   justify-content: center;
   gap: var(--sa-space-4);
-  padding-block: var(--sa-space-4) var(--sa-space-2);
+  padding-block: var(--sa-space-2);
 }
 .qf-shell .qf-kaaba-icon {
-  width: 42px;
-  height: 42px;
+  width: 48px;
+  height: 48px;
   flex-shrink: 0;
 }
 .qf-shell .qf-center-reading > div {
@@ -334,12 +340,17 @@
 }
 .qf-shell .qf-center-reading strong {
   display: block;
-  font: 600 clamp(2.2rem, 4vw, 3.4rem)/1.15 var(--sa-font-serif);
+  font: 600 clamp(2.6rem, 4.5vw, 3.8rem)/1.1 var(--sa-font-serif);
+  color: var(--qf-gold);
   font-variant-numeric: tabular-nums;
 }
 .qf-shell .qf-dial-caption {
-  font-weight: 700;
-  margin-block: var(--sa-space-2) var(--sa-space-3);
+  display: inline-block;
+  border: 1px solid #c6b082;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-weight: 650;
+  margin-block: var(--sa-space-2) 0;
 }
 .qf-shell .qf-sensor-status {
   margin-top: var(--sa-space-2);
@@ -400,14 +411,12 @@
 }
 .qf-shell .qf-principles li,
 .qf-shell .qf-location,
-.qf-shell .qf-bearing-box,
 .qf-shell .qf-metric {
   display: flex;
   align-items: center;
   gap: var(--sa-space-3);
   min-width: 0;
 }
-.qf-shell .qf-bearing-box,
 .qf-shell .qf-metric,
 .qf-shell .qf-location {
   padding: var(--sa-space-4);
@@ -420,14 +429,12 @@
   background: #f0e4c8;
   color: #4c3916;
 }
-.qf-shell .qf-bearing-box h3,
 .qf-shell .qf-metric h3 {
   font-family: var(--sa-font);
   font-size: var(--sa-text-sm);
   font-weight: 650;
   letter-spacing: 0;
 }
-.qf-shell .qf-bearing-box strong,
 .qf-shell .qf-metric strong {
   display: block;
   font-family: var(--sa-font-serif);
@@ -435,10 +442,6 @@
   font-variant-numeric: tabular-nums;
   color: var(--qf-work-ink);
 }
-.qf-shell .qf-bearing-box strong {
-  font-size: clamp(1.8rem, 3vw, 2.7rem);
-}
-.qf-shell .qf-bearing-box p,
 .qf-shell .qf-metric p {
   color: var(--qf-work-muted);
   font-size: var(--sa-text-sm);
@@ -658,8 +661,8 @@
   .qf-shell .qf-workspace {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "heading" "dial" "controls" "metrics";
-    padding: var(--sa-space-4);
-    gap: var(--sa-space-5);
+    padding: clamp(14px, 4vw, 24px);
+    gap: var(--sa-space-4);
   }
   .qf-shell .qf-workspace-copy,
   .qf-shell .qf-guidance,
@@ -671,7 +674,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .qf-shell .qf-dial-panel {
-    max-width: 380px;
+    max-width: 450px;
   }
   .qf-shell .qf-step-list {
     grid-template-columns: minmax(0, 1fr);
@@ -723,7 +726,56 @@
   .qf-shell .qf-hero-actions a {
     width: 100%;
   }
+}
+
+/* Instrument-specific theme remains emerald in both site themes. */
+.qf-shell .qf-workspace-heading .lp-eyebrow,
+.qf-shell .qf-workspace-heading em {
+  color: var(--qf-gold);
+}
+.qf-shell .qf-workspace-heading h2 {
+  color: var(--qf-work-ink);
+}
+.qf-shell .qf-heading-modes .sa-button[aria-pressed="true"],
+.qf-shell .qf-heading-modes .sa-button[aria-pressed="true"]:hover,
+.qf-shell .qf-workspace .qf-live-button,
+.qf-shell .qf-workspace .qf-locate {
+  background: linear-gradient(120deg, #ffe6ae, #e2b257);
+  border-color: #dfbf7b;
+  color: #092e25;
+}
+.qf-shell .qf-heading-modes .sa-button[aria-pressed="false"]:hover,
+.qf-shell .qf-result .lp-location-trigger:hover {
+  background: #18503d;
+  color: var(--qf-light);
+}
+.qf-shell .qf-workspace .qf-live-button:hover,
+.qf-shell .qf-workspace .qf-locate:hover {
+  background: #ffe7ae;
+  color: #092e25;
+}
+.qf-shell .qf-workspace .sa-button:focus-visible {
+  outline: 3px solid #f3d18b;
+  outline-offset: 3px;
+}
+.qf-shell .qf-workspace .qf-calibration .sa-button {
+  color: var(--qf-light);
+  border-color: var(--qf-work-line);
+  background: #103d32;
+}
+.qf-shell .qf-workspace .qf-calibration .sa-button:hover {
+  background: #18503d;
+}
+@media (max-width: 760px) {
   .qf-shell .qf-control-panel {
-    padding: var(--sa-space-3);
+    background: transparent;
+    border: 0;
+    padding: 0;
+  }
+  .qf-shell .qf-workspace-copy {
+    gap: var(--sa-space-3);
+  }
+  .qf-shell .qf-result {
+    gap: var(--sa-space-2);
   }
 }

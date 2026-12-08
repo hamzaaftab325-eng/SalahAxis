@@ -132,3 +132,21 @@ public/qibla-finder asset names remain in place. All four binary Git
 blob hashes match the prepared archive. Total image bytes: 1323272.
 The final visual and quality gates remain required before promotion.
 The images are editorial illustrations, not navigational maps.
+
+### Royal emerald compass refinement — 2026-12-08
+
+The approved reference is implemented as a shared SVG instrument with a
+metallic gold bezel, ivory inlay, emerald face, engraved geometry, gold
+needle and Kaaba medallion. Both static and live modes use the shared
+visual primitives. The static map retains its actual azimuthal
+equidistant projection with a smaller display radius inside the bezel.
+The fixed arrow remains a geographic bearing, while the marker retains
+its projected position. The live marker counter-rotates to stay upright;
+the bearing and parent heading transforms remain exact. The dial has
+one authoritative bearing reading. The workspace uses the emerald
+palette in both themes, with responsive controls and visible mode status.
+
+Calculation and sensor modules, calibration and location selection are
+unchanged. No raster needle, new dependencies or external map services.
+Physical sensor accuracy is not certified. Automated checks and manual
+visual comparison remain required before release.

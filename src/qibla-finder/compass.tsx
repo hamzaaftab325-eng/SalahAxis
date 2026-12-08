@@ -5,6 +5,14 @@ import { Button } from "@/design/components";
 import { Icon } from "@/design/product-icons";
 import { normalizeHeading, shortestRotation } from "./orientation";
 import { NorthUpMap } from "./north-up-map";
+import {
+  DialFace,
+  DialMarkings,
+  DialOrnament,
+  DialPivot,
+  KaabaMedallion,
+  dialPaint,
+} from "./dial-art";
 import type { QiblaPoint } from "@/engines/qibla";
 import { useLiveHeading } from "./use-live-heading";
 
@@ -12,15 +20,14 @@ export { shortestRotation } from "./orientation";
 
 function Needle({
   bearing,
-  green,
-  tail,
+  heading,
+  id,
 }: {
   bearing: number;
-  green: string;
-  tail: string;
+  heading: number;
+  id: string;
 }) {
-  // Keep the geographic bearing exact from the first paint. Device heading
-  // smoothing belongs to the sensor hook, not a second needle animation.
+  // Exact geographic bearing from the first paint. No independent animation.
   return (
     <g
       data-testid="qibla-needle"
@@ -28,24 +35,25 @@ function Needle({
       transform={"rotate(" + bearing + " 200 200)"}
     >
       <path
-        d="M200 79 219 200 200 214 181 200Z"
-        fill="#123e31"
-        opacity=".12"
+        d="M200 83 218 200 200 312 182 200Z"
+        fill="#041b15"
+        opacity=".55"
         transform="translate(2 4)"
       />
-      <path d="M200 79 220 200 200 214 180 200Z" fill={green} />
-      <path d="M200 79 200 214 180 200Z" fill="#e4c779" />
-      <path d="M200 311 180 200 200 187 220 200Z" fill={tail} />
-      <g transform="translate(200 68)" data-testid="qibla-kaaba-marker">
-        <circle r="22" fill="#fffaf0" stroke="#bd9552" strokeWidth="2" />
-        <path d="M-12-7 0-13 12-7 12 8 0 14-12 8Z" fill="#222724" />
-        <path d="M0-1 12-7 12 8 0 14Z" fill="#111715" />
-        <path
-          d="M-12-3 0 3 12-3"
-          stroke="#cfa34f"
-          strokeWidth="3"
-          fill="none"
-        />
+      <path
+        d="M200 83 218 200 200 214 182 200Z"
+        fill={dialPaint(id, "gold")}
+      />
+      <path d="M200 83 200 214 182 200Z" fill="#fff0c7" />
+      <path
+        d="M200 312 182 200 200 187 218 200Z"
+        fill={dialPaint(id, "tail")}
+      />
+      <g
+        transform={"translate(200 83) rotate(" + (heading - bearing) + ")"}
+        data-testid="qibla-kaaba-marker"
+      >
+        <KaabaMedallion id={id} />
       </g>
     </g>
   );
@@ -65,11 +73,6 @@ export function Compass({
   const sensorActive = live.enabled && live.heading !== null;
   const heading = live.heading ?? 0;
   const stabilizing = live.enabled && live.status === "stabilizing";
-  const face = id + "-face";
-  const green = id + "-green";
-  const tail = id + "-tail";
-  const rim = id + "-rim";
-  const paint = (name: string) => "url(#" + name + ")";
   const relative = bearing === null ? null : shortestRotation(heading, bearing);
   const aligned =
     live.calibrated && relative !== null && Math.abs(relative) <= 5;
@@ -112,121 +115,19 @@ export function Compass({
                   " degrees clockwise from true north"
             }
           >
-            <defs>
-              <radialGradient id={face}>
-                <stop stopColor="#1a5642" />
-                <stop offset="1" stopColor="#082c24" />
-              </radialGradient>
-              <linearGradient id={green} x1="0" y1="0" x2="1" y2="1">
-                <stop stopColor="#fff1bb" />
-                <stop offset="1" stopColor="#b7893e" />
-              </linearGradient>
-              <linearGradient id={tail} x1="0" y1="0" x2="1" y2="1">
-                <stop stopColor="#fff9e8" />
-                <stop offset="1" stopColor="#b9c7b7" />
-              </linearGradient>
-              <linearGradient id={rim} x1="0" y1="0" x2="1" y2="1">
-                <stop stopColor="#fff0bd" />
-                <stop offset=".35" stopColor="#b58a40" />
-                <stop offset=".65" stopColor="#f3d38a" />
-                <stop offset="1" stopColor="#75521e" />
-              </linearGradient>
-            </defs>
-            <circle
-              cx="200"
-              cy="200"
-              r="191"
-              fill={paint(rim)}
-              stroke="#9f7735"
-              strokeWidth="2"
-            />
-            <circle
-              cx="200"
-              cy="200"
-              r="181"
-              fill={paint(face)}
-              stroke="#f3d18b"
-              strokeWidth="3"
-            />
-            <circle
-              cx="200"
-              cy="200"
-              r="118"
-              fill="none"
-              stroke="#c6a768"
-              opacity=".6"
-            />
-            <g fill="none" stroke="#c6a768" opacity=".36">
-              {Array.from({ length: 4 }, (_, index) => (
-                <rect
-                  key={index}
-                  x="143"
-                  y="143"
-                  width="114"
-                  height="114"
-                  rx="4"
-                  transform={"rotate(" + index * 22.5 + " 200 200)"}
-                />
-              ))}
-            </g>
+            <DialFace id={id}>
+              <DialOrnament />
+            </DialFace>
             <g
               data-testid="qibla-dial-rotation"
               transform={"rotate(" + -heading + " 200 200)"}
             >
-              {Array.from({ length: 36 }, (_, index) => (
-                <path
-                  key={index}
-                  d={index % 9 === 0 ? "M200 26v13" : "M200 30v6"}
-                  transform={"rotate(" + index * 10 + " 200 200)"}
-                  stroke="#edcf87"
-                  strokeWidth={index % 9 === 0 ? 2.5 : 1.2}
-                  strokeLinecap="round"
-                />
-              ))}
-              {[
-                { angle: 0, label: "N" },
-                { angle: 90, label: "E" },
-                { angle: 180, label: "S" },
-                { angle: 270, label: "W" },
-              ].map(({ angle, label }) => {
-                const x = 200 + Math.sin((angle * Math.PI) / 180) * 144;
-                const y = 200 - Math.cos((angle * Math.PI) / 180) * 144;
-                return (
-                  <text
-                    key={label}
-                    className="qf-dial-labels"
-                    x={x}
-                    y={y}
-                    dominantBaseline="central"
-                    textAnchor="middle"
-                    fill="#fff4db"
-                    transform={"rotate(" + heading + " " + x + " " + y + ")"}
-                  >
-                    {label}
-                  </text>
-                );
-              })}
+              <DialMarkings heading={heading} />
               {sensorActive && bearing !== null && (
-                <Needle
-                  bearing={bearing}
-                  green={paint(green)}
-                  tail={paint(tail)}
-                />
+                <Needle bearing={bearing} heading={heading} id={id} />
               )}
             </g>
-            <circle
-              cx="200"
-              cy="200"
-              r="23"
-              fill="#fffaf0"
-              stroke="#ddd6c6"
-              strokeWidth="2"
-            />
-            <path
-              d="M200 185a11 11 0 0 0-11 11c0 8 11 17 11 17s11-9 11-17a11 11 0 0 0-11-11Z"
-              fill="#0e513e"
-            />
-            <circle cx="200" cy="196" r="4" fill="#fffaf0" />
+            {sensorActive && bearing !== null && <DialPivot id={id} />}
           </svg>
         ) : (
           <NorthUpMap point={point} bearing={bearing} />
@@ -243,8 +144,10 @@ export function Compass({
             />
           </svg>
           <div>
-            <span>Qibla direction</span>
-            <strong>{bearing === null ? "—" : bearing.toFixed(1) + "°"}</strong>
+            <span>Qibla direction · true north</span>
+            <strong data-testid="qibla-bearing" aria-live="polite">
+              {bearing === null ? "—" : bearing.toFixed(1) + "°"}
+            </strong>
           </div>
         </div>
         <p className="qf-dial-caption">
@@ -266,14 +169,14 @@ export function Compass({
             aria-pressed={live.mode === "top"}
             onClick={() => live.chooseMode("top")}
           >
-            Flat or tilted
+            <Icon name="layers" /> Flat or tilted
           </Button>
           <Button
             variant={live.mode === "forward" ? "primary" : "subtle"}
             aria-pressed={live.mode === "forward"}
             onClick={() => live.chooseMode("forward")}
           >
-            Point phone forward
+            <Icon name="compass" /> Point phone forward
           </Button>
         </div>
         <p className="qf-mode-note">
@@ -283,8 +186,8 @@ export function Compass({
         </p>
         {!sensorActive && !stabilizing && (
           <p className="qf-mode-note">
-            The arrow shows the geographic bearing from your selected location.
-            Use a known true-north reference to orient yourself.
+            Find true north independently. This static map does not rotate with
+            your phone.
           </p>
         )}
         <Button

@@ -124,12 +124,8 @@ export function QiblaFinder({ year }: { year: number }) {
             <div className="qf-workspace-heading">
               <p className="lp-eyebrow">Your direction · your location</p>
               <h2 id="qf-compass-title">
-                Live <em>Qibla</em> Compass
+                <em>Qibla</em> Compass
               </h2>
-              <p>
-                Find your calculated bearing, then enable the live compass on a
-                supported device or use the north-up map.
-              </p>
             </div>
             <div className="qf-result">
               {!point && !defaultError && (
@@ -169,26 +165,12 @@ export function QiblaFinder({ year }: { year: number }) {
                 <Feedback tone="error">{locationError}</Feedback>
               )}
               <p className="qf-reference">
-                Use the north-up map or select a live pointing mode. For
-                physical alignment, use a reliable true-north reference.
+                Use the north-up map or enable live guidance.
               </p>
             </div>
           </div>
           <Compass bearing={bearing} motion={motion} point={point} />
           <div className="qf-metrics">
-            <div className="qf-bearing-box" aria-live="polite">
-              <span className="qf-icon">
-                <Icon name="mosque" />
-              </span>
-              <div>
-                <h3>Qibla direction</h3>
-                <strong data-testid="qibla-bearing">
-                  {bearing === null ? "—" : bearing.toFixed(1) + "°"}
-                </strong>
-                <p>Clockwise from true north</p>
-              </div>
-            </div>
-
             <div className="qf-metric">
               <span className="qf-icon">
                 <Icon name="location" />
